@@ -1,0 +1,121 @@
+[
+  {
+    "name": "大獸",
+    "ranks": [
+      "guide",
+      "bard",
+      "supply",
+      "recorder",
+      "time_mage",
+      "mercenary",
+      "calculator"
+    ],
+    "appearance": {
+      "gender": "female",
+      "hairColor": "default",
+      "outfitColor": "default"
+    }
+  },
+  {
+    "name": "辛巴",
+    "ranks": [
+      "calculator",
+      "time_mage",
+      "mercenary",
+      "supply",
+      "bard",
+      "guide",
+      "recorder"
+    ],
+    "appearance": {
+      "gender": "male",
+      "hairColor": "default",
+      "outfitColor": "default"
+    }
+  },
+  {
+    "name": "Angel",
+    "ranks": [
+      "supply",
+      "bard",
+      "guide",
+      "mercenary",
+      "recorder",
+      "calculator",
+      "time_mage"
+    ],
+    "appearance": {
+      "gender": "female",
+      "hairColor": "default",
+      "outfitColor": "default"
+    }
+  },
+  {
+    "name": "德馬",
+    "ranks": [
+      "recorder",
+      "time_mage",
+      "mercenary",
+      "guide",
+      "calculator",
+      "bard",
+      "supply"
+    ],
+    "appearance": {
+      "gender": "male",
+      "hairColor": "default",
+      "outfitColor": "default"
+    }
+  },
+  {
+    "name": "Aki",
+    "ranks": [
+      "time_mage",
+      "calculator",
+      "guide",
+      "bard",
+      "recorder",
+      "mercenary",
+      "supply"
+    ],
+    "appearance": {
+      "gender": "female",
+      "hairColor": "default",
+      "outfitColor": "default"
+    }
+  },
+  {
+    "name": "總裁夫人",
+    "ranks": [
+      "mercenary",
+      "supply",
+      "calculator",
+      "recorder",
+      "time_mage",
+      "bard",
+      "guide"
+    ],
+    "appearance": {
+      "gender": "male",
+      "hairColor": "default",
+      "outfitColor": "default"
+    }
+  },
+  {
+    "name": "Bubu",
+    "ranks": [
+      "bard",
+      "guide",
+      "recorder",
+      "supply",
+      "mercenary",
+      "time_mage",
+      "calculator"
+    ],
+    "appearance": {
+      "gender": "female",
+      "hairColor": "default",
+      "outfitColor": "default"
+    }
+  }
+]

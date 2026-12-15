@@ -1,0 +1,123 @@
+// 全域狀態管理、localStorage 持久化、公會等級與獎勵試算
+
+import { normalizeHairColor, normalizeOutfitColor } from "./sprites.js?v=20261215c";
+
+export function createStore(data) {
+  const d = data.config.defaults;
+  const state = {
+    theme: d.theme,
+    currentPage: "page-landing",
+    playerName: d.playerName,
+    guildName: d.guildName,
+    avatar: { gender: "male", hairColor: "default", outfitColor: "default" },
+    avatarPreviewTier: "basic",
+    quizStep: 0,
+    answers: {},
+    quizResult: null,
+    realityChecked: new Set(),
+    partySize: d.partySize,
+    npcSeedOffset: 0,
+    partyRoster: [],
+    guildExp: d.initialExp,
+    guildGp: d.initialGp,
+    clearedQuests: {},
+    ownedShop: new Set(),
+    questFilter: "lv1",
+    activeQuestId: null,
+    activeQuestMode: "internal",
+    activeQuestCoop: false,
+    activeBatonIdx: 0,
+    questChecks: {},
+    questPhotoData: null,
+    questWitnesses: new Set(),
+    peerRatings: {}
+  };
+
+  function saveState() {
+    try {
+      const payload = {
+        theme: state.theme,
+        playerName: state.playerName,
+        guildName: state.guildName,
+        avatar: state.avatar,
+        answers: state.answers,
+        quizResult: state.quizResult,
+        partySize: state.partySize,
+        npcSeedOffset: state.npcSeedOffset,
+        guildExp: state.guildExp,
+        guildGp: state.guildGp,
+        clearedQuests: state.clearedQuests,
+        realityChecked: [...state.realityChecked],
+        ownedShop: [...state.ownedShop]
+      };
+      localStorage.setItem(data.config.storageKey, JSON.stringify(payload));
+    } catch (_) {}
+  }
+
+  function loadState() {
+    try {
+      const raw =
+        localStorage.getItem(data.config.storageKey) ||
+        localStorage.getItem(data.config.legacyStorageKey);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      ["theme", "playerName", "guildName", "answers", "quizResult", "partySize", "clearedQuests"]
+        .forEach((k) => { if (saved[k]) state[k] = saved[k]; });
+      ["npcSeedOffset", "guildExp", "guildGp"]
+        .forEach((k) => { if (typeof saved[k] === "number") state[k] = saved[k]; });
+      if (saved.avatar?.gender) {
+        state.avatar = {
+          gender: saved.avatar.gender === "female" ? "female" : "male",
+          hairColor: normalizeHairColor(saved.avatar.hairColor),
+          outfitColor: normalizeOutfitColor(saved.avatar.outfitColor)
+        };
+      }
+      if (Array.isArray(saved.realityChecked)) state.realityChecked = new Set(saved.realityChecked);
+      if (Array.isArray(saved.ownedShop)) state.ownedShop = new Set(saved.ownedShop);
+    } catch (_) {}
+  }
+
+  function getLevelInfo(exp = state.guildExp) {
+    const lvls = data.config.levels;
+    for (let i = lvls.length - 1; i >= 0; i--) {
+      if (exp >= lvls[i].minExp) return lvls[i];
+    }
+    return lvls[0];
+  }
+
+  function getActiveQuest() {
+    return data.quests.find((q) => q.id === state.activeQuestId) || null;
+  }
+
+  function getOwnerLabel(jobId) {
+    return state.partyRoster
+      .filter((m) => m.roles.includes(jobId))
+      .map((m) => m.name)
+      .join(" / ");
+  }
+
+  function calcQuestReward(quest) {
+    const r = data.config.rewards;
+    const mult = state.activeQuestMode === "public" ? r.publicMultiplier : 1;
+    const base = Math.round(quest.baseExp * mult);
+    const coopBonus = state.activeQuestCoop ? Math.round(base * r.coopBonusRate) : 0;
+    const rescueCount = Object.values(state.questChecks).filter((c) => c.rescued).length;
+    const rescueBonus = rescueCount * r.rescueBonusExp;
+    const earnedGp =
+      r.baseClearGp +
+      rescueCount * r.rescueBonusGp +
+      (state.activeQuestCoop ? r.coopBonusGp : 0);
+    return { base, coopBonus, rescueBonus, total: base + coopBonus + rescueBonus, earnedGp };
+  }
+
+  return {
+    data,
+    state,
+    saveState,
+    loadState,
+    getLevelInfo,
+    getActiveQuest,
+    getOwnerLabel,
+    calcQuestReward
+  };
+}

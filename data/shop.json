@@ -1,0 +1,30 @@
+[
+  {
+    "id": "skin_brass",
+    "name": "軍綠銅金領章塗裝",
+    "cost": 40,
+    "icon": "medal",
+    "desc": "解鎖個人兵科章「東京軍綠 × 銅金」尊榮展示框"
+  },
+  {
+    "id": "badge_firefighter",
+    "name": "「救火英雄」限定勳章",
+    "cost": 60,
+    "icon": "flame",
+    "desc": "表揚在逾期緊急委託中出手支援的義氣神隊友"
+  },
+  {
+    "id": "title_water",
+    "name": "稱號：人脈活水開拓者",
+    "cost": 80,
+    "icon": "wave",
+    "desc": "顯示於公會名片，紀念主導進階對外公開局與同級聯辦"
+  },
+  {
+    "id": "badge_kaga",
+    "name": "加賀合宿紀念印章",
+    "cost": 100,
+    "icon": "onsen",
+    "desc": "復刻東京裏物語工廠經典加賀溫泉圍爐印記"
+  }
+]

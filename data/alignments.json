@@ -1,0 +1,65 @@
+{
+  "lawful_benevolent": {
+    "name": "守序共好",
+    "title": "溫暖守護者",
+    "orderLabel": "守序｜重流程安全感",
+    "driveLabel": "共好｜重人心與溫度",
+    "comment": "既守住 SOP 底線也細心照顧每個人的感受。有你在小隊裡，活動既不會失控，也沒人會被冷落。"
+  },
+  "neutral_benevolent": {
+    "name": "中立共好",
+    "title": "氛圍調和師",
+    "orderLabel": "中立｜看現場彈性切換",
+    "driveLabel": "共好｜重人心與溫度",
+    "comment": "不死守教條也不亂衝撞，你的最高原則很純粹：只要大家來參加覺得舒服好玩、能交到朋友，怎麼調整都行。"
+  },
+  "chaotic_benevolent": {
+    "name": "混亂共好",
+    "title": "靈感點火器",
+    "orderLabel": "混亂｜愛驚喜與即興",
+    "driveLabel": "共好｜重人心與溫度",
+    "comment": "腦中永遠有最跳脫框架的好玩點子，出發點全是想讓大家笑得更開心，專治無聊僵局。"
+  },
+  "lawful_pragmatic": {
+    "name": "守序務實",
+    "title": "穩健推進器",
+    "orderLabel": "守序｜重流程安全感",
+    "driveLabel": "務實｜重效率與落地",
+    "comment": "習慣先把規則、預算、時間表和備案寫清楚再動手，討厭只出嘴不做事，是小隊絕不爛尾的保險絲。"
+  },
+  "neutral_pragmatic": {
+    "name": "絕對中立",
+    "title": "全能平衡手",
+    "orderLabel": "中立｜看現場彈性切換",
+    "driveLabel": "務實｜重效率與落地",
+    "comment": "哪裡缺人就補哪裡，該嚴謹控時就嚴謹、該放鬆聊開就放鬆，是 4～6 人小隊裡最稀缺的減震器。"
+  },
+  "chaotic_pragmatic": {
+    "name": "混亂務實",
+    "title": "臨場應變王",
+    "orderLabel": "混亂｜愛驚喜與即興",
+    "driveLabel": "務實｜重效率與落地",
+    "comment": "遇到突發狀況反應最快，不拘泥死板做法，只要能立刻化解危機讓活動順跑，怎麼變通都難不倒你。"
+  },
+  "lawful_maverick": {
+    "name": "守序鬼才",
+    "title": "細節精算師",
+    "orderLabel": "守序｜重流程安全感",
+    "driveLabel": "鬼才｜求極致與挑細節",
+    "comment": "對體驗品質、流程邏輯與細節有極高標準，能一眼抓出別人沒注意到的隱患，把活動打磨到無可挑剔。"
+  },
+  "neutral_maverick": {
+    "name": "中立鬼才",
+    "title": "盲點獵人",
+    "orderLabel": "中立｜看現場彈性切換",
+    "driveLabel": "鬼才｜求極致與挑細節",
+    "comment": "觀察力最敏銳，總能從不同角度發現別人習以為常的盲點，幫團隊把普通聚會升級成驚豔神局。"
+  },
+  "chaotic_maverick": {
+    "name": "混亂鬼才",
+    "title": "破框冒險王",
+    "orderLabel": "混亂｜愛驚喜與即興",
+    "driveLabel": "鬼才｜求極致與挑細節",
+    "comment": "天生愛挑戰高難度副本與全新企劃！別人不敢辦的奇葩活動或跨團大聯辦，交給你總能撞出傳奇火花。"
+  }
+}

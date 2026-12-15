@@ -1,0 +1,169 @@
+// 階段 3：4～8 人動態編隊自動補位演算法、隊伍頁與全 21 款兵科章圖鑑
+
+import { $, qsa, on, esc } from "./dom.js";
+import * as Audio from "./audio.js";
+import { uiIcon } from "./icons.js";
+import { INSIGNIA_SVGS } from "./insignias.js";
+import { getNpcAppearance, renderSpriteHtml } from "./sprites.js?v=20261215c";
+
+export function createPartyModule(store, router) {
+  const { data, state } = store;
+
+  function memberSpriteOpts(member, size = 84) {
+    const app = member.isPlayer ? state.avatar : getNpcAppearance(member.name);
+    return {
+      roleId: member.roles[0],
+      tier: member.tier || "basic",
+      gender: app.gender,
+      hairColor: app.hairColor || "default",
+      outfitColor: app.outfitColor || "default",
+      size
+    };
+  }
+
+  function computePartyRoster() {
+    const N = state.partySize;
+    const pool = data.npcs;
+    const { maxRolesPerMember, balancedMinSize } = data.config.party;
+    const members = [
+      { name: `${state.playerName}（你）`, isPlayer: true, ranks: state.quizResult ? state.quizResult.ranked : [...data.roleOrder] }
+    ];
+    for (let i = 0; i < N - 1; i++) {
+      const npc = pool[(i + state.npcSeedOffset) % pool.length];
+      members.push({ name: npc.name, isPlayer: false, ranks: npc.ranks });
+    }
+
+    const claimed = new Set();
+    const roster = members.map((m) => ({ ...m, roles: [] }));
+    roster.forEach((m) => {
+      const pick = m.ranks.find((r) => !claimed.has(r)) || m.ranks[0];
+      m.roles.push(pick);
+      claimed.add(pick);
+    });
+
+    data.roleOrder
+      .filter((r) => !claimed.has(r))
+      .forEach((rid) => {
+        const candidates = roster.filter((m) => m.roles.length < maxRolesPerMember);
+        candidates.sort((a, b) =>
+          N >= balancedMinSize && a.roles.length !== b.roles.length
+            ? a.roles.length - b.roles.length
+            : (a.ranks.indexOf(rid) - b.ranks.indexOf(rid)) || (a.roles.length - b.roles.length)
+        );
+        candidates[0].roles.push(rid);
+        claimed.add(rid);
+      });
+
+    roster.forEach((m) => {
+      const bn = data.roles[m.roles[0]].name;
+      const len = m.roles.length;
+      m.tier = len >= 3 ? "mythic" : len === 2 ? "high" : "basic";
+      m.tierLabel = len >= 3 ? "神域位階" : len === 2 ? "高階位階" : "基礎位階";
+      m.fullTitle = len >= 3 ? `神域${bn}` : len === 2 ? `高階${bn}` : bn;
+    });
+
+    state.partyRoster = roster;
+    return roster;
+  }
+
+  function renderPartyMainPage() {
+    const roster = computePartyRoster();
+    const hasBrass = state.ownedShop.has("skin_brass");
+    qsa("party-size-pills", ".size-btn").forEach((b) =>
+      b.classList.toggle("active", Number(b.dataset.size) === state.partySize)
+    );
+    const cnt = (t) => roster.filter((m) => m.tier === t).length;
+    $("party-summary-banner").innerHTML = `
+      <span>${esc(state.guildName)} · ${state.partySize}人</span>
+      ${cnt("mythic") ? `<span class="pill-badge red">神域×${cnt("mythic")}</span>` : ""}
+      ${cnt("high") ? `<span class="pill-badge gold">高階×${cnt("high")}</span>` : ""}
+      ${cnt("basic") ? `<span class="pill-badge green">基礎×${cnt("basic")}</span>` : ""}
+      ${hasBrass ? `<span class="pill-badge gold">${uiIcon("medal", "ic-sm")} 銅金</span>` : ""}
+    `;
+    const paradeBar = $("party-parade-bar");
+    const renderSlot = (m) =>
+      `<div class="parade-slot${m.isPlayer ? " is-player" : ""}">${renderSpriteHtml(memberSpriteOpts(m, 64))}<span class="parade-name">${esc(m.name.replace("（你）", ""))}</span></div>`;
+    const isTwoRows = roster.length >= 6;
+    paradeBar.classList.toggle("is-two-rows", isTwoRows);
+    if (isTwoRows) {
+      const split = Math.ceil(roster.length / 2);
+      const rows = [roster.slice(0, split), roster.slice(split)];
+      paradeBar.innerHTML = rows.map((row) => `<div class="parade-row">${row.map(renderSlot).join("")}</div>`).join("");
+    } else {
+      paradeBar.innerHTML = `<div class="parade-row">${roster.map(renderSlot).join("")}</div>`;
+    }
+    $("party-cards-grid").innerHTML = roster
+      .map((m) => {
+        const pr = data.roles[m.roles[0]];
+        const subs = m.roles.slice(1).map((id) => data.roles[id].name);
+        const subText = subs.length ? `兼：${subs.join("、")}` : `專精：${pr.sopRole}`;
+        return `<div class="member-card tier-${m.tier}${hasBrass ? " brass-skin" : ""}"><div class="member-top"><div class="member-visuals"><div class="member-insignia" style="color:${pr.accent};">${INSIGNIA_SVGS[m.roles[0]][m.tier]}</div><div class="member-sprite-box">${renderSpriteHtml(memberSpriteOpts(m, 72))}</div></div><div class="member-meta"><div class="member-name">${m.isPlayer ? uiIcon("hero_mark", "ic-sm ic-gold") : ""}${esc(m.name)}</div><div class="member-title">${m.fullTitle}</div><div class="member-sub">${subText}</div></div></div></div>`;
+      })
+      .join("");
+    $("party-coverage-strip").innerHTML = data.roleOrder
+      .map((id) => `<span class="pill-badge green">${uiIcon("check", "ic-sm")} ${data.roles[id].name}：${roster.filter((m) => m.roles.includes(id)).map((m) => m.name.replace("（你）", "")).join("＋")}</span>`)
+      .join("");
+  }
+
+  function renderPartyGalleryPage() {
+    if ($("btn-gallery-gender-label")) {
+      $("btn-gallery-gender-label").textContent = state.avatar.gender === "male" ? "男" : "女";
+    }
+    const rows = data.roleOrder
+      .map((rid) => {
+        const r = data.roles[rid];
+        const cell = (t, lbl) =>
+          `<td style="color:${r.accent};"><div class="gallery-cell-pair">${INSIGNIA_SVGS[rid][t]}${renderSpriteHtml({ roleId: rid, tier: t, ...state.avatar, size: 96 })}</div><br/><small>${lbl}</small></td>`;
+        return `<tr><td style="text-align:left;font-weight:700;">${r.no}. ${r.name}<br/><small style="color:var(--text-muted);">${r.sopRole}</small></td>${cell("basic", r.name)}${cell("high", `高階${r.name}`)}${cell("mythic", `神域${r.name}`)}<td style="background:#1c2b22;color:${r.accent};">${INSIGNIA_SVGS[rid].mythic}<br/><small style="color:#e6c674;">軍綠銅金</small></td></tr>`;
+      })
+      .join("");
+    $("gallery-table").innerHTML = `<thead><tr><th>職業</th><th>基礎（1 職）</th><th>高階（2 職進階）</th><th>神域（3 職滿階）</th><th>銅金實景</th></tr></thead><tbody>${rows}</tbody>`;
+  }
+
+  function bindPartyEvents() {
+    qsa("party-size-pills", ".size-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.partySize = Number(btn.dataset.size);
+        Audio.playSelect();
+        store.saveState();
+        renderPartyMainPage();
+      });
+    });
+    on("btn-shuffle-party", () => {
+      state.npcSeedOffset = (state.npcSeedOffset + 1) % data.npcs.length;
+      Audio.playClick();
+      store.saveState();
+      renderPartyMainPage();
+    });
+    on("btn-rename-guild-party", () => {
+      const bar = $("party-rename-bar");
+      const open = bar.style.display === "none";
+      bar.style.display = open ? "block" : "none";
+      if (open) { $("party-guild-name-input").value = state.guildName; $("party-guild-name-input").focus(); }
+      Audio.playClick();
+    });
+    const savePartyName = () => {
+      router.applyGuildName($("party-guild-name-input").value, true);
+      $("party-rename-bar").style.display = "none";
+    };
+    on("btn-party-save-gname", savePartyName);
+    on("party-guild-name-input", (e) => { if (e.key === "Enter") savePartyName(); }, "keydown");
+    on("btn-open-gallery", () => { Audio.playClick(); router.goToPage("page-party-gallery"); });
+    on("btn-gallery-toggle-gender", () => {
+      state.avatar.gender = state.avatar.gender === "male" ? "female" : "male";
+      store.saveState();
+      Audio.playSelect();
+      renderPartyGalleryPage();
+    });
+    ["btn-gallery-back-top", "btn-gallery-back-bottom"].forEach((id) =>
+      on(id, () => { Audio.playClick(); router.goToPage("page-party-main"); })
+    );
+    on("btn-party-prev", () => {
+      Audio.playClick();
+      router.goToPage(state.quizResult ? "page-result-guild" : "page-landing");
+    });
+    on("btn-party-to-quests", () => { Audio.playClick(); router.goToPage("page-quest-hall"); });
+  }
+
+  return { computePartyRoster, renderPartyMainPage, renderPartyGalleryPage, bindPartyEvents, memberSpriteOpts };
+}

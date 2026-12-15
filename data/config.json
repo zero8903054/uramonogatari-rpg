@@ -1,0 +1,78 @@
+{
+  "version": "SYSTEM v2.0 // STEP FLOW",
+  "storageKey": "uramonogatari_proto_v20",
+  "legacyStorageKey": "uramonogatari_proto_v15",
+  "defaults": {
+    "theme": "hud",
+    "playerName": "冒險者",
+    "demoPlayerName": "工會新人會長",
+    "guildName": "裏物語工廠東京組",
+    "partySize": 6,
+    "initialExp": 0,
+    "initialGp": 30,
+    "defaultPeerRating": 5,
+    "quizFinishDelayMs": 600,
+    "toastDurationMs": 3000
+  },
+  "levels": [
+    {
+      "lv": 1,
+      "name": "Lv.1 初級公會",
+      "minExp": 0,
+      "nextExp": 200,
+      "unlockText": "初級任務副本｜可與同級 Lv.1 公會合作聯辦（+20% EXP）"
+    },
+    {
+      "lv": 2,
+      "name": "Lv.2 中級公會",
+      "minExp": 200,
+      "nextExp": 650,
+      "unlockText": "中級遠征副本（合宿／3 型態讀書會／運動月）｜開放 Lv.2 同級聯辦"
+    },
+    {
+      "lv": 3,
+      "name": "Lv.3 高級公會",
+      "minExp": 650,
+      "nextExp": 1500,
+      "unlockText": "終極副本《工作坊年度戰爭》｜開放 Lv.3 大型聯合企劃與市集"
+    }
+  ],
+  "quiz": {
+    "maxPossibleScore": 22,
+    "barScaleMaxScore": 10,
+    "barBlocks": 5,
+    "subRoleMaxDiff": 2,
+    "alignmentAxisThreshold": 2,
+    "demoAnswers": {
+      "1": "F",
+      "2": "E",
+      "3": "B",
+      "4": "C",
+      "5": "B",
+      "6": "G",
+      "7": "B",
+      "8": "C",
+      "9": "A",
+      "10": "A"
+    }
+  },
+  "party": {
+    "maxRolesPerMember": 3,
+    "balancedMinSize": 5
+  },
+  "rewards": {
+    "publicMultiplier": 2,
+    "coopBonusRate": 0.2,
+    "rescueBonusExp": 30,
+    "rescueBonusGp": 15,
+    "baseClearGp": 25,
+    "coopBonusGp": 10,
+    "minWitnessCount": 2
+  },
+  "guildNamePresets": [
+    "東京裏物語",
+    "下班充能酒館",
+    "山手線漫遊者",
+    "週末共學旅團"
+  ]
+}

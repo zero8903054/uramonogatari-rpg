@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>裏物語工廠｜社群冒險公會</title>
+<link rel="stylesheet" href="css/theme.css" />
+<link rel="stylesheet" href="css/layout.css?v=20261215" />
+<link rel="stylesheet" href="css/quiz-result.css?v=20261214b" />
+<link rel="stylesheet" href="css/party-quest.css?v=20261214" />
+</head>
+<body><div class="scanlines" aria-hidden="true"></div>
+
+<header class="top-hud"><div class="hud-inner">
+  <button type="button" class="hud-guild-chip" id="btn-brand-home" title="回到首頁">
+    <span class="hud-lv-tag" id="hud-lv">LV.1</span>
+    <span class="hud-guild-text"><strong id="hud-guild-name">裏物語工廠東京組</strong><span class="hud-mini-exp"><span class="hud-mini-exp-fill" id="hud-exp-bar"></span></span></span>
+  </button>
+  <div class="hud-actions">
+    <span class="hud-res-pill" title="公會經驗與點數"><span class="hud-exp-num" id="hud-exp">0/200</span><span class="hud-res-sep">·</span><span class="cyan">GP</span><b id="hud-gp">30</b></span>
+    <button type="button" class="hud-icon-btn" id="btn-theme" title="切換主題"><span class="ui-ic" data-icon="theme_parchment"></span><span class="hud-btn-lbl" id="btn-theme-label">羊皮紙</span></button>
+    <button type="button" class="hud-icon-btn" id="btn-mute" title="切換音效"><span class="ui-ic" data-icon="sound_on"></span><span class="hud-btn-lbl" id="btn-mute-label">音效</span></button>
+  </div>
+</div></header>
+
+<main class="app-shell">
+  <!-- 1. 首頁 -->
+  <section id="page-landing" class="page-view active"><div class="sys-window landing-card">
+    <div class="landing-kicker"><span class="ui-ic ic-gold" data-icon="awaken"></span> 裏物語工廠・社群冒險公會</div>
+    <h1 class="hero-h1">響應<span class="hl-cyan">天命感召</span>，<br/>開始一場日常生活中的 RPG。</h1>
+    <p class="hero-intro">10 題直覺測驗，解鎖專屬兵科章、點陣角色與公會副本。</p>
+    <div id="landing-cover" class="landing-cover-slot"><img class="cover-dq" src="assets/landing_cover_dq.webp" alt="裏物語工廠七大職業冒險者封面圖" width="1024" height="576" /><img class="cover-parchment" src="assets/landing_cover.webp" alt="裏物語工廠七大職業冒險者封面圖" width="1024" height="576" /></div>
+    <div class="input-group"><input id="player-name-input" class="text-input" type="text" maxlength="18" placeholder="輸入冒險者暱稱（空白也可直接玩）" aria-label="冒險者暱稱" /></div>
+    <button id="btn-start-quiz" class="btn btn-primary btn-block btn-lg dq-cursor">開始覺醒測驗</button>
+    <div class="landing-sub-links">
+      <button id="btn-quick-demo" class="text-link"><span class="ui-ic ic-sm" data-icon="spark"></span> 先看示範角色</button>
+      <button id="btn-jump-party" class="text-link"><span class="ui-ic ic-sm" data-icon="shield"></span> 體驗 4～8 人編隊</button>
+    </div>
+  </div></section>
+
+  <!-- 2. 測驗 -->
+  <section id="page-quiz" class="page-view">
+    <div class="flow-topbar">
+      <button id="btn-reset-quiz" class="ghost-btn">離開</button>
+      <span id="quiz-counter" class="flow-counter">01 / 10</span>
+      <span id="quiz-weight-badge" class="weight-badge">+2 PT</span>
+    </div>
+    <div id="quiz-progress-segs" class="progress-segs"></div>
+    <div id="quiz-window" class="sys-window">
+      <div id="boss-alert-banner" class="boss-banner"><span class="ui-ic ic-sm" data-icon="alert"></span> 關鍵抉擇回合（+3 PT）</div>
+      <div class="quiz-tag-chip" id="quiz-tag">下班舒壓</div>
+      <h2 id="quiz-q-title" class="q-title"></h2>
+      <div id="quiz-q-scenario" class="q-scenario"></div>
+      <div id="quiz-options" class="options-list"></div>
+      <div class="step-footer compact">
+        <button id="btn-prev-q" class="btn btn-secondary btn-sm dq-cursor">上一題</button>
+        <span class="muted-note" id="quiz-player-label">點擊選項自動前進</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 載入 -->
+  <section id="page-loading" class="page-view"><div class="sys-window loading-box">
+    <div class="loading-spinner"></div><div class="sys-title-en">AWAKENING...</div>
+    <p class="muted-note">正在喚醒你的天命職業與角色</p>
+  </div></section>
+
+  <!-- 4. 結果 1/4：主卡 -->
+  <section id="page-result-hero" class="page-view">
+    <div class="substep-strip"><span class="substep-pill active">1 主卡</span><button class="substep-pill" data-goto="page-result-avatar">2 外觀</button><button class="substep-pill" data-goto="page-result-deep">3 解析</button><button class="substep-pill" data-goto="page-result-guild">4 公會</button></div>
+    <div class="sys-window">
+      <div class="reveal-stage">
+        <div class="reveal-top-meta"><span id="res-player-tag" class="pill-badge">冒險者</span><span class="pill-badge gold" id="res-rank-tag">S 級</span></div>
+        <div class="hero-visual-stack"><div class="result-emblem-mini" id="res-emblem-svg"></div><div class="hero-sprite-stage" id="res-hero-sprite"></div></div>
+        <div class="result-en" id="res-role-en">GUILD BARD</div>
+        <h2 class="result-name" id="res-role-name">吟遊詩人</h2>
+        <div id="res-role-summary" class="reveal-summary"></div>
+        <div class="result-pills" id="res-pills"></div>
+        <blockquote class="result-quote" id="res-quote"></blockquote>
+      </div>
+      <details class="drawer-card"><summary><span class="ui-ic ic-sm ic-gold" data-icon="book"></span> 查看核心職務與覺醒通知</summary>
+        <div class="drawer-body"><div id="res-notif-lines" class="notif-mini"></div><ul id="res-tasks-list" class="clean-list"></ul></div>
+      </details>
+      <div class="step-footer">
+        <button id="btn-retake-quiz" class="btn btn-secondary btn-sm"><span class="ui-ic ic-sm" data-icon="reset"></span> 重測</button>
+        <button id="btn-res1-next" class="btn btn-primary dq-cursor">編輯角色外觀</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 結果 2/4：手遊換裝間 -->
+  <section id="page-result-avatar" class="page-view">
+    <div class="substep-strip"><button class="substep-pill done" data-goto="page-result-hero">1 主卡</button><span class="substep-pill active">2 外觀</span><button class="substep-pill" data-goto="page-result-deep">3 解析</button><button class="substep-pill" data-goto="page-result-guild">4 公會</button></div>
+    <div class="sys-window">
+      <div class="avatar-stage-bg">
+        <button id="btn-random-avatar" class="stage-float-btn" title="隨機造型"><span class="ui-ic ic-sm" data-icon="dice"></span> 隨機</button>
+        <div id="avatar-main-sprite"></div><div class="avatar-stage-caption" id="avatar-stage-title">吟遊詩人（基礎）</div>
+      </div>
+      <div class="seg-tabs" id="avatar-edit-tabs"><button type="button" class="seg-tab active" data-avtab="tier">位階</button><button type="button" class="seg-tab" data-avtab="gender">性別</button><button type="button" class="seg-tab" data-avtab="hair">髮色</button><button type="button" class="seg-tab" data-avtab="outfit">服裝</button></div>
+      <div class="avatar-tray">
+        <div class="tray-pane active" data-avpane="tier"><div class="rank-preview-row" id="avatar-rank-preview"></div></div>
+        <div class="tray-pane" data-avpane="gender"><div class="ctrl-pills" id="avatar-gender-pills"><button type="button" class="ctrl-btn active" data-gender="male">男性</button><button type="button" class="ctrl-btn" data-gender="female">女性</button></div></div>
+        <div class="tray-pane" data-avpane="hair"><div class="tray-caption" id="avatar-hair-name">原版髮色</div><div class="swatch-dot-row" id="avatar-hair-pills"></div></div>
+        <div class="tray-pane" data-avpane="outfit"><div class="tray-caption" id="avatar-outfit-name">職業原色</div><div class="swatch-dot-row" id="avatar-color-pills"></div></div>
+      </div>
+      <div class="step-footer">
+        <button id="btn-avatar-prev" class="btn btn-secondary btn-sm">能力主頁</button>
+        <button id="btn-avatar-next" class="btn btn-primary dq-cursor">看能力解析</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 結果 3/4：三分頁深度解析 -->
+  <section id="page-result-deep" class="page-view">
+    <div class="substep-strip"><button class="substep-pill done" data-goto="page-result-hero">1 主卡</button><button class="substep-pill done" data-goto="page-result-avatar">2 外觀</button><span class="substep-pill active">3 解析</span><button class="substep-pill" data-goto="page-result-guild">4 公會</button></div>
+    <div class="sys-window">
+      <div class="seg-tabs" id="deep-analysis-tabs"><button type="button" class="seg-tab active" data-deeptab="radar">七維分析</button><button type="button" class="seg-tab" data-deeptab="align">協作陣營</button><button type="button" class="seg-tab" data-deeptab="partner">拍檔與盲點</button></div>
+      <div class="deep-pane active" data-deeppane="radar"><div class="aptitude-grid"><div class="radar-wrap" id="res-radar-wrap"></div><div class="stat-rows" id="res-stat-rows"></div></div></div>
+      <div class="deep-pane" data-deeppane="align"><div class="align-grid-wrap"><div class="align-matrix" id="res-align-matrix"></div><div class="align-detail" id="res-align-detail"></div></div></div>
+      <div class="deep-pane" data-deeppane="partner"><div class="two-col">
+        <div class="info-card partner"><div class="card-kicker green">最佳拍檔</div><div class="partner-head"><div class="partner-emblem" id="res-partner-svg"></div><div><div id="res-partner-name" class="partner-title"></div><div id="res-partner-en" class="muted-en"></div></div></div><div id="res-partner-reason" class="card-desc"></div></div>
+        <div class="info-card debuff"><div class="card-kicker red">盲點提醒</div><div id="res-debuff-title" class="partner-title"></div><div id="res-debuff-desc" class="card-desc"></div></div>
+      </div></div>
+      <div class="step-footer">
+        <button id="btn-res2-prev" class="btn btn-secondary btn-sm">外觀</button>
+        <button id="btn-res2-next" class="btn btn-primary dq-cursor">命名公會</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 結果 4/4：公會與戰報 -->
+  <section id="page-result-guild" class="page-view">
+    <div class="substep-strip"><button class="substep-pill done" data-goto="page-result-hero">1 主卡</button><button class="substep-pill done" data-goto="page-result-avatar">2 外觀</button><button class="substep-pill done" data-goto="page-result-deep">3 解析</button><span class="substep-pill active">4 公會</span></div>
+    <div class="sys-window">
+      <div class="sec-block guild-name-card" id="guild-name-setup">
+        <div class="sec-label">公會名稱</div>
+        <div class="guild-name-row"><input id="guild-name-input" class="text-input" type="text" maxlength="24" placeholder="輸入你的公會名稱..." /><button id="btn-save-guild-name" class="btn btn-gold btn-sm">套用</button></div>
+        <div class="guild-preset-chips" id="guild-preset-chips"><button type="button" class="preset-chip" data-gname="裏物語工廠東京組">東京裏物語</button><button type="button" class="preset-chip" data-gname="下班充能酒館">充能酒館</button><button type="button" class="preset-chip" data-gname="山手線漫遊者">山手線漫遊者</button><button type="button" class="preset-chip" data-gname="週末共學旅團">週末共學旅團</button></div>
+      </div>
+      <div class="sec-block"><div class="sec-label">現實專長</div><div id="res-reality-grid" class="reality-grid"></div><div id="res-reality-feedback" class="reality-feedback" style="display:none;"></div></div>
+      <div class="sec-block"><button id="btn-copy-report" class="btn btn-secondary btn-block"><span class="ui-ic ic-sm" data-icon="copy"></span> 複製 LINE 戰報</button><details class="drawer-card slim"><summary>預覽戰報文字</summary><pre id="report-preview-text" class="report-pre"></pre></details></div>
+      <div class="step-footer">
+        <button id="btn-res3-prev" class="btn btn-secondary btn-sm">解析</button>
+        <button id="btn-go-party-with-me" class="btn btn-primary dq-cursor">進入動態編隊</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 動態編隊 -->
+  <section id="page-party-main" class="page-view"><div class="sys-window">
+    <div class="view-head">
+      <div><h2 class="view-title">動態編隊</h2><div id="party-summary-banner" class="view-sub"></div></div>
+      <div class="head-actions">
+        <button id="btn-shuffle-party" class="hud-icon-btn" title="換一組隊友"><span class="ui-ic ic-sm" data-icon="dice"></span></button>
+        <button id="btn-rename-guild-party" class="hud-icon-btn" title="更改公會名稱"><span class="ui-ic ic-sm" data-icon="edit"></span></button>
+        <button id="btn-open-gallery" class="hud-icon-btn" title="全職業圖鑑"><span class="ui-ic ic-sm" data-icon="archive"></span><span class="hud-btn-lbl">圖鑑</span></button>
+      </div>
+    </div>
+    <div id="party-rename-bar" class="guild-name-card compact-bar" style="display:none;"><div class="guild-name-row"><input id="party-guild-name-input" class="text-input" type="text" maxlength="24" placeholder="輸入新的公會名稱..." /><button id="btn-party-save-gname" class="btn btn-gold btn-sm">儲存</button></div></div>
+    <div class="size-pills" id="party-size-pills"><button class="size-btn" data-size="4">4人</button><button class="size-btn" data-size="5">5人</button><button class="size-btn active" data-size="6">6人</button><button class="size-btn" data-size="7">7人</button><button class="size-btn" data-size="8">8人</button></div>
+    <div id="party-parade-bar" class="dq-parade-bar"></div>
+    <div id="party-cards-grid" class="party-grid"></div>
+    <details class="drawer-card slim"><summary><span class="ui-ic ic-sm ic-green" data-icon="check"></span> 7 大職務 100% 覆蓋明細</summary><div id="party-coverage-strip" class="coverage-strip"></div></details>
+    <div class="step-footer">
+      <button id="btn-party-prev" class="btn btn-secondary btn-sm">角色</button>
+      <button id="btn-party-to-quests" class="btn btn-primary dq-cursor">前往副本大廳</button>
+    </div>
+  </div></section>
+
+  <!-- 9. 全 21 款圖鑑 -->
+  <section id="page-party-gallery" class="page-view"><div class="sys-window">
+    <div class="view-head">
+      <div><h2 class="view-title">職業圖鑑</h2><div class="view-sub">依目前外觀即時套色</div></div>
+      <div class="head-actions">
+        <button id="btn-gallery-toggle-gender" class="hud-icon-btn"><span class="ui-ic ic-sm" data-icon="hero_mark"></span><span id="btn-gallery-gender-label">男</span></button>
+        <button id="btn-gallery-back-top" class="hud-icon-btn"><span>返回</span></button>
+      </div>
+    </div>
+    <div class="table-scroll"><table class="gallery-table" id="gallery-table"></table></div>
+    <div class="step-footer"><button id="btn-gallery-back-bottom" class="btn btn-primary btn-block dq-cursor">返回動態編隊</button></div>
+  </div></section>
+
+  <!-- 10. 副本大廳 -->
+  <section id="page-quest-hall" class="page-view"><div class="sys-window">
+    <div class="view-head">
+      <div><h2 class="view-title">副本大廳</h2><div class="view-sub" id="qh-lv-unlock"></div></div>
+      <div class="head-actions">
+        <button id="btn-open-shop" class="hud-icon-btn"><span class="ui-ic ic-sm ic-gold" data-icon="shop"></span><span>商店</span></button>
+        <button id="btn-reset-guild" class="hud-icon-btn" title="重置進度"><span class="ui-ic ic-sm" data-icon="reset"></span></button>
+      </div>
+    </div>
+    <div class="guild-hero-bar">
+      <div class="exp-head"><span class="exp-lv" id="qh-lv-name">裏物語工廠東京組 · Lv.1</span><span class="exp-nums"><b id="qh-exp-text">0 / 200 EXP</b> · <span class="cyan">GP <b id="qh-gp-text">30</b></span></span></div>
+      <div class="exp-track"><div class="exp-fill" id="qh-exp-fill" style="width:0%;"></div></div>
+    </div>
+    <div class="seg-tabs" id="quest-filter-pills"><button class="seg-tab active" data-filter="lv1">Lv.1 聚會</button><button class="seg-tab" data-filter="lv2">Lv.2 遠征</button><button class="seg-tab" data-filter="lv3">Lv.3 工作坊</button></div>
+    <div id="quest-cards-grid" class="quest-grid"></div>
+  </div></section>
+
+  <!-- 11. 公會商店 -->
+  <section id="page-quest-shop" class="page-view"><div class="sys-window">
+    <div class="view-head"><div><h2 class="view-title">公會商店</h2><div class="view-sub">使用 GP 兌換塗裝與勳章</div></div><span class="pill-badge gold"><b id="shop-gp-balance">30</b> GP</span></div>
+    <div id="shop-grid" class="shop-grid"></div>
+    <div class="step-footer"><button id="btn-shop-back" class="btn btn-primary btn-block dq-cursor">返回副本大廳</button></div>
+  </div></section>
+
+  <!-- 12. 副本 1/4：出擊設定 -->
+  <section id="page-quest-setup" class="page-view">
+    <div class="substep-strip"><span class="substep-pill active">1 設定</span><span class="substep-pill">2 接力</span><span class="substep-pill">3 見證</span><span class="substep-pill">4 結算</span></div>
+    <div class="sys-window">
+      <div class="quest-brief-card"><div class="brief-meta"><span id="qs-code" class="q-code">LV.1 #01</span><span id="qs-duration" class="muted-note"></span></div><h2 id="qs-title" class="brief-title"></h2><p id="qs-summary" class="brief-desc"></p></div>
+      <div class="sec-label" style="margin-top:14px;">招生模式</div>
+      <div class="mode-switch-bar" id="qs-mode-bar">
+        <div class="mode-box active" data-mode="internal"><div class="mode-name green">團內限定 1.0×</div><div class="mode-sub">熟人磨合，零壓力</div><div id="qs-exp-internal" class="mode-exp">+100 EXP</div></div>
+        <div class="mode-box public" data-mode="public"><div class="mode-name red">開放招生 2.0×</div><div class="mode-sub">納新收款，雙倍經驗</div><div id="qs-exp-public" class="mode-exp">+200 EXP</div></div>
+      </div>
+      <label class="coop-toggle"><div><strong>同級公會聯辦（+20% EXP）</strong><div class="muted-note">雙團人脈串流加成</div></div><input type="checkbox" id="qs-coop-check" /></label>
+      <div class="est-reward-strip"><span>預計獎勵</span><strong id="qs-total-exp">+100 EXP</strong></div>
+      <div class="step-footer"><button id="btn-setup-back" class="btn btn-secondary btn-sm">大廳</button><button id="btn-setup-next" class="btn btn-primary dq-cursor">確認出擊</button></div>
+    </div>
+  </section>
+
+  <!-- 13. 副本 2/4：接力任務 -->
+  <section id="page-quest-relay" class="page-view">
+    <div class="substep-strip"><button class="substep-pill done" data-goto="page-quest-setup">1 設定</button><span class="substep-pill active">2 接力</span><button class="substep-pill" data-goto="page-quest-proof">3 見證</button><span class="substep-pill">4 結算</span></div>
+    <div class="sys-window">
+      <div class="view-head"><div><h2 class="view-title" id="qr-relay-title">任務接力</h2></div><span class="pill-badge gold" id="qr-relay-progress-pill">0 / 7</span></div>
+      <div id="qr-baton-stepper" class="baton-stepper"></div>
+      <div id="qr-active-baton-card"></div>
+      <details class="drawer-card slim"><summary><span class="ui-ic ic-sm" data-icon="spark"></span> 示範與模擬工具（一鍵跑完／逾期／Buff）</summary>
+        <div class="relay-toolbar"><button id="btn-auto-relay" class="btn btn-primary btn-sm"><span class="ui-ic ic-sm" data-icon="awaken"></span> 一鍵完成</button><button id="btn-sim-overdue" class="btn btn-danger btn-sm"><span class="ui-ic ic-sm" data-icon="alert"></span> 模擬逾期</button><button id="btn-cast-buff" class="btn btn-secondary btn-sm"><span class="ui-ic ic-sm" data-icon="spark"></span> 職業 Buff</button></div>
+      </details>
+      <details class="drawer-card slim"><summary><span class="ui-ic ic-sm" data-icon="book"></span> 冒險日誌紀錄</summary><div id="qr-log-entries" class="log-entries"></div></details>
+      <div class="step-footer"><button id="btn-relay-prev" class="btn btn-secondary btn-sm">設定</button><div class="footer-right"><span id="qr-relay-hint" class="muted-note"></span><button id="btn-relay-next" class="btn btn-primary" disabled>合照見證</button></div></div>
+    </div>
+  </section>
+
+  <!-- 14. 副本 3/4：合照見證 -->
+  <section id="page-quest-proof" class="page-view">
+    <div class="substep-strip"><button class="substep-pill done" data-goto="page-quest-setup">1 設定</button><button class="substep-pill done" data-goto="page-quest-relay">2 接力</button><span class="substep-pill active">3 見證</span><span class="substep-pill">4 結算</span></div>
+    <div class="sys-window">
+      <div class="witness-grid">
+        <div class="photo-proof-card"><div class="sec-label">① 現場大合照</div><div id="qr-photo-preview" class="photo-preview-box">尚未上傳合照</div><div class="proof-actions"><label class="btn btn-secondary btn-sm" style="cursor:pointer;"><span class="ui-ic ic-sm" data-icon="upload"></span> 上傳<input type="file" id="qr-photo-input" accept="image/*" style="display:none;" /></label><button type="button" id="btn-demo-photo" class="btn btn-gold btn-sm"><span class="ui-ic ic-sm" data-icon="camera"></span> 示範合照</button></div></div>
+        <div class="witness-proof-card"><div class="view-head compact"><span class="sec-label" style="margin:0;">② 隊員見證</span><span id="qr-witness-count" class="pill-badge gold">0 / 2</span></div><div id="qr-witness-pills" class="witness-pills"></div></div>
+      </div>
+      <details class="drawer-card slim"><summary><span class="ui-ic ic-sm" data-icon="book"></span> 檢閱本場冒險日誌</summary><div id="qp-log-review" class="log-entries"></div></details>
+      <div class="step-footer"><button id="btn-proof-prev" class="btn btn-secondary btn-sm">接力</button><div class="footer-right"><span id="qr-gate-status" class="muted-note"></span><button id="btn-complete-quest" class="btn btn-gold" disabled>互評結算</button></div></div>
+    </div>
+  </section>
+
+  <!-- 15. 副本 4/4：互評結算 -->
+  <section id="page-quest-peer" class="page-view">
+    <div class="substep-strip"><span class="substep-pill done">1 設定</span><span class="substep-pill done">2 接力</span><span class="substep-pill done">3 見證</span><span class="substep-pill active">4 結算</span></div>
+    <div class="sys-window">
+      <div id="peer-reward-banner" class="peer-reward-banner"></div>
+      <div class="sec-label">夥伴互評（領取 GP）</div>
+      <div id="peer-list"></div>
+      <div class="step-footer"><button id="btn-peer-prev" class="btn btn-secondary btn-sm">見證</button><button id="btn-confirm-peer" class="btn btn-gold dq-cursor"><span class="ui-ic ic-sm" data-icon="crown"></span> 領取 EXP ＋ GP</button></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav" id="bottom-nav" aria-label="主導覽">
+  <button class="bnav-item active" data-phase="1"><span class="ui-ic" data-icon="awaken"></span><span>首頁</span></button>
+  <button class="bnav-item" data-phase="2"><span class="ui-ic" data-icon="hero_mark"></span><span>角色</span></button>
+  <button class="bnav-item" data-phase="3"><span class="ui-ic" data-icon="shield"></span><span>小隊</span></button>
+  <button class="bnav-item" data-phase="4"><span class="ui-ic" data-icon="scroll"></span><span>副本</span></button>
+</nav>
+
+<div id="toast" class="toast"></div>
+<script type="module" src="js/main.js?v=20261215c"></script>
+</body>
+</html>

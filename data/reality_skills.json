@@ -1,0 +1,56 @@
+[
+  {
+    "id": "promo",
+    "label": "社群經營 / 寫文宣傳 / 揪團號召",
+    "roles": [
+      "bard"
+    ]
+  },
+  {
+    "id": "host",
+    "label": "主持破冰 / 傾聽提問 / 帶討論",
+    "roles": [
+      "guide"
+    ]
+  },
+  {
+    "id": "finance",
+    "label": "記帳算錢 / 預算控管 / PayPay 收款",
+    "roles": [
+      "calculator"
+    ]
+  },
+  {
+    "id": "photo",
+    "label": "拍照攝影 / 剪短片 / 整理相簿",
+    "roles": [
+      "recorder"
+    ]
+  },
+  {
+    "id": "schedule",
+    "label": "排程控時 / 時間軸管理 / 盯進度",
+    "roles": [
+      "time_mage"
+    ]
+  },
+  {
+    "id": "ops",
+    "label": "現場機動 / 買備品 / 場勘接待",
+    "roles": [
+      "mercenary"
+    ]
+  },
+  {
+    "id": "food",
+    "label": "美食探店 / 訂餐廳 / 揪續攤吃喝",
+    "roles": [
+      "supply"
+    ]
+  },
+  {
+    "id": "rookie",
+    "label": "沒辦過活動的新手，想先從小副本邊玩邊學",
+    "roles": []
+  }
+]

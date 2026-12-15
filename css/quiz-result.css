@@ -1,0 +1,129 @@
+/* 首頁、測驗、抽卡揭曉主卡、單屏手遊換裝間與三分頁解析 */
+.landing-card{text-align:center;padding:22px 18px 18px}
+.landing-kicker{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--gold);background:var(--bg-panel-inner);border:2.5px solid var(--border-soft);padding:5px 14px;border-radius:99px;margin-bottom:14px}
+body.theme-parchment .landing-kicker{color:var(--cyan)}
+.hero-h1{margin:0 0 10px;font-size:24px;line-height:1.38;font-weight:800;color:var(--text-main)}
+.hero-h1 .hl-cyan{color:var(--gold)}
+body.theme-parchment .hero-h1 .hl-cyan{color:var(--cyan)}
+.hero-intro{margin:0 0 16px;color:var(--text-sub);font-size:13px}
+.landing-cover-slot{width:100%;aspect-ratio:16/9;background:#ffffff;border:3px solid var(--border-main);border-radius:18px;margin:0 0 16px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.landing-cover-slot img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
+.landing-cover-slot .cover-parchment{display:none}
+body.theme-parchment .landing-cover-slot .cover-dq{display:none}
+body.theme-parchment .landing-cover-slot .cover-parchment{display:block}
+.landing-card .input-group{margin-bottom:12px}
+.landing-card .text-input{padding:12px 14px;border-radius:12px}
+.landing-card .btn-lg{border-radius:12px}
+.landing-sub-links{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.dot-sep{color:var(--text-muted)}
+
+/* 測驗頁（無冗餘頁頭，專注單題） */
+.flow-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.flow-counter{font-family:var(--font-en);font-size:13px;font-weight:900;color:var(--text-main)}
+.weight-badge{padding:2px 8px;border-radius:99px;border:2px solid var(--border-main);color:var(--gold);background:var(--bg-panel-inner);font-family:var(--font-en);font-size:11px;font-weight:800}
+.weight-badge.boss{border-color:var(--border-main);color:#ff9c9c;background:#42111d}
+.progress-segs{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:10px}
+.prog-seg{height:8px;border-radius:99px;background:var(--bg-panel-inner);border:2px solid var(--border-main)}
+.prog-seg.boss-seg{border-color:var(--border-main)}
+.prog-seg.done{background:var(--green);border-color:var(--border-main)}
+.prog-seg.current{background:var(--gold);border-color:var(--border-main)}
+.prog-seg.boss-seg.done, .prog-seg.boss-seg.current{background:var(--red);border-color:var(--border-main)}
+.boss-banner{display:none;margin-bottom:10px;padding:6px 10px;border-radius:10px;background:rgba(255,68,68,0.2);border:2.5px solid var(--border-main);color:#ffe3e3;font-weight:800;font-size:12px;text-align:center}
+body.theme-parchment .boss-banner{color:#9c1a1a;border-color:var(--border-main)}
+.sys-window.boss-mode .boss-banner{display:block}
+.quiz-tag-chip{display:inline-block;font-size:11px;font-weight:800;color:var(--magic);margin-bottom:4px}
+.q-title{margin:0 0 8px;font-size:17px;font-weight:800;line-height:1.4;color:var(--text-main)}
+.q-scenario{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);padding:9px 12px;border-radius:10px;margin-bottom:12px;color:var(--text-sub);font-size:13px}
+.sys-window.boss-mode .q-scenario{border-color:var(--border-main)}
+.options-list{display:flex;flex-direction:column;gap:9px}
+.opt-btn{cursor:pointer;width:100%;text-align:left;padding:11px 12px;border-radius:10px;border:3px solid var(--border-main);background:var(--bg-option);color:var(--text-main);font-family:var(--font-body);font-size:13.5px;font-weight:600;display:flex;align-items:flex-start;gap:8px;transition:all 0.12s ease}
+.opt-btn:hover{border-color:var(--border-main);background:var(--bg-option-hover)}
+.opt-btn.selected{border-color:var(--border-main);background:var(--gold-dim)}
+.opt-key{font-family:var(--font-en);font-weight:900;font-size:12px;width:24px;height:24px;border-radius:6px;border:2px solid var(--border-soft);background:var(--bg-panel-inner);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.opt-btn.selected .opt-key{background:var(--gold);color:#1c1203;border-color:#ffffff}
+
+/* 1/4 抽卡揭曉主卡 */
+.reveal-stage{text-align:center;background:radial-gradient(ellipse at 50% 35%,rgba(255,216,77,0.14),transparent 65%),var(--bg-panel-inner);border:3px solid var(--border-soft);border-radius:10px;padding:14px 14px 16px}
+.reveal-top-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hero-visual-stack{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 8px}
+.hero-sprite-stage{width:136px;height:142px;display:flex;align-items:center;justify-content:center}
+.result-emblem-mini{width:104px;height:104px;display:flex;align-items:center;justify-content:center;color:var(--role-accent)}
+.result-emblem-mini svg{width:100px;height:100px}
+.result-en{font-family:var(--font-en);font-size:11px;color:var(--magic);letter-spacing:0.6px;font-weight:700}
+.result-name{margin:2px 0 4px;font-size:24px;font-weight:800;color:var(--gold)}
+body.theme-parchment .result-name{color:var(--cyan)}
+.reveal-summary{font-size:13px;color:var(--text-sub);margin-bottom:8px}
+.result-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
+.result-quote{margin:8px auto 0;max-width:460px;font-style:italic;color:var(--text-main);font-size:13px;border-left:3px solid var(--gold);padding-left:10px;text-align:left}
+.notif-mini{font-family:var(--font-en);font-size:11.5px;color:var(--text-sub);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--border-soft)}
+
+/* 2/4 手遊換裝間（單屏零捲動） */
+.avatar-stage-bg{position:relative;border-radius:10px;border:3px solid var(--border-soft);background:radial-gradient(ellipse at 50% 76%,rgba(255,216,77,0.22),transparent 58%),linear-gradient(180deg,#102a69 0%,#081942 74%,#10275e 74%,#0a1b45 100%);padding:14px 12px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:12px}
+body.theme-parchment .avatar-stage-bg{background:radial-gradient(ellipse at 50% 76%,rgba(230,198,116,0.24),transparent 58%),linear-gradient(180deg,#21362a 0%,#16241c 74%,#283d30 74%,#1a2b21 100%);border-color:#4f3524}
+.stage-float-btn{position:absolute;top:10px;right:10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:99px;border:2px solid #ffffff;background:rgba(4,12,32,0.72);color:#ffffff;font-family:var(--font-body);font-size:11.5px;font-weight:700}
+.stage-float-btn:hover{border-color:var(--border-main);color:var(--gold)}
+.avatar-stage-caption{font-weight:800;font-size:13px;color:var(--gold);background:rgba(4,12,32,0.65);border:2px solid var(--border-main);border-radius:99px;padding:3px 12px}
+.avatar-tray{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:12px;min-height:112px;display:flex;flex-direction:column;justify-content:center}
+.tray-pane{display:none}
+.tray-pane.active{display:block}
+.tray-caption{text-align:center;font-size:12px;font-weight:800;color:var(--text-sub);margin-bottom:10px}
+.rank-preview-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rank-preview-card{cursor:pointer;padding:6px 4px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-option);color:var(--text-sub);display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--font-body);font-size:11.5px;font-weight:800}
+.rank-preview-card.active{border-color:var(--border-main);background:var(--gold-dim);color:var(--gold)}
+.ctrl-pills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctrl-btn{cursor:pointer;padding:12px 10px;border-radius:10px;border:3px solid var(--border-main);background:var(--bg-option);color:var(--text-main);font-family:var(--font-body);font-size:13.5px;font-weight:800}
+.ctrl-btn.active{border-color:var(--border-main);background:var(--gold);color:#1c1203}
+body.theme-parchment .ctrl-btn.active{background:var(--cyan);color:#fff8ea;border-color:var(--border-main)}
+.swatch-dot-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;justify-items:center}
+.swatch-dot-btn{cursor:pointer;width:36px;height:36px;border-radius:50%;border:3px solid #ffffff;padding:0;transition:transform 0.12s ease,box-shadow 0.12s ease;position:relative}
+.swatch-dot-btn:hover{transform:scale(1.08)}
+.swatch-dot-btn.active{border:3px solid #ffffff;box-shadow:0 0 0 3px var(--gold);transform:scale(1.1)}
+body.theme-parchment .swatch-dot-btn{border-color:#4f3524}
+body.theme-parchment .swatch-dot-btn.active{box-shadow:0 0 0 3px var(--cyan)}
+
+/* 3/4 三分頁解析 */
+.deep-pane{display:none}
+.deep-pane.active{display:block}
+.aptitude-grid{display:grid;grid-template-columns:228px 1fr;gap:12px;align-items:center}
+.radar-wrap{background:var(--bg-panel-inner);border:2.5px solid var(--border-soft);border-radius:10px;padding:4px;display:flex;justify-content:center}
+.stat-rows{display:flex;flex-direction:column;gap:7px}
+.stat-row-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:2px}
+.stat-bar-bg{height:10px;border-radius:99px;background:var(--bg-panel-inner);border:1.5px solid var(--border-soft);overflow:hidden}
+.stat-bar-fill{height:100%;border-radius:99px;transition:width 0.4s ease}
+.align-grid-wrap{display:grid;grid-template-columns:232px 1fr;gap:12px;align-items:stretch}
+.align-matrix{display:grid;grid-template-columns:34px repeat(3,1fr);gap:4px;font-size:11px;text-align:center}
+.align-head{font-weight:800;color:var(--magic);display:flex;align-items:center;justify-content:center}
+.align-cell{background:var(--bg-option);border:2px solid var(--border-soft);border-radius:6px;padding:9px 2px;font-weight:700;color:var(--text-muted);font-size:10.5px}
+.align-cell.active{border-color:#ffffff;background:var(--gold);color:#1c1203;font-weight:900}
+.align-detail{background:var(--bg-panel-inner);border:2.5px solid var(--border-soft);border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:12px}
+.info-card.partner{border-color:var(--border-main)}
+.info-card.debuff{border-color:var(--border-main)}
+.card-kicker{font-size:11px;font-weight:800;margin-bottom:6px}
+.card-kicker.green{color:var(--green)}
+.card-kicker.red{color:var(--red)}
+.partner-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.partner-emblem{width:52px;height:52px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.partner-emblem svg{width:50px;height:50px}
+.partner-title{font-weight:800;font-size:14.5px;margin-bottom:3px}
+.card-desc{font-size:12.5px;color:var(--text-sub);line-height:1.55}
+
+/* 4/4 公會命名與專長 */
+.guild-name-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-soft);border-radius:10px;padding:12px}
+.guild-name-card.compact-bar{margin-bottom:10px}
+.guild-name-row{display:flex;gap:8px;align-items:center}
+.guild-name-row .text-input{flex:1;min-width:0}
+.guild-preset-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.preset-chip{cursor:pointer;padding:4px 10px;border-radius:99px;border:2px solid var(--border-soft);background:var(--bg-option);color:var(--text-sub);font-family:var(--font-body);font-size:11.5px;font-weight:700}
+.preset-chip:hover{border-color:var(--border-main);color:var(--gold)}
+.reality-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.reality-chip{cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-option);font-size:12px}
+.reality-chip.checked{border-color:var(--border-main);background:var(--gold-dim);font-weight:800}
+.reality-feedback{margin-top:8px;padding:9px 11px;border-radius:10px;background:var(--bg-panel-inner);border:2.5px solid var(--border-main);font-size:12px;color:var(--text-sub)}
+
+@media (max-width:600px){
+  .landing-cover-slot{border-radius:14px}
+  .swatch-dot-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .aptitude-grid, .align-grid-wrap, .two-col, .reality-grid{grid-template-columns:1fr}
+}

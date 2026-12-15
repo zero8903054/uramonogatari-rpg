@@ -1,0 +1,142 @@
+// 頁面路由、底部手遊導覽列同步、頂部精簡 HUD 更新、公會更名與 Toast 提示
+
+import { $, qsa, on, esc } from "./dom.js";
+import * as Audio from "./audio.js";
+import { UI_ICONS, uiIcon } from "./icons.js";
+
+const PAGE_TO_PHASE = {
+  "page-landing": 1, "page-quiz": 1, "page-loading": 1,
+  "page-result-hero": 2, "page-result-avatar": 2, "page-result-deep": 2, "page-result-guild": 2,
+  "page-party-main": 3, "page-party-gallery": 3,
+  "page-quest-hall": 4, "page-quest-shop": 4, "page-quest-setup": 4,
+  "page-quest-relay": 4, "page-quest-proof": 4, "page-quest-peer": 4
+};
+
+const FLOW_PAGES = new Set([
+  "page-quiz", "page-loading",
+  "page-quest-setup", "page-quest-relay", "page-quest-proof", "page-quest-peer"
+]);
+
+const PHASE_HOME = ["", "page-landing", "page-result-hero", "page-party-main", "page-quest-hall"];
+
+export function createRouter(store) {
+  const { data, state } = store;
+  const renderers = {};
+  let toastTimer = null;
+  let onGuildRenamed = () => {};
+
+  function registerRenderers(map) {
+    Object.assign(renderers, map);
+  }
+
+  function setGuildRenameHook(fn) {
+    onGuildRenamed = fn;
+  }
+
+  function showToast(msg, iconName) {
+    const el = $("toast");
+    el.innerHTML = (iconName ? `${uiIcon(iconName, "ic-gold")} ` : "") + esc(msg);
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), data.config.defaults.toastDurationMs);
+  }
+
+  function updateTopHud() {
+    const info = store.getLevelInfo();
+    const lvls = data.config.levels;
+    const maxExp = lvls[lvls.length - 1].minExp;
+    const isParchment = state.theme === "parchment";
+    if ($("hud-guild-name")) $("hud-guild-name").textContent = state.guildName;
+    $("hud-lv").textContent = `LV.${info.lv}`;
+    $("hud-exp").textContent =
+      info.lv < lvls.length ? `${state.guildExp}/${info.nextExp}` : `${state.guildExp} MAX`;
+    if ($("hud-exp-bar")) {
+      $("hud-exp-bar").style.width = `${Math.min(100, Math.round((state.guildExp / maxExp) * 100))}%`;
+    }
+    $("hud-gp").textContent = state.guildGp;
+    document.body.classList.toggle("theme-parchment", isParchment);
+    $("btn-theme").querySelector(".ui-ic").innerHTML = UI_ICONS[isParchment ? "theme_dq" : "theme_parchment"];
+    $("btn-theme-label").textContent = isParchment ? "藍窗" : "羊皮紙";
+  }
+
+  function goToPage(pageId, opts) {
+    state.currentPage = pageId;
+    document.body.classList.toggle("in-flow", FLOW_PAGES.has(pageId));
+    qsa(document, ".page-view").forEach((s) => s.classList.toggle("active", s.id === pageId));
+    const activePhase = PAGE_TO_PHASE[pageId] || 1;
+    qsa(document, ".bnav-item").forEach((btn) => {
+      const p = Number(btn.dataset.phase);
+      btn.classList.toggle("active", p === activePhase);
+      btn.classList.toggle(
+        "done",
+        (p <= 2 && Boolean(state.quizResult) && activePhase > p) || (p === 3 && activePhase > 3)
+      );
+    });
+    renderers[pageId]?.();
+    if (!opts?.noScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function applyGuildName(rawName, celebrate) {
+    const clean = (rawName || "").trim() || data.config.defaults.guildName;
+    state.guildName = clean;
+    if ($("guild-name-input")) $("guild-name-input").value = clean;
+    store.saveState();
+    updateTopHud();
+    onGuildRenamed(clean);
+    if (celebrate) {
+      Audio.playAwaken();
+      showToast(`公會【${clean}】已更新！`, "guild");
+    }
+  }
+
+  function bindGlobalNavEvents() {
+    on("btn-brand-home", () => { Audio.playClick(); goToPage("page-landing"); });
+    on("btn-theme", () => {
+      state.theme = state.theme === "hud" ? "parchment" : "hud";
+      Audio.playClick();
+      store.saveState();
+      updateTopHud();
+    });
+    on("btn-mute", () => {
+      const muted = Audio.toggleMute();
+      $("btn-mute").querySelector(".ui-ic").innerHTML = UI_ICONS[muted ? "sound_off" : "sound_on"];
+      $("btn-mute-label").textContent = muted ? "靜音" : "音效";
+    });
+    qsa(document, ".bnav-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const phase = Number(btn.dataset.phase);
+        Audio.playClick();
+        if (phase === 2 && !state.quizResult) {
+          showToast("先完成測驗，或點「先看示範角色」", "awaken");
+          return goToPage("page-landing");
+        }
+        goToPage(PHASE_HOME[phase]);
+      });
+    });
+    qsa(document, "[data-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-goto");
+        if (target === "page-quest-proof") {
+          const q = store.getActiveQuest();
+          const allOk = q && q.checklist.every((_, i) => state.questChecks[i]?.status === "verified");
+          if (!allOk) {
+            showToast("請先完成全部 7 棒接力（或一鍵完成）", "relay");
+            return;
+          }
+        }
+        Audio.playClick();
+        goToPage(target);
+      });
+    });
+  }
+
+  return {
+    registerRenderers,
+    setGuildRenameHook,
+    showToast,
+    updateTopHud,
+    goToPage,
+    applyGuildName,
+    bindGlobalNavEvents
+  };
+}

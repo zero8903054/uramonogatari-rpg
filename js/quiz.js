@@ -1,0 +1,133 @@
+// 階段 1：首頁純向量兵科章、10 題舒壓覺醒測驗與適性／陣營演算法
+
+import { $, qsa, on } from "./dom.js";
+import * as Audio from "./audio.js";
+import { uiIcon } from "./icons.js";
+import { INSIGNIA_SVGS } from "./insignias.js";
+
+export function evaluateQuiz(answersMap, data) {
+  const { roleOrder, questions, config } = data;
+  const scores = Object.fromEntries(roleOrder.map((r) => [r, 0]));
+  let orderScore = 0, driveScore = 0, q9Role = null, q10Role = null;
+
+  questions.forEach((q) => {
+    const opt = q.options.find((o) => o.key === answersMap[q.id]);
+    if (!opt) return;
+    scores[opt.role] += q.weight;
+    orderScore += opt.order;
+    driveScore += opt.drive;
+    if (q.id === 9) q9Role = opt.role;
+    if (q.id === 10) q10Role = opt.role;
+  });
+
+  const ranked = [...roleOrder].sort(
+    (a, b) =>
+      scores[b] - scores[a] ||
+      (a === q10Role ? -1 : b === q10Role ? 1 : a === q9Role ? -1 : b === q9Role ? 1 : roleOrder.indexOf(a) - roleOrder.indexOf(b))
+  );
+
+  const [primaryId, secondId] = ranked;
+  const diff = scores[primaryId] - scores[secondId];
+  const tieBreakSource =
+    diff === 0 && scores[primaryId] > 0
+      ? primaryId === q10Role ? "Q10 最終抉擇" : primaryId === q9Role ? "Q9 關鍵抉擇" : "系統預設序列"
+      : null;
+  const subRoleId = diff <= config.quiz.subRoleMaxDiff && scores[secondId] > 0 ? secondId : null;
+
+  const th = config.quiz.alignmentAxisThreshold;
+  const col = orderScore <= -th ? "lawful" : orderScore >= th ? "chaotic" : "neutral";
+  const row = driveScore >= th ? "benevolent" : driveScore <= -th ? "maverick" : "pragmatic";
+  return {
+    scores, ranked, primaryId, secondId, subRoleId, diff,
+    tieBreakSource, orderScore, driveScore, alignKey: `${col}_${row}`
+  };
+}
+
+export function createQuizModule(store, router, onComputeParty) {
+  const { data, state } = store;
+
+  function renderLandingInsignias() {
+    const el = $("landing-insignias");
+    if (!el) return;
+    el.innerHTML = data.roleOrder
+      .map((rid) => {
+        const r = data.roles[rid];
+        return `<div class="insignia-mini" style="color:${r.accent}"><div class="landing-insignia-only">${INSIGNIA_SVGS[rid].basic}</div><span class="nm">${r.name}</span></div>`;
+      })
+      .join("");
+  }
+
+  function renderQuizQuestion() {
+    const q = data.questions[state.quizStep];
+    const chosen = state.answers[q.id];
+    $("quiz-window").classList.toggle("boss-mode", q.isBoss);
+    $("quiz-counter").textContent = `${String(q.id).padStart(2, "0")} / ${data.questions.length}`;
+    $("quiz-weight-badge").textContent = q.isBoss ? `關鍵 +${q.weight} PT` : `+${q.weight} PT`;
+    $("quiz-weight-badge").className = "weight-badge" + (q.isBoss ? " boss" : "");
+    $("quiz-progress-segs").innerHTML = data.questions
+      .map((it, i) => `<div class="prog-seg${it.isBoss ? " boss-seg" : ""}${i < state.quizStep ? " done" : i === state.quizStep ? " current" : ""}"></div>`)
+      .join("");
+    $("quiz-tag").textContent = q.tag;
+    $("quiz-q-title").textContent = `Q${q.id}. ${q.title}`;
+    $("quiz-q-scenario").textContent = q.scenario;
+    $("quiz-options").innerHTML = q.options
+      .map((o) => `<button class="opt-btn${chosen === o.key ? " selected" : ""}" data-key="${o.key}"><span class="opt-key">${o.key}</span><span>${o.text}</span></button>`)
+      .join("");
+
+    qsa("quiz-options", ".opt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.answers[q.id] = btn.dataset.key;
+        store.saveState();
+        Audio.playSelect();
+        if (state.quizStep < data.questions.length - 1) {
+          state.quizStep++;
+          if (data.questions[state.quizStep].isBoss) Audio.playBossAlert();
+          renderQuizQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          router.goToPage("page-loading");
+          setTimeout(() => {
+            state.quizResult = evaluateQuiz(state.answers, data);
+            store.saveState();
+            onComputeParty();
+            router.goToPage("page-result-hero");
+            Audio.playAwaken();
+          }, data.config.defaults.quizFinishDelayMs);
+        }
+      });
+    });
+    $("btn-prev-q").disabled = state.quizStep === 0;
+  }
+
+  function bindQuizEvents() {
+    on("btn-start-quiz", () => {
+      state.playerName = $("player-name-input").value.trim() || data.config.defaults.playerName;
+      state.quizStep = 0;
+      state.answers = {};
+      store.saveState();
+      Audio.playAwaken();
+      router.goToPage("page-quiz");
+    });
+
+    on("btn-quick-demo", () => {
+      state.playerName = $("player-name-input").value.trim() || data.config.defaults.demoPlayerName;
+      state.answers = { ...data.config.quiz.demoAnswers };
+      state.quizResult = evaluateQuiz(state.answers, data);
+      store.saveState();
+      onComputeParty();
+      Audio.playAwaken();
+      router.goToPage("page-result-hero");
+      router.showToast("已載入示範覺醒狀態欄（共 4 頁：含點陣角色外觀編輯）", "spark");
+    });
+
+    on("btn-jump-party", () => { Audio.playClick(); router.goToPage("page-party-main"); });
+    on("btn-prev-q", () => {
+      if (state.quizStep > 0) { state.quizStep--; Audio.playClick(); renderQuizQuestion(); }
+    });
+    ["btn-reset-quiz", "btn-retake-quiz"].forEach((id) =>
+      on(id, () => { state.quizStep = 0; state.answers = {}; Audio.playClick(); router.goToPage("page-landing"); })
+    );
+  }
+
+  return { renderLandingInsignias, renderQuizQuestion, bindQuizEvents };
+}

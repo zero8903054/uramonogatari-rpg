@@ -1,0 +1,140 @@
+/* 動態編隊、21 圖鑑、副本大廳、接力日誌、見證、商店與響應式 */
+html{margin:0;padding:0;min-height:100%;background-color:#061028}
+html:has(body.theme-parchment){background-color:#ece1cb}
+body{margin:0;padding:0;min-height:100vh;min-height:100dvh;background-color:var(--bg-deep);background-image:radial-gradient(circle at 20% 10%,rgba(44,96,214,0.22),transparent 45%),radial-gradient(circle at 80% 85%,rgba(28,66,160,0.2),transparent 45%);color:var(--text-main);font-family:var(--font-body);font-size:14px;line-height:1.55}
+
+/* 動態編隊 */
+.size-pills{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.size-btn{cursor:pointer;padding:8px 4px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-option);color:var(--text-main);font-family:var(--font-body);font-weight:800;font-size:12.5px}
+.size-btn.active{border-color:var(--border-main);background:var(--gold);color:#1c1203}
+body.theme-parchment .size-btn.active{background:var(--cyan);color:#fff8ea;border-color:var(--border-main)}
+.dq-parade-bar{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px 8px;margin-bottom:10px;border-radius:10px;border:3px solid var(--border-main);background:linear-gradient(180deg,rgba(16,42,105,0.88) 0%,rgba(8,22,58,0.94) 100%)}
+body.theme-parchment .dq-parade-bar{background:linear-gradient(180deg,#21362a 0%,#16241c 100%);border-color:var(--border-main)}
+.parade-row{display:flex;align-items:flex-end;justify-content:center;gap:8px;width:100%;padding-bottom:4px;border-bottom:2px solid rgba(255,216,77,0.16)}
+.parade-row:last-child{padding-bottom:0;border-bottom:none}
+body.theme-parchment .parade-row{border-bottom-color:rgba(230,198,116,0.22)}
+.parade-slot{display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 1 auto;min-width:0}
+.parade-slot .sf2-sprite-wrap{max-width:100%}
+.parade-name{font-size:10px;font-weight:800;color:#ffffff;background:rgba(4,12,32,0.7);padding:1px 6px;border-radius:99px;white-space:nowrap}
+.parade-slot.is-player .parade-name{color:#1c1203;background:var(--gold)}
+.party-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.member-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.member-card.tier-basic, .member-card.tier-high, .member-card.tier-mythic{border-color:var(--border-main)}
+.member-card.brass-skin{background:linear-gradient(150deg,#1b2c22 0%,#111d16 100%);border-color:var(--border-main);color:#f6efe0}
+.member-top{display:flex;align-items:center;gap:8px}
+.member-visuals{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.member-insignia{width:54px;height:54px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.member-insignia svg{width:52px;height:52px}
+.member-sprite-box{width:68px;height:72px;display:flex;align-items:center;justify-content:center}
+.member-meta{min-width:0;flex:1}
+.member-name{font-size:11px;font-weight:700;color:var(--text-muted);display:flex;align-items:center;gap:3px}
+.member-title{font-size:15px;font-weight:800;line-height:1.2}
+.member-sub{font-size:11px;color:var(--text-sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.member-card.brass-skin .member-sub{color:#d6cbb2}
+.coverage-strip{display:flex;flex-wrap:wrap;gap:6px;padding:0 11px 11px;font-size:11.5px}
+
+/* 21 圖鑑（白框＋圓角表格） */
+.table-scroll{overflow-x:auto;border:3px solid var(--border-main);border-radius:12px}
+.gallery-table{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
+.gallery-table th, .gallery-table td{border-right:2px solid var(--border-main);border-bottom:2px solid var(--border-main);padding:6px 4px;text-align:center}
+.gallery-table th:last-child, .gallery-table td:last-child{border-right:none}
+.gallery-table tr:last-child td{border-bottom:none}
+.gallery-table th{background:var(--bg-panel-inner);color:var(--gold)}
+.gallery-cell-pair{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.gallery-table td svg{width:54px;height:54px}
+
+/* 副本大廳與商店 */
+.guild-hero-bar{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.exp-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.exp-lv{font-size:14.5px;font-weight:800;color:var(--gold)}
+body.theme-parchment .exp-lv{color:var(--cyan)}
+.exp-nums{font-family:var(--font-en);font-size:11.5px;color:var(--text-sub)}
+.exp-nums .cyan{color:var(--magic)}
+.exp-track{height:12px;border-radius:99px;background:rgba(0,0,0,0.32);border:2px solid var(--border-main);overflow:hidden}
+body.theme-parchment .exp-track{background:rgba(79,53,36,0.16);border-color:var(--border-main)}
+.exp-fill{height:100%;background:linear-gradient(90deg,#e09f15,var(--gold),#fff4b8);transition:width 0.45s ease}
+.quest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.q-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:5px}
+.q-card:hover:not(.locked){background:var(--bg-option-hover)}
+.q-card.locked{opacity:0.52;filter:grayscale(0.35)}
+.q-card-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.q-code{font-family:var(--font-en);font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--green);color:#04101e}
+.q-code.lv2{background:var(--gold);color:#1c1203}
+.q-code.lv3{background:var(--red);color:#ffffff}
+.q-exp-line{font-family:var(--font-en);font-size:11px;font-weight:800;color:var(--gold)}
+.q-name{font-weight:800;font-size:14.5px}
+.q-meta{font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.q-desc{font-size:12px;color:var(--text-sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.shop-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:6px}
+.shop-card.owned{border-color:var(--border-main);background:var(--green-dim)}
+
+/* 副本出擊 4 步驟 */
+.quest-brief-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:11px 13px}
+.brief-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.brief-title{margin:0 0 4px;font-size:18px;color:var(--gold)}
+body.theme-parchment .brief-title{color:var(--cyan)}
+.brief-desc{margin:0;font-size:13px;color:var(--text-sub)}
+.mode-switch-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mode-box{cursor:pointer;padding:11px;border-radius:10px;border:3px solid var(--border-main);background:var(--bg-option)}
+.mode-box.active{border-color:var(--border-main);background:var(--green-dim)}
+.mode-box.public.active{border-color:var(--border-main);background:var(--red-dim)}
+.mode-name{font-weight:800;font-size:13.5px}
+.mode-name.green{color:var(--green)}
+.mode-name.red{color:var(--red)}
+.mode-sub{font-size:11.5px;color:var(--text-sub);margin-top:2px}
+.mode-exp{font-family:var(--font-en);font-weight:800;font-size:13px;color:var(--gold);margin-top:6px}
+.coop-toggle{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--gold-dim);margin-bottom:10px;font-size:12.5px}
+.coop-toggle input{width:20px;height:20px;accent-color:var(--gold);flex-shrink:0}
+.est-reward-strip{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:var(--bg-panel-inner);border:2.5px solid var(--border-main);font-weight:800;font-size:13px}
+.est-reward-strip strong{color:var(--gold);font-family:var(--font-en);font-size:15px}
+
+/* 7 棒接力步進與單卡聚焦 */
+.baton-stepper{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px}
+.baton-node{cursor:pointer;padding:6px 2px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-panel-inner);color:var(--text-sub);display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--font-body);font-size:10px;font-weight:800}
+.baton-node .b-svg{width:24px;height:24px}
+.baton-node .b-svg svg{width:100%;height:100%}
+.baton-node .b-dot{font-size:10px;line-height:1}
+.baton-node.current{border-color:var(--border-main);background:var(--bg-option-hover)}
+.baton-node.waiting{border-color:var(--border-main);background:var(--gold-dim);color:var(--gold)}
+.baton-node.done{border-color:var(--border-main);background:var(--green-dim);color:var(--green)}
+.baton-node.overdue{border-color:var(--border-main);background:var(--red-dim);color:#ff9c9c}
+.active-baton-card{background:var(--bg-panel-inner);border:3px solid var(--border-main);border-radius:10px;padding:12px}
+.active-baton-card.waiting, .active-baton-card.done{border-color:var(--border-main)}
+.active-baton-card.overdue{border-color:var(--border-main);background:rgba(79,20,34,0.3)}
+.baton-card-head{display:flex;align-items:center;gap:10px;padding-bottom:9px;margin-bottom:9px;border-bottom:2px solid var(--border-main)}
+.baton-emblem-lg{width:46px;height:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.baton-emblem-lg svg{width:44px;height:44px}
+.relay-toolbar{display:flex;gap:6px;flex-wrap:wrap;padding:0 11px 11px}
+.memo-compose{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.memo-textarea{width:100%;min-height:54px;padding:8px 10px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-option);color:var(--text-main);font-family:var(--font-body);font-size:13px;resize:vertical;outline:none}
+.memo-textarea:focus{border-color:var(--border-main);box-shadow:0 0 0 2px var(--gold-dim)}
+.memo-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.memo-bubble{margin-top:8px;padding:9px 11px;border-radius:10px;background:var(--bg-option);border:2.5px solid var(--border-main);font-size:12.5px}
+.relay-verify-bar{margin-top:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 10px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--gold-dim);font-size:12px}
+
+/* 見證、日誌與互評 */
+.witness-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photo-proof-card, .witness-proof-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:11px}
+.photo-preview-box{height:112px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-option);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:12px;overflow:hidden}
+.photo-preview-box img{width:100%;height:100%;object-fit:contain}
+.proof-actions{display:flex;gap:6px;margin-top:8px}
+.witness-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.witness-btn{cursor:pointer;padding:6px 10px;border-radius:99px;border:2.5px solid var(--border-main);background:var(--bg-option);color:var(--text-main);font-family:var(--font-body);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.witness-btn.confirmed{border-color:var(--border-main);background:var(--green-dim);color:var(--green)}
+.log-entries{display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto;padding:0 11px 11px}
+.log-entry{padding:8px 10px;border-radius:10px;background:var(--bg-option);border:2.5px solid var(--border-main);font-size:12px}
+.log-entry.verified{background:var(--green-dim)}
+.log-entry-head{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--text-muted);margin-bottom:3px;flex-wrap:wrap}
+.peer-reward-banner{padding:11px 13px;border-radius:10px;background:var(--gold-dim);border:2.5px solid var(--border-main);margin-bottom:12px;font-size:13px;line-height:1.6}
+.peer-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:var(--bg-panel-inner);border:2.5px solid var(--border-main);margin-bottom:7px}
+.star-group{display:inline-flex;align-items:center;gap:2px}
+.star-group button{cursor:pointer;background:none;border:none;padding:3px;color:var(--gold);display:inline-flex;align-items:center;justify-content:center}
+.star-group button .ui-ic{width:20px;height:20px}
+
+@media (max-width:600px){
+  .parade-row{gap:4px}
+  .party-grid, .quest-grid, .shop-grid, .witness-grid, .mode-switch-bar{grid-template-columns:1fr}
+  .baton-stepper{gap:4px}
+  .baton-node .b-svg{width:20px;height:20px}
+}
