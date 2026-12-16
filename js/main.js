@@ -2,12 +2,12 @@
 
 import { $, on } from "./dom.js";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261216jd";
+import { loadGameData } from "./dataLoader.js?v=20261216je";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
 import { createStore } from "./state.js?v=20261216ja";
-import { createRouter } from "./router.js?v=20261216ja";
+import { createRouter } from "./router.js?v=20261216je";
 import { createQuizModule } from "./quiz.js?v=20261216ja";
 import { createResultHeroModule } from "./resultHero.js?v=20261216jb";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261216ja";

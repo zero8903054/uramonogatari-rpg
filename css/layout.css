@@ -148,7 +148,9 @@ body.theme-parchment .toast{background:#fbf7ec;border-color:#4f3524;color:#2b1d1
 .sf2-anim-canvas.pixelated{image-rendering:pixelated;image-rendering:crisp-edges}
 @media (max-width:520px){
   .hud-btn-lbl{display:none}
-  .hud-icon-btn{padding:0 8px}
-  .hud-guild-text strong{max-width:96px}
-  .hud-mini-exp{width:64px}
+  .hud-icon-btn{padding:0 7px;gap:3px;font-size:11px;white-space:nowrap}
+  .hud-actions{gap:4px}
+  .hud-res-pill{padding:3px 7px;font-size:10.5px}
+  .hud-guild-text strong{max-width:74px}
+  .hud-mini-exp{width:54px}
 }

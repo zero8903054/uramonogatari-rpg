@@ -59,7 +59,7 @@ export function createRouter(store) {
     $("hud-gp").textContent = state.guildGp;
     document.body.classList.toggle("theme-parchment", isParchment);
     $("btn-theme").querySelector(".ui-ic").innerHTML = UI_ICONS[isParchment ? "theme_dq" : "theme_parchment"];
-    $("btn-theme-label").textContent = t(isParchment ? "hud.btnTheme.toDq" : "hud.btnTheme.toParchment");
+    $("btn-theme-label").textContent = t("hud.btnTheme.label");
     if ($("btn-mute-label")) $("btn-mute-label").textContent = t(Audio.isMuted() ? "hud.btnMute.off" : "hud.btnMute.on");
     if ($("btn-lang-label")) $("btn-lang-label").textContent = t("hud.btnLang.label");
   }
