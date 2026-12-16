@@ -6,7 +6,7 @@ import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
 import { createStore } from "./state.js?v=20261216";
 import { createRouter } from "./router.js?v=20261216b";
-import { createQuizModule } from "./quiz.js?v=20261215";
+import { createQuizModule } from "./quiz.js?v=20261216c";
 import { createResultHeroModule } from "./resultHero.js?v=20261215c";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261216";
 import { createPartyModule } from "./party.js?v=20261215c";

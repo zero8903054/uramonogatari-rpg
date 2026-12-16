@@ -87,6 +87,8 @@ export function createQuizModule(store, router, onComputeParty) {
         } else {
           router.goToPage("page-loading");
           setTimeout(() => {
+            state.avatar.hairColor = "default";
+            state.avatar.outfitColor = "default";
             state.quizResult = evaluateQuiz(state.answers, data);
             store.saveState();
             onComputeParty();
@@ -104,6 +106,8 @@ export function createQuizModule(store, router, onComputeParty) {
       state.playerName = $("player-name-input").value.trim() || data.config.defaults.playerName;
       state.quizStep = 0;
       state.answers = {};
+      state.avatar.hairColor = "default";
+      state.avatar.outfitColor = "default";
       store.saveState();
       Audio.playAwaken();
       router.goToPage("page-quiz");
@@ -112,6 +116,8 @@ export function createQuizModule(store, router, onComputeParty) {
     on("btn-quick-demo", () => {
       state.playerName = $("player-name-input").value.trim() || data.config.defaults.demoPlayerName;
       state.answers = { ...data.config.quiz.demoAnswers };
+      state.avatar.hairColor = "default";
+      state.avatar.outfitColor = "default";
       state.quizResult = evaluateQuiz(state.answers, data);
       store.saveState();
       onComputeParty();
