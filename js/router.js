@@ -47,6 +47,7 @@ export function createRouter(store) {
     const maxExp = lvls[lvls.length - 1].minExp;
     const isParchment = state.theme === "parchment";
     if ($("btn-brand-home")) $("btn-brand-home").classList.toggle("is-unclaimed", !state.guildNamed);
+    if ($("hud-res-pill")) $("hud-res-pill").classList.toggle("is-unclaimed", !state.guildNamed);
     if ($("hud-guild-name")) $("hud-guild-name").textContent = state.guildName;
     $("hud-lv").textContent = `LV.${info.lv}`;
     $("hud-exp").textContent =
