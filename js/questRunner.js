@@ -165,10 +165,6 @@ export function createQuestRunnerModule(store, router, partyMod) {
       router.showToast(t("questRelay.toast.overdueTriggered", { exp: data.config.rewards.rescueBonusExp }), "flame");
       renderQuestRelayPage();
     });
-    on("btn-cast-buff", () => {
-      Audio.playBuff();
-      router.showToast(data.roles[state.quizResult?.primaryId || "bard"].buffSkillText, "spark");
-    });
     on("btn-auto-relay", () => {
       const q = store.getActiveQuest();
       q.checklist.forEach((it, i) => {
