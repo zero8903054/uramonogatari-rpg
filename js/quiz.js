@@ -87,29 +87,36 @@ export function createQuizModule(store, router, onComputeParty) {
       optsEl.onpointermove = null;
     };
 
+    let advancing = false;
     qsa("quiz-options", ".opt-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (advancing) return;
+        advancing = true;
+        qsa("quiz-options", ".opt-btn").forEach((b) => b.classList.remove("selected", "pressed"));
+        btn.classList.add("selected", "pressed");
         state.answers[q.id] = btn.dataset.key;
         store.saveState();
         Audio.playSelect();
-        if (state.quizStep < data.questions.length - 1) {
-          state.quizStep++;
-          if (data.questions[state.quizStep].isBoss) Audio.playBossAlert();
-          renderQuizQuestion();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else {
-          router.goToPage("page-loading");
-          setTimeout(() => {
-            state.isDemoMode = false;
-            state.avatar.hairColor = "default";
-            state.avatar.outfitColor = "default";
-            state.quizResult = evaluateQuiz(state.answers, data);
-            store.saveState();
-            onComputeParty();
-            router.goToPage("page-result-hero");
-            Audio.playAwaken();
-          }, data.config.defaults.quizFinishDelayMs);
-        }
+        setTimeout(() => {
+          if (state.quizStep < data.questions.length - 1) {
+            state.quizStep++;
+            if (data.questions[state.quizStep].isBoss) Audio.playBossAlert();
+            renderQuizQuestion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            router.goToPage("page-loading");
+            setTimeout(() => {
+              state.isDemoMode = false;
+              state.avatar.hairColor = "default";
+              state.avatar.outfitColor = "default";
+              state.quizResult = evaluateQuiz(state.answers, data);
+              store.saveState();
+              onComputeParty();
+              router.goToPage("page-result-hero");
+              Audio.playAwaken();
+            }, data.config.defaults.quizFinishDelayMs);
+          }
+        }, 160);
       });
     });
     $("btn-prev-q").disabled = state.quizStep === 0;
