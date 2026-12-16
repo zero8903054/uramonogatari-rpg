@@ -34,7 +34,7 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
     const tgtLv = Number(state.questFilter.slice(2));
     const lvls = data.config.levels;
     const iconSrc = (qid) =>
-      (window.EMBEDDED_QUEST_ICONS && window.EMBEDDED_QUEST_ICONS[qid]) || `assets/quest_icons/${qid}.webp?v=20261217q`;
+      (window.EMBEDDED_QUEST_ICONS && window.EMBEDDED_QUEST_ICONS[qid]) || `assets/quest_icons/${qid}.webp?v=20261217s`;
 
     $("quest-cards-grid").innerHTML = data.quests
       .filter((q) => q.lv === tgtLv)
@@ -43,7 +43,7 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
         const cleared = state.clearedQuests[q.id] || 0;
         const pubExp = Math.round(q.baseExp * data.config.rewards.publicMultiplier);
         const reqExp = lvls[q.lv - 1]?.minExp || 0;
-        return `<div class="q-card${locked ? " locked" : ""}"><div class="q-card-top"><span class="q-code${q.lv > 1 ? ` lv${q.lv}` : ""}">${q.code}</span><span class="q-exp-line">+${q.baseExp} / +${pubExp} EXP</span></div><div class="q-name">${q.name}</div><div class="q-mid"><div class="q-mid-text"><div class="q-meta">${uiIcon("clock", "ic-sm")} ${q.duration}${cleared ? ` · ${uiIcon("check", "ic-sm ic-green")} ${t("questHall.cleared", { n: cleared })}` : ""}</div><div class="q-desc">${q.summary}</div></div><img class="q-anim-icon" src="${iconSrc(q.id)}" alt="" width="68" height="68" loading="lazy" decoding="async" /></div>${locked ? `<button class="btn btn-secondary btn-sm btn-block" disabled>${uiIcon("lock", "ic-sm")} ${t("questHall.btnLocked", { exp: reqExp })}</button>` : `<button class="btn btn-primary btn-sm btn-block btn-open-quest dq-cursor" data-qid="${q.id}">${t("questHall.btnAccept")}</button>`}</div>`;
+        return `<div class="q-card${locked ? " locked" : ""}"><div class="q-card-top"><span class="q-code${q.lv > 1 ? ` lv${q.lv}` : ""}">${q.code}</span><span class="q-exp-line">+${q.baseExp} / +${pubExp} EXP</span></div><div class="q-name">${q.name}</div><div class="q-mid"><div class="q-mid-text"><div class="q-meta">${uiIcon("clock", "ic-sm")} ${q.duration}${cleared ? ` · ${uiIcon("check", "ic-sm ic-green")} ${t("questHall.cleared", { n: cleared })}` : ""}</div><div class="q-desc">${q.summary}</div></div><img class="q-anim-icon${q.lv === 3 ? " lv3" : ""}" src="${iconSrc(q.id)}" alt="" width="76" height="76" loading="lazy" decoding="async" /></div>${locked ? `<button class="btn btn-secondary btn-sm btn-block" disabled>${uiIcon("lock", "ic-sm")} ${t("questHall.btnLocked", { exp: reqExp })}</button>` : `<button class="btn btn-primary btn-sm btn-block btn-open-quest dq-cursor" data-qid="${q.id}">${t("questHall.btnAccept")}</button>`}</div>`;
       })
       .join("");
 
