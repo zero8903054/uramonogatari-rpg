@@ -130,12 +130,6 @@ export function createPartyModule(store, router) {
         renderPartyMainPage();
       });
     });
-    on("btn-shuffle-party", () => {
-      state.npcSeedOffset = (state.npcSeedOffset + 1) % data.npcs.length;
-      Audio.playClick();
-      store.saveState();
-      renderPartyMainPage();
-    });
     on("btn-rename-guild-party", () => {
       const bar = $("party-rename-bar");
       const open = bar.style.display === "none";
