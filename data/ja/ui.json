@@ -137,7 +137,7 @@
   "questHall.tab.lv3": "Lv.3 戦役",
   "questHall.cleared": "クリア {n} 回",
   "questHall.btnLocked": "解放条件：{exp} EXP",
-  "questHall.btnAccept": "受注する",
+  "questHall.btnAccept": "任務開始",
   "questHall.toast.reset": "ギルド進捗を Lv.1（{exp} EXP）にリセットしました",
   "questShop.title": "ギルドショップ",
   "questShop.sub": "GPでフレーム塗装や勲章と交換",

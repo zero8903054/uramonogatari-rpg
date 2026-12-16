@@ -137,7 +137,7 @@
   "questHall.tab.lv3": "Lv.3 工作坊",
   "questHall.cleared": "通關 {n} 次",
   "questHall.btnLocked": "需 {exp} EXP 解鎖",
-  "questHall.btnAccept": "接取副本",
+  "questHall.btnAccept": "開始任務",
   "questHall.toast.reset": "已重置公會進度回到 Lv.1（{exp} EXP）",
   "questShop.title": "公會商店",
   "questShop.sub": "使用 GP 兌換塗裝與勳章",
