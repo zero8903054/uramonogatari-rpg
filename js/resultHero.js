@@ -8,7 +8,7 @@ import { getHairColors, getOutfitColors, renderSpriteHtml, updateSpriteCanvas } 
 
 export function createResultHeroModule(store, router) {
   const { data, state } = store;
-  let activeAvatarTab = "tier";
+  let activeAvatarTab = "gender";
 
   function syncAvatarTabUi() {
     qsa("avatar-edit-tabs", ".seg-tab").forEach((b) =>
@@ -51,42 +51,15 @@ export function createResultHeroModule(store, router) {
     const res = state.quizResult;
     if (!res) return router.goToPage("page-landing");
     const role = data.roles[res.primaryId];
-    const tiers = [
-      ["basic", "基礎", role.name],
-      ["high", "高階", `高階${role.name}`],
-      ["mythic", "神域", `神域${role.name}`]
-    ];
-    const active = tiers.find(([id]) => id === state.avatarPreviewTier) || tiers[0];
+    const tier = res.subRoleId ? "high" : "basic";
+    state.avatarPreviewTier = tier;
+    const tierLabel = tier === "high" ? "高階" : "基礎";
+    const fullTitle = tier === "high" ? `高階${role.name}` : role.name;
 
     updateSpriteCanvas($("avatar-main-sprite"), {
-      roleId: res.primaryId, tier: active[0], ...state.avatar, size: 186
+      roleId: res.primaryId, tier, ...state.avatar, size: 186
     });
-    $("avatar-stage-title").textContent = `${active[2]}（${active[1]}）`;
-
-    const rankHost = $("avatar-rank-preview");
-    const existingCards = qsa("avatar-rank-preview", ".rank-preview-card");
-    if (existingCards.length === tiers.length) {
-      tiers.forEach(([id], i) => {
-        existingCards[i].classList.toggle("active", id === state.avatarPreviewTier);
-        updateSpriteCanvas(existingCards[i], { roleId: res.primaryId, tier: id, ...state.avatar, size: 68 });
-      });
-    } else {
-      rankHost.innerHTML = tiers
-        .map(([id, label]) => `
-          <button type="button" class="rank-preview-card${id === state.avatarPreviewTier ? " active" : ""}" data-tier="${id}">
-            ${renderSpriteHtml({ roleId: res.primaryId, tier: id, ...state.avatar, size: 68 })}
-            <span>${label}</span>
-          </button>
-        `)
-        .join("");
-      qsa("avatar-rank-preview", ".rank-preview-card").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.avatarPreviewTier = btn.dataset.tier;
-          Audio.playSelect();
-          renderResultAvatarPage();
-        });
-      });
-    }
+    $("avatar-stage-title").textContent = `${fullTitle}（${tierLabel}）`;
 
     qsa("avatar-gender-pills", ".ctrl-btn").forEach((btn) =>
       btn.classList.toggle("active", btn.dataset.gender === state.avatar.gender)
