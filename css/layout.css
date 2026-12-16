@@ -1,5 +1,7 @@
 /* 頂部精簡資源列、底部手遊導覽列、輕量化視窗、分頁膠囊與折疊抽屜 */
 *, *::before, *::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}
+button,a,label,summary,input,textarea,.mode-box,.opt-btn,.sys-window{touch-action:manipulation}
 .top-hud{position:sticky;top:0;z-index:100;background:rgba(10,27,69,0.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:3px solid #ffffff;box-shadow:0 2px 0 #040a1a}
 body.theme-parchment .top-hud{background:rgba(246,239,224,0.96);border-bottom:3px solid #4f3524;box-shadow:none}
 .hud-inner{max-width:760px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px}
@@ -96,7 +98,7 @@ body.theme-parchment .sec-label{color:var(--cyan)}
 
 /* 表單與按鈕 */
 .input-group{margin:12px 0}
-.text-input{width:100%;padding:11px 13px;background:var(--bg-panel-inner);border:3px solid var(--border-soft);border-radius:10px;color:var(--text-main);font-family:var(--font-body);font-size:14px;outline:none}
+.text-input{width:100%;padding:11px 13px;background:var(--bg-panel-inner);border:3px solid var(--border-soft);border-radius:10px;color:var(--text-main);font-family:var(--font-body);font-size:16px;outline:none}
 .text-input::placeholder{color:var(--text-muted)}
 .text-input:focus{border-color:var(--border-main);box-shadow:0 0 0 2px var(--gold-dim)}
 .btn{cursor:pointer;border-radius:10px;padding:10px 15px;font-family:var(--font-body);font-size:13.5px;font-weight:800;border:2.5px solid var(--border-main);display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all 0.14s ease}

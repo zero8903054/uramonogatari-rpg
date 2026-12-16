@@ -108,7 +108,7 @@ body.theme-parchment .brief-title{color:var(--cyan)}
 .baton-emblem-lg svg{width:44px;height:44px}
 .relay-toolbar{display:flex;gap:6px;flex-wrap:wrap;padding:0 11px 11px}
 .memo-compose{margin-top:8px;display:flex;flex-direction:column;gap:8px}
-.memo-textarea{width:100%;min-height:54px;padding:8px 10px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-option);color:var(--text-main);font-family:var(--font-body);font-size:13px;resize:vertical;outline:none}
+.memo-textarea{width:100%;min-height:54px;padding:8px 10px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-option);color:var(--text-main);font-family:var(--font-body);font-size:16px;resize:vertical;outline:none}
 .memo-textarea:focus{border-color:var(--border-main);box-shadow:0 0 0 2px var(--gold-dim)}
 .memo-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .memo-bubble{margin-top:8px;padding:9px 11px;border-radius:10px;background:var(--bg-option);border:2.5px solid var(--border-main);font-size:12.5px}

@@ -128,6 +128,7 @@ async function bootstrap() {
   questRunner.bindQuestRunnerEvents();
 
   router.goToPage("page-landing", { noScroll: true });
+  document.addEventListener("dblclick", (e) => e.preventDefault(), { passive: false });
 }
 
 bootstrap().catch((err) => {
