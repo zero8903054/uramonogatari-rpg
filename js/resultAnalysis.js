@@ -94,7 +94,7 @@ export function createResultAnalysisModule(store, router) {
       })
       .join("\n");
     const chk = data.realitySkills.filter((s) => state.realityChecked.has(s.id)).map((s) => s.label);
-    return `【${state.guildName}｜冒險者覺醒戰報】\nPLAYER：${state.playerName}\n所屬公會：${state.guildName}\n主職業：${role.name}（原職務：${role.sopRole}）${sub}\n協作陣營：${align.name}｜${align.title}\n${role.quote}\n\n【七維戰力分布】\n${bars}${chk.length ? `\n【現實戰力認證】${chk.join("、")}` : ""}\n（由裏物語工廠 RPG 系統產出）`;
+    return `【${state.guildName}｜冒險者覺醒戰報】\nPLAYER：${state.playerName}\n所屬公會：${state.guildName}\n主職業：${role.name}（原職務：${role.sopRole}）${sub}\n協作陣營：${align.name}｜${align.title}\n${role.quote}\n\n【戰力分析】\n${bars}${chk.length ? `\n【現實戰力認證】${chk.join("、")}` : ""}\n（由裏物語工廠 RPG 系統產出）`;
   }
 
   function renderRealityFeedback() {
