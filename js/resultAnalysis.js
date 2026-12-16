@@ -139,7 +139,7 @@ export function createResultAnalysisModule(store, router) {
         renderRealityFeedback();
       });
     });
-    if ($("guild-name-input")) $("guild-name-input").value = state.guildName;
+    if ($("guild-name-input")) $("guild-name-input").value = state.guildNamed ? state.guildName : "";
     renderRealityFeedback();
   }
 
@@ -161,6 +161,7 @@ export function createResultAnalysisModule(store, router) {
       const v = e.target.value.trim();
       if (v) {
         state.guildName = v;
+        state.guildNamed = true;
         router.updateTopHud();
         if (state.quizResult) $("report-preview-text").textContent = buildBattleReportText();
       }

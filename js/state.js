@@ -9,6 +9,7 @@ export function createStore(data) {
     currentPage: "page-landing",
     playerName: d.playerName,
     guildName: d.guildName,
+    guildNamed: false,
     avatar: { gender: "male", hairColor: "default", outfitColor: "default" },
     avatarPreviewTier: "basic",
     quizStep: 0,
@@ -39,6 +40,7 @@ export function createStore(data) {
         theme: state.theme,
         playerName: state.playerName,
         guildName: state.guildName,
+        guildNamed: state.guildNamed,
         avatar: state.avatar,
         answers: state.answers,
         quizResult: state.quizResult,
@@ -63,6 +65,8 @@ export function createStore(data) {
       const saved = JSON.parse(raw);
       ["theme", "playerName", "guildName", "answers", "quizResult", "partySize", "clearedQuests"]
         .forEach((k) => { if (saved[k]) state[k] = saved[k]; });
+      if (typeof saved.guildNamed === "boolean") state.guildNamed = saved.guildNamed;
+      else if (saved.guildName && saved.guildName !== d.guildName) state.guildNamed = true;
       ["npcSeedOffset", "guildExp", "guildGp"]
         .forEach((k) => { if (typeof saved[k] === "number") state[k] = saved[k]; });
       if (saved.avatar?.gender) {

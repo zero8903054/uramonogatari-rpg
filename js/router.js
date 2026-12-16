@@ -46,6 +46,7 @@ export function createRouter(store) {
     const lvls = data.config.levels;
     const maxExp = lvls[lvls.length - 1].minExp;
     const isParchment = state.theme === "parchment";
+    if ($("btn-brand-home")) $("btn-brand-home").classList.toggle("is-unclaimed", !state.guildNamed);
     if ($("hud-guild-name")) $("hud-guild-name").textContent = state.guildName;
     $("hud-lv").textContent = `LV.${info.lv}`;
     $("hud-exp").textContent =
@@ -79,6 +80,7 @@ export function createRouter(store) {
   function applyGuildName(rawName, celebrate) {
     const clean = (rawName || "").trim() || data.config.defaults.guildName;
     state.guildName = clean;
+    state.guildNamed = true;
     if ($("guild-name-input")) $("guild-name-input").value = clean;
     store.saveState();
     updateTopHud();
