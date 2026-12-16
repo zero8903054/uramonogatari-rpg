@@ -11,7 +11,7 @@ import { createRouter } from "./router.js?v=20261216je";
 import { createQuizModule } from "./quiz.js?v=20261216ja";
 import { createResultHeroModule } from "./resultHero.js?v=20261216jb";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261216ja";
-import { createPartyModule } from "./party.js?v=20261216jh";
+import { createPartyModule } from "./party.js?v=20261216ji";
 import { createQuestHallModule } from "./questHall.js?v=20261216ja";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261216ja";
 

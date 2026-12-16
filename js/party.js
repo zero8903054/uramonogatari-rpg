@@ -115,10 +115,10 @@ export function createPartyModule(store, router) {
         const r = data.roles[rid];
         const cell = (tierKey, lbl) =>
           `<td style="color:${r.accent};"><div class="gallery-cell-pair">${INSIGNIA_SVGS[rid][tierKey]}${renderSpriteHtml({ roleId: rid, tier: tierKey, ...state.avatar, size: 96 })}</div><br/><small>${lbl}</small></td>`;
-        return `<tr><td style="text-align:left;font-weight:700;">${r.no}. ${r.name}<br/><small style="color:var(--text-muted);">${r.sopRole}</small></td>${cell("basic", r.name)}${cell("high", t("party.title.high", { role: r.name }))}${cell("mythic", t("party.title.mythic", { role: r.name }))}<td style="background:#1c2b22;color:${r.accent};">${INSIGNIA_SVGS[rid].mythic}<br/><small style="color:#e6c674;">${t("gallery.cell.brassLabel")}</small></td></tr>`;
+        return `<tr><td style="text-align:left;font-weight:700;">${r.no}. ${r.name}<br/><small style="color:var(--text-muted);">${r.sopRole}</small></td>${cell("basic", r.name)}${cell("high", t("party.title.high", { role: r.name }))}${cell("mythic", t("party.title.mythic", { role: r.name }))}</tr>`;
       })
       .join("");
-    $("gallery-table").innerHTML = `<thead><tr><th>${t("gallery.th.role")}</th><th>${t("gallery.th.basic")}</th><th>${t("gallery.th.high")}</th><th>${t("gallery.th.mythic")}</th><th>${t("gallery.th.brass")}</th></tr></thead><tbody>${rows}</tbody>`;
+    $("gallery-table").innerHTML = `<thead><tr><th>${t("gallery.th.role")}</th><th>${t("gallery.th.basic")}</th><th>${t("gallery.th.high")}</th><th>${t("gallery.th.mythic")}</th></tr></thead><tbody>${rows}</tbody>`;
   }
 
   function bindPartyEvents() {
