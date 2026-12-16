@@ -114,7 +114,7 @@ export function createQuizModule(store, router, onComputeParty) {
     });
 
     on("btn-quick-demo", () => {
-      state.playerName = $("player-name-input").value.trim() || data.config.defaults.demoPlayerName;
+      state.playerName = $("player-name-input").value.trim() || data.config.defaults.demoPlayerName || data.config.defaults.playerName;
       state.answers = { ...data.config.quiz.demoAnswers };
       state.avatar.hairColor = "default";
       state.avatar.outfitColor = "default";

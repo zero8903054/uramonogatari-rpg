@@ -5,7 +5,7 @@
   "defaults": {
     "theme": "hud",
     "playerName": "冒險者",
-    "demoPlayerName": "工會新人會長",
+    "demoPlayerName": "",
     "guildName": "裏物語工廠東京組",
     "partySize": 6,
     "initialExp": 0,
@@ -20,21 +20,21 @@
       "name": "Lv.1 初級公會",
       "minExp": 0,
       "nextExp": 200,
-      "unlockText": "初級任務副本｜可與同級 Lv.1 公會合作聯辦（+20% EXP）"
+      "unlockText": "初級任務｜可與同級 Lv.1 公會結盟合辦（+20% EXP）"
     },
     {
       "lv": 2,
       "name": "Lv.2 中級公會",
       "minExp": 200,
       "nextExp": 650,
-      "unlockText": "中級遠征副本（合宿／3 型態讀書會／運動月）｜開放 Lv.2 同級聯辦"
+      "unlockText": "中級遠征（合宿／讀書會／體能特訓）｜開放 Lv.2 同級結盟合辦"
     },
     {
       "lv": 3,
-      "name": "Lv.3 高級公會",
+      "name": "Lv.3 上級公會",
       "minExp": 650,
       "nextExp": 1500,
-      "unlockText": "終極副本《工作坊年度戰爭》｜開放 Lv.3 大型聯合企劃與市集"
+      "unlockText": "史詩戰役《工作坊年度戰役》｜開放 Lv.3 上級公會同盟"
     }
   ],
   "quiz": {
@@ -70,7 +70,7 @@
     "minWitnessCount": 2
   },
   "guildNamePresets": [
-    "東京裏物語",
+    "裏物語工廠東京組",
     "下班充能酒館",
     "山手線漫遊者",
     "週末共學旅團"
