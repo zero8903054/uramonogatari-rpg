@@ -5,6 +5,7 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { getHairColors, getOutfitColors, renderSpriteHtml, updateSpriteCanvas } from "./sprites.js?v=20261215c";
+import { t } from "./i18n.js?v=20261216ja";
 
 export function createResultHeroModule(store, router) {
   const { data, state } = store;
@@ -49,8 +50,8 @@ export function createResultHeroModule(store, router) {
     if (demoBar) {
       demoBar.style.display = isDemo ? "block" : "none";
       if (isDemo) {
-        const gLbl = state.avatar.gender === "female" ? "切換男性" : "切換女性";
-        demoBar.innerHTML = `<div class="demo-role-head"><span>示範角色｜自由切換職業與說明</span><button type="button" id="btn-demo-gender" class="preset-chip">${gLbl}</button></div><div class="demo-role-chips">${data.roleOrder.map((rid) => `<button type="button" class="demo-role-chip${rid === res.primaryId ? " active" : ""}" data-demo-role="${rid}">${data.roles[rid].name}</button>`).join("")}</div>`;
+        const gLbl = t(state.avatar.gender === "female" ? "resultHero.demoToMale" : "resultHero.demoToFemale");
+        demoBar.innerHTML = `<div class="demo-role-head"><span>${t("resultHero.demoHeader")}</span><button type="button" id="btn-demo-gender" class="preset-chip">${gLbl}</button></div><div class="demo-role-chips">${data.roleOrder.map((rid) => `<button type="button" class="demo-role-chip${rid === res.primaryId ? " active" : ""}" data-demo-role="${rid}">${data.roles[rid].name}</button>`).join("")}</div>`;
         qsa("demo-role-bar", ".demo-role-chip").forEach((btn) =>
           btn.addEventListener("click", () => selectDemoRole(btn.dataset.demoRole))
         );
@@ -65,10 +66,10 @@ export function createResultHeroModule(store, router) {
 
     document.body.style.setProperty("--role-accent", role.accent);
     document.body.style.setProperty("--role-glow", `${role.accent}44`);
-    $("res-player-tag").textContent = isDemo ? "示範預覽（原版配色）" : state.playerName;
+    $("res-player-tag").textContent = isDemo ? t("resultHero.demoPlayerTag") : state.playerName;
     $("res-notif-lines").innerHTML = role.systemAlert.map((l) => `<div>${l}</div>`).join("");
     $("res-emblem-svg").innerHTML = INSIGNIA_SVGS[res.primaryId][tier];
-    $("res-rank-tag").textContent = !isDemo && res.subRoleId ? "高階覺醒" : role.rank;
+    $("res-rank-tag").textContent = !isDemo && res.subRoleId ? t("resultHero.rankTag.subRole") : role.rank;
     $("res-hero-sprite").innerHTML = renderSpriteHtml({
       roleId: res.primaryId, tier, ...state.avatar, size: 138
     });
@@ -77,13 +78,15 @@ export function createResultHeroModule(store, router) {
     $("res-role-summary").textContent = role.summary;
     $("res-quote").textContent = role.quote;
 
+    const tieKey = { q10: "quiz.tieBreak.q10", q9: "quiz.tieBreak.q9", default: "quiz.tieBreak.default" }[res.tieBreakSource];
+    const tieLabel = tieKey ? t(tieKey) : res.tieBreakSource;
     const pills = [
-      !isDemo && res.subRoleId ? `<span class="pill-badge gold">${uiIcon("star", "ic-sm")} 副職：${data.roles[res.subRoleId].name}</span>` : "",
-      !isDemo && res.tieBreakSource ? `<span class="pill-badge red">${uiIcon("awaken", "ic-sm")} ${res.tieBreakSource}決勝</span>` : ""
+      !isDemo && res.subRoleId ? `<span class="pill-badge gold">${uiIcon("star", "ic-sm")} ${t("resultHero.pill.subRole", { name: data.roles[res.subRoleId].name })}</span>` : "",
+      !isDemo && res.tieBreakSource ? `<span class="pill-badge red">${uiIcon("awaken", "ic-sm")} ${t("resultHero.pill.tieBreak", { source: tieLabel })}</span>` : ""
     ].filter(Boolean);
     $("res-pills").innerHTML = pills.join("");
     $("res-pills").style.display = pills.length ? "" : "none";
-    $("res-tasks-list").innerHTML = role.tasks.map((t) => `<li>${t}</li>`).join("");
+    $("res-tasks-list").innerHTML = role.tasks.map((line) => `<li>${line}</li>`).join("");
     if ($("res-tasks-drawer")) $("res-tasks-drawer").open = isDemo;
   }
 
@@ -99,7 +102,7 @@ export function createResultHeroModule(store, router) {
     const role = data.roles[res.primaryId];
     const tier = !isDemo && res.subRoleId ? "high" : "basic";
     state.avatarPreviewTier = tier;
-    const fullTitle = tier === "high" ? `高階${role.name}` : role.name;
+    const fullTitle = tier === "high" ? `${t("resultAvatar.highPrefix")}${role.name}` : role.name;
 
     if ($("btn-random-avatar")) $("btn-random-avatar").style.display = isDemo ? "none" : "";
     if ($("avatar-demo-note")) $("avatar-demo-note").style.display = isDemo ? "block" : "none";

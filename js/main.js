@@ -1,25 +1,44 @@
-// 應用程式進入點：載入外部 JSON、初始化模組、註冊分頁路由與事件
+// 應用程式進入點：雙語資料載入、模組初始化、即時語系切換與路由綁定
 
-import { $ } from "./dom.js";
-import { loadGameData } from "./dataLoader.js";
+import { $, on } from "./dom.js";
+import * as Audio from "./audio.js";
+import { loadGameData } from "./dataLoader.js?v=20261216ja";
+import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
-import { createStore } from "./state.js?v=20261216h";
-import { createRouter } from "./router.js?v=20261216b";
-import { createQuizModule } from "./quiz.js?v=20261216h";
-import { createResultHeroModule } from "./resultHero.js?v=20261216j";
-import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261216f";
-import { createPartyModule } from "./party.js?v=20261216g";
-import { createQuestHallModule } from "./questHall.js?v=20261215";
-import { createQuestRunnerModule } from "./questRunner.js?v=20261215c";
+import { createStore } from "./state.js?v=20261216ja";
+import { createRouter } from "./router.js?v=20261216ja";
+import { createQuizModule } from "./quiz.js?v=20261216ja";
+import { createResultHeroModule } from "./resultHero.js?v=20261216ja";
+import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261216ja";
+import { createPartyModule } from "./party.js?v=20261216ja";
+import { createQuestHallModule } from "./questHall.js?v=20261216ja";
+import { createQuestRunnerModule } from "./questRunner.js?v=20261216ja";
+
+const DEF_PLAYER_NAMES = new Set(["匿名冒險者", "冒險者", "名無しの冒険者", "冒険者"]);
+const DEF_GUILD_NAMES = new Set(["裏物語工廠東京組", "裏物語ファクトリー東京組"]);
+
+function syncDefaultNames(state, nextData) {
+  const def = nextData.config.defaults;
+  if (!state.playerName || DEF_PLAYER_NAMES.has(state.playerName)) {
+    state.playerName = state.isDemoMode ? (def.demoPlayerName || def.playerName) : def.playerName;
+  }
+  if (!state.guildNamed || DEF_GUILD_NAMES.has(state.guildName)) {
+    state.guildName = def.guildName;
+  }
+}
 
 async function bootstrap() {
   hydrateStaticIcons(document);
-  const data = await loadGameData();
+  const initialLang = detectInitialLang();
+  const data = await loadGameData(initialLang);
+  initI18n(initialLang, data.ui, { syncUrl: initialLang === "ja" });
+  applyStaticI18n(document);
   initSprites(data.palettes, data.npcs);
 
   const store = createStore(data);
   store.loadState();
+  syncDefaultNames(store.state, data);
 
   const router = createRouter(store);
   const party = createPartyModule(store, router);
@@ -58,9 +77,45 @@ async function bootstrap() {
     "page-quest-peer": questRunner.renderQuestPeerPage
   });
 
+  async function switchLanguage(nextLang) {
+    const oldNpcs = [...store.data.npcs];
+    const oldRoster = [...store.state.partyRoster];
+    const nextData = await loadGameData(nextLang);
+    store.setData(nextData);
+    initI18n(nextLang, nextData.ui, { syncUrl: true });
+    initSprites(nextData.palettes, nextData.npcs);
+    syncDefaultNames(store.state, nextData);
+
+    const nameMap = {};
+    oldNpcs.forEach((npc, i) => {
+      if (nextData.npcs[i]) nameMap[npc.name] = nextData.npcs[i].name;
+    });
+    const oldPlayer = oldRoster.find((m) => m.isPlayer);
+    party.computePartyRoster();
+    const newPlayer = store.state.partyRoster.find((m) => m.isPlayer);
+    if (oldPlayer && newPlayer) nameMap[oldPlayer.name] = newPlayer.name;
+
+    store.state.questWitnesses = new Set([...store.state.questWitnesses].map((n) => nameMap[n] || n));
+    const remappedRatings = {};
+    Object.entries(store.state.peerRatings).forEach(([k, v]) => { remappedRatings[nameMap[k] || k] = v; });
+    store.state.peerRatings = remappedRatings;
+
+    applyStaticI18n(document);
+    const inp = $("player-name-input");
+    if (inp) inp.value = DEF_PLAYER_NAMES.has(store.state.playerName) ? "" : store.state.playerName;
+    quiz.renderLandingInsignias();
+    router.updateTopHud();
+    router.goToPage(store.state.currentPage, { noScroll: true });
+    store.saveState();
+  }
+
+  on("btn-lang", () => {
+    Audio.playClick();
+    switchLanguage(getLang() === "ja" ? "zh" : "ja");
+  });
+
   quiz.renderLandingInsignias();
-  const defPlayer = data.config.defaults.playerName;
-  $("player-name-input").value = store.state.playerName === defPlayer ? "" : store.state.playerName;
+  $("player-name-input").value = DEF_PLAYER_NAMES.has(store.state.playerName) ? "" : store.state.playerName;
   party.computePartyRoster();
   router.updateTopHud();
 

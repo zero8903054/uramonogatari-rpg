@@ -4,6 +4,7 @@ import { $, qsa, on } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
+import { t } from "./i18n.js?v=20261216ja";
 
 export function evaluateQuiz(answersMap, data) {
   const { roleOrder, questions, config } = data;
@@ -30,7 +31,7 @@ export function evaluateQuiz(answersMap, data) {
   const diff = scores[primaryId] - scores[secondId];
   const tieBreakSource =
     diff === 0 && scores[primaryId] > 0
-      ? primaryId === q10Role ? "Q10 最終抉擇" : primaryId === q9Role ? "Q9 關鍵抉擇" : "系統預設序列"
+      ? primaryId === q10Role ? "q10" : primaryId === q9Role ? "q9" : "default"
       : null;
   const subRoleId = diff <= config.quiz.subRoleMaxDiff && scores[secondId] > 0 ? secondId : null;
 
@@ -62,7 +63,10 @@ export function createQuizModule(store, router, onComputeParty) {
     const chosen = state.answers[q.id];
     $("quiz-window").classList.toggle("boss-mode", q.isBoss);
     $("quiz-counter").textContent = `${String(q.id).padStart(2, "0")} / ${data.questions.length}`;
-    $("quiz-weight-badge").textContent = q.isBoss ? `關鍵 +${q.weight} PT` : `+${q.weight} PT`;
+    $("quiz-weight-badge").textContent = t(
+      q.isBoss ? "quiz.weightBadge.boss" : "quiz.weightBadge.normal",
+      { weight: q.weight }
+    );
     $("quiz-weight-badge").className = "weight-badge" + (q.isBoss ? " boss" : "");
     $("quiz-progress-segs").innerHTML = data.questions
       .map((it, i) => `<div class="prog-seg${it.isBoss ? " boss-seg" : ""}${i < state.quizStep ? " done" : i === state.quizStep ? " current" : ""}"></div>`)
@@ -132,7 +136,7 @@ export function createQuizModule(store, router, onComputeParty) {
       onComputeParty();
       Audio.playAwaken();
       router.goToPage("page-result-hero");
-      router.showToast("示範模式：可自由切換 7 大職業查看角色與說明（原版配色）", "spark");
+      router.showToast(t("quiz.toast.demoLoaded"), "spark");
     });
 
     on("btn-jump-party", () => { Audio.playClick(); router.goToPage("page-party-main"); });

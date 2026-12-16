@@ -4,6 +4,7 @@ import { $, qsa, on } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
+import { t } from "./i18n.js?v=20261216ja";
 
 function buildRadarSvg(scores, accent, roleOrder, roles) {
   const cx = 112, cy = 112, maxR = 76, n = roleOrder.length;
@@ -58,8 +59,8 @@ export function createResultAnalysisModule(store, router) {
       })
       .join("");
 
-    const cols = [["lawful", "守序"], ["neutral", "中立"], ["chaotic", "混亂"]];
-    const rows = [["benevolent", "共好"], ["pragmatic", "務實"], ["maverick", "鬼才"]];
+    const cols = [["lawful", t("resultDeep.col.lawful")], ["neutral", t("resultDeep.col.neutral")], ["chaotic", t("resultDeep.col.chaotic")]];
+    const rows = [["benevolent", t("resultDeep.row.benevolent")], ["pragmatic", t("resultDeep.row.pragmatic")], ["maverick", t("resultDeep.row.maverick")]];
     $("res-align-matrix").innerHTML =
       `<div></div>${cols.map(([, l]) => `<div class="align-head">${l}</div>`).join("")}` +
       rows.map(([rk, rl]) => `<div class="align-head">${rl}</div>${cols.map(([ck]) => `<div class="align-cell${`${ck}_${rk}` === res.alignKey ? " active" : ""}">${data.alignments[`${ck}_${rk}`].name}</div>`).join("")}`).join("");
@@ -85,16 +86,29 @@ export function createResultAnalysisModule(store, router) {
     const role = data.roles[res.primaryId];
     const align = data.alignments[res.alignKey];
     const { barScaleMaxScore, barBlocks } = data.config.quiz;
-    const sub = res.subRoleId ? `｜副職覺醒：高階${role.name}（兼 ${data.roles[res.subRoleId].name}）` : "";
+    const sub = res.subRoleId ? t("resultGuild.report.subRole", { role: role.name, sub: data.roles[res.subRoleId].name }) : "";
+    const mainTag = t("resultGuild.report.mainTag");
+    const padSpace = " ".repeat(mainTag.length);
     const bars = res.ranked
       .map((rid, i) => {
         const sc = res.scores[rid];
         const blk = Math.min(barBlocks, Math.round((sc / barScaleMaxScore) * barBlocks));
-        return `${i ? "    " : "[主]"} ${data.roles[rid].name.padEnd(4, "　")} ${"■".repeat(blk)}${"□".repeat(barBlocks - blk)} ${sc} PT`;
+        return `${i ? padSpace : mainTag} ${data.roles[rid].name.padEnd(4, "　")} ${"■".repeat(blk)}${"□".repeat(barBlocks - blk)} ${sc} PT`;
       })
       .join("\n");
     const chk = data.realitySkills.filter((s) => state.realityChecked.has(s.id)).map((s) => s.label);
-    return `【${state.guildName}｜冒險者覺醒戰報】\nPLAYER：${state.playerName}\n所屬公會：${state.guildName}\n主職業：${role.name}（原職務：${role.sopRole}）${sub}\n協作陣營：${align.name}｜${align.title}\n${role.quote}\n\n【戰力分析】\n${bars}${chk.length ? `\n【現實戰力認證】${chk.join("、")}` : ""}\n（由裏物語工廠 RPG 系統產出）`;
+    return [
+      t("resultGuild.report.header", { guild: state.guildName }),
+      t("resultGuild.report.player", { player: state.playerName }),
+      t("resultGuild.report.guild", { guild: state.guildName }),
+      t("resultGuild.report.mainRole", { role: role.name, sop: role.sopRole, sub }),
+      t("resultGuild.report.align", { name: align.name, title: align.title }),
+      role.quote,
+      "",
+      t("resultGuild.report.aptitude"),
+      bars + (chk.length ? `\n${t("resultGuild.report.skills", { skills: chk.join("、") })}` : ""),
+      t("resultGuild.report.footer")
+    ].join("\n");
   }
 
   function renderRealityFeedback() {
@@ -113,12 +127,12 @@ export function createResultAnalysisModule(store, router) {
     const matchMain = chosen.some((s) => s.role === res.primaryId);
     const hasOther = chosen.some((s) => s.role !== "none" && s.role !== res.primaryId);
     fb.innerHTML = onlyNew
-      ? `<b>新手成長路線：</b>歡迎加入新手村！建議從 <b>Lv.1 飯局／咖啡廳（初階團內版）</b>開始，照著【${mainName}】的任務步驟輕鬆通關。`
+      ? t("resultGuild.fb.newbie", { role: mainName })
       : matchMain && hasOther
-        ? `<b>跨領域即戰力：</b>你的直覺與現實專長橫跨多項職能！在 4～6 人精簡小隊中，你正是晉升「<b>高階／神域${mainName}</b>」的王牌人選。`
+        ? t("resultGuild.fb.multi", { role: mainName })
         : matchMain
-          ? `<b>思維與戰力高度吻合：</b>你的下班舒壓直覺與實戰技能完全對齊【${mainName}】，接手這個職位一定得心應手！`
-          : `<b>跨組橋樑優勢：</b>你的思考直覺偏向【${mainName}】，同時手握其他領域技能，特別適合跟拍檔互補或擔任 6 人小隊自動補位副職！`;
+          ? t("resultGuild.fb.match", { role: mainName })
+          : t("resultGuild.fb.bridge", { role: mainName });
     $("report-preview-text").textContent = buildBattleReportText();
   }
 
@@ -139,6 +153,15 @@ export function createResultAnalysisModule(store, router) {
         renderRealityFeedback();
       });
     });
+    const chipsEl = $("guild-preset-chips");
+    if (chipsEl && Array.isArray(data.config.guildNamePresets)) {
+      chipsEl.innerHTML = data.config.guildNamePresets
+        .map((nm) => `<button type="button" class="preset-chip" data-gname="${nm}">${nm}</button>`)
+        .join("");
+      qsa("guild-preset-chips", ".preset-chip").forEach((c) =>
+        c.addEventListener("click", () => router.applyGuildName(c.dataset.gname, true))
+      );
+    }
     if ($("guild-name-input")) $("guild-name-input").value = state.guildNamed ? state.guildName : "";
     renderRealityFeedback();
   }
@@ -171,10 +194,10 @@ export function createResultAnalysisModule(store, router) {
     );
 
     on("btn-copy-report", () => {
-      const fail = () => router.showToast("請展開下方戰報框手動複製", "copy");
+      const fail = () => router.showToast(t("resultGuild.toast.copyFail"), "copy");
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(buildBattleReportText())
-          .then(() => { Audio.playCheck(); router.showToast("已複製冒險者戰報！可直接貼到 LINE 群組", "copy"); })
+          .then(() => { Audio.playCheck(); router.showToast(t("resultGuild.toast.copyOk"), "copy"); })
           .catch(fail);
       } else fail();
     });
@@ -183,7 +206,7 @@ export function createResultAnalysisModule(store, router) {
       if ($("guild-name-input")?.value.trim()) router.applyGuildName($("guild-name-input").value, false);
       Audio.playClick();
       router.goToPage("page-party-main");
-      router.showToast(`【${state.guildName}】已帶入你的適性！切換 4～8 人看兵科章晉升`, "shield");
+      router.showToast(t("resultGuild.toast.toParty", { guild: state.guildName }), "shield");
     });
   }
 

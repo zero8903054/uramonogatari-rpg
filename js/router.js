@@ -3,6 +3,7 @@
 import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { UI_ICONS, uiIcon } from "./icons.js";
+import { t } from "./i18n.js?v=20261216ja";
 
 const PAGE_TO_PHASE = {
   "page-landing": 1, "page-quiz": 1, "page-loading": 1,
@@ -58,7 +59,9 @@ export function createRouter(store) {
     $("hud-gp").textContent = state.guildGp;
     document.body.classList.toggle("theme-parchment", isParchment);
     $("btn-theme").querySelector(".ui-ic").innerHTML = UI_ICONS[isParchment ? "theme_dq" : "theme_parchment"];
-    $("btn-theme-label").textContent = isParchment ? "藍窗" : "羊皮紙";
+    $("btn-theme-label").textContent = t(isParchment ? "hud.btnTheme.toDq" : "hud.btnTheme.toParchment");
+    if ($("btn-mute-label")) $("btn-mute-label").textContent = t(Audio.isMuted() ? "hud.btnMute.off" : "hud.btnMute.on");
+    if ($("btn-lang-label")) $("btn-lang-label").textContent = t("hud.btnLang.label");
   }
 
   function goToPage(pageId, opts) {
@@ -88,7 +91,7 @@ export function createRouter(store) {
     onGuildRenamed(clean);
     if (celebrate) {
       Audio.playAwaken();
-      showToast(`公會【${clean}】已更新！`, "guild");
+      showToast(t("router.toast.guildUpdated", { guild: clean }), "guild");
     }
   }
 
@@ -103,14 +106,14 @@ export function createRouter(store) {
     on("btn-mute", () => {
       const muted = Audio.toggleMute();
       $("btn-mute").querySelector(".ui-ic").innerHTML = UI_ICONS[muted ? "sound_off" : "sound_on"];
-      $("btn-mute-label").textContent = muted ? "靜音" : "音效";
+      $("btn-mute-label").textContent = t(muted ? "hud.btnMute.off" : "hud.btnMute.on");
     });
     qsa(document, ".bnav-item").forEach((btn) => {
       btn.addEventListener("click", () => {
         const phase = Number(btn.dataset.phase);
         Audio.playClick();
         if (phase === 2 && !state.quizResult) {
-          showToast("先完成測驗，或點「先看示範角色」", "awaken");
+          showToast(t("router.toast.needQuizFirst"), "awaken");
           return goToPage("page-landing");
         }
         goToPage(PHASE_HOME[phase]);
@@ -123,7 +126,7 @@ export function createRouter(store) {
           const q = store.getActiveQuest();
           const allOk = q && q.checklist.every((_, i) => state.questChecks[i]?.status === "verified");
           if (!allOk) {
-            showToast("請先完成全部 7 棒接力（或一鍵完成）", "relay");
+            showToast(t("router.toast.needAllBatons"), "relay");
             return;
           }
         }

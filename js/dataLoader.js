@@ -1,32 +1,47 @@
-// 外部 JSON 資料檔載入器（支援原生 fetch 與離線單檔 window.__EMBEDDED_DATA__）
+// 外部 JSON 資料檔載入器（支援繁中／日文雙語切換與離線單檔 window.__EMBEDDED_DATA__ / __EMBEDDED_DATA_JA__）
 
 const DATA_FILES = [
-  ["config", "data/config.json"],
-  ["palettes", "data/palettes.json"],
-  ["rolesPack", "data/roles.json"],
-  ["alignments", "data/alignments.json"],
-  ["questions", "data/questions.json"],
-  ["realitySkills", "data/reality_skills.json"],
-  ["npcs", "data/npcs.json"],
-  ["questsPack", "data/quests.json"],
-  ["shopItems", "data/shop.json"]
+  ["config", "config.json"],
+  ["palettes", "palettes.json"],
+  ["rolesPack", "roles.json"],
+  ["alignments", "alignments.json"],
+  ["questions", "questions.json"],
+  ["realitySkills", "reality_skills.json"],
+  ["npcs", "npcs.json"],
+  ["questsPack", "quests.json"],
+  ["shopItems", "shop.json"]
 ];
 
-async function fetchJson(key, url) {
-  if (window.__EMBEDDED_DATA__ && window.__EMBEDDED_DATA__[key]) {
-    return window.__EMBEDDED_DATA__[key];
-  }
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`無法載入設定檔：${url} (${res.status})`);
+const DATA_VER = "20261216ja";
+const cache = {};
+
+async function fetchJson(key, url, embedded) {
+  if (embedded && embedded[key]) return embedded[key];
+  const res = await fetch(`${url}?v=${DATA_VER}`);
+  if (!res.ok) throw new Error(`Failed to load ${url} (${res.status})`);
   return res.json();
 }
 
-export async function loadGameData() {
+export async function loadGameData(lang = "zh") {
+  const norm = lang === "ja" ? "ja" : "zh";
+  if (cache[norm]) return cache[norm];
+
+  const isJa = norm === "ja";
+  const prefix = isJa ? "data/ja/" : "data/";
+  const uiUrl = isJa ? "data/ja/ui.json" : "data/ui_zh.json";
+  const embedded = isJa ? window.__EMBEDDED_DATA_JA__ : window.__EMBEDDED_DATA__;
+
+  const entries = [
+    ...DATA_FILES.map(([k, fn]) => [k, `${prefix}${fn}`]),
+    ["ui", uiUrl]
+  ];
   const pairs = await Promise.all(
-    DATA_FILES.map(async ([k, url]) => [k, await fetchJson(k, url)])
+    entries.map(async ([k, url]) => [k, await fetchJson(k, url, embedded)])
   );
   const raw = Object.fromEntries(pairs);
-  return {
+  const packed = {
+    lang: norm,
+    ui: raw.ui,
     config: raw.config,
     palettes: raw.palettes,
     roleOrder: raw.rolesPack.order,
@@ -39,4 +54,6 @@ export async function loadGameData() {
     memoSamples: raw.questsPack.memoSamples,
     shopItems: raw.shopItems
   };
+  cache[norm] = packed;
+  return packed;
 }

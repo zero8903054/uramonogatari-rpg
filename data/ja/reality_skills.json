@@ -1,0 +1,56 @@
+[
+  {
+    "id": "promo",
+    "label": "SNS運用 / 告知ライティング / 呼びかけ",
+    "roles": [
+      "bard"
+    ]
+  },
+  {
+    "id": "host",
+    "label": "司会・アイスブレイク / 傾聴 / 進行",
+    "roles": [
+      "guide"
+    ]
+  },
+  {
+    "id": "finance",
+    "label": "会計・精算 / 予算管理 / キャッシュレス回収",
+    "roles": [
+      "calculator"
+    ]
+  },
+  {
+    "id": "photo",
+    "label": "写真・動画撮影 / ショート編集 / アルバム整理",
+    "roles": [
+      "recorder"
+    ]
+  },
+  {
+    "id": "schedule",
+    "label": "タイム設計 / 時間管理 / 進捗管理",
+    "roles": [
+      "time_mage"
+    ]
+  },
+  {
+    "id": "ops",
+    "label": "現場サポート / 備品手配 / 下見・受付",
+    "roles": [
+      "mercenary"
+    ]
+  },
+  {
+    "id": "food",
+    "label": "グルメ開拓 / お店予約 / 打ち上げ幹事",
+    "roles": [
+      "supply"
+    ]
+  },
+  {
+    "id": "rookie",
+    "label": "イベント運営は未経験、まずは小さな会から楽しみながら学びたい",
+    "roles": []
+  }
+]

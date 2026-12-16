@@ -2,7 +2,8 @@
 
 import { normalizeHairColor, normalizeOutfitColor } from "./sprites.js?v=20261215c";
 
-export function createStore(data) {
+export function createStore(initialData) {
+  const data = { ...initialData };
   const d = data.config.defaults;
   const state = {
     theme: d.theme,
@@ -67,8 +68,9 @@ export function createStore(data) {
       const saved = JSON.parse(raw);
       ["theme", "playerName", "guildName", "answers", "quizResult", "partySize", "clearedQuests"]
         .forEach((k) => { if (saved[k]) state[k] = saved[k]; });
+      const defGuilds = new Set([data.config.defaults.guildName, "裏物語工廠東京組", "裏物語ファクトリー東京組"]);
       if (typeof saved.guildNamed === "boolean") state.guildNamed = saved.guildNamed;
-      else if (saved.guildName && saved.guildName !== d.guildName) state.guildNamed = true;
+      else if (saved.guildName && !defGuilds.has(saved.guildName)) state.guildNamed = true;
       if (typeof saved.isDemoMode === "boolean") state.isDemoMode = saved.isDemoMode;
       ["npcSeedOffset", "guildExp", "guildGp"]
         .forEach((k) => { if (typeof saved[k] === "number") state[k] = saved[k]; });
@@ -117,9 +119,14 @@ export function createStore(data) {
     return { base, coopBonus, rescueBonus, total: base + coopBonus + rescueBonus, earnedGp };
   }
 
+  function setData(nextData) {
+    Object.assign(data, nextData);
+  }
+
   return {
     data,
     state,
+    setData,
     saveState,
     loadState,
     getLevelInfo,

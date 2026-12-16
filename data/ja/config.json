@@ -1,0 +1,78 @@
+{
+  "version": "SYSTEM v2.0 // STEP FLOW",
+  "storageKey": "uramonogatari_proto_v20",
+  "legacyStorageKey": "uramonogatari_proto_v15",
+  "defaults": {
+    "theme": "hud",
+    "playerName": "冒険者",
+    "demoPlayerName": "",
+    "guildName": "裏物語ファクトリー東京組",
+    "partySize": 6,
+    "initialExp": 0,
+    "initialGp": 30,
+    "defaultPeerRating": 5,
+    "quizFinishDelayMs": 600,
+    "toastDurationMs": 3000
+  },
+  "levels": [
+    {
+      "lv": 1,
+      "name": "Lv.1 初級ギルド",
+      "minExp": 0,
+      "nextExp": 200,
+      "unlockText": "初級クエスト｜同ランク Lv.1 ギルドと合同開催可能（+20% EXP）"
+    },
+    {
+      "lv": 2,
+      "name": "Lv.2 中級ギルド",
+      "minExp": 200,
+      "nextExp": 650,
+      "unlockText": "中級遠征（合宿／読書会／体力特訓）｜Lv.2 同ランク合同開催解放"
+    },
+    {
+      "lv": 3,
+      "name": "Lv.3 上級ギルド",
+      "minExp": 650,
+      "nextExp": 1500,
+      "unlockText": "叙事詩戦役《ワークショップ年間戦役》｜Lv.3 上級ギルド同盟解放"
+    }
+  ],
+  "quiz": {
+    "maxPossibleScore": 22,
+    "barScaleMaxScore": 10,
+    "barBlocks": 5,
+    "subRoleMaxDiff": 2,
+    "alignmentAxisThreshold": 2,
+    "demoAnswers": {
+      "1": "F",
+      "2": "E",
+      "3": "B",
+      "4": "C",
+      "5": "B",
+      "6": "G",
+      "7": "B",
+      "8": "C",
+      "9": "A",
+      "10": "A"
+    }
+  },
+  "party": {
+    "maxRolesPerMember": 3,
+    "balancedMinSize": 5
+  },
+  "rewards": {
+    "publicMultiplier": 2,
+    "coopBonusRate": 0.2,
+    "rescueBonusExp": 30,
+    "rescueBonusGp": 15,
+    "baseClearGp": 25,
+    "coopBonusGp": 10,
+    "minWitnessCount": 2
+  },
+  "guildNamePresets": [
+    "裏物語ファクトリー東京組",
+    "アフター5充電酒場",
+    "山手線ゆる飲み会",
+    "週末学び旅団"
+  ]
+}

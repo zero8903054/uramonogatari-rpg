@@ -5,6 +5,7 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { getNpcAppearance, renderSpriteHtml } from "./sprites.js?v=20261215c";
+import { t } from "./i18n.js?v=20261216ja";
 
 export function createPartyModule(store, router) {
   const { data, state } = store;
@@ -26,11 +27,11 @@ export function createPartyModule(store, router) {
     const pool = data.npcs;
     const { maxRolesPerMember, balancedMinSize } = data.config.party;
     const members = [
-      { name: `${state.playerName}（你）`, isPlayer: true, ranks: state.quizResult ? state.quizResult.ranked : [...data.roleOrder] }
+      { name: `${state.playerName}${t("party.youSuffix")}`, shortName: state.playerName, isPlayer: true, ranks: state.quizResult ? state.quizResult.ranked : [...data.roleOrder] }
     ];
     for (let i = 0; i < N - 1; i++) {
       const npc = pool[(i + state.npcSeedOffset) % pool.length];
-      members.push({ name: npc.name, isPlayer: false, ranks: npc.ranks });
+      members.push({ name: npc.name, shortName: npc.name, isPlayer: false, ranks: npc.ranks });
     }
 
     const claimed = new Set();
@@ -58,8 +59,8 @@ export function createPartyModule(store, router) {
       const bn = data.roles[m.roles[0]].name;
       const len = m.roles.length;
       m.tier = len >= 3 ? "mythic" : len === 2 ? "high" : "basic";
-      m.tierLabel = len >= 3 ? "神域位階" : len === 2 ? "高階位階" : "基礎位階";
-      m.fullTitle = len >= 3 ? `神域${bn}` : len === 2 ? `高階${bn}` : bn;
+      m.tierLabel = t(`party.tierLabel.${m.tier}`);
+      m.fullTitle = len >= 3 ? t("party.title.mythic", { role: bn }) : len === 2 ? t("party.title.high", { role: bn }) : bn;
     });
 
     state.partyRoster = roster;
@@ -72,17 +73,17 @@ export function createPartyModule(store, router) {
     qsa("party-size-pills", ".size-btn").forEach((b) =>
       b.classList.toggle("active", Number(b.dataset.size) === state.partySize)
     );
-    const cnt = (t) => roster.filter((m) => m.tier === t).length;
+    const cnt = (tierKey) => roster.filter((m) => m.tier === tierKey).length;
     $("party-summary-banner").innerHTML = `
-      <span>${esc(state.guildName)} · ${state.partySize}人</span>
-      ${cnt("mythic") ? `<span class="pill-badge red">神域×${cnt("mythic")}</span>` : ""}
-      ${cnt("high") ? `<span class="pill-badge gold">高階×${cnt("high")}</span>` : ""}
-      ${cnt("basic") ? `<span class="pill-badge green">基礎×${cnt("basic")}</span>` : ""}
-      ${hasBrass ? `<span class="pill-badge gold">${uiIcon("medal", "ic-sm")} 白金</span>` : ""}
+      <span>${esc(state.guildName)} · ${t("party.sizeUnit", { n: state.partySize })}</span>
+      ${cnt("mythic") ? `<span class="pill-badge red">${t("party.badge.mythic", { n: cnt("mythic") })}</span>` : ""}
+      ${cnt("high") ? `<span class="pill-badge gold">${t("party.badge.high", { n: cnt("high") })}</span>` : ""}
+      ${cnt("basic") ? `<span class="pill-badge green">${t("party.badge.basic", { n: cnt("basic") })}</span>` : ""}
+      ${hasBrass ? `<span class="pill-badge gold">${uiIcon("medal", "ic-sm")} ${t("party.badge.brass")}</span>` : ""}
     `;
     const paradeBar = $("party-parade-bar");
     const renderSlot = (m) =>
-      `<div class="parade-slot${m.isPlayer ? " is-player" : ""}">${renderSpriteHtml(memberSpriteOpts(m, 64))}<span class="parade-name">${esc(m.name.replace("（你）", ""))}</span></div>`;
+      `<div class="parade-slot${m.isPlayer ? " is-player" : ""}">${renderSpriteHtml(memberSpriteOpts(m, 64))}<span class="parade-name">${esc(m.shortName || m.name)}</span></div>`;
     const isTwoRows = roster.length >= 6;
     paradeBar.classList.toggle("is-two-rows", isTwoRows);
     if (isTwoRows) {
@@ -96,28 +97,28 @@ export function createPartyModule(store, router) {
       .map((m) => {
         const pr = data.roles[m.roles[0]];
         const subs = m.roles.slice(1).map((id) => data.roles[id].name);
-        const subText = subs.length ? `兼：${subs.join("、")}` : `專精：${pr.sopRole}`;
+        const subText = subs.length ? t("party.sub.multi", { subs: subs.join("、") }) : t("party.sub.single", { sop: pr.sopRole });
         return `<div class="member-card tier-${m.tier}${hasBrass ? " brass-skin" : ""}"><div class="member-top"><div class="member-visuals"><div class="member-insignia" style="color:${pr.accent};">${INSIGNIA_SVGS[m.roles[0]][m.tier]}</div><div class="member-sprite-box">${renderSpriteHtml(memberSpriteOpts(m, 72))}</div></div><div class="member-meta"><div class="member-name">${m.isPlayer ? uiIcon("hero_mark", "ic-sm ic-gold") : ""}${esc(m.name)}</div><div class="member-title">${m.fullTitle}</div><div class="member-sub">${subText}</div></div></div></div>`;
       })
       .join("");
     $("party-coverage-strip").innerHTML = data.roleOrder
-      .map((id) => `<span class="pill-badge green">${uiIcon("check", "ic-sm")} ${data.roles[id].name}：${roster.filter((m) => m.roles.includes(id)).map((m) => m.name.replace("（你）", "")).join("＋")}</span>`)
+      .map((id) => `<span class="pill-badge green">${uiIcon("check", "ic-sm")} ${data.roles[id].name}：${roster.filter((m) => m.roles.includes(id)).map((m) => m.shortName || m.name).join("＋")}</span>`)
       .join("");
   }
 
   function renderPartyGalleryPage() {
     if ($("btn-gallery-gender-label")) {
-      $("btn-gallery-gender-label").textContent = state.avatar.gender === "male" ? "男" : "女";
+      $("btn-gallery-gender-label").textContent = t(state.avatar.gender === "male" ? "gallery.gender.male" : "gallery.gender.female");
     }
     const rows = data.roleOrder
       .map((rid) => {
         const r = data.roles[rid];
-        const cell = (t, lbl) =>
-          `<td style="color:${r.accent};"><div class="gallery-cell-pair">${INSIGNIA_SVGS[rid][t]}${renderSpriteHtml({ roleId: rid, tier: t, ...state.avatar, size: 96 })}</div><br/><small>${lbl}</small></td>`;
-        return `<tr><td style="text-align:left;font-weight:700;">${r.no}. ${r.name}<br/><small style="color:var(--text-muted);">${r.sopRole}</small></td>${cell("basic", r.name)}${cell("high", `高階${r.name}`)}${cell("mythic", `神域${r.name}`)}<td style="background:#1c2b22;color:${r.accent};">${INSIGNIA_SVGS[rid].mythic}<br/><small style="color:#e6c674;">軍綠白金</small></td></tr>`;
+        const cell = (tierKey, lbl) =>
+          `<td style="color:${r.accent};"><div class="gallery-cell-pair">${INSIGNIA_SVGS[rid][tierKey]}${renderSpriteHtml({ roleId: rid, tier: tierKey, ...state.avatar, size: 96 })}</div><br/><small>${lbl}</small></td>`;
+        return `<tr><td style="text-align:left;font-weight:700;">${r.no}. ${r.name}<br/><small style="color:var(--text-muted);">${r.sopRole}</small></td>${cell("basic", r.name)}${cell("high", t("party.title.high", { role: r.name }))}${cell("mythic", t("party.title.mythic", { role: r.name }))}<td style="background:#1c2b22;color:${r.accent};">${INSIGNIA_SVGS[rid].mythic}<br/><small style="color:#e6c674;">${t("gallery.cell.brassLabel")}</small></td></tr>`;
       })
       .join("");
-    $("gallery-table").innerHTML = `<thead><tr><th>職業</th><th>基礎（1 職）</th><th>高階（2 職進階）</th><th>神域（3 職滿階）</th><th>白金實景</th></tr></thead><tbody>${rows}</tbody>`;
+    $("gallery-table").innerHTML = `<thead><tr><th>${t("gallery.th.role")}</th><th>${t("gallery.th.basic")}</th><th>${t("gallery.th.high")}</th><th>${t("gallery.th.mythic")}</th><th>${t("gallery.th.brass")}</th></tr></thead><tbody>${rows}</tbody>`;
   }
 
   function bindPartyEvents() {
