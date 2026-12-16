@@ -15,6 +15,7 @@ export function createStore(data) {
     quizStep: 0,
     answers: {},
     quizResult: null,
+    isDemoMode: false,
     realityChecked: new Set(),
     partySize: d.partySize,
     npcSeedOffset: 0,
@@ -44,6 +45,7 @@ export function createStore(data) {
         avatar: state.avatar,
         answers: state.answers,
         quizResult: state.quizResult,
+        isDemoMode: state.isDemoMode,
         partySize: state.partySize,
         npcSeedOffset: state.npcSeedOffset,
         guildExp: state.guildExp,
@@ -67,6 +69,7 @@ export function createStore(data) {
         .forEach((k) => { if (saved[k]) state[k] = saved[k]; });
       if (typeof saved.guildNamed === "boolean") state.guildNamed = saved.guildNamed;
       else if (saved.guildName && saved.guildName !== d.guildName) state.guildNamed = true;
+      if (typeof saved.isDemoMode === "boolean") state.isDemoMode = saved.isDemoMode;
       ["npcSeedOffset", "guildExp", "guildGp"]
         .forEach((k) => { if (typeof saved[k] === "number") state[k] = saved[k]; });
       if (saved.avatar?.gender) {

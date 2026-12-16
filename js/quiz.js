@@ -87,6 +87,7 @@ export function createQuizModule(store, router, onComputeParty) {
         } else {
           router.goToPage("page-loading");
           setTimeout(() => {
+            state.isDemoMode = false;
             state.avatar.hairColor = "default";
             state.avatar.outfitColor = "default";
             state.quizResult = evaluateQuiz(state.answers, data);
@@ -104,6 +105,7 @@ export function createQuizModule(store, router, onComputeParty) {
   function bindQuizEvents() {
     on("btn-start-quiz", () => {
       state.playerName = $("player-name-input").value.trim() || data.config.defaults.playerName;
+      state.isDemoMode = false;
       state.quizStep = 0;
       state.answers = {};
       state.avatar.hairColor = "default";
@@ -115,15 +117,22 @@ export function createQuizModule(store, router, onComputeParty) {
 
     on("btn-quick-demo", () => {
       state.playerName = $("player-name-input").value.trim() || data.config.defaults.demoPlayerName || data.config.defaults.playerName;
+      state.isDemoMode = true;
       state.answers = { ...data.config.quiz.demoAnswers };
       state.avatar.hairColor = "default";
       state.avatar.outfitColor = "default";
-      state.quizResult = evaluateQuiz(state.answers, data);
+      const demoRole = data.roleOrder[0];
+      const ranked = [demoRole, ...data.roleOrder.filter((r) => r !== demoRole)];
+      const scores = Object.fromEntries(ranked.map((r, i) => [r, Math.max(2, 16 - i * 2)]));
+      state.quizResult = {
+        scores, ranked, primaryId: demoRole, secondId: ranked[1], subRoleId: null,
+        diff: 4, tieBreakSource: null, orderScore: 0, driveScore: 2, alignKey: "neutral_benevolent"
+      };
       store.saveState();
       onComputeParty();
       Audio.playAwaken();
       router.goToPage("page-result-hero");
-      router.showToast("已載入示範覺醒狀態欄（共 4 頁：含點陣角色外觀編輯）", "spark");
+      router.showToast("示範模式：可自由切換 7 大職業查看角色與說明（原版配色）", "spark");
     });
 
     on("btn-jump-party", () => { Audio.playClick(); router.goToPage("page-party-main"); });

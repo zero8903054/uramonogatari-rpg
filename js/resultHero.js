@@ -19,18 +19,56 @@ export function createResultHeroModule(store, router) {
     );
   }
 
+  function selectDemoRole(roleId) {
+    const ranked = [roleId, ...data.roleOrder.filter((r) => r !== roleId)];
+    const scores = Object.fromEntries(ranked.map((r, i) => [r, Math.max(2, 16 - i * 2)]));
+    state.avatar.hairColor = "default";
+    state.avatar.outfitColor = "default";
+    state.quizResult = {
+      ...(state.quizResult || {}),
+      scores, ranked, primaryId: roleId, secondId: ranked[1], subRoleId: null,
+      diff: 4, tieBreakSource: null, alignKey: state.quizResult?.alignKey || "neutral_benevolent"
+    };
+    store.saveState();
+    Audio.playSelect();
+    renderResultHeroPage();
+  }
+
   function renderResultHeroPage() {
     const res = state.quizResult;
     if (!res) return router.goToPage("page-landing");
+    const isDemo = Boolean(state.isDemoMode);
+    if (isDemo) {
+      state.avatar.hairColor = "default";
+      state.avatar.outfitColor = "default";
+    }
     const role = data.roles[res.primaryId];
-    const tier = res.subRoleId ? "high" : "basic";
+    const tier = !isDemo && res.subRoleId ? "high" : "basic";
+
+    const demoBar = $("demo-role-bar");
+    if (demoBar) {
+      demoBar.style.display = isDemo ? "block" : "none";
+      if (isDemo) {
+        const gLbl = state.avatar.gender === "female" ? "切換男性" : "切換女性";
+        demoBar.innerHTML = `<div class="demo-role-head"><span>示範角色｜自由切換職業與說明</span><button type="button" id="btn-demo-gender" class="preset-chip">${gLbl}</button></div><div class="demo-role-chips">${data.roleOrder.map((rid) => `<button type="button" class="demo-role-chip${rid === res.primaryId ? " active" : ""}" data-demo-role="${rid}">${data.roles[rid].name}</button>`).join("")}</div>`;
+        qsa("demo-role-bar", ".demo-role-chip").forEach((btn) =>
+          btn.addEventListener("click", () => selectDemoRole(btn.dataset.demoRole))
+        );
+        on("btn-demo-gender", () => {
+          state.avatar.gender = state.avatar.gender === "female" ? "male" : "female";
+          store.saveState();
+          Audio.playSelect();
+          renderResultHeroPage();
+        });
+      }
+    }
 
     document.body.style.setProperty("--role-accent", role.accent);
     document.body.style.setProperty("--role-glow", `${role.accent}44`);
-    $("res-player-tag").textContent = state.playerName;
+    $("res-player-tag").textContent = isDemo ? "示範預覽（原版配色）" : state.playerName;
     $("res-notif-lines").innerHTML = role.systemAlert.map((l) => `<div>${l}</div>`).join("");
     $("res-emblem-svg").innerHTML = INSIGNIA_SVGS[res.primaryId][tier];
-    $("res-rank-tag").textContent = res.subRoleId ? "高階覺醒" : role.rank;
+    $("res-rank-tag").textContent = !isDemo && res.subRoleId ? "高階覺醒" : role.rank;
     $("res-hero-sprite").innerHTML = renderSpriteHtml({
       roleId: res.primaryId, tier, ...state.avatar, size: 138
     });
@@ -41,20 +79,35 @@ export function createResultHeroModule(store, router) {
 
     $("res-pills").innerHTML = [
       `<span class="pill-badge green">#${role.no}</span>`,
-      res.subRoleId ? `<span class="pill-badge gold">${uiIcon("star", "ic-sm")} 副職：${data.roles[res.subRoleId].name}</span>` : "",
-      res.tieBreakSource ? `<span class="pill-badge red">${uiIcon("awaken", "ic-sm")} ${res.tieBreakSource}決勝</span>` : ""
+      !isDemo && res.subRoleId ? `<span class="pill-badge gold">${uiIcon("star", "ic-sm")} 副職：${data.roles[res.subRoleId].name}</span>` : "",
+      !isDemo && res.tieBreakSource ? `<span class="pill-badge red">${uiIcon("awaken", "ic-sm")} ${res.tieBreakSource}決勝</span>` : ""
     ].join("");
     $("res-tasks-list").innerHTML = role.tasks.map((t) => `<li>${t}</li>`).join("");
+    if ($("res-tasks-drawer")) $("res-tasks-drawer").open = isDemo;
   }
 
   function renderResultAvatarPage() {
     const res = state.quizResult;
     if (!res) return router.goToPage("page-landing");
+    const isDemo = Boolean(state.isDemoMode);
+    if (isDemo) {
+      state.avatar.hairColor = "default";
+      state.avatar.outfitColor = "default";
+      activeAvatarTab = "gender";
+    }
     const role = data.roles[res.primaryId];
-    const tier = res.subRoleId ? "high" : "basic";
+    const tier = !isDemo && res.subRoleId ? "high" : "basic";
     state.avatarPreviewTier = tier;
     const tierLabel = tier === "high" ? "高階" : "基礎";
     const fullTitle = tier === "high" ? `高階${role.name}` : role.name;
+
+    if ($("btn-random-avatar")) $("btn-random-avatar").style.display = isDemo ? "none" : "";
+    if ($("avatar-demo-note")) $("avatar-demo-note").style.display = isDemo ? "block" : "none";
+    qsa("avatar-edit-tabs", ".seg-tab").forEach((b) => {
+      if (b.dataset.avtab === "hair" || b.dataset.avtab === "outfit") {
+        b.style.display = isDemo ? "none" : "";
+      }
+    });
 
     updateSpriteCanvas($("avatar-main-sprite"), {
       roleId: res.primaryId, tier, ...state.avatar, size: 186
