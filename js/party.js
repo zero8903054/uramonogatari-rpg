@@ -78,7 +78,7 @@ export function createPartyModule(store, router) {
       ${cnt("mythic") ? `<span class="pill-badge red">神域×${cnt("mythic")}</span>` : ""}
       ${cnt("high") ? `<span class="pill-badge gold">高階×${cnt("high")}</span>` : ""}
       ${cnt("basic") ? `<span class="pill-badge green">基礎×${cnt("basic")}</span>` : ""}
-      ${hasBrass ? `<span class="pill-badge gold">${uiIcon("medal", "ic-sm")} 銅金</span>` : ""}
+      ${hasBrass ? `<span class="pill-badge gold">${uiIcon("medal", "ic-sm")} 白金</span>` : ""}
     `;
     const paradeBar = $("party-parade-bar");
     const renderSlot = (m) =>
@@ -114,10 +114,10 @@ export function createPartyModule(store, router) {
         const r = data.roles[rid];
         const cell = (t, lbl) =>
           `<td style="color:${r.accent};"><div class="gallery-cell-pair">${INSIGNIA_SVGS[rid][t]}${renderSpriteHtml({ roleId: rid, tier: t, ...state.avatar, size: 96 })}</div><br/><small>${lbl}</small></td>`;
-        return `<tr><td style="text-align:left;font-weight:700;">${r.no}. ${r.name}<br/><small style="color:var(--text-muted);">${r.sopRole}</small></td>${cell("basic", r.name)}${cell("high", `高階${r.name}`)}${cell("mythic", `神域${r.name}`)}<td style="background:#1c2b22;color:${r.accent};">${INSIGNIA_SVGS[rid].mythic}<br/><small style="color:#e6c674;">軍綠銅金</small></td></tr>`;
+        return `<tr><td style="text-align:left;font-weight:700;">${r.no}. ${r.name}<br/><small style="color:var(--text-muted);">${r.sopRole}</small></td>${cell("basic", r.name)}${cell("high", `高階${r.name}`)}${cell("mythic", `神域${r.name}`)}<td style="background:#1c2b22;color:${r.accent};">${INSIGNIA_SVGS[rid].mythic}<br/><small style="color:#e6c674;">軍綠白金</small></td></tr>`;
       })
       .join("");
-    $("gallery-table").innerHTML = `<thead><tr><th>職業</th><th>基礎（1 職）</th><th>高階（2 職進階）</th><th>神域（3 職滿階）</th><th>銅金實景</th></tr></thead><tbody>${rows}</tbody>`;
+    $("gallery-table").innerHTML = `<thead><tr><th>職業</th><th>基礎（1 職）</th><th>高階（2 職進階）</th><th>神域（3 職滿階）</th><th>白金實景</th></tr></thead><tbody>${rows}</tbody>`;
   }
 
   function bindPartyEvents() {

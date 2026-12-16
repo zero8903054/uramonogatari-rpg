@@ -9,7 +9,7 @@ import { createRouter } from "./router.js?v=20261216b";
 import { createQuizModule } from "./quiz.js?v=20261216e";
 import { createResultHeroModule } from "./resultHero.js?v=20261216d";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261216f";
-import { createPartyModule } from "./party.js?v=20261215c";
+import { createPartyModule } from "./party.js?v=20261216g";
 import { createQuestHallModule } from "./questHall.js?v=20261215";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261215c";
 
