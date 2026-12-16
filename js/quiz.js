@@ -74,9 +74,18 @@ export function createQuizModule(store, router, onComputeParty) {
     $("quiz-tag").textContent = q.tag;
     $("quiz-q-title").textContent = `Q${q.id}. ${q.title}`;
     $("quiz-q-scenario").textContent = q.scenario;
-    $("quiz-options").innerHTML = q.options
-      .map((o) => `<button class="opt-btn${chosen === o.key ? " selected" : ""}" data-key="${o.key}"><span class="opt-key">${o.key}</span><span>${o.text}</span></button>`)
+    const optsEl = $("quiz-options");
+    if (document.activeElement && optsEl.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+    optsEl.classList.add("no-hover");
+    optsEl.innerHTML = q.options
+      .map((o) => `<button type="button" class="opt-btn${chosen === o.key ? " selected" : ""}" data-key="${o.key}"><span class="opt-key">${o.key}</span><span>${o.text}</span></button>`)
       .join("");
+    optsEl.onpointermove = () => {
+      optsEl.classList.remove("no-hover");
+      optsEl.onpointermove = null;
+    };
 
     qsa("quiz-options", ".opt-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
