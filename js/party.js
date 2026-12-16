@@ -108,7 +108,7 @@ export function createPartyModule(store, router) {
 
   function renderPartyGalleryPage() {
     if ($("btn-gallery-gender-label")) {
-      $("btn-gallery-gender-label").textContent = t(state.avatar.gender === "male" ? "gallery.gender.male" : "gallery.gender.female");
+      $("btn-gallery-gender-label").textContent = t("gallery.toggleGender");
     }
     const rows = data.roleOrder
       .map((rid) => {
