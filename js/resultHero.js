@@ -77,11 +77,12 @@ export function createResultHeroModule(store, router) {
     $("res-role-summary").textContent = role.summary;
     $("res-quote").textContent = role.quote;
 
-    $("res-pills").innerHTML = [
-      `<span class="pill-badge green">#${role.no}</span>`,
+    const pills = [
       !isDemo && res.subRoleId ? `<span class="pill-badge gold">${uiIcon("star", "ic-sm")} 副職：${data.roles[res.subRoleId].name}</span>` : "",
       !isDemo && res.tieBreakSource ? `<span class="pill-badge red">${uiIcon("awaken", "ic-sm")} ${res.tieBreakSource}決勝</span>` : ""
-    ].join("");
+    ].filter(Boolean);
+    $("res-pills").innerHTML = pills.join("");
+    $("res-pills").style.display = pills.length ? "" : "none";
     $("res-tasks-list").innerHTML = role.tasks.map((t) => `<li>${t}</li>`).join("");
     if ($("res-tasks-drawer")) $("res-tasks-drawer").open = isDemo;
   }
