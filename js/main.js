@@ -12,7 +12,7 @@ import { createQuizModule } from "./quiz.js?v=20261217g";
 import { createResultHeroModule } from "./resultHero.js?v=20261216jb";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261216ja";
 import { createPartyModule } from "./party.js?v=20261216ji";
-import { createQuestHallModule } from "./questHall.js?v=20261216ja";
+import { createQuestHallModule } from "./questHall.js?v=20261217q";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261217h";
 
 const DEF_PLAYER_NAMES = new Set(["匿名冒險者", "冒險者", "名無しの冒険者", "冒険者"]);
