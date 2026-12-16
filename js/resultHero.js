@@ -50,7 +50,7 @@ export function createResultHeroModule(store, router) {
     if (demoBar) {
       demoBar.style.display = isDemo ? "block" : "none";
       if (isDemo) {
-        const gLbl = t(state.avatar.gender === "female" ? "resultHero.demoToMale" : "resultHero.demoToFemale");
+        const gLbl = t("resultHero.demoToggleGender");
         demoBar.innerHTML = `<div class="demo-role-head"><span>${t("resultHero.demoHeader")}</span><button type="button" id="btn-demo-gender" class="preset-chip">${gLbl}</button></div><div class="demo-role-chips">${data.roleOrder.map((rid) => `<button type="button" class="demo-role-chip${rid === res.primaryId ? " active" : ""}" data-demo-role="${rid}">${data.roles[rid].name}</button>`).join("")}</div>`;
         qsa("demo-role-bar", ".demo-role-chip").forEach((btn) =>
           btn.addEventListener("click", () => selectDemoRole(btn.dataset.demoRole))
