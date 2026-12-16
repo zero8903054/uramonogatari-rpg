@@ -98,7 +98,6 @@ export function createResultHeroModule(store, router) {
     const role = data.roles[res.primaryId];
     const tier = !isDemo && res.subRoleId ? "high" : "basic";
     state.avatarPreviewTier = tier;
-    const tierLabel = tier === "high" ? "高階" : "基礎";
     const fullTitle = tier === "high" ? `高階${role.name}` : role.name;
 
     if ($("btn-random-avatar")) $("btn-random-avatar").style.display = isDemo ? "none" : "";
@@ -112,7 +111,7 @@ export function createResultHeroModule(store, router) {
     updateSpriteCanvas($("avatar-main-sprite"), {
       roleId: res.primaryId, tier, ...state.avatar, size: 186
     });
-    $("avatar-stage-title").textContent = `${fullTitle}（${tierLabel}）`;
+    $("avatar-stage-title").textContent = fullTitle;
 
     qsa("avatar-gender-pills", ".ctrl-btn").forEach((btn) =>
       btn.classList.toggle("active", btn.dataset.gender === state.avatar.gender)
