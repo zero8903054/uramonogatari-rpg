@@ -1,0 +1,96 @@
+/* PTT 風格公會 BBS 佈告欄（DQ 藍窗終端機 / 羊皮紙雙主題） */
+.bbs-section{margin-top:12px;text-align:left;border:2.5px solid var(--border-main);border-radius:10px;background:#050b1d;padding:11px;font-family:var(--font-body)}
+body.theme-parchment .bbs-section{background:#f5edd9;border-color:#4f3524}
+.bbs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.bbs-board-name{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--gold)}
+body.theme-parchment .bbs-board-name{color:var(--cyan)}
+.bbs-filter-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.bbs-cat-pill{cursor:pointer;padding:4px 8px;border-radius:6px;border:1.5px solid var(--border-soft);background:rgba(255,255,255,0.06);color:var(--text-sub);font-family:var(--font-body);font-size:11.5px;font-weight:700;transition:all 0.12s ease}
+body.theme-parchment .bbs-cat-pill{background:#fffdf7;color:#4f3524}
+.bbs-cat-pill.active{background:var(--gold);color:#1c1203;border-color:var(--gold)}
+body.theme-parchment .bbs-cat-pill.active{background:var(--cyan);color:#fff8ea;border-color:var(--cyan)}
+
+/* PTT 看板列表列 */
+.ptt-list{display:flex;flex-direction:column;gap:5px}
+.ptt-row{cursor:pointer;width:100%;text-align:left;display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.22);background:rgba(13,36,92,0.55);color:var(--text-main);font-family:var(--font-body);transition:background 0.12s ease}
+.ptt-row:hover{background:rgba(27,63,150,0.75);border-color:var(--gold)}
+body.theme-parchment .ptt-row{background:#fffdf7;border-color:rgba(79,53,36,0.28);color:#2b1d15}
+body.theme-parchment .ptt-row:hover{background:#f7eccd;border-color:#8b2622}
+.ptt-cnt{width:28px;flex-shrink:0;text-align:center;font-family:var(--font-en);font-size:13px;font-weight:900}
+.ptt-cnt.is-pos{color:#5ce68a}
+.ptt-cnt.is-warm{color:#ffd84d}
+.ptt-cnt.is-hot{color:#ff5c5c}
+.ptt-cnt.is-neg,.ptt-cnt.is-zero{color:var(--text-muted)}
+body.theme-parchment .ptt-cnt.is-pos{color:#2b5b4c}
+body.theme-parchment .ptt-cnt.is-warm{color:#a67414}
+.ptt-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ptt-row-title{font-size:13.5px;font-weight:800;line-height:1.35;color:var(--text-main)}
+.ptt-row-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--text-muted);font-family:var(--font-en)}
+
+/* 分類標籤配色 */
+.ptt-cat{font-weight:800;font-size:12px;color:#73caff}
+.ptt-cat.cat-proposal{color:#ffd84d}
+.ptt-cat.cat-details{color:#73caff}
+.ptt-cat.cat-chat{color:#5ce68a}
+.ptt-cat.cat-urgent{color:#ff7878}
+.ptt-cat.cat-payment{color:#d4a1ff}
+body.theme-parchment .ptt-cat.cat-proposal{color:#9a6700}
+body.theme-parchment .ptt-cat.cat-details{color:#244b8a}
+body.theme-parchment .ptt-cat.cat-chat{color:#2b5b4c}
+body.theme-parchment .ptt-cat.cat-urgent{color:#b52222}
+body.theme-parchment .ptt-cat.cat-payment{color:#6a3d9a}
+
+/* 發文表單 */
+.bbs-compose-box{display:flex;flex-direction:column;gap:8px}
+.bbs-field-lbl{font-size:11.5px;font-weight:800;color:var(--gold)}
+body.theme-parchment .bbs-field-lbl{color:var(--cyan)}
+.bbs-field-head{display:flex;justify-content:space-between;align-items:center}
+.bbs-char-count{font-family:var(--font-en);font-size:11.5px;font-weight:800;color:var(--text-muted)}
+.bbs-char-count.is-full{color:var(--red)}
+.bbs-title-row{display:flex;align-items:center;gap:6px}
+.bbs-title-row .ptt-cat{flex-shrink:0}
+.bbs-title-row .text-input{flex:1;padding:8px 10px;font-size:15px}
+.bbs-textarea{width:100%;padding:9px 11px;border-radius:8px;border:2.5px solid var(--border-soft);background:var(--bg-panel-inner);color:var(--text-main);font-family:var(--font-body);font-size:15px;line-height:1.55;resize:vertical;outline:none}
+.bbs-textarea:focus{border-color:var(--gold)}
+.bbs-compose-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
+
+/* PTT 文章標頭與內文 */
+.ptt-article-hdr{border:1.5px solid #2b4e9c;background:#0a1c4a;border-radius:6px;overflow:hidden;margin-bottom:10px;font-size:12px}
+body.theme-parchment .ptt-article-hdr{border-color:#4f3524;background:#fffdf7}
+.ptt-hdr-row{display:flex;align-items:stretch;border-bottom:1px solid rgba(255,255,255,0.14)}
+.ptt-hdr-row:last-child{border-bottom:none}
+body.theme-parchment .ptt-hdr-row{border-bottom-color:rgba(79,53,36,0.16)}
+.ptt-hdr-lbl{background:#c8d8f8;color:#0a1c4a;font-weight:800;padding:4px 8px;flex-shrink:0;min-width:44px;text-align:center}
+body.theme-parchment .ptt-hdr-lbl{background:#4f3524;color:#fbf7ec}
+.ptt-hdr-val{padding:4px 8px;color:#ffffff;font-weight:700;flex:1;min-width:0;overflow-wrap:anywhere}
+body.theme-parchment .ptt-hdr-val{color:#2b1d15}
+.ptt-article-body{padding:4px 2px 10px;font-size:13.5px;line-height:1.68;color:var(--text-main);white-space:pre-wrap;text-align:left}
+.ptt-divider{font-size:11px;font-weight:800;color:var(--text-muted);padding:4px 0 6px;border-top:1px dashed rgba(255,255,255,0.24)}
+body.theme-parchment .ptt-divider{border-top-color:rgba(79,53,36,0.28)}
+
+/* PTT 推文列與輸入列 */
+.ptt-push-list{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.ptt-push-line{display:flex;align-items:baseline;gap:6px;font-size:12.5px;line-height:1.45;padding:3px 2px;border-bottom:1px solid rgba(255,255,255,0.06)}
+body.theme-parchment .ptt-push-line{border-bottom-color:rgba(79,53,36,0.1)}
+.ptt-tag{font-weight:900;flex-shrink:0;width:16px;text-align:center}
+.ptt-tag.is-push{color:#ffffff}
+.ptt-tag.is-boo{color:#ff5c5c}
+.ptt-tag.is-arrow{color:#93b4e8}
+body.theme-parchment .ptt-tag.is-push{color:#2b5b4c}
+body.theme-parchment .ptt-tag.is-boo{color:#b52222}
+body.theme-parchment .ptt-tag.is-arrow{color:#7a6452}
+.ptt-push-body{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left}
+.ptt-author{font-weight:800;color:#ffd84d}
+body.theme-parchment .ptt-author{color:#8b2622}
+.ptt-text{color:#f2e7a8}
+body.theme-parchment .ptt-text{color:#2b1d15}
+.ptt-time{flex-shrink:0;font-family:var(--font-en);font-size:10.5px;color:var(--text-muted);white-space:nowrap}
+.ptt-push-form{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1.5px solid rgba(255,255,255,0.18)}
+body.theme-parchment .ptt-push-form{border-top-color:rgba(79,53,36,0.22)}
+.ptt-type-group{display:inline-flex;border-radius:8px;overflow:hidden;border:2px solid var(--border-main);flex-shrink:0}
+.ptt-type-btn{cursor:pointer;border:none;padding:6px 9px;background:var(--bg-option);color:var(--text-sub);font-family:var(--font-body);font-size:12.5px;font-weight:900}
+.ptt-type-btn.is-push.active{background:#5ce68a;color:#0a1c4a}
+.ptt-type-btn.is-boo.active{background:#ff5c5c;color:#ffffff}
+.ptt-type-btn.is-arrow.active{background:#93b4e8;color:#0a1c4a}
+.ptt-push-input{flex:1;min-width:130px;padding:7px 9px!important;font-size:14px!important}
+.bbs-empty{padding:14px 6px;font-size:12px;color:var(--text-muted);text-align:left}

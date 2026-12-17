@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" />
 <link rel="stylesheet" href="css/theme.css?v=20261217zn" />
 <link rel="stylesheet" href="css/layout.css?v=20261217zu" />
-<link rel="stylesheet" href="css/quiz-result.css?v=20261217zt" />
+<link rel="stylesheet" href="css/quiz-result.css?v=20261217zv" />
 <link rel="stylesheet" href="css/party-quest.css?v=20261217zu" />
+<link rel="stylesheet" href="css/bbs.css?v=20261217zv" />
 </head>
 <body><div class="scanlines" aria-hidden="true"></div>
 
@@ -31,17 +32,20 @@
 <main class="app-shell">
   <!-- 1. 首頁 -->
   <section id="page-landing" class="page-view active"><div class="sys-window landing-card">
-    <div class="landing-kicker"><span class="ui-ic ic-gold" data-icon="awaken"></span> <span data-i18n="landing.kicker">場域營造戰記・社群育成RPG</span></div>
-    <h1 class="hero-h1" data-i18n-html="landing.heroH1">響應<span class="hl-cyan">天命感召</span>，<br/>凝聚社群意識。</h1>
-    <p class="hero-intro" data-i18n="landing.heroIntro">開始測驗，解鎖專屬職業與公會任務。</p>
-    <div id="landing-cover" class="landing-cover-slot"><img class="cover-unified" src="assets/landing_cover.webp?v=20261216f" alt="裏物語工廠七大職業冒險者懸崖備戰動態像素封面" width="768" height="512" decoding="async" /></div>
+    <div id="landing-hero-intro">
+      <div class="landing-kicker"><span class="ui-ic ic-gold" data-icon="awaken"></span> <span data-i18n="landing.kicker">場域營造戰記・社群育成RPG</span></div>
+      <h1 class="hero-h1" data-i18n-html="landing.heroH1">響應<span class="hl-cyan">天命感召</span>，凝聚社群意識。</h1>
+      <p class="hero-intro" data-i18n="landing.heroIntro">開始測驗，解鎖專屬職業與公會任務。</p>
+      <div id="landing-cover" class="landing-cover-slot"><img class="cover-unified" src="assets/landing_cover.webp?v=20261216f" alt="裏物語工廠七大職業冒險者懸崖備戰動態像素封面" width="768" height="512" decoding="async" /></div>
+    </div>
     <div id="landing-input-group" class="input-group"><input id="player-name-input" class="text-input" type="text" maxlength="18" data-i18n-ph="landing.playerName.ph" placeholder="輸入冒險者暱稱（空白也可直接開始）" aria-label="冒險者暱稱" /></div>
     <div id="landing-cta-row" class="landing-cta-row">
       <button id="btn-start-quiz" class="btn btn-primary btn-lg dq-cursor" data-i18n="landing.btnStartQuiz">覺醒測驗</button>
       <button id="btn-choose-role" class="btn btn-secondary btn-lg" data-i18n="landing.btnChooseRole">自選職業</button>
     </div>
     <div id="landing-lock-bar" class="lock-banner landing-hero-card" style="display:none;"><div class="landing-hero-profile"><div id="landing-hero-emblem" class="landing-hero-emblem"></div><div class="landing-hero-meta"><div id="landing-hero-player" class="landing-hero-player"></div><div id="landing-hero-role" class="landing-hero-role"></div></div></div><div class="lock-banner-actions"><button id="btn-landing-continue" class="btn btn-primary btn-lg dq-cursor" data-i18n="landing.btnContinue">繼續冒險</button><button id="btn-landing-reset" class="btn btn-danger btn-lg" data-i18n="landing.btnResetProgress">重置進度</button></div></div>
-    <div class="landing-sub-links">
+    <div id="landing-bbs-section" class="bbs-section" style="display:none;"></div>
+    <div id="landing-sub-links" class="landing-sub-links">
       <button id="btn-quick-demo" class="text-link"><span class="ui-ic ic-sm" data-icon="spark"></span> <span data-i18n="landing.btnQuickDemo">示範角色</span></button>
       <button id="btn-jump-party" class="text-link"><span class="ui-ic ic-sm" data-icon="shield"></span> <span data-i18n="landing.btnJumpParty">模擬編隊預覽</span></button>
     </div>
@@ -323,6 +327,6 @@
 <div id="guild-confirm-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box guild-confirm-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-gold" data-icon="guild"></span><h3 class="warn-modal-title guild-confirm-title" data-i18n="resultGuild.confirmTitle">確認公會名稱</h3></div><p id="guild-confirm-desc" class="warn-modal-desc"></p><div class="warn-modal-actions"><button type="button" id="btn-guild-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-guild-confirm" class="btn btn-gold" data-i18n="resultGuild.btnSaveGuildName">確定</button></div></div></div>
 <div id="reset-warn-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-red" data-icon="alert"></span><h3 class="warn-modal-title" data-i18n="reset.warnTitle">警告：重置所有進度</h3></div><p class="warn-modal-desc" data-i18n="reset.confirm">確定要清空所有進度（角色名、職業、外觀、公會名稱、經驗值與通關紀錄）並重新開始嗎？此操作無法復原。</p><div class="warn-modal-actions"><button type="button" id="btn-reset-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-reset-confirm" class="btn btn-danger" data-i18n="reset.btnConfirm">確定重置</button></div></div></div>
 <div id="toast" class="toast"></div>
-<script type="module" src="js/main.js?v=20261217zu"></script>
+<script type="module" src="js/main.js?v=20261217zv"></script>
 </body>
 </html>

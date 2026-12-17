@@ -112,5 +112,44 @@
     "下班充能酒館",
     "山手線漫遊者",
     "週末共學旅團"
-  ]
+  ],
+  "bbs": {
+    "maxTitleLength": 40,
+    "maxBodyLength": 200,
+    "maxPushLength": 60,
+    "categories": [
+      { "id": "proposal", "tag": "[活動提案]" },
+      { "id": "details", "tag": "[活動內容]" },
+      { "id": "chat", "tag": "[閒聊]" },
+      { "id": "urgent", "tag": "[緊急聯絡]" },
+      { "id": "payment", "tag": "[繳費相關]" }
+    ],
+    "seedPosts": [
+      {
+        "id": "seed_1",
+        "cat": "proposal",
+        "title": "下週五新手酒館破冰聚餐揪團！",
+        "body": "想在新宿或惠比壽找間氣氛輕鬆的居酒屋辦 Lv.1 新手酒館聚會，預計 6 人開團，大家有想吃的料理或推薦口袋名單嗎？歡迎下方推文許願！",
+        "author": "大獸",
+        "date": "12/17",
+        "time": "12/17 11:20",
+        "pushes": [
+          { "type": "push", "author": "Angel", "text": "推！惠比壽那家串燒包廂很適合破冰～", "time": "12/17 11:32" },
+          { "type": "arrow", "author": "德瑪", "text": "相機已充飽電，我可以負責現場紀錄！", "time": "12/17 11:45" }
+        ]
+      },
+      {
+        "id": "seed_2",
+        "cat": "payment",
+        "title": "本週活動場地費與分帳說明",
+        "body": "本次聚會場地與點心費採現場 AA 制，每人約 2,500 日圓，可使用 PayPay 或現金。提早離場的夥伴請於中場休息時先找財務長結清，感謝大家配合！",
+        "author": "林克",
+        "date": "12/17",
+        "time": "12/17 10:05",
+        "pushes": [
+          { "type": "push", "author": "Aki", "text": "收到！已設定好時間提醒大家結帳", "time": "12/17 10:18" }
+        ]
+      }
+    ]
+  }
 }

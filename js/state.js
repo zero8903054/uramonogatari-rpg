@@ -30,6 +30,7 @@ export function createStore(initialData) {
     guildGp: d.initialGp,
     clearedQuests: {},
     questHistory: [],
+    bbsPosts: null,
     ownedShop: new Set(),
     questFilter: "lv1",
     activeQuestId: null,
@@ -64,6 +65,7 @@ export function createStore(initialData) {
         guildGp: state.guildGp,
         clearedQuests: state.clearedQuests,
         questHistory: state.questHistory.slice(0, 30),
+        bbsPosts: Array.isArray(state.bbsPosts) ? state.bbsPosts.slice(0, 50) : null,
         realityChecked: [...state.realityChecked],
         ownedShop: [...state.ownedShop]
       };
@@ -101,6 +103,7 @@ export function createStore(initialData) {
         };
       }
       if (Array.isArray(saved.questHistory)) state.questHistory = saved.questHistory;
+      if (Array.isArray(saved.bbsPosts)) state.bbsPosts = saved.bbsPosts;
       if (Array.isArray(saved.realityChecked)) state.realityChecked = new Set(saved.realityChecked);
       if (Array.isArray(saved.ownedShop)) state.ownedShop = new Set(saved.ownedShop);
     } catch (_) {}
@@ -181,6 +184,7 @@ export function createStore(initialData) {
       guildGp: def.initialGp,
       clearedQuests: {},
       questHistory: [],
+      bbsPosts: null,
       ownedShop: new Set(),
       questFilter: "lv1",
       activeQuestId: null,

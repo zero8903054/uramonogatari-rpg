@@ -3,13 +3,14 @@
 import { $, on } from "./dom.js";
 import { initCjkTypography } from "./typography.js?v=20261217zt";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261217zu";
+import { loadGameData } from "./dataLoader.js?v=20261217zv";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
-import { createStore } from "./state.js?v=20261217zu";
+import { createStore } from "./state.js?v=20261217zv";
 import { createRouter } from "./router.js?v=20261217zs";
-import { createQuizModule } from "./quiz.js?v=20261217zr";
+import { createBbsModule } from "./bbs.js?v=20261217zv";
+import { createQuizModule } from "./quiz.js?v=20261217zv";
 import { createClassPickModule } from "./classPick.js?v=20261217zr";
 import { createResultHeroModule } from "./resultHero.js?v=20261217zr";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zu";
@@ -43,8 +44,9 @@ async function bootstrap() {
   syncDefaultNames(store.state, data);
 
   const router = createRouter(store);
+  const bbs = createBbsModule(store, router);
   const party = createPartyModule(store, router);
-  const quiz = createQuizModule(store, router, party.computePartyRoster);
+  const quiz = createQuizModule(store, router, party.computePartyRoster, bbs.openListView);
   const classPick = createClassPickModule(store, router, party.computePartyRoster);
   const resHero = createResultHeroModule(store, router, classPick.selectCandidateRole);
   const resAnalysis = createResultAnalysisModule(store, router);
@@ -60,6 +62,7 @@ async function bootstrap() {
     if (store.state.quizResult && $("report-preview-text")) {
       $("report-preview-text").textContent = resAnalysis.buildBattleReportText();
     }
+    if (store.state.currentPage === "page-landing") bbs.renderBbsBoard();
     if (store.state.currentPage === "page-result-guild") resAnalysis.renderResultGuildPage();
     if (store.state.currentPage === "page-party-main") party.renderPartyMainPage();
     if (store.state.currentPage === "page-quest-hall") questHall.renderGuildHeroBar();
@@ -69,7 +72,7 @@ async function bootstrap() {
   });
 
   router.registerRenderers({
-    "page-landing": quiz.renderLandingPage,
+    "page-landing": () => { quiz.renderLandingPage(); bbs.renderBbsBoard(); },
     "page-pick-role": quiz.renderPickRolePage,
     "page-quiz": quiz.renderQuizQuestion,
     "page-class-pick": classPick.renderClassPickPage,

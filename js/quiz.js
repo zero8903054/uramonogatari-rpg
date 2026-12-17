@@ -43,7 +43,7 @@ export function evaluateQuiz(answersMap, data) {
   return evaluateQuizV2(answersMap, data);
 }
 
-export function createQuizModule(store, router, onComputeParty) {
+export function createQuizModule(store, router, onComputeParty, onOpenBbs) {
   const { data, state } = store;
   let pickedRoleId = data.roleOrder[0];
   let advTimer = null;
@@ -57,15 +57,13 @@ export function createQuizModule(store, router, onComputeParty) {
   function renderLandingPage() {
     renderLandingInsignias();
     const locked = Boolean(state.roleLocked && state.quizResult && !state.isDemoMode);
-    if ($("landing-input-group")) $("landing-input-group").style.display = locked ? "none" : "";
-    if ($("landing-cta-row")) $("landing-cta-row").style.display = locked ? "none" : "";
-    if ($("player-name-input")) {
-      $("player-name-input").disabled = locked;
-      if (locked) $("player-name-input").value = state.playerName;
-    }
+    const showBbs = Boolean(locked && state.adventureStarted);
+    [["landing-hero-intro", showBbs], ["landing-sub-links", showBbs], ["landing-input-group", locked], ["landing-cta-row", locked], ["btn-quick-demo", locked]]
+      .forEach(([id, hide]) => { if ($(id)) $(id).style.display = hide ? "none" : ""; });
+    if ($("player-name-input")) { $("player-name-input").disabled = locked; if (locked) $("player-name-input").value = state.playerName; }
     if ($("btn-start-quiz")) $("btn-start-quiz").disabled = locked;
     if ($("btn-choose-role")) $("btn-choose-role").disabled = locked;
-    if ($("btn-quick-demo")) $("btn-quick-demo").style.display = locked ? "none" : "";
+    if ($("btn-landing-continue")) $("btn-landing-continue").textContent = showBbs ? t("landing.btnGuildBoard") : t("landing.btnContinue");
     const bar = $("landing-lock-bar");
     if (bar) {
       bar.style.display = locked ? "flex" : "none";
@@ -245,7 +243,12 @@ export function createQuizModule(store, router, onComputeParty) {
 
     on("btn-landing-continue", () => {
       Audio.playClick();
-      router.goToPage(state.adventureStarted ? "page-quest-hall" : "page-result-hero");
+      if (state.adventureStarted) {
+        onOpenBbs?.();
+        $("landing-bbs-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        router.goToPage("page-result-hero");
+      }
     });
     on("btn-landing-reset", () => router.resetAll());
 
