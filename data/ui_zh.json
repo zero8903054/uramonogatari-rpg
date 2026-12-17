@@ -167,7 +167,7 @@
   "resultGuild.report.header": "【{guild}｜冒險者覺醒戰報】",
   "resultGuild.report.player": "PLAYER：{player}",
   "resultGuild.report.guild": "所屬公會：{guild}",
-  "resultGuild.report.mainRole": "主職業：{role}（原職務：{sop}）{sub}",
+  "resultGuild.report.mainRole": "主職業：{role} · {sop}{sub}",
   "resultGuild.report.subRole": "｜副職覺醒：高階{role}（兼 {sub}）",
   "resultGuild.report.align": "協作陣營：{name}｜{title}",
   "resultGuild.report.trait": "【人格光譜】{code}（{summary}）",

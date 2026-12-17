@@ -93,8 +93,8 @@ export function createResultAnalysisModule(store, router) {
     $("res-stat-rows").innerHTML = ranked.map((rid, i) => {
       const r = data.roles[rid], sc = res.scores?.[rid] ?? 0;
       const pct = Math.min(100, Math.max(0, Math.round((sc / maxScore) * 100)));
-      const valText = isV2 ? `${sc} / ${maxScore}` : `${sc} PT (${pct}%)`;
-      return `<div><div class="stat-row-head"><span style="display:inline-flex;align-items:center;gap:4px;">${i === 0 ? uiIcon("star", "ic-sm ic-gold") : ""}${r.name} <small style="color:var(--text-muted);font-weight:400;">(${r.sopRole})</small></span><span style="font-family:var(--font-en);color:${r.accent};">${valText}</span></div><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${Math.max(4, pct)}%;background:${r.accent};"></div></div></div>`;
+      const valText = isV2 ? `${sc} / ${maxScore}` : `${sc} PT · ${pct}%`;
+      return `<div><div class="stat-row-head"><span style="display:inline-flex;align-items:baseline;gap:4px;">${i === 0 ? uiIcon("star", "ic-sm ic-gold") : ""}${esc(r.name)}<small class="role-sop-sub">${esc(r.sopRole)}</small></span><span style="font-family:var(--font-en);color:${r.accent};">${valText}</span></div><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${Math.max(4, pct)}%;background:${r.accent};"></div></div></div>`;
     }).join("");
     if ($("res-spectrum-box")) $("res-spectrum-box").innerHTML = raBuildSpectrumHtml(res.traitProfile);
 
@@ -113,7 +113,7 @@ export function createResultAnalysisModule(store, router) {
     $("res-debuff-desc").textContent = role.debuffDesc;
     $("res-partner-svg").style.color = partner.accent;
     $("res-partner-svg").innerHTML = INSIGNIA_SVGS[partner.id].basic;
-    $("res-partner-name").textContent = `${partner.name}（${partner.sopRole}）`;
+    $("res-partner-name").innerHTML = `${esc(partner.name)}<small class="role-sop-sub">${esc(partner.sopRole)}</small>`;
     $("res-partner-en").textContent = partner.en;
     $("res-partner-reason").textContent = role.partnerReason;
     if ($("deep-reality-box")) {

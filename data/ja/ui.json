@@ -167,7 +167,7 @@
   "resultGuild.report.header": "【{guild}｜冒険者覚醒レポート】",
   "resultGuild.report.player": "PLAYER：{player}",
   "resultGuild.report.guild": "所属ギルド：{guild}",
-  "resultGuild.report.mainRole": "主ジョブ：{role}（担当：{sop}）{sub}",
+  "resultGuild.report.mainRole": "主ジョブ：{role} · {sop}{sub}",
   "resultGuild.report.subRole": "｜兼任覚醒：上級{role}（兼 {sub}）",
   "resultGuild.report.align": "パーティ属性：{name}｜{title}",
   "resultGuild.report.trait": "【気質パラメータ】{code}（{summary}）",

@@ -224,6 +224,7 @@ body.theme-parchment .swatch-dot-btn.active{box-shadow:0 0 0 3px var(--cyan)}
 .radar-wrap{background:var(--bg-panel-inner);border:2.5px solid var(--border-soft);border-radius:10px;padding:4px;display:flex;justify-content:center}
 .stat-rows{display:flex;flex-direction:column;gap:7px}
 .stat-row-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:2px}
+.role-sop-sub{font-size:10.5px;color:var(--text-muted);font-weight:500;margin-left:4px}
 .stat-bar-bg{height:10px;border-radius:99px;background:var(--bg-panel-inner);border:1.5px solid var(--border-soft);overflow:hidden}
 .stat-bar-fill{height:100%;border-radius:99px;transition:width 0.4s ease}
 .align-grid-wrap{display:grid;grid-template-columns:232px 1fr;gap:12px;align-items:stretch}
