@@ -77,7 +77,7 @@
   "resultHero.demoPlayerTag": "見本プレビュー（原版カラー）",
   "resultHero.rankTag.subRole": "上級覚醒",
   "resultHero.roleExpLabel": "ジョブ経験 Lv.{lv}（{title}）",
-  "resultHero.roleExpHint": "クエスト達成で経験値が貯まりジョブ位階が昇格",
+  "resultHero.roleExpHint": "任務クリア（任務EXPの50%）・投稿（+5）・コメント（+1）で個人経験値が貯まり昇格",
   "resultHero.roleExpMax": "{exp} EXP · MAX",
   "signature.label": "ひとこと",
   "signature.btnEdit": "編集",
@@ -332,10 +332,11 @@
   "questPeer.btnConfirm": "EXP ＋ GP を受け取る",
   "questPeer.banner.quest": "クリアクエスト：",
   "questPeer.banner.exp": "獲得ギルドEXP：",
+  "questPeer.banner.roleExp": "獲得個人EXP：",
   "questPeer.banner.coop": "（同ランク合同ボーナス +{pct}% 込）",
   "questPeer.starAria": "星 {n}",
-  "questPeer.toast.levelUp": "LEVEL UP！【{guild}】が Lv.{lv} に昇格！新クエスト解放（+{exp} EXP / +{gp} GP）",
-  "questPeer.toast.cleared": "【{guild}】クエスト精算完了！+{exp} EXP と +{gp} GP を獲得",
+  "questPeer.toast.levelUp": "LEVEL UP！【{guild}】が Lv.{lv} に昇格！ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP",
+  "questPeer.toast.cleared": "【{guild}】クエスト精算完了！ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP",
   "nav.phase1": "ホーム",
   "nav.phase2": "キャラ",
   "nav.phase3": "ギルド",
@@ -374,7 +375,7 @@
   "bbs.btnPush": "送信",
   "bbs.toast.needTitle": "タイトルを入力してください",
   "bbs.toast.needBody": "本文を入力してください（200文字以内）",
-  "bbs.toast.posted": "ボードに記事を投稿しました！",
+  "bbs.toast.posted": "ボードに記事を投稿しました！（個人 +{exp} EXP）",
   "bbs.toast.needPush": "コメントを入力してください",
-  "bbs.toast.pushed": "コメントを送信しました！"
+  "bbs.toast.pushed": "コメントを送信しました！（個人 +{exp} EXP）"
 }

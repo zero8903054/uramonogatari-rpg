@@ -56,6 +56,16 @@ export function createBbsModule(store, router) {
     return state.bbsPosts;
   }
 
+  function awardBbsRoleExp(amount) {
+    const res = store.addRoleExp(amount);
+    if (res.leveledUp && $("landing-hero-role") && state.quizResult) {
+      const r = data.roles[state.quizResult.primaryId];
+      if (r) $("landing-hero-role").textContent = `${r.name} · Lv.${res.lvInfo.lv} ${res.lvInfo.title}`;
+      Audio.playLevelUp();
+    }
+    return res;
+  }
+
   function openListView() {
     viewMode = "boards";
     activeBoardId = null;
@@ -138,9 +148,10 @@ export function createBbsModule(store, router) {
           author: state.playerName, date, time: `${date} ${nowTimeStr()}`, pushes: []
         };
         posts.unshift(post);
-        store.saveState();
-        Audio.playAwaken();
-        router.showToast(t("bbs.toast.posted"), "scroll");
+        const postExp = data.config.rewards?.bbsPostRoleExp ?? 5;
+        const lvRes = awardBbsRoleExp(postExp);
+        if (!lvRes.leveledUp) Audio.playAwaken();
+        router.showToast(t("bbs.toast.posted", { exp: postExp }), "scroll");
         activeBoardId = composeBoard;
         activePostId = post.id;
         viewMode = "detail";
@@ -154,9 +165,10 @@ export function createBbsModule(store, router) {
         if (!post || !text) return router.showToast(t("bbs.toast.needPush"), "alert");
         post.pushes = post.pushes || [];
         post.pushes.push({ type: "arrow", author: state.playerName, text, time: `${mmddStr()} ${nowTimeStr()}` });
-        store.saveState();
-        Audio.playCheck();
-        router.showToast(t("bbs.toast.pushed"), "check");
+        const replyExp = data.config.rewards?.bbsReplyRoleExp ?? 1;
+        const lvRes = awardBbsRoleExp(replyExp);
+        if (!lvRes.leveledUp) Audio.playCheck();
+        router.showToast(t("bbs.toast.pushed", { exp: replyExp }), "check");
         renderBbsBoard();
       };
       on("btn-bbs-push-send", submitPush);

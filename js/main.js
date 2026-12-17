@@ -3,20 +3,20 @@
 import { $, on } from "./dom.js";
 import { initCjkTypography } from "./typography.js?v=20261217zw";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261217zzi";
+import { loadGameData } from "./dataLoader.js?v=20261217zzj";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
-import { createStore } from "./state.js?v=20261217zze";
+import { createStore } from "./state.js?v=20261217zzj";
 import { createRouter } from "./router.js?v=20261217zzc";
-import { createBbsModule } from "./bbs.js?v=20261217zzf";
+import { createBbsModule } from "./bbs.js?v=20261217zzj";
 import { createQuizModule } from "./quiz.js?v=20261217zza";
 import { createClassPickModule } from "./classPick.js?v=20261217zr";
 import { createResultHeroModule } from "./resultHero.js?v=20261217zzh";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zzc";
 import { createPartyModule } from "./party.js?v=20261217zzh";
 import { createQuestHallModule } from "./questHall.js?v=20261217zh";
-import { createQuestRunnerModule } from "./questRunner.js?v=20261217zu";
+import { createQuestRunnerModule } from "./questRunner.js?v=20261217zzj";
 
 const DEF_PLAYER_NAMES = new Set(["匿名冒險者", "冒險者", "名無しの冒険者", "冒険者"]);
 const DEF_GUILD_NAMES = new Set(["裏物語工廠東京組", "裏物語ファクトリー東京組"]);

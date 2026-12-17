@@ -106,7 +106,10 @@
     "rescueBonusGp": 15,
     "baseClearGp": 25,
     "coopBonusGp": 10,
-    "minWitnessCount": 2
+    "minWitnessCount": 2,
+    "roleExpQuestRate": 0.5,
+    "bbsPostRoleExp": 5,
+    "bbsReplyRoleExp": 1
   },
   "guildNamePresets": [
     "裏物語ファクトリー東京組",

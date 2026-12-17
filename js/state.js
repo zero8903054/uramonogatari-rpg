@@ -152,11 +152,21 @@ export function createStore(initialData) {
     const coopBonus = state.activeQuestCoop ? Math.round(base * r.coopBonusRate) : 0;
     const rescueCount = Object.values(state.questChecks).filter((c) => c.rescued).length;
     const rescueBonus = rescueCount * r.rescueBonusExp;
+    const total = base + coopBonus + rescueBonus;
+    const roleExp = Math.round(total * (r.roleExpQuestRate ?? 0.5));
     const earnedGp =
       r.baseClearGp +
       rescueCount * r.rescueBonusGp +
       (state.activeQuestCoop ? r.coopBonusGp : 0);
-    return { base, coopBonus, rescueBonus, total: base + coopBonus + rescueBonus, earnedGp };
+    return { base, coopBonus, rescueBonus, total, roleExp, earnedGp };
+  }
+
+  function addRoleExp(amount) {
+    const oldLv = getRoleLevelInfo().lv;
+    state.roleExp = Math.max(0, (state.roleExp || 0) + Number(amount || 0));
+    const nextInfo = getRoleLevelInfo();
+    saveState();
+    return { oldLv, newLv: nextInfo.lv, lvInfo: nextInfo, leveledUp: nextInfo.lv > oldLv };
   }
 
   function resetAllState() {
@@ -237,6 +247,7 @@ export function createStore(initialData) {
     getActiveQuest,
     getOwnerLabel,
     calcQuestReward,
+    addRoleExp,
     getCustomSignature,
     getSignature,
     setSignature

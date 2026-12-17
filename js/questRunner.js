@@ -143,7 +143,7 @@ export function createQuestRunnerModule(store, router, partyMod) {
     if (!q) return router.goToPage("page-quest-hall");
     const rew = store.calcQuestReward(q);
     const defRate = data.config.defaults.defaultPeerRating;
-    $("peer-reward-banner").innerHTML = `<div><b>${t("questPeer.banner.quest")}</b>${esc(q.name)}</div><div><b>${t("questPeer.banner.exp")}</b><span style="color:var(--gold);font-weight:800;">+${rew.total} EXP</span>${state.activeQuestCoop ? t("questPeer.banner.coop", { pct: Math.round(data.config.rewards.coopBonusRate * 100) }) : ""}</div>`;
+    $("peer-reward-banner").innerHTML = `<div><b>${t("questPeer.banner.quest")}</b>${esc(q.name)}</div><div><b>${t("questPeer.banner.exp")}</b><span style="color:var(--gold);font-weight:800;">+${rew.total} EXP</span>${state.activeQuestCoop ? t("questPeer.banner.coop", { pct: Math.round(data.config.rewards.coopBonusRate * 100) }) : ""}</div><div><b>${t("questPeer.banner.roleExp")}</b><span style="color:var(--cyan);font-weight:800;">+${rew.roleExp} EXP</span></div>`;
     $("peer-list").innerHTML = state.partyRoster
       .filter((m) => !m.isPlayer)
       .map((m) => {
@@ -201,7 +201,7 @@ export function createQuestRunnerModule(store, router, partyMod) {
     on("btn-peer-prev", () => { Audio.playClick(); router.goToPage("page-quest-proof"); });
     on("btn-confirm-peer", () => {
       const q = store.getActiveQuest(), rew = store.calcQuestReward(q), oldLv = store.getLevelInfo().lv;
-      state.guildExp += rew.total; state.roleExp += rew.total; state.guildGp += rew.earnedGp;
+      state.guildExp += rew.total; state.roleExp += rew.roleExp; state.guildGp += rew.earnedGp;
       state.clearedQuests[q.id] = (state.clearedQuests[q.id] || 0) + 1;
       state.questHistory.unshift({
         id: q.id, code: q.code, name: q.name, realName: q.realName || "",
@@ -214,11 +214,11 @@ export function createQuestRunnerModule(store, router, partyMod) {
       store.saveState();
       if (newLv > oldLv) {
         Audio.playLevelUp();
-        router.showToast(t("questPeer.toast.levelUp", { guild: state.guildName, lv: newLv, exp: rew.total, gp: rew.earnedGp }), "crown");
+        router.showToast(t("questPeer.toast.levelUp", { guild: state.guildName, lv: newLv, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "crown");
         state.questFilter = `lv${newLv}`;
       } else {
         Audio.playAwaken();
-        router.showToast(t("questPeer.toast.cleared", { guild: state.guildName, exp: rew.total, gp: rew.earnedGp }), "trophy");
+        router.showToast(t("questPeer.toast.cleared", { guild: state.guildName, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "trophy");
       }
       router.goToPage("page-quest-hall");
     });

@@ -77,7 +77,7 @@
   "resultHero.demoPlayerTag": "示範預覽（原版配色）",
   "resultHero.rankTag.subRole": "高階覺醒",
   "resultHero.roleExpLabel": "職業經驗 Lv.{lv}（{title}）",
-  "resultHero.roleExpHint": "完成公會任務可累積經驗晉升職業階級",
+  "resultHero.roleExpHint": "解任務（任務經驗 50%）、發文（+5）與留言（+1）可累積個人經驗晉升階級",
   "resultHero.roleExpMax": "{exp} EXP · MAX",
   "signature.label": "簽名檔",
   "signature.btnEdit": "編輯",
@@ -332,10 +332,11 @@
   "questPeer.btnConfirm": "領取 EXP ＋ GP",
   "questPeer.banner.quest": "通關副本：",
   "questPeer.banner.exp": "公會經驗結算：",
+  "questPeer.banner.roleExp": "個人經驗結算：",
   "questPeer.banner.coop": "（含同級公會合作 +{pct}%）",
   "questPeer.starAria": "{n} 星",
-  "questPeer.toast.levelUp": "LEVEL UP！【{guild}】晉升為 Lv.{lv}！解鎖全新副本階梯（+{exp} EXP / +{gp} GP）",
-  "questPeer.toast.cleared": "【{guild}】副本結算完成！獲得 +{exp} EXP 與 +{gp} GP",
+  "questPeer.toast.levelUp": "LEVEL UP！【{guild}】晉升為 Lv.{lv}！公會 +{exp} EXP／個人 +{roleExp} EXP／+{gp} GP",
+  "questPeer.toast.cleared": "【{guild}】任務結算完成！公會 +{exp} EXP／個人 +{roleExp} EXP／+{gp} GP",
   "nav.phase1": "首頁",
   "nav.phase2": "角色",
   "nav.phase3": "公會",
@@ -374,7 +375,7 @@
   "bbs.btnPush": "留言",
   "bbs.toast.needTitle": "請先輸入文章標題",
   "bbs.toast.needBody": "請輸入文章內容（200字以內）",
-  "bbs.toast.posted": "已發表文章至看板！",
+  "bbs.toast.posted": "已發表文章至看板！（個人 +{exp} EXP）",
   "bbs.toast.needPush": "請輸入留言內容",
-  "bbs.toast.pushed": "留言已送出！"
+  "bbs.toast.pushed": "留言已送出！（個人 +{exp} EXP）"
 }
