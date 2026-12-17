@@ -31,6 +31,7 @@ export function createStore(initialData) {
     clearedQuests: {},
     questHistory: [],
     bbsPosts: null,
+    signatures: {},
     ownedShop: new Set(),
     questFilter: "lv1",
     activeQuestId: null,
@@ -66,6 +67,7 @@ export function createStore(initialData) {
         clearedQuests: state.clearedQuests,
         questHistory: state.questHistory.slice(0, 30),
         bbsPosts: Array.isArray(state.bbsPosts) ? state.bbsPosts.slice(0, 50) : null,
+        signatures: state.signatures,
         realityChecked: [...state.realityChecked],
         ownedShop: [...state.ownedShop]
       };
@@ -104,6 +106,9 @@ export function createStore(initialData) {
       }
       if (Array.isArray(saved.questHistory)) state.questHistory = saved.questHistory;
       if (Array.isArray(saved.bbsPosts)) state.bbsPosts = saved.bbsPosts;
+      if (saved.signatures && typeof saved.signatures === "object" && !Array.isArray(saved.signatures)) {
+        state.signatures = { ...saved.signatures };
+      }
       if (Array.isArray(saved.realityChecked)) state.realityChecked = new Set(saved.realityChecked);
       if (Array.isArray(saved.ownedShop)) state.ownedShop = new Set(saved.ownedShop);
     } catch (_) {}
@@ -185,6 +190,7 @@ export function createStore(initialData) {
       clearedQuests: {},
       questHistory: [],
       bbsPosts: null,
+      signatures: {},
       ownedShop: new Set(),
       questFilter: "lv1",
       activeQuestId: null,
@@ -196,6 +202,23 @@ export function createStore(initialData) {
       questWitnesses: new Set(),
       peerRatings: {}
     });
+  }
+
+  function getCustomSignature(key) {
+    return typeof state.signatures[key] === "string" ? state.signatures[key].trim() : "";
+  }
+
+  function getSignature(key, fallback = "") {
+    return getCustomSignature(key) || fallback;
+  }
+
+  function setSignature(key, rawText) {
+    const maxLen = data.config.defaults?.signatureMaxLen || 80;
+    const cleaned = String(rawText || "").replace(/\s+/g, " ").trim().slice(0, maxLen);
+    if (cleaned) state.signatures[key] = cleaned;
+    else delete state.signatures[key];
+    saveState();
+    return cleaned;
   }
 
   function setData(nextData) {
@@ -213,6 +236,9 @@ export function createStore(initialData) {
     getRoleLevelInfo,
     getActiveQuest,
     getOwnerLabel,
-    calcQuestReward
+    calcQuestReward,
+    getCustomSignature,
+    getSignature,
+    setSignature
   };
 }

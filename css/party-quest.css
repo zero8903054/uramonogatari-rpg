@@ -38,6 +38,26 @@ body.theme-parchment .mcard-stat-k{color:var(--cyan)}
 .mcard-list li{font-size:12px;color:var(--text-main);line-height:1.45}
 .mcard-list small{color:var(--text-muted);font-family:var(--font-en);margin-right:4px}
 .mcard-empty{font-size:11.5px;color:var(--text-muted)}
+.sig-slot{margin:8px auto 0;max-width:440px;text-align:left}
+.sig-box{padding:8px 10px;border-radius:10px;border:2px solid var(--border-soft);background:var(--bg-panel-inner)}
+.sig-box.is-editing{border-color:var(--gold)}
+body.theme-parchment .sig-box.is-editing{border-color:var(--cyan)}
+.sig-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.sig-label{font-size:11px;font-weight:800;color:var(--gold)}
+body.theme-parchment .sig-label{color:var(--cyan)}
+.sig-count{font-family:var(--font-en);font-size:10.5px;color:var(--text-muted)}
+.sig-edit-btn{cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;border:1.5px solid var(--border-main);background:var(--bg-option);color:var(--text-main);font-family:var(--font-body);font-size:11px;font-weight:800;transition:background 0.12s ease}
+.sig-edit-btn:hover{background:var(--gold-dim);border-color:var(--gold)}
+body.theme-parchment .sig-edit-btn:hover{background:var(--cyan-dim);border-color:var(--cyan)}
+.sig-quote{margin:0!important;max-width:none!important}
+.sig-input{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:2px solid var(--border-main);background:var(--bg-option);color:var(--text-main);font-family:var(--font-body);font-size:16px;line-height:1.45;resize:vertical;outline:none}
+.sig-input:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-dim)}
+body.theme-parchment .sig-input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px var(--cyan-dim)}
+.sig-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:7px;flex-wrap:wrap}
+.sig-btn{cursor:pointer;padding:4px 11px;border-radius:8px;border:2px solid var(--border-main);background:var(--bg-option);color:var(--text-main);font-family:var(--font-body);font-size:12px;font-weight:800}
+.sig-btn-save{background:var(--gold);color:#1c1203;border-color:#ffffff}
+body.theme-parchment .sig-btn-save{background:var(--cyan);color:#fff8ea;border-color:var(--border-main)}
+.sig-btn-reset{margin-right:auto;color:var(--text-sub);font-size:11.5px}
 .coverage-strip{display:flex;flex-wrap:wrap;gap:6px;padding:0 11px 11px;font-size:11.5px}
 
 /* 21 圖鑑（白框＋圓角表格） */

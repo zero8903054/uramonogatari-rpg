@@ -6,6 +6,7 @@ import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { getNpcAppearance, renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261215c";
 import { t } from "./i18n.js?v=20261216ja";
+import { getMemberSigKey, mountSignatureBlock } from "./signature.js?v=20261217zze";
 
 export function createPartyModule(store, router) {
   const { data, state } = store;
@@ -187,8 +188,11 @@ export function createPartyModule(store, router) {
         <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.skills")}</span><div class="mcard-stat-v">${skillsHtml}</div></div>
         <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.quests")}</span><div class="mcard-stat-v">${questsHtml}</div></div>
         <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.posts")}</span><div class="mcard-stat-v">${postsHtml}</div></div>
-      </div>${subHtml}${badgeHtml}<blockquote class="result-quote">${esc(pr.quote)}</blockquote>
+      </div>${subHtml}${badgeHtml}<div id="mcard-sig-slot" class="sig-slot"></div>
     `;
+    mountSignatureBlock($("mcard-sig-slot"), {
+      store, router, sigKey: getMemberSigKey(m), defaultText: pr.quote, editable: true
+    });
     modal.style.display = "flex";
     hydrateRecolors(body);
     Audio.playSelect();

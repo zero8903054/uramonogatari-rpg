@@ -7,6 +7,7 @@ import { INSIGNIA_SVGS } from "./insignias.js";
 import { getHairColors, getOutfitColors, renderSpriteHtml, updateSpriteCanvas } from "./sprites.js?v=20261215c";
 import { t } from "./i18n.js?v=20261216ja";
 import { buildDemoQuizResult } from "./quizScoring.js?v=20261217v2";
+import { mountSignatureBlock } from "./signature.js?v=20261217zze";
 
 export function createResultHeroModule(store, router, onSelectCandidate) {
   const { data, state } = store;
@@ -90,7 +91,9 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
     $("res-role-en").textContent = `${role.en} · ${role.sopRole}`;
     $("res-role-name").textContent = role.name;
     $("res-role-summary").textContent = role.summary;
-    $("res-quote").textContent = role.quote;
+    mountSignatureBlock($("res-sig-slot"), {
+      store, router, sigKey: "__player__", defaultText: role.quote, editable: !isDemo
+    });
 
     const expBox = $("res-role-exp");
     if (expBox) {

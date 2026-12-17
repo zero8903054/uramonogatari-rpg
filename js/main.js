@@ -3,18 +3,18 @@
 import { $, on } from "./dom.js";
 import { initCjkTypography } from "./typography.js?v=20261217zw";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261217zzd";
+import { loadGameData } from "./dataLoader.js?v=20261217zze";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
-import { createStore } from "./state.js?v=20261217zv";
+import { createStore } from "./state.js?v=20261217zze";
 import { createRouter } from "./router.js?v=20261217zzc";
 import { createBbsModule } from "./bbs.js?v=20261217zv";
 import { createQuizModule } from "./quiz.js?v=20261217zza";
 import { createClassPickModule } from "./classPick.js?v=20261217zr";
-import { createResultHeroModule } from "./resultHero.js?v=20261217zr";
+import { createResultHeroModule } from "./resultHero.js?v=20261217zze";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zzc";
-import { createPartyModule } from "./party.js?v=20261217zzd";
+import { createPartyModule } from "./party.js?v=20261217zze";
 import { createQuestHallModule } from "./questHall.js?v=20261217zh";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261217zu";
 
@@ -112,6 +112,11 @@ async function bootstrap() {
     const remappedRatings = {};
     Object.entries(store.state.peerRatings).forEach(([k, v]) => { remappedRatings[nameMap[k] || k] = v; });
     store.state.peerRatings = remappedRatings;
+    const remappedSigs = {};
+    Object.entries(store.state.signatures || {}).forEach(([k, v]) => {
+      remappedSigs[k === "__player__" ? k : (nameMap[k] || k)] = v;
+    });
+    store.state.signatures = remappedSigs;
 
     applyStaticI18n(document);
     const inp = $("player-name-input");

@@ -12,7 +12,8 @@
     "initialGp": 30,
     "defaultPeerRating": 5,
     "quizFinishDelayMs": 600,
-    "toastDurationMs": 3000
+    "toastDurationMs": 3000,
+    "signatureMaxLen": 80
   },
   "levels": [
     {
