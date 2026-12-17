@@ -29,10 +29,15 @@ body.theme-parchment .parade-row{border-bottom-color:rgba(230,198,116,0.22)}
 .mcard-role-block{text-align:center;margin-bottom:10px}
 .mcard-role-title{font-size:20px;font-weight:800;color:var(--gold);margin:2px 0}
 body.theme-parchment .mcard-role-title{color:var(--cyan)}
-.mcard-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-.mcard-stat{padding:7px 9px;border-radius:8px;border:2px solid var(--border-soft);background:var(--bg-panel-inner);font-size:12px}
-.mcard-stat-k{font-size:10.5px;color:var(--text-muted);font-weight:700;display:block;margin-bottom:2px}
-.mcard-stat-v{font-weight:800;color:var(--text-main)}
+.mcard-stats{display:flex;flex-direction:column;gap:7px;margin-bottom:8px;text-align:left}
+.mcard-stat{padding:8px 10px;border-radius:8px;border:2px solid var(--border-soft);background:var(--bg-panel-inner);font-size:12px}
+.mcard-stat-k{font-size:11px;color:var(--gold);font-weight:800;display:block;margin-bottom:3px}
+body.theme-parchment .mcard-stat-k{color:var(--cyan)}
+.mcard-stat-v{font-weight:700;color:var(--text-main);line-height:1.5}
+.mcard-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.mcard-list li{font-size:12px;color:var(--text-main);line-height:1.45}
+.mcard-list small{color:var(--text-muted);font-family:var(--font-en);margin-right:4px}
+.mcard-empty{font-size:11.5px;color:var(--text-muted)}
 .coverage-strip{display:flex;flex-wrap:wrap;gap:6px;padding:0 11px 11px;font-size:11.5px}
 
 /* 21 圖鑑（白框＋圓角表格） */

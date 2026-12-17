@@ -4,7 +4,7 @@ import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
-import { getNpcAppearance, getHairColors, getOutfitColors, renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261215c";
+import { getNpcAppearance, renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261215c";
 import { t } from "./i18n.js?v=20261216ja";
 
 export function createPartyModule(store, router) {
@@ -146,11 +146,30 @@ export function createPartyModule(store, router) {
     const pr = data.roles[m.roles[0]];
     const lvls = data.config.roleLevels || [{ lv: 1, tier: "basic", title: "入門" }, { lv: 2, tier: "high", title: "應用" }, { lv: 3, tier: "mythic", title: "實戰" }];
     const lvInfo = m.isPlayer ? store.getRoleLevelInfo() : (lvls.find((x) => x.tier === m.tier) || lvls[0]);
-    const app = m.isPlayer ? state.avatar : getNpcAppearance(m.name);
-    const hairName = getHairColors().find((c) => c.id === (app.hairColor || "default"))?.name || getHairColors()[0]?.name || "";
-    const outfitName = getOutfitColors().find((c) => c.id === (app.outfitColor || "default"))?.name || getOutfitColors()[0]?.name || "";
-    const genderTxt = t(app.gender === "female" ? "resultAvatar.gender.female" : "resultAvatar.gender.male");
     const lvVal = m.isPlayer ? `Lv.${lvInfo.lv} ${lvInfo.title}（${state.roleExp} EXP）` : `Lv.${lvInfo.lv} ${lvInfo.title}`;
+    const skills = m.isPlayer
+      ? data.realitySkills.filter((sk) => state.realityChecked.has(sk.id))
+      : data.realitySkills.filter((sk) => Array.isArray(sk.roles) && sk.roles.some((r) => m.roles.includes(r)));
+    const skillsHtml = skills.length
+      ? `<ul class="mcard-list">${skills.map((sk) => `<li>${esc(sk.label)}</li>`).join("")}</ul>`
+      : `<span class="mcard-empty">${t("party.card.emptySkills")}</span>`;
+    let qList = Array.isArray(state.questHistory) ? state.questHistory : [];
+    if (!qList.length && Object.keys(state.clearedQuests || {}).length) {
+      qList = Object.keys(state.clearedQuests).map((qid) => {
+        const q = data.quests.find((x) => x.id === qid);
+        return q ? { date: "—", name: q.name } : null;
+      }).filter(Boolean);
+    }
+    const questsHtml = qList.length
+      ? `<ul class="mcard-list">${qList.slice(0, 4).map((h) => `<li><small>${esc(h.date)}</small>${esc(h.name)}</li>`).join("")}</ul>`
+      : `<span class="mcard-empty">${t("party.card.emptyQuests")}</span>`;
+    const allPosts = Array.isArray(state.bbsPosts) ? state.bbsPosts : (data.config.bbs?.seedPosts || []);
+    const authorName = m.shortName || m.name;
+    const myPosts = allPosts.filter((p) => p.author === authorName);
+    const catTag = (cid) => data.config.bbs?.categories?.find((c) => c.id === cid)?.tag || "";
+    const postsHtml = myPosts.length
+      ? `<ul class="mcard-list">${myPosts.slice(0, 4).map((p) => `<li><small>${esc(p.date)}</small>${esc(catTag(p.cat))} ${esc(p.title)}</li>`).join("")}</ul>`
+      : `<span class="mcard-empty">${t("party.card.emptyPosts")}</span>`;
     const subs = m.roles.slice(1).filter((sid) => data.roles[sid]);
     const subHtml = subs.length
       ? `<div class="sub-insignias-box"><div class="sub-insignias-label">${t("resultHero.subInsigniasLabel")}</div><div class="sub-insignias-row">${subs.map((sid) => `<span class="sub-insignia-chip"><span class="sub-insignia-svg" style="color:${data.roles[sid].accent};">${INSIGNIA_SVGS[sid].basic}</span><span>${data.roles[sid].name}</span></span>`).join("")}</div></div>`
@@ -165,9 +184,9 @@ export function createPartyModule(store, router) {
       <div class="mcard-role-block"><div class="result-en">${esc(pr.en)} · ${esc(pr.sopRole)}</div><div class="mcard-role-title">${esc(m.fullTitle)}</div><div class="reveal-summary" style="margin-bottom:0;">${esc(pr.summary)}</div></div>
       <div class="mcard-stats">
         <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.level")}</span><span class="mcard-stat-v">${esc(lvVal)}</span></div>
-        <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.gender")}</span><span class="mcard-stat-v">${esc(genderTxt)}</span></div>
-        <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.hair")}</span><span class="mcard-stat-v">${esc(hairName)}</span></div>
-        <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.outfit")}</span><span class="mcard-stat-v">${esc(outfitName)}</span></div>
+        <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.skills")}</span><div class="mcard-stat-v">${skillsHtml}</div></div>
+        <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.quests")}</span><div class="mcard-stat-v">${questsHtml}</div></div>
+        <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.posts")}</span><div class="mcard-stat-v">${postsHtml}</div></div>
       </div>${subHtml}${badgeHtml}<blockquote class="result-quote">${esc(pr.quote)}</blockquote>
     `;
     modal.style.display = "flex";
