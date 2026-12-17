@@ -117,8 +117,8 @@ export function createRouter(store) {
     return true;
   }
 
-  function resetAll() {
-    if (!window.confirm(t("reset.confirm"))) return false;
+  function executeResetAll() {
+    if ($("reset-warn-modal")) $("reset-warn-modal").style.display = "none";
     store.resetAllState();
     if ($("player-name-input")) $("player-name-input").value = "";
     if ($("guild-name-input")) $("guild-name-input").value = "";
@@ -129,6 +129,17 @@ export function createRouter(store) {
     goToPage("page-landing");
     showToast(t("reset.toast.done"), "reset");
     return true;
+  }
+
+  function resetAll() {
+    const modal = $("reset-warn-modal");
+    if (modal) {
+      Audio.playBossAlert();
+      modal.style.display = "flex";
+      return false;
+    }
+    if (!window.confirm(t("reset.confirm"))) return false;
+    return executeResetAll();
   }
 
   function bindGlobalNavEvents() {
@@ -145,6 +156,17 @@ export function createRouter(store) {
       $("btn-mute-label").textContent = t(muted ? "hud.btnMute.off" : "hud.btnMute.on");
     });
     on("btn-global-reset", () => resetAll());
+    on("btn-reset-cancel", () => {
+      Audio.playClick();
+      if ($("reset-warn-modal")) $("reset-warn-modal").style.display = "none";
+    });
+    on("btn-reset-confirm", () => executeResetAll());
+    on("reset-warn-modal", (e) => {
+      if (e.target === $("reset-warn-modal")) {
+        Audio.playClick();
+        $("reset-warn-modal").style.display = "none";
+      }
+    });
     qsa(document, ".bnav-item").forEach((btn) => {
       btn.addEventListener("click", () => {
         const phase = Number(btn.dataset.phase);

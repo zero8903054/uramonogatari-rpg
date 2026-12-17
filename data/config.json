@@ -37,6 +37,29 @@
       "unlockText": "史詩戰役《工作坊年度戰役》｜開放 Lv.3 上級公會同盟"
     }
   ],
+  "roleLevels": [
+    {
+      "lv": 1,
+      "tier": "basic",
+      "minExp": 0,
+      "nextExp": 200,
+      "title": "實戰級"
+    },
+    {
+      "lv": 2,
+      "tier": "high",
+      "minExp": 200,
+      "nextExp": 650,
+      "title": "高階級"
+    },
+    {
+      "lv": 3,
+      "tier": "mythic",
+      "minExp": 650,
+      "nextExp": 650,
+      "title": "神域級"
+    }
+  ],
   "quiz": {
     "maxPossibleScore": 22,
     "barScaleMaxScore": 10,

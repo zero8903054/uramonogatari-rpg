@@ -37,6 +37,29 @@
       "unlockText": "叙事詩戦役《ワークショップ年間戦役》｜Lv.3 上級ギルド同盟解放"
     }
   ],
+  "roleLevels": [
+    {
+      "lv": 1,
+      "tier": "basic",
+      "minExp": 0,
+      "nextExp": 200,
+      "title": "実戦級"
+    },
+    {
+      "lv": 2,
+      "tier": "high",
+      "minExp": 200,
+      "nextExp": 650,
+      "title": "上級"
+    },
+    {
+      "lv": 3,
+      "tier": "mythic",
+      "minExp": 650,
+      "nextExp": 650,
+      "title": "神域級"
+    }
+  ],
   "quiz": {
     "maxPossibleScore": 22,
     "barScaleMaxScore": 10,

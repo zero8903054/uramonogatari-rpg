@@ -58,9 +58,9 @@ export function createPartyModule(store, router) {
     roster.forEach((m) => {
       const bn = data.roles[m.roles[0]].name;
       const len = m.roles.length;
-      m.tier = len >= 3 ? "mythic" : len === 2 ? "high" : "basic";
+      m.tier = m.isPlayer ? store.getRoleLevelInfo().tier : (len >= 3 ? "mythic" : len === 2 ? "high" : "basic");
       m.tierLabel = t(`party.tierLabel.${m.tier}`);
-      m.fullTitle = len >= 3 ? t("party.title.mythic", { role: bn }) : len === 2 ? t("party.title.high", { role: bn }) : bn;
+      m.fullTitle = m.tier === "mythic" ? t("party.title.mythic", { role: bn }) : m.tier === "high" ? t("party.title.high", { role: bn }) : bn;
     });
 
     state.partyRoster = roster;

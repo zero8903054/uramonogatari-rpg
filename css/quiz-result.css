@@ -15,9 +15,16 @@ body.theme-parchment .hero-h1 .hl-cyan{color:var(--cyan)}
 #btn-start-quiz.dq-cursor:not(:disabled)::after{content:"▶";display:inline-block;font-size:0.8em;line-height:1;margin-left:4px;visibility:hidden;flex-shrink:0}
 .landing-sub-links{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
 .dot-sep{color:var(--text-muted)}
-.lock-banner{margin-top:12px;padding:10px 12px;border-radius:10px;border:2px solid var(--border-main);background:var(--bg-panel-inner);display:flex;flex-direction:column;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:var(--gold)}
-body.theme-parchment .lock-banner{color:var(--cyan)}
-.lock-banner-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.lock-banner{margin-top:12px;padding:12px 14px;border-radius:12px;border:2.5px solid var(--border-main);background:var(--bg-panel-inner);display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.landing-hero-profile{display:flex;align-items:center;gap:12px;text-align:left;padding:4px 2px}
+.landing-hero-emblem{width:54px;height:54px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.landing-hero-emblem svg{width:52px;height:52px}
+.landing-hero-meta{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.landing-hero-player{font-size:16px;font-weight:800;color:var(--text-main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.landing-hero-role{font-size:13px;font-weight:800;color:var(--gold)}
+body.theme-parchment .landing-hero-role{color:var(--cyan)}
+.lock-banner-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lock-banner-actions .btn{width:100%;padding:11px 10px;white-space:nowrap}
 .lock-inline-note{font-size:12px;font-weight:700;color:var(--gold);margin:0 0 8px;text-align:center}
 body.theme-parchment .lock-inline-note{color:var(--cyan)}
 .avatar-tray.is-locked .ctrl-btn:disabled,.avatar-tray.is-locked .swatch-dot-btn:disabled{opacity:0.45;cursor:not-allowed;transform:none}
@@ -94,6 +101,19 @@ body.theme-parchment .hero-gender-btn.active{background:var(--cyan);color:#fff8e
 .result-name{margin:2px 0 4px;font-size:24px;font-weight:800;color:var(--gold)}
 body.theme-parchment .result-name{color:var(--cyan)}
 .reveal-summary{font-size:13px;color:var(--text-sub);margin-bottom:8px}
+.role-exp-box{margin:8px auto;max-width:440px;padding:8px 10px;border-radius:10px;border:2px solid var(--border-soft);background:var(--bg-panel-inner);text-align:left}
+.role-exp-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;font-weight:800;margin-bottom:5px;color:var(--gold)}
+body.theme-parchment .role-exp-head{color:var(--cyan)}
+.role-exp-track{height:8px;border-radius:99px;background:rgba(255,255,255,0.14);overflow:hidden}
+body.theme-parchment .role-exp-track{background:rgba(79,53,36,0.16)}
+.role-exp-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#e09f15,var(--gold));transition:width 0.35s ease}
+.role-exp-hint{margin-top:4px;font-size:10.5px;color:var(--text-muted)}
+.sub-insignias-box{margin:8px auto;max-width:440px;padding:8px 10px;border-radius:10px;border:2px solid var(--border-soft);background:var(--bg-panel-inner)}
+.sub-insignias-label{font-size:11px;font-weight:800;color:var(--text-sub);margin-bottom:6px;text-align:left}
+.sub-insignias-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.sub-insignia-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:99px;border:2px solid var(--border-main);background:var(--bg-option);font-size:12px;font-weight:800;color:var(--text-main)}
+.sub-insignia-svg{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.sub-insignia-svg svg{width:24px;height:24px}
 .result-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
 .result-quote{margin:8px auto 0;max-width:460px;font-style:italic;color:var(--text-main);font-size:13px;border-left:3px solid var(--gold);padding-left:10px;text-align:left}
 .notif-mini{font-family:var(--font-en);font-size:11.5px;color:var(--text-sub);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--border-soft)}

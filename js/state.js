@@ -26,6 +26,7 @@ export function createStore(initialData) {
     npcSeedOffset: 0,
     partyRoster: [],
     guildExp: d.initialExp,
+    roleExp: d.initialExp,
     guildGp: d.initialGp,
     clearedQuests: {},
     ownedShop: new Set(),
@@ -58,6 +59,7 @@ export function createStore(initialData) {
         partySize: state.partySize,
         npcSeedOffset: state.npcSeedOffset,
         guildExp: state.guildExp,
+        roleExp: state.roleExp,
         guildGp: state.guildGp,
         clearedQuests: state.clearedQuests,
         realityChecked: [...state.realityChecked],
@@ -84,8 +86,11 @@ export function createStore(initialData) {
       if (typeof saved.guildNameLocked === "boolean") state.guildNameLocked = saved.guildNameLocked;
       if (typeof saved.adventureStarted === "boolean") state.adventureStarted = saved.adventureStarted;
       if (typeof saved.isDemoMode === "boolean") state.isDemoMode = saved.isDemoMode;
-      ["npcSeedOffset", "guildExp", "guildGp"]
+      ["npcSeedOffset", "guildExp", "roleExp", "guildGp"]
         .forEach((k) => { if (typeof saved[k] === "number") state[k] = saved[k]; });
+      if (typeof saved.roleExp !== "number" && typeof saved.guildExp === "number") {
+        state.roleExp = saved.guildExp;
+      }
       if (saved.avatar?.gender) {
         state.avatar = {
           gender: saved.avatar.gender === "female" ? "female" : "male",
@@ -100,6 +105,18 @@ export function createStore(initialData) {
 
   function getLevelInfo(exp = state.guildExp) {
     const lvls = data.config.levels;
+    for (let i = lvls.length - 1; i >= 0; i--) {
+      if (exp >= lvls[i].minExp) return lvls[i];
+    }
+    return lvls[0];
+  }
+
+  function getRoleLevelInfo(exp = state.roleExp) {
+    const lvls = data.config.roleLevels || [
+      { lv: 1, tier: "basic", minExp: 0, nextExp: 200, title: "實戰級" },
+      { lv: 2, tier: "high", minExp: 200, nextExp: 650, title: "高階級" },
+      { lv: 3, tier: "mythic", minExp: 650, nextExp: 650, title: "神域級" }
+    ];
     for (let i = lvls.length - 1; i >= 0; i--) {
       if (exp >= lvls[i].minExp) return lvls[i];
     }
@@ -157,6 +174,7 @@ export function createStore(initialData) {
       npcSeedOffset: 0,
       partyRoster: [],
       guildExp: def.initialExp,
+      roleExp: def.initialExp,
       guildGp: def.initialGp,
       clearedQuests: {},
       ownedShop: new Set(),
@@ -184,6 +202,7 @@ export function createStore(initialData) {
     loadState,
     resetAllState,
     getLevelInfo,
+    getRoleLevelInfo,
     getActiveQuest,
     getOwnerLabel,
     calcQuestReward

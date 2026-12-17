@@ -51,6 +51,8 @@ export function createQuizModule(store, router, onComputeParty) {
   function renderLandingPage() {
     renderLandingInsignias();
     const locked = Boolean(state.roleLocked && state.quizResult && !state.isDemoMode);
+    if ($("landing-input-group")) $("landing-input-group").style.display = locked ? "none" : "";
+    if ($("landing-cta-row")) $("landing-cta-row").style.display = locked ? "none" : "";
     if ($("player-name-input")) {
       $("player-name-input").disabled = locked;
       if (locked) $("player-name-input").value = state.playerName;
@@ -61,9 +63,18 @@ export function createQuizModule(store, router, onComputeParty) {
     const bar = $("landing-lock-bar");
     if (bar) {
       bar.style.display = locked ? "flex" : "none";
-      if (locked && $("landing-lock-text")) {
-        const rName = data.roles[state.quizResult.primaryId]?.name || "";
-        $("landing-lock-text").textContent = t("landing.lockNote", { role: rName });
+      if (locked) {
+        const rid = state.quizResult.primaryId;
+        const r = data.roles[rid];
+        const roleLv = store.getRoleLevelInfo();
+        if ($("landing-hero-emblem") && r) {
+          $("landing-hero-emblem").style.color = r.accent;
+          $("landing-hero-emblem").innerHTML = INSIGNIA_SVGS[rid][roleLv.tier];
+        }
+        if ($("landing-hero-player")) $("landing-hero-player").textContent = state.playerName;
+        if ($("landing-hero-role") && r) {
+          $("landing-hero-role").textContent = `${r.name} · Lv.${roleLv.lv} ${roleLv.title}`;
+        }
       }
     }
   }
@@ -214,7 +225,7 @@ export function createQuizModule(store, router, onComputeParty) {
 
     on("btn-landing-continue", () => {
       Audio.playClick();
-      router.goToPage("page-result-hero");
+      router.goToPage(state.adventureStarted ? "page-quest-hall" : "page-result-hero");
     });
     on("btn-landing-reset", () => router.resetAll());
 

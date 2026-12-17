@@ -44,7 +44,10 @@ export function createResultHeroModule(store, router) {
       state.avatar.outfitColor = "default";
     }
     const role = data.roles[res.primaryId];
-    const tier = !isDemo && res.subRoleId ? "high" : "basic";
+    const roleLv = isDemo
+      ? { lv: 1, tier: "basic", minExp: 0, nextExp: 200, title: role.rank }
+      : store.getRoleLevelInfo();
+    const tier = roleLv.tier;
 
     const demoBar = $("demo-role-bar");
     if (demoBar) {
@@ -69,7 +72,7 @@ export function createResultHeroModule(store, router) {
     $("res-player-tag").textContent = isDemo ? t("resultHero.demoPlayerTag") : state.playerName;
     $("res-notif-lines").innerHTML = role.systemAlert.map((l) => `<div>${l}</div>`).join("");
     $("res-emblem-svg").innerHTML = INSIGNIA_SVGS[res.primaryId][tier];
-    $("res-rank-tag").textContent = !isDemo && res.subRoleId ? t("resultHero.rankTag.subRole") : role.rank;
+    $("res-rank-tag").textContent = isDemo ? role.rank : `Lv.${roleLv.lv} ${roleLv.title}`;
     $("res-hero-sprite").innerHTML = renderSpriteHtml({
       roleId: res.primaryId, tier, ...state.avatar, size: 138
     });
@@ -78,10 +81,40 @@ export function createResultHeroModule(store, router) {
     $("res-role-summary").textContent = role.summary;
     $("res-quote").textContent = role.quote;
 
+    const expBox = $("res-role-exp");
+    if (expBox) {
+      if (isDemo) {
+        expBox.style.display = "none";
+      } else {
+        const lvls = data.config.roleLevels || [];
+        const isMax = lvls.length > 0 && roleLv.lv >= lvls[lvls.length - 1].lv;
+        const span = Math.max(1, roleLv.nextExp - roleLv.minExp);
+        const pct = isMax ? 100 : Math.min(100, Math.round(((state.roleExp - roleLv.minExp) / span) * 100));
+        const numTxt = isMax ? t("resultHero.roleExpMax", { exp: state.roleExp }) : `${state.roleExp} / ${roleLv.nextExp} EXP`;
+        expBox.style.display = "block";
+        expBox.innerHTML = `<div class="role-exp-head"><span>${t("resultHero.roleExpLabel", { lv: roleLv.lv, title: roleLv.title })}</span><span>${numTxt}</span></div><div class="role-exp-track"><div class="role-exp-fill" style="width:${pct}%;"></div></div><div class="role-exp-hint">${t("resultHero.roleExpHint")}</div>`;
+      }
+    }
+
+    const subBox = $("res-sub-insignias");
+    if (subBox) {
+      const partySubs = state.partyRoster.find((m) => m.isPlayer)?.roles.slice(1) || [];
+      const subRoles = [...new Set([...partySubs, ...(res.subRoleId ? [res.subRoleId] : [])])]
+        .filter((sid) => sid && sid !== res.primaryId && data.roles[sid]);
+      if (isDemo || !subRoles.length) {
+        subBox.style.display = "none";
+      } else {
+        subBox.style.display = "block";
+        subBox.innerHTML = `<div class="sub-insignias-label">${t("resultHero.subInsigniasLabel")}</div><div class="sub-insignias-row">${subRoles.map((sid) => {
+          const sr = data.roles[sid];
+          return `<span class="sub-insignia-chip"><span class="sub-insignia-svg" style="color:${sr.accent};">${INSIGNIA_SVGS[sid].basic}</span><span>${sr.name}</span></span>`;
+        }).join("")}</div>`;
+      }
+    }
+
     const tieKey = { q10: "quiz.tieBreak.q10", q9: "quiz.tieBreak.q9", default: "quiz.tieBreak.default" }[res.tieBreakSource];
     const tieLabel = tieKey ? t(tieKey) : res.tieBreakSource;
     const pills = [
-      !isDemo && res.subRoleId ? `<span class="pill-badge gold">${uiIcon("star", "ic-sm")} ${t("resultHero.pill.subRole", { name: data.roles[res.subRoleId].name })}</span>` : "",
       !isDemo && res.tieBreakSource ? `<span class="pill-badge red">${uiIcon("awaken", "ic-sm")} ${t("resultHero.pill.tieBreak", { source: tieLabel })}</span>` : ""
     ].filter(Boolean);
     $("res-pills").innerHTML = pills.join("");
@@ -115,9 +148,13 @@ export function createResultHeroModule(store, router) {
       state.avatar.outfitColor = "default";
     }
     const role = data.roles[res.primaryId];
-    const tier = !isDemo && res.subRoleId ? "high" : "basic";
+    const tier = isDemo ? "basic" : store.getRoleLevelInfo().tier;
     state.avatarPreviewTier = tier;
-    const fullTitle = tier === "high" ? `${t("resultAvatar.highPrefix")}${role.name}` : role.name;
+    const fullTitle = tier === "mythic"
+      ? t("party.title.mythic", { role: role.name })
+      : tier === "high"
+        ? t("party.title.high", { role: role.name })
+        : role.name;
 
     if ($("avatar-demo-note")) $("avatar-demo-note").style.display = isDemo ? "block" : "none";
     if ($("avatar-lock-note")) $("avatar-lock-note").style.display = isLocked ? "block" : "none";
@@ -187,7 +224,7 @@ export function createResultHeroModule(store, router) {
 
   function bindResultHeroEvents() {
     on("btn-res1-next", () => {
-      state.avatarPreviewTier = state.quizResult?.subRoleId ? "high" : "basic";
+      state.avatarPreviewTier = state.isDemoMode ? "basic" : store.getRoleLevelInfo().tier;
       Audio.playClick();
       router.goToPage("page-result-avatar");
     });

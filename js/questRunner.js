@@ -189,7 +189,7 @@ export function createQuestRunnerModule(store, router, partyMod) {
     on("btn-peer-prev", () => { Audio.playClick(); router.goToPage("page-quest-proof"); });
     on("btn-confirm-peer", () => {
       const q = store.getActiveQuest(), rew = store.calcQuestReward(q), oldLv = store.getLevelInfo().lv;
-      state.guildExp += rew.total; state.guildGp += rew.earnedGp;
+      state.guildExp += rew.total; state.roleExp += rew.total; state.guildGp += rew.earnedGp;
       state.clearedQuests[q.id] = (state.clearedQuests[q.id] || 0) + 1;
       state.activeQuestId = null;
       const newLv = store.getLevelInfo().lv;
