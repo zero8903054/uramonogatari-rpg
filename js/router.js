@@ -73,6 +73,7 @@ export function createRouter(store) {
     if (
       state.currentPage === "page-result-avatar" &&
       pageId !== "page-result-avatar" &&
+      pageId !== "page-result-hero" &&
       !state.isDemoMode &&
       state.quizResult &&
       !state.avatarLocked

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" />
 <link rel="stylesheet" href="css/theme.css?v=20261217e" />
 <link rel="stylesheet" href="css/layout.css?v=20261217j" />
-<link rel="stylesheet" href="css/quiz-result.css?v=20261217zg" />
+<link rel="stylesheet" href="css/quiz-result.css?v=20261217zi" />
 <link rel="stylesheet" href="css/party-quest.css?v=20261217zh" />
 </head>
 <body><div class="scanlines" aria-hidden="true"></div>
@@ -93,7 +93,7 @@
     <div class="sys-window">
       <div id="demo-role-bar" class="demo-role-bar" style="display:none;"></div>
       <div class="reveal-stage">
-        <div class="reveal-top-meta"><span id="res-player-tag" class="pill-badge">冒險者</span><span class="pill-badge gold" id="res-rank-tag">實戰級</span></div>
+        <div class="reveal-top-meta"><span id="res-player-tag" class="pill-badge">冒險者</span><div class="reveal-right-meta"><span class="pill-badge gold" id="res-rank-tag">實戰級</span><div class="hero-gender-switch" id="hero-gender-pills"><span class="hero-gender-lbl" data-i18n="resultHero.genderLabel">性別</span><button type="button" class="hero-gender-btn active" data-gender="male" data-i18n="resultHero.gender.male">男</button><button type="button" class="hero-gender-btn" data-gender="female" data-i18n="resultHero.gender.female">女</button></div></div></div>
         <div class="hero-visual-stack"><div class="result-emblem-mini" id="res-emblem-svg"></div><div class="hero-sprite-stage" id="res-hero-sprite"></div></div>
         <div class="result-en" id="res-role-en">GUILD BARD</div>
         <h2 class="result-name" id="res-role-name">吟遊詩人</h2>
@@ -122,11 +122,11 @@
         <button id="btn-random-avatar" class="stage-float-btn" data-i18n-title="resultAvatar.btnRandom.title" title="隨機造型"><span class="ui-ic ic-sm" data-icon="dice"></span> <span data-i18n="resultAvatar.btnRandom">隨機</span></button>
         <div id="avatar-main-sprite"></div><div class="avatar-stage-caption" id="avatar-stage-title">吟遊詩人</div>
       </div>
-      <div class="seg-tabs" id="avatar-edit-tabs"><button type="button" class="seg-tab active" data-avtab="gender" data-i18n="resultAvatar.tab.gender">性別</button><button type="button" class="seg-tab" data-avtab="hair" data-i18n="resultAvatar.tab.hair">髮色</button><button type="button" class="seg-tab" data-avtab="outfit" data-i18n="resultAvatar.tab.outfit">服裝</button></div>
+      <div class="seg-tabs" id="avatar-edit-tabs"><button type="button" class="seg-tab active" data-avtab="hair" data-i18n="resultAvatar.tab.hair">髮色</button><button type="button" class="seg-tab" data-avtab="outfit" data-i18n="resultAvatar.tab.outfit">服裝</button></div>
       <div class="avatar-tray" id="avatar-tray">
         <div id="avatar-lock-note" class="lock-inline-note" data-i18n="resultAvatar.lockNote" style="display:none;">外觀已固定，如需重新設定請按右上角「重置」。</div>
-        <div class="tray-pane active" data-avpane="gender"><div class="ctrl-pills" id="avatar-gender-pills"><button type="button" class="ctrl-btn active" data-gender="male" data-i18n="resultAvatar.gender.male">男性</button><button type="button" class="ctrl-btn" data-gender="female" data-i18n="resultAvatar.gender.female">女性</button></div><div id="avatar-demo-note" class="muted-note" data-i18n="resultAvatar.demoNote" style="display:none;text-align:left;margin-top:10px;">示範模式固定顯示原版配色，完成測驗後可自由更換髮色與服裝</div></div>
-        <div class="tray-pane" data-avpane="hair"><div class="tray-caption" id="avatar-hair-name">原版髮色</div><div class="swatch-dot-row" id="avatar-hair-pills"></div></div>
+        <div id="avatar-demo-note" class="muted-note" data-i18n="resultAvatar.demoNote" style="display:none;text-align:left;margin-bottom:8px;">示範模式固定顯示原版配色，完成測驗後可自由更換髮色與服裝</div>
+        <div class="tray-pane active" data-avpane="hair"><div class="tray-caption" id="avatar-hair-name">原版髮色</div><div class="swatch-dot-row" id="avatar-hair-pills"></div></div>
         <div class="tray-pane" data-avpane="outfit"><div class="tray-caption" id="avatar-outfit-name">職業原色</div><div class="swatch-dot-row" id="avatar-color-pills"></div></div>
       </div>
       <div class="step-footer">
@@ -295,6 +295,6 @@
 </nav>
 
 <div id="toast" class="toast"></div>
-<script type="module" src="js/main.js?v=20261217zh"></script>
+<script type="module" src="js/main.js?v=20261217zi"></script>
 </body>
 </html>

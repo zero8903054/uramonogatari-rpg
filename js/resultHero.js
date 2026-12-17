@@ -9,7 +9,7 @@ import { t } from "./i18n.js?v=20261216ja";
 
 export function createResultHeroModule(store, router) {
   const { data, state } = store;
-  let activeAvatarTab = "gender";
+  let activeAvatarTab = "hair";
 
   function syncAvatarTabUi() {
     qsa("avatar-edit-tabs", ".seg-tab").forEach((b) =>
@@ -88,6 +88,11 @@ export function createResultHeroModule(store, router) {
     $("res-pills").style.display = pills.length ? "" : "none";
     $("res-tasks-list").innerHTML = role.tasks.map((line) => `<li>${line}</li>`).join("");
     if ($("res-tasks-drawer")) $("res-tasks-drawer").open = isDemo;
+    const isGenderLocked = !isDemo && Boolean(state.avatarLocked);
+    qsa("hero-gender-pills", ".hero-gender-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.gender === state.avatar.gender);
+      btn.disabled = isGenderLocked;
+    });
     const retakeLbl = $("btn-retake-quiz")?.querySelector("[data-i18n]");
     if (retakeLbl) retakeLbl.textContent = state.roleLocked ? t("lock.btnReset") : t("resultHero.btnRetake");
     if ($("btn-res1-next")) {
@@ -103,7 +108,6 @@ export function createResultHeroModule(store, router) {
     if (isDemo) {
       state.avatar.hairColor = "default";
       state.avatar.outfitColor = "default";
-      activeAvatarTab = "gender";
     }
     const role = data.roles[res.primaryId];
     const tier = !isDemo && res.subRoleId ? "high" : "basic";
@@ -117,21 +121,12 @@ export function createResultHeroModule(store, router) {
     if ($("btn-avatar-next")) {
       $("btn-avatar-next").textContent = !isDemo && !isLocked ? t("resultAvatar.btnConfirmNext") : t("resultAvatar.btnNext");
     }
-    qsa("avatar-edit-tabs", ".seg-tab").forEach((b) => {
-      if (b.dataset.avtab === "hair" || b.dataset.avtab === "outfit") {
-        b.style.display = isDemo ? "none" : "";
-      }
-    });
+    if ($("avatar-edit-tabs")) $("avatar-edit-tabs").style.display = isDemo ? "none" : "";
 
     updateSpriteCanvas($("avatar-main-sprite"), {
       roleId: res.primaryId, tier, ...state.avatar, size: 186
     });
     $("avatar-stage-title").textContent = fullTitle;
-
-    qsa("avatar-gender-pills", ".ctrl-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.gender === state.avatar.gender);
-      btn.disabled = isLocked;
-    });
 
     const isColorUnlocked = (c) => !c.shopId || state.ownedShop.has(c.shopId);
     const renderDotSwatches = (elId, labelId, list, stateKey, attr) => {
@@ -179,7 +174,11 @@ export function createResultHeroModule(store, router) {
 
     renderDotSwatches("avatar-hair-pills", "avatar-hair-name", getHairColors(), "hairColor", "hair-color");
     renderDotSwatches("avatar-color-pills", "avatar-outfit-name", getOutfitColors(), "outfitColor", "outfit-color");
-    syncAvatarTabUi();
+    if (isDemo) {
+      qsa("page-result-avatar", ".tray-pane").forEach((p) => p.classList.remove("active"));
+    } else {
+      syncAvatarTabUi();
+    }
   }
 
   function bindResultHeroEvents() {
@@ -211,17 +210,21 @@ export function createResultHeroModule(store, router) {
       btn.addEventListener("click", () => {
         activeAvatarTab = btn.dataset.avtab;
         Audio.playClick();
-        syncAvatarTabUi();
+        if (isDemo) {
+      qsa("page-result-avatar", ".tray-pane").forEach((p) => p.classList.remove("active"));
+    } else {
+      syncAvatarTabUi();
+    }
       });
     });
 
-    qsa("avatar-gender-pills", ".ctrl-btn").forEach((btn) => {
+    qsa("hero-gender-pills", ".hero-gender-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (!state.isDemoMode && state.avatarLocked) return;
         state.avatar.gender = btn.dataset.gender;
         store.saveState();
         Audio.playSelect();
-        renderResultAvatarPage();
+        renderResultHeroPage();
       });
     });
 
@@ -231,7 +234,7 @@ export function createResultHeroModule(store, router) {
       const availHair = getHairColors().filter((c) => !c.shopId || state.ownedShop.has(c.shopId));
       const availOutfit = getOutfitColors().filter((c) => !c.shopId || state.ownedShop.has(c.shopId));
       state.avatar = {
-        gender: pick(["male", "female"]),
+        ...state.avatar,
         hairColor: pick(availHair).id,
         outfitColor: pick(availOutfit).id
       };
