@@ -212,13 +212,7 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
         })
         .join("");
       const pane = $(elId).closest(".tray-pane");
-      if (pane && !pane.querySelector(".swatch-shop-hint")) {
-        const hint = document.createElement("div");
-        hint.className = "swatch-shop-hint";
-        pane.appendChild(hint);
-      }
-      const hintEl = pane?.querySelector(".swatch-shop-hint");
-      if (hintEl) hintEl.textContent = t("resultAvatar.shopHint");
+      pane?.querySelector(".swatch-shop-hint")?.remove();
 
       qsa(elId, ".swatch-dot-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
