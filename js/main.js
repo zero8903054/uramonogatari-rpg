@@ -2,7 +2,7 @@
 
 import { $, on } from "./dom.js";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261217zb";
+import { loadGameData } from "./dataLoader.js?v=20261217zc";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
