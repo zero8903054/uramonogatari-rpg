@@ -1,149 +1,97 @@
-// PTT 風格公會 BBS 佈告欄模組（5 分類發文、200 字內文上限與推／噓／→ 推文系統）
+// PTT 風格公會 BBS 佈告欄狀態控制與事件綁定（依任務分版＋自由閒聊版、純箭頭 → 留言）
 
-import { $, qsa, on, esc, nowTimeStr } from "./dom.js?v=20261217zu";
+import { $, qsa, on, nowTimeStr } from "./dom.js?v=20261217zu";
 import * as Audio from "./audio.js";
-import { uiIcon } from "./icons.js";
 import { t } from "./i18n.js?v=20261216ja";
+import {
+  FREE_BOARD_ID,
+  renderBoardsView,
+  renderBoardThreadsView,
+  renderComposeView,
+  renderDetailView
+} from "./bbsViews.js?v=20261217zzf";
 
 const mmddStr = () => {
   const d = new Date();
   return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
 };
 
-const PUSH_LABELS = { push: "推", boo: "噓", arrow: "→" };
-
 export function createBbsModule(store, router) {
   const { data, state } = store;
-  let viewMode = "list"; // "list" | "compose" | "detail"
+  let viewMode = "boards"; // "boards" | "list" | "compose" | "detail"
+  let boardGroup = "all";  // "all" | "lv1" | "lv2" | "lv3"
+  let activeBoardId = null;
   let activeFilter = "all";
   let activePostId = null;
+  let composeBoard = FREE_BOARD_ID;
   let composeCat = "proposal";
-  let pushType = "push";
 
   const getCfg = () => data.config.bbs || { maxTitleLength: 40, maxBodyLength: 200, maxPushLength: 60, categories: [], seedPosts: [] };
   const getCatTag = (catId) => getCfg().categories.find((c) => c.id === catId)?.tag || `[${catId}]`;
+
+  function getBoards() {
+    const questBoards = (data.quests || []).map((q) => ({
+      id: q.id, group: `lv${q.lv}`, lvClass: `lv${q.lv}`, badge: q.code, name: q.name, sub: q.realName || ""
+    }));
+    questBoards.push({
+      id: FREE_BOARD_ID, group: "free", lvClass: "free", badge: t("bbs.freeBoardBadge"),
+      name: t("bbs.freeBoardName"), sub: t("bbs.freeBoardSub")
+    });
+    return questBoards;
+  }
+
+  const getBoard = (boardId) => getBoards().find((b) => b.id === boardId) || getBoards().find((b) => b.id === FREE_BOARD_ID);
 
   function ensurePosts() {
     if (!Array.isArray(state.bbsPosts)) {
       state.bbsPosts = (getCfg().seedPosts || []).map((p) => ({
         ...p,
-        pushes: (p.pushes || []).map((x) => ({ ...x }))
+        pushes: (p.pushes || []).map((x) => ({ ...x, type: "arrow" }))
       }));
     }
+    state.bbsPosts.forEach((p) => {
+      if (!p.board) p.board = (p.id === "seed_1" || p.id === "seed_2") ? "lv1_01" : FREE_BOARD_ID;
+      if (Array.isArray(p.pushes)) p.pushes.forEach((x) => { x.type = "arrow"; });
+    });
     return state.bbsPosts;
   }
 
-  function pushScoreBadge(pushes) {
-    const net = (pushes || []).reduce((acc, p) => acc + (p.type === "push" ? 1 : p.type === "boo" ? -1 : 0), 0);
-    if (net >= 99) return `<span class="ptt-cnt is-hot">爆</span>`;
-    if (net >= 10) return `<span class="ptt-cnt is-warm">${net}</span>`;
-    if (net > 0) return `<span class="ptt-cnt is-pos">${net}</span>`;
-    if (net < 0) return `<span class="ptt-cnt is-neg">X${Math.min(9, Math.abs(net))}</span>`;
-    return `<span class="ptt-cnt is-zero">0</span>`;
-  }
-
   function openListView() {
-    viewMode = "list";
+    viewMode = "boards";
+    activeBoardId = null;
     activePostId = null;
+    activeFilter = "all";
     renderBbsBoard();
   }
 
-  function renderListHtml(posts, cfg) {
-    const filtered = activeFilter === "all" ? posts : posts.filter((p) => p.cat === activeFilter);
-    const filtersHtml = [
-      `<button type="button" class="bbs-cat-pill${activeFilter === "all" ? " active" : ""}" data-bbs-filter="all">${t("bbs.filterAll")}</button>`,
-      ...cfg.categories.map((c) =>
-        `<button type="button" class="bbs-cat-pill cat-${c.id}${activeFilter === c.id ? " active" : ""}" data-bbs-filter="${c.id}">${esc(c.tag)}</button>`
-      )
-    ].join("");
-    const rowsHtml = filtered.length
-      ? filtered.map((p) => `
-        <button type="button" class="ptt-row" data-post-id="${esc(p.id)}">
-          ${pushScoreBadge(p.pushes)}
-          <span class="ptt-row-main">
-            <span class="ptt-row-title"><span class="ptt-cat cat-${esc(p.cat)}">${esc(getCatTag(p.cat))}</span> ${esc(p.title)}</span>
-            <span class="ptt-row-meta"><span>${esc(p.author)}</span><span>${esc(p.date)} · ${(p.pushes || []).length} 則</span></span>
-          </span>
-        </button>`).join("")
-      : `<div class="bbs-empty">${t("bbs.empty")}</div>`;
-    return `
-      <div class="bbs-head">
-        <div class="bbs-board-name">${uiIcon("scroll", "ic-sm ic-gold")} <span>${esc(state.guildName)} · ${t("bbs.boardTitle")}</span></div>
-        <button type="button" id="btn-bbs-compose" class="btn btn-gold btn-sm">+ ${t("bbs.btnNewPost")}</button>
-      </div>
-      <div class="bbs-filter-row" id="bbs-filter-row">${filtersHtml}</div>
-      <div class="ptt-list" id="bbs-post-list">${rowsHtml}</div>
-    `;
-  }
-
-  function renderComposeHtml(cfg) {
-    const cats = cfg.categories.map((c) =>
-      `<button type="button" class="bbs-cat-pill cat-${c.id}${composeCat === c.id ? " active" : ""}" data-compose-cat="${c.id}">${esc(c.tag)}</button>`
-    ).join("");
-    return `
-      <div class="bbs-head">
-        <div class="bbs-board-name">${uiIcon("edit", "ic-sm ic-gold")} <span>${t("bbs.composeTitle")}</span></div>
-        <button type="button" id="btn-bbs-cancel" class="btn btn-secondary btn-sm">${t("bbs.btnCancel")}</button>
-      </div>
-      <div class="bbs-compose-box">
-        <div class="bbs-field-lbl">${t("bbs.catLabel")}</div>
-        <div class="bbs-filter-row" id="bbs-compose-cats">${cats}</div>
-        <div class="bbs-field-lbl">${t("bbs.titleLabel")}</div>
-        <div class="bbs-title-row">
-          <span id="bbs-title-prefix" class="ptt-cat cat-${esc(composeCat)}">${esc(getCatTag(composeCat))}</span>
-          <input id="bbs-title-input" class="text-input" type="text" maxlength="${cfg.maxTitleLength}" placeholder="${t("bbs.titlePh")}" />
-        </div>
-        <div class="bbs-field-head">
-          <span class="bbs-field-lbl" style="margin:0;">${t("bbs.bodyLabel")}</span>
-          <span id="bbs-char-count" class="bbs-char-count">0 / ${cfg.maxBodyLength}</span>
-        </div>
-        <textarea id="bbs-body-input" class="bbs-textarea" rows="5" maxlength="${cfg.maxBodyLength}" placeholder="${t("bbs.bodyPh")}"></textarea>
-        <div class="bbs-compose-actions">
-          <button type="button" id="btn-bbs-cancel-btm" class="btn btn-secondary btn-sm">${t("bbs.btnCancel")}</button>
-          <button type="button" id="btn-bbs-submit" class="btn btn-primary btn-sm dq-cursor">${t("bbs.btnSubmit")}</button>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderDetailHtml(post, cfg) {
-    const pushesHtml = (post.pushes || []).length
-      ? post.pushes.map((p) => `
-        <div class="ptt-push-line">
-          <span class="ptt-tag is-${esc(p.type)}">${PUSH_LABELS[p.type] || "→"}</span>
-          <span class="ptt-push-body"><span class="ptt-author">${esc(p.author)}</span><span class="ptt-colon">: </span><span class="ptt-text">${esc(p.text)}</span></span>
-          <span class="ptt-time">${esc(p.time)}</span>
-        </div>`).join("")
-      : `<div class="bbs-empty">${t("bbs.pushEmpty")}</div>`;
-    return `
-      <div class="bbs-head">
-        <button type="button" id="btn-bbs-back" class="btn btn-secondary btn-sm">← ${t("bbs.btnBackList")}</button>
-        ${pushScoreBadge(post.pushes)}
-      </div>
-      <div class="ptt-article-hdr">
-        <div class="ptt-hdr-row"><span class="ptt-hdr-lbl">${t("bbs.hdrAuthor")}</span><span class="ptt-hdr-val">${esc(post.author)}</span><span class="ptt-hdr-lbl">${t("bbs.hdrBoard")}</span><span class="ptt-hdr-val">${esc(state.guildName)}</span></div>
-        <div class="ptt-hdr-row"><span class="ptt-hdr-lbl">${t("bbs.hdrTitle")}</span><span class="ptt-hdr-val ptt-hdr-full"><span class="ptt-cat cat-${esc(post.cat)}">${esc(getCatTag(post.cat))}</span> ${esc(post.title)}</span></div>
-        <div class="ptt-hdr-row"><span class="ptt-hdr-lbl">${t("bbs.hdrTime")}</span><span class="ptt-hdr-val ptt-hdr-full">${esc(post.time)}</span></div>
-      </div>
-      <div class="ptt-article-body">${esc(post.body)}</div>
-      <div class="ptt-divider">── ${t("bbs.pushSectionTitle")} ──</div>
-      <div class="ptt-push-list">${pushesHtml}</div>
-      <div class="ptt-push-form">
-        <div class="ptt-type-group" id="bbs-push-types">
-          <button type="button" class="ptt-type-btn is-push${pushType === "push" ? " active" : ""}" data-ptype="push">推</button>
-          <button type="button" class="ptt-type-btn is-boo${pushType === "boo" ? " active" : ""}" data-ptype="boo">噓</button>
-          <button type="button" class="ptt-type-btn is-arrow${pushType === "arrow" ? " active" : ""}" data-ptype="arrow">→</button>
-        </div>
-        <input id="bbs-push-input" class="text-input ptt-push-input" type="text" maxlength="${cfg.maxPushLength}" placeholder="${t("bbs.pushPh")}" />
-        <button type="button" id="btn-bbs-push-send" class="btn btn-gold btn-sm">${t("bbs.btnPush")}</button>
-      </div>
-    `;
-  }
-
   function bindCurrentView(posts, cfg) {
-    if (viewMode === "list") {
+    if (viewMode === "boards") {
       on("btn-bbs-compose", () => {
-        composeCat = activeFilter !== "all" ? activeFilter : (cfg.categories[0]?.id || "proposal");
+        composeBoard = activeBoardId || FREE_BOARD_ID;
+        composeCat = cfg.categories[0]?.id || "proposal";
+        viewMode = "compose";
+        Audio.playClick();
+        renderBbsBoard();
+      });
+      qsa("bbs-board-groups", "[data-board-group]").forEach((btn) => btn.addEventListener("click", () => {
+        const grp = btn.dataset.boardGroup;
+        Audio.playClick();
+        if (grp === "jump_free") { activeBoardId = FREE_BOARD_ID; activeFilter = "all"; viewMode = "list"; }
+        else { boardGroup = grp; }
+        renderBbsBoard();
+      }));
+      qsa("bbs-board-list", ".ptt-board-row").forEach((row) => row.addEventListener("click", () => {
+        activeBoardId = row.dataset.boardId;
+        activeFilter = "all";
+        viewMode = "list";
+        Audio.playClick();
+        renderBbsBoard();
+      }));
+    } else if (viewMode === "list") {
+      on("btn-bbs-back-boards", () => { Audio.playClick(); openListView(); });
+      on("btn-bbs-compose", () => {
+        composeBoard = activeBoardId || FREE_BOARD_ID;
+        composeCat = activeFilter !== "all" ? activeFilter : (activeBoardId === FREE_BOARD_ID ? "chat" : (cfg.categories[0]?.id || "proposal"));
         viewMode = "compose";
         Audio.playClick();
         renderBbsBoard();
@@ -156,11 +104,11 @@ export function createBbsModule(store, router) {
       qsa("bbs-post-list", ".ptt-row").forEach((row) => row.addEventListener("click", () => {
         activePostId = row.dataset.postId;
         viewMode = "detail";
-        pushType = "push";
         Audio.playClick();
         renderBbsBoard();
       }));
     } else if (viewMode === "compose") {
+      on("bbs-board-select", (e) => { composeBoard = e.target.value; }, "change");
       qsa("bbs-compose-cats", "[data-compose-cat]").forEach((btn) => btn.addEventListener("click", () => {
         composeCat = btn.dataset.composeCat;
         qsa("bbs-compose-cats", "[data-compose-cat]").forEach((b) => b.classList.toggle("active", b === btn));
@@ -176,8 +124,9 @@ export function createBbsModule(store, router) {
           cnt.classList.toggle("is-full", len >= cfg.maxBodyLength);
         }
       }, "input");
-      on("btn-bbs-cancel", () => { Audio.playClick(); openListView(); });
-      on("btn-bbs-cancel-btm", () => { Audio.playClick(); openListView(); });
+      const goBack = () => { Audio.playClick(); viewMode = activeBoardId ? "list" : "boards"; renderBbsBoard(); };
+      on("btn-bbs-cancel", goBack);
+      on("btn-bbs-cancel-btm", goBack);
       on("btn-bbs-submit", () => {
         const title = ($("bbs-title-input")?.value || "").trim().slice(0, cfg.maxTitleLength);
         const body = ($("bbs-body-input")?.value || "").trim().slice(0, cfg.maxBodyLength);
@@ -185,30 +134,26 @@ export function createBbsModule(store, router) {
         if (!body) return router.showToast(t("bbs.toast.needBody"), "alert");
         const date = mmddStr();
         const post = {
-          id: `p_${Date.now()}`, cat: composeCat, title, body,
+          id: `p_${Date.now()}`, board: composeBoard, cat: composeCat, title, body,
           author: state.playerName, date, time: `${date} ${nowTimeStr()}`, pushes: []
         };
         posts.unshift(post);
         store.saveState();
         Audio.playAwaken();
         router.showToast(t("bbs.toast.posted"), "scroll");
+        activeBoardId = composeBoard;
         activePostId = post.id;
         viewMode = "detail";
         renderBbsBoard();
       });
     } else if (viewMode === "detail") {
-      on("btn-bbs-back", () => { Audio.playClick(); openListView(); });
-      qsa("bbs-push-types", "[data-ptype]").forEach((btn) => btn.addEventListener("click", () => {
-        pushType = btn.dataset.ptype;
-        qsa("bbs-push-types", "[data-ptype]").forEach((b) => b.classList.toggle("active", b === btn));
-        Audio.playClick();
-      }));
+      on("btn-bbs-back", () => { Audio.playClick(); viewMode = activeBoardId ? "list" : "boards"; renderBbsBoard(); });
       const submitPush = () => {
         const post = posts.find((p) => p.id === activePostId);
         const text = ($("bbs-push-input")?.value || "").trim().slice(0, cfg.maxPushLength);
         if (!post || !text) return router.showToast(t("bbs.toast.needPush"), "alert");
         post.pushes = post.pushes || [];
-        post.pushes.push({ type: pushType, author: state.playerName, text, time: `${mmddStr()} ${nowTimeStr()}` });
+        post.pushes.push({ type: "arrow", author: state.playerName, text, time: `${mmddStr()} ${nowTimeStr()}` });
         store.saveState();
         Audio.playCheck();
         router.showToast(t("bbs.toast.pushed"), "check");
@@ -227,12 +172,17 @@ export function createBbsModule(store, router) {
     if (!show) return;
     const cfg = getCfg();
     const posts = ensurePosts();
-    if (viewMode === "detail" && !posts.some((p) => p.id === activePostId)) viewMode = "list";
+    const boards = getBoards();
+    if (viewMode === "detail" && !posts.some((p) => p.id === activePostId)) viewMode = activeBoardId ? "list" : "boards";
+    if (viewMode === "list" && !activeBoardId) viewMode = "boards";
+    const activePost = viewMode === "detail" ? posts.find((p) => p.id === activePostId) : null;
     el.innerHTML = viewMode === "compose"
-      ? renderComposeHtml(cfg)
-      : viewMode === "detail"
-        ? renderDetailHtml(posts.find((p) => p.id === activePostId), cfg)
-        : renderListHtml(posts, cfg);
+      ? renderComposeView({ boards, cfg, composeBoard, composeCat, getCatTag })
+      : viewMode === "detail" && activePost
+        ? renderDetailView({ board: getBoard(activePost.board), post: activePost, cfg, getCatTag })
+        : viewMode === "list"
+          ? renderBoardThreadsView({ board: getBoard(activeBoardId), posts, cfg, activeFilter, getCatTag })
+          : renderBoardsView({ guildName: state.guildName, boards, posts, boardGroup });
     bindCurrentView(posts, cfg);
   }
 
