@@ -158,7 +158,8 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
     if ($("btn-res1-direct")) {
       $("btn-res1-direct").textContent = !isDemo && state.adventureStarted ? t("landing.btnContinue") : t("resultHero.btnDirectStart");
     }
-    if ($("hero-report-bar")) $("hero-report-bar").style.display = isDemo ? "none" : "";
+    const decided = !isDemo && Boolean(state.adventureStarted || (state.avatarLocked && state.guildNameLocked));
+    if ($("hero-report-bar")) $("hero-report-bar").style.display = decided ? "" : "none";
   }
 
   function renderResultAvatarPage() {
