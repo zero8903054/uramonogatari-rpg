@@ -58,6 +58,7 @@ export function createQuizModule(store, router, onComputeParty, onOpenBbs) {
     renderLandingInsignias();
     const locked = Boolean(state.roleLocked && state.quizResult && !state.isDemoMode);
     const showBbs = Boolean(locked && state.adventureStarted);
+    if ($("landing-card")) $("landing-card").classList.toggle("is-bbs-mode", showBbs);
     [["landing-hero-intro", showBbs], ["landing-sub-links", showBbs], ["landing-input-group", locked], ["landing-cta-row", locked], ["btn-quick-demo", locked]]
       .forEach(([id, hide]) => { if ($(id)) $(id).style.display = hide ? "none" : ""; });
     if ($("player-name-input")) { $("player-name-input").disabled = locked; if (locked) $("player-name-input").value = state.playerName; }
@@ -251,6 +252,7 @@ export function createQuizModule(store, router, onComputeParty, onOpenBbs) {
       }
     });
     on("btn-landing-reset", () => router.resetAll());
+    on("btn-landing-reset-mini", () => router.resetAll());
 
     on("btn-pick-back", () => {
       Audio.playClick();

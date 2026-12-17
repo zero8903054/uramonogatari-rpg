@@ -1,4 +1,16 @@
 /* PTT 風格公會 BBS 佈告欄（DQ 藍窗終端機 / 羊皮紙雙主題） */
+.landing-hero-id-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.btn-reset-mini{display:none;padding:3px 8px;font-size:11px;border-radius:7px;border-width:2px;flex-shrink:0;line-height:1.25}
+.landing-card.is-bbs-mode{background:transparent!important;border:none!important;outline:none!important;box-shadow:none!important;padding:0!important;display:flex;flex-direction:column;gap:10px;min-height:calc(100dvh - 148px)}
+.landing-card.is-bbs-mode .landing-hero-card{margin-top:0;width:100%;padding:10px 12px;border:4.5px solid #ffffff;outline:2px solid #040a1a;border-radius:10px;background:var(--bg-panel);box-shadow:inset 0 0 0 2px rgba(6,16,40,0.65),0 6px 20px rgba(0,0,0,0.42)}
+body.theme-parchment .landing-card.is-bbs-mode .landing-hero-card{border:4.5px solid #4f3524;outline:none;box-shadow:inset 0 0 0 2px rgba(251,247,236,0.85),0 4px 14px rgba(79,53,36,0.16)}
+.landing-card.is-bbs-mode .landing-hero-emblem{width:44px;height:44px}
+.landing-card.is-bbs-mode .landing-hero-emblem svg{width:42px;height:42px}
+.landing-card.is-bbs-mode .lock-banner-actions{display:none!important}
+.landing-card.is-bbs-mode .btn-reset-mini{display:inline-flex}
+.landing-card.is-bbs-mode .bbs-section{margin-top:0;width:100%;flex:1;display:flex;flex-direction:column;padding:12px;border:4.5px solid #ffffff;outline:2px solid #040a1a;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(6,16,40,0.65),0 6px 20px rgba(0,0,0,0.42)}
+body.theme-parchment .landing-card.is-bbs-mode .bbs-section{border:4.5px solid #4f3524;outline:none;box-shadow:inset 0 0 0 2px rgba(251,247,236,0.85),0 4px 14px rgba(79,53,36,0.16)}
+.landing-card.is-bbs-mode .ptt-list,.landing-card.is-bbs-mode .ptt-push-list,.landing-card.is-bbs-mode .bbs-compose-box{flex:1}
 .bbs-section{margin-top:12px;text-align:left;border:2.5px solid var(--border-main);border-radius:10px;background:#050b1d;padding:11px;font-family:var(--font-body)}
 body.theme-parchment .bbs-section{background:#f5edd9;border-color:#4f3524}
 .bbs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}
