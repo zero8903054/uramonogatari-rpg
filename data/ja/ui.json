@@ -186,7 +186,7 @@
   "party.historyTitle": "クエスト履歴",
   "party.historyCount": "{n} 件",
   "party.historyEmpty": "クエスト履歴はまだありません。「任務」からクリアすると日付と集合写真が記録されます。",
-  "party.paradeHint": "メンバーをタップするとステータスカード（見た目・レベル等）を表示",
+  "party.paradeHint": "タップで仲間のステータスを確認",
   "party.card.level": "ジョブLv",
   "party.card.skills": "リアルスキル",
   "party.card.quests": "クエスト履歴",

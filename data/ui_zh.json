@@ -186,7 +186,7 @@
   "party.historyTitle": "任務履歷",
   "party.historyCount": "{n} 場紀錄",
   "party.historyEmpty": "尚無任務履歷，前往「副本」完成任務後即可記錄日期與活動合照。",
-  "party.paradeHint": "點擊任一成員可查看角色卡（外觀、等級與職責）",
+  "party.paradeHint": "點擊查看夥伴狀態",
   "party.card.level": "職業等級",
   "party.card.skills": "現實技能",
   "party.card.quests": "任務履歷",
