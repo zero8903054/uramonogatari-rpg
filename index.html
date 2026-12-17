@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" />
 <link rel="stylesheet" href="css/theme.css?v=20261217zn" />
 <link rel="stylesheet" href="css/layout.css?v=20261217zm" />
-<link rel="stylesheet" href="css/quiz-result.css?v=20261217zo" />
+<link rel="stylesheet" href="css/quiz-result.css?v=20261217zr" />
 <link rel="stylesheet" href="css/party-quest.css?v=20261217zl" />
 </head>
 <body><div class="scanlines" aria-hidden="true"></div>
@@ -64,12 +64,12 @@
   <section id="page-quiz" class="page-view">
     <div class="flow-topbar">
       <button id="btn-reset-quiz" class="ghost-btn" data-i18n="quiz.btnReset">離開</button>
-      <span id="quiz-counter" class="flow-counter">01 / 10</span>
-      <span id="quiz-weight-badge" class="weight-badge">+2 PT</span>
+      <span id="quiz-counter" class="flow-counter">01 / 24</span>
+      <span id="quiz-weight-badge" class="weight-badge" data-i18n="quiz.stage.spectrum">階段 1/2 · 性格光譜</span>
     </div>
     <div id="quiz-progress-segs" class="progress-segs"></div>
     <div id="quiz-window" class="sys-window">
-      <div id="boss-alert-banner" class="boss-banner"><span class="ui-ic ic-sm" data-icon="alert"></span> <span data-i18n="quiz.bossBanner">關鍵抉擇回合（+3 PT）</span></div>
+      <div id="boss-alert-banner" class="boss-banner"><span class="ui-ic ic-sm" data-icon="alert"></span> <span data-i18n="quiz.bossBanner">關鍵抉擇回合｜最終校準</span></div>
       <div class="quiz-tag-chip" id="quiz-tag">下班舒壓</div>
       <h2 id="quiz-q-title" class="q-title"></h2>
       <div id="quiz-q-scenario" class="q-scenario"></div>
@@ -87,11 +87,36 @@
     <p class="muted-note" data-i18n="loading.note">正在喚醒你的職業與角色</p>
   </div></section>
 
+  <!-- 3B. 轉職殿堂：雙職業二選一 -->
+  <section id="page-class-pick" class="page-view">
+    <div class="flow-topbar">
+      <button type="button" id="btn-class-pick-leave" class="ghost-btn" data-i18n="classPick.btnLeave">離開</button>
+      <span class="flow-counter" data-i18n="classPick.topbarTitle">轉職殿堂 · 雙天命抉擇</span>
+      <span class="flow-topbar-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="sys-window">
+      <div class="class-pick-head">
+        <div class="class-pick-trait-row">
+          <span class="ui-ic ic-sm ic-gold" data-icon="spark"></span>
+          <span data-i18n="classPick.traitPrefix">你的冒險人格：</span>
+          <strong id="pick-trait-badge" class="pick-trait-badge"></strong>
+        </div>
+        <p class="class-pick-intro" data-i18n="classPick.intro">系統依你的性格光譜與實務傾向，算出最適合的兩條職業路徑。請選擇本次出征的主職業：</p>
+      </div>
+      <div id="pick-cards-grid" class="pick-cards-grid"></div>
+      <div class="pick-subrole-hint"><span class="ui-ic ic-sm ic-gold" data-icon="bulb"></span> <span data-i18n="classPick.subRoleHint">未選中的職業將自動保留為高適性副職，4～6 人小隊編隊時會優先成為你的兼職！</span></div>
+      <div class="step-footer compact">
+        <button type="button" id="btn-class-pick-back" class="btn btn-secondary btn-sm" data-i18n="classPick.btnBack">← 返回修改</button>
+      </div>
+    </div>
+  </section>
+
   <!-- 4. 結果 1/4：主卡 -->
   <section id="page-result-hero" class="page-view">
     <div class="substep-strip"><span class="substep-pill active" data-i18n="result.substep.1">1 職業</span><button class="substep-pill" data-goto="page-result-avatar" data-i18n="result.substep.2">2 外觀</button><button class="substep-pill" data-goto="page-result-deep" data-i18n="result.substep.3">3 解析</button><button class="substep-pill" data-goto="page-result-guild" data-i18n="result.substep.4">4 公會</button></div>
     <div class="sys-window">
       <div id="demo-role-bar" class="demo-role-bar" style="display:none;"></div>
+      <div id="res-switch-wrap" class="res-switch-wrap"></div>
       <div class="reveal-stage">
         <div class="reveal-top-meta"><div class="reveal-left-meta"><span id="res-player-tag" class="pill-badge">冒險者</span><div class="hero-gender-switch" id="hero-gender-pills"><span class="hero-gender-lbl" data-i18n="resultHero.genderLabel">性別</span><button type="button" class="hero-gender-btn active" data-gender="male" data-i18n="resultHero.gender.male">男</button><button type="button" class="hero-gender-btn" data-gender="female" data-i18n="resultHero.gender.female">女</button></div></div><span class="pill-badge gold" id="res-rank-tag">Lv.1 入門</span></div>
         <div class="hero-visual-stack"><div class="result-emblem-mini" id="res-emblem-svg"></div><div class="hero-sprite-stage" id="res-hero-sprite"></div></div>
@@ -140,7 +165,7 @@
     <div class="substep-strip"><button class="substep-pill done" data-goto="page-result-hero" data-i18n="result.substep.1">1 職業</button><button class="substep-pill done" data-goto="page-result-avatar" data-i18n="result.substep.2">2 外觀</button><span class="substep-pill active" data-i18n="result.substep.3">3 解析</span><button class="substep-pill" data-goto="page-result-guild" data-i18n="result.substep.4">4 公會</button></div>
     <div class="sys-window">
       <div class="seg-tabs" id="deep-analysis-tabs"><button type="button" class="seg-tab active" data-deeptab="radar" data-i18n="resultDeep.tab.radar">戰力分析</button><button type="button" class="seg-tab" data-deeptab="align" data-i18n="resultDeep.tab.align">協作陣營</button><button type="button" class="seg-tab" data-deeptab="partner" data-i18n="resultDeep.tab.partner">搭檔與盲點</button></div>
-      <div class="deep-pane active" data-deeppane="radar"><div class="aptitude-grid"><div class="radar-wrap" id="res-radar-wrap"></div><div class="stat-rows" id="res-stat-rows"></div></div></div>
+      <div class="deep-pane active" data-deeppane="radar"><div class="aptitude-grid"><div class="radar-wrap" id="res-radar-wrap"></div><div class="stat-rows" id="res-stat-rows"></div></div><div id="res-spectrum-box" class="spectrum-box"></div></div>
       <div class="deep-pane" data-deeppane="align"><div class="align-grid-wrap"><div class="align-matrix" id="res-align-matrix"></div><div class="align-detail" id="res-align-detail"></div></div></div>
       <div class="deep-pane" data-deeppane="partner"><div class="two-col">
         <div class="info-card partner"><div class="card-kicker green" data-i18n="resultDeep.partner.kicker">最佳夥伴</div><div class="partner-head"><div class="partner-emblem" id="res-partner-svg"></div><div><div id="res-partner-name" class="partner-title"></div><div id="res-partner-en" class="muted-en"></div></div></div><div id="res-partner-reason" class="card-desc"></div></div>
@@ -295,6 +320,6 @@
 
 <div id="reset-warn-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-red" data-icon="alert"></span><h3 class="warn-modal-title" data-i18n="reset.warnTitle">警告：重置所有進度</h3></div><p class="warn-modal-desc" data-i18n="reset.confirm">確定要清空所有進度（角色名、職業、外觀、公會名稱、經驗值與通關紀錄）並重新開始嗎？此操作無法復原。</p><div class="warn-modal-actions"><button type="button" id="btn-reset-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-reset-confirm" class="btn btn-danger" data-i18n="reset.btnConfirm">確定重置</button></div></div></div>
 <div id="toast" class="toast"></div>
-<script type="module" src="js/main.js?v=20261217zq"></script>
+<script type="module" src="js/main.js?v=20261217zr"></script>
 </body>
 </html>

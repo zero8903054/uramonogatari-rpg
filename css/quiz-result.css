@@ -48,12 +48,16 @@ body.theme-parchment .pick-role-name{color:var(--cyan)}
 .pick-role-desc{font-size:12px;color:var(--text-sub);margin-top:2px;line-height:1.4}
 
 /* 測驗頁（無冗餘頁頭，專注單題） */
-.flow-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.flow-counter{font-family:var(--font-en);font-size:13px;font-weight:900;color:var(--text-main)}
-.weight-badge{padding:2px 8px;border-radius:99px;border:2px solid var(--border-main);color:var(--gold);background:var(--bg-panel-inner);font-family:var(--font-en);font-size:11px;font-weight:800}
+.flow-topbar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.flow-topbar-spacer{width:44px;flex-shrink:0}
+.flow-counter{font-family:var(--font-en);font-size:13px;font-weight:900;color:var(--text-main);text-align:center}
+.weight-badge{padding:2px 9px;border-radius:99px;border:2px solid var(--border-main);color:var(--gold);background:var(--bg-panel-inner);font-family:var(--font-en);font-size:11px;font-weight:800;white-space:nowrap}
+body.theme-parchment .weight-badge{color:var(--cyan)}
 .weight-badge.boss{border-color:var(--border-main);color:#ff9c9c;background:#42111d}
-.progress-segs{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:10px}
-.prog-seg{height:8px;border-radius:99px;background:var(--bg-panel-inner);border:2px solid var(--border-main)}
+body.theme-parchment .weight-badge.boss{color:#9c1a1a;background:#fbe4e4}
+.progress-segs{display:flex;gap:2.5px;margin-bottom:10px}
+.prog-seg{flex:1;min-width:0;height:8px;border-radius:99px;background:var(--bg-panel-inner);border:1.5px solid var(--border-main)}
+.prog-seg.stage-sep{margin-left:5px}
 .prog-seg.boss-seg{border-color:var(--border-main)}
 .prog-seg.done{background:var(--green);border-color:var(--border-main)}
 .prog-seg.current{background:var(--gold);border-color:var(--border-main)}
@@ -74,6 +78,74 @@ body.theme-parchment .boss-banner{color:#9c1a1a;border-color:var(--border-main)}
 .opt-btn.selected{border-color:var(--border-main);background:var(--gold-dim)}
 .opt-key{font-family:var(--font-en);font-weight:900;font-size:12px;width:24px;height:24px;border-radius:6px;border:2px solid var(--border-soft);background:var(--bg-panel-inner);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .opt-btn.selected .opt-key{background:var(--gold);color:#1c1203;border-color:#ffffff}
+body.theme-parchment .opt-btn.selected .opt-key{background:var(--cyan);color:#fff8ea;border-color:var(--border-main)}
+.opt-btn.is-compact{padding:9px 11px;font-size:13px}
+
+/* 四維光譜量表 (Q1-Q20) 與雙欄職業短卡 (Q21) */
+.scale-poles-card{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:2px}
+.scale-pole-item{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:5px}
+.scale-pole-item.is-a{border-left:5px solid var(--gold)}
+.scale-pole-item.is-b{border-left:5px solid var(--magic)}
+body.theme-parchment .scale-pole-item.is-a{border-left-color:var(--cyan)}
+.scale-pole-tag{display:inline-flex;align-self:flex-start;font-family:var(--font-en);font-size:11px;font-weight:900;padding:2px 8px;border-radius:99px;border:1.5px solid var(--border-main)}
+.scale-pole-item.is-a .scale-pole-tag{background:var(--gold-dim);color:var(--gold)}
+.scale-pole-item.is-b .scale-pole-tag{background:rgba(115,202,255,0.16);color:var(--magic)}
+body.theme-parchment .scale-pole-item.is-a .scale-pole-tag{background:var(--cyan-dim);color:var(--cyan)}
+body.theme-parchment .scale-pole-item.is-b .scale-pole-tag{background:rgba(36,75,138,0.12);color:var(--magic)}
+.scale-pole-text{margin:0;font-size:13px;line-height:1.48;color:var(--text-main);font-weight:600}
+.scale-btn-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.scale-btn{justify-content:center;align-items:center;text-align:center;padding:10px 8px;font-size:12.5px;font-weight:800;gap:6px;border-width:2.5px}
+.scale-dots{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}
+.scale-dot{width:8px;height:8px;border-radius:50%;border:2px solid var(--text-muted);background:transparent}
+.scale-btn.is-pole-a .scale-dot.filled{background:var(--gold);border-color:var(--gold)}
+body.theme-parchment .scale-btn.is-pole-a .scale-dot.filled{background:var(--cyan);border-color:var(--cyan)}
+.scale-btn.is-pole-b .scale-dot.filled{background:var(--magic);border-color:var(--magic)}
+.scale-btn.is-pole-a.selected{background:var(--gold);color:#1c1203;border-color:#ffffff}
+body.theme-parchment .scale-btn.is-pole-a.selected{background:var(--cyan);color:#fff8ea;border-color:var(--border-main)}
+.scale-btn.is-pole-b.selected{background:var(--magic);color:#061028;border-color:#ffffff}
+body.theme-parchment .scale-btn.is-pole-b.selected{background:var(--magic);color:#fff8ea;border-color:var(--border-main)}
+.scale-btn.selected .scale-dot{border-color:currentColor}
+.scale-btn.selected .scale-dot.filled{background:currentColor;border-color:currentColor}
+.options-list.role-chip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.role-chip-btn{padding:9px 10px;align-items:center;gap:7px;font-size:12.5px;line-height:1.35}
+.role-chip-btn:last-child:nth-child(odd){grid-column:1 / -1}
+.role-chip-ic{width:22px;height:22px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.role-chip-ic svg{width:22px;height:22px}
+body.theme-parchment .role-chip-ic,body.theme-parchment .pick-card-insignia{filter:drop-shadow(0 1px 0 rgba(79,53,36,0.45))}
+.role-chip-text{flex:1;min-width:0}
+
+/* 3B 轉職殿堂：雙職業二選一與主卡切換 */
+.class-pick-head{text-align:center;margin-bottom:12px}
+.class-pick-trait-row{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:6px 12px;border-radius:99px;background:var(--bg-panel-inner);border:2.5px solid var(--border-main);font-size:12.5px;font-weight:800;margin-bottom:8px}
+.pick-trait-badge{font-family:var(--font-en);color:var(--gold);font-weight:900}
+body.theme-parchment .pick-trait-badge{color:var(--cyan)}
+.class-pick-intro{margin:0;font-size:13px;color:var(--text-sub);line-height:1.5}
+.pick-cards-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.pick-card{background:var(--bg-panel-inner);border:3px solid var(--border-main);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.pick-card.is-top1{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-dim),inset 0 0 20px rgba(255,216,77,0.08)}
+body.theme-parchment .pick-card.is-top1{border-color:var(--cyan);box-shadow:0 0 0 2px var(--cyan-dim),inset 0 0 18px rgba(139,38,34,0.06)}
+.pick-card-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;border:2px solid var(--border-main);background:var(--bg-option);color:var(--text-sub)}
+.pick-card.is-top1 .pick-card-tag{background:var(--gold);color:#1c1203;border-color:#ffffff}
+body.theme-parchment .pick-card.is-top1 .pick-card-tag{background:var(--cyan);color:#fff8ea;border-color:var(--border-main)}
+.pick-card-visual{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 4px;border-radius:10px;background:rgba(4,12,32,0.44);border:2px solid var(--border-soft)}
+body.theme-parchment .pick-card-visual{background:#21362a;border-color:#4f3524}
+.pick-card-insignia{width:64px;height:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pick-card-insignia svg{width:62px;height:62px}
+.pick-card-sprite{width:112px;height:112px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pick-card-meta{text-align:center;flex:1;display:flex;flex-direction:column;gap:3px}
+.pick-card-name{font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--gold)}
+html[lang="ja"] .pick-card-name,html[lang="ja"] .spectrum-title{font-weight:400}
+body.theme-parchment .pick-card-name{color:var(--cyan)}
+.pick-card-sop{font-size:12px;font-weight:700;color:var(--text-muted)}
+.pick-card-summary{font-size:12.5px;color:var(--text-sub);line-height:1.45;margin-top:2px}
+.pick-tie-note{margin-top:4px;padding:4px 8px;border-radius:8px;background:var(--red-dim);border:1.5px solid var(--border-main);color:#ffb3b3;font-size:11px;font-weight:700}
+body.theme-parchment .pick-tie-note{color:#9c1a1a}
+.pick-subrole-hint{margin-top:12px;padding:9px 11px;border-radius:10px;background:var(--bg-panel-inner);border:2px solid var(--border-soft);font-size:12px;color:var(--text-sub);line-height:1.5;display:flex;align-items:flex-start;gap:6px}
+.res-switch-wrap{display:flex;justify-content:center;margin-bottom:10px}
+.res-switch-wrap:empty{display:none}
+.res-switch-btn{cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:99px;border:2px solid var(--border-main);background:var(--bg-option);color:var(--gold);font-family:var(--font-body);font-size:12px;font-weight:800;transition:all 0.14s ease}
+.res-switch-btn:hover{background:var(--bg-option-hover);transform:translateY(-1px)}
+body.theme-parchment .res-switch-btn{color:var(--cyan)}
 
 /* 1/4 抽卡揭曉主卡與示範模式 7 職業切換列 */
 .demo-role-bar{margin-bottom:10px;padding:9px 10px;border-radius:10px;border:2.5px solid var(--border-soft);background:var(--bg-panel-inner)}
@@ -186,8 +258,37 @@ body.theme-parchment .swatch-dot-btn.active{box-shadow:0 0 0 3px var(--cyan)}
 .reality-chip.is-readonly{cursor:default;pointer-events:none}
 .reality-feedback{margin-top:8px;padding:9px 11px;border-radius:10px;background:var(--bg-panel-inner);border:2.5px solid var(--border-main);font-size:12px;color:var(--text-sub)}
 
+/* 四維性格光譜長條 */
+.spectrum-box{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg-panel-inner);border:2.5px solid var(--border-soft);display:flex;flex-direction:column;gap:8px}
+.spectrum-box:empty{display:none}
+.spectrum-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.spectrum-title{font-family:var(--font-display);font-size:13px;font-weight:800;color:var(--gold)}
+body.theme-parchment .spectrum-title{color:var(--cyan)}
+.spectrum-code-pill{font-family:var(--font-en);font-size:12px;font-weight:900;padding:3px 10px;border-radius:99px;border:2px solid var(--border-main);background:var(--gold);color:#1c1203}
+body.theme-parchment .spectrum-code-pill{background:var(--cyan);color:#fff8ea}
+.spectrum-row{display:grid;grid-template-columns:82px 1fr 82px;align-items:center;gap:8px;font-size:11.5px;font-weight:700}
+.spectrum-pole{display:flex;align-items:center;justify-content:space-between;gap:4px;color:var(--text-sub);white-space:nowrap}
+.spectrum-pole.is-dominant{color:var(--gold);font-weight:900}
+body.theme-parchment .spectrum-pole.is-dominant{color:var(--cyan)}
+.spectrum-track{position:relative;height:10px;border-radius:99px;background:var(--bg-option);border:1.5px solid var(--border-main);overflow:visible}
+.spectrum-fill{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--magic),var(--gold));opacity:0.42}
+body.theme-parchment .spectrum-fill{background:linear-gradient(90deg,var(--magic),var(--cyan));opacity:0.32}
+.spectrum-mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--border-main);opacity:0.45;transform:translateX(-50%)}
+.spectrum-knob{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--gold);border:2.5px solid #ffffff;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,0.45)}
+body.theme-parchment .spectrum-knob{background:var(--cyan);border-color:#fffdf7}
+.spectrum-balanced-tag{font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;background:var(--gold-dim);color:var(--text-main);border:1.5px solid var(--border-main)}
+
+@media (min-width:680px){
+  .pick-cards-grid{grid-template-columns:1fr 1fr}
+}
 @media (max-width:600px){
   .landing-cover-slot{border-radius:14px}
   .swatch-dot-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
   .aptitude-grid, .align-grid-wrap, .two-col, .reality-grid{grid-template-columns:1fr}
+  .scale-poles-card, .scale-btn-row{grid-template-columns:1fr}
+  .scale-btn{justify-content:flex-start;padding:10px 13px}
+  .spectrum-row{grid-template-columns:68px 1fr 68px;gap:6px;font-size:11px}
+}
+@media (max-width:359px){
+  .options-list.role-chip-grid{grid-template-columns:1fr}
 }

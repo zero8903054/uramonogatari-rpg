@@ -2,15 +2,16 @@
 
 import { $, on } from "./dom.js";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261217zq";
+import { loadGameData } from "./dataLoader.js?v=20261217zr";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
 import { createStore } from "./state.js?v=20261217zq";
-import { createRouter } from "./router.js?v=20261217zm";
-import { createQuizModule } from "./quiz.js?v=20261217zm";
-import { createResultHeroModule } from "./resultHero.js?v=20261217zo";
-import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zl";
+import { createRouter } from "./router.js?v=20261217zr";
+import { createQuizModule } from "./quiz.js?v=20261217zr";
+import { createClassPickModule } from "./classPick.js?v=20261217zr";
+import { createResultHeroModule } from "./resultHero.js?v=20261217zr";
+import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zr";
 import { createPartyModule } from "./party.js?v=20261217zm";
 import { createQuestHallModule } from "./questHall.js?v=20261217zh";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261217zm";
@@ -43,7 +44,8 @@ async function bootstrap() {
   const router = createRouter(store);
   const party = createPartyModule(store, router);
   const quiz = createQuizModule(store, router, party.computePartyRoster);
-  const resHero = createResultHeroModule(store, router);
+  const classPick = createClassPickModule(store, router, party.computePartyRoster);
+  const resHero = createResultHeroModule(store, router, classPick.selectCandidateRole);
   const resAnalysis = createResultAnalysisModule(store, router);
   const questRunner = createQuestRunnerModule(store, router, party);
   const questHall = createQuestHallModule(
@@ -69,6 +71,7 @@ async function bootstrap() {
     "page-landing": quiz.renderLandingPage,
     "page-pick-role": quiz.renderPickRolePage,
     "page-quiz": quiz.renderQuizQuestion,
+    "page-class-pick": classPick.renderClassPickPage,
     "page-result-hero": resHero.renderResultHeroPage,
     "page-result-avatar": resHero.renderResultAvatarPage,
     "page-result-deep": resAnalysis.renderResultDeepPage,
@@ -127,6 +130,7 @@ async function bootstrap() {
 
   router.bindGlobalNavEvents();
   quiz.bindQuizEvents();
+  classPick.bindClassPickEvents();
   resHero.bindResultHeroEvents();
   resAnalysis.bindResultAnalysisEvents();
   party.bindPartyEvents();

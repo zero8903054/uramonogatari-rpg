@@ -1,13 +1,14 @@
 // 階段 2（前兩頁）：職業覺醒主卡 1/4 與單屏手遊角色換裝間 2/4
 
-import { $, qsa, on } from "./dom.js";
+import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { getHairColors, getOutfitColors, renderSpriteHtml, updateSpriteCanvas } from "./sprites.js?v=20261215c";
 import { t } from "./i18n.js?v=20261216ja";
+import { buildDemoQuizResult } from "./quizScoring.js?v=20261217v2";
 
-export function createResultHeroModule(store, router) {
+export function createResultHeroModule(store, router, onSelectCandidate) {
   const { data, state } = store;
   let activeAvatarTab = "hair";
 
@@ -21,15 +22,9 @@ export function createResultHeroModule(store, router) {
   }
 
   function selectDemoRole(roleId) {
-    const ranked = [roleId, ...data.roleOrder.filter((r) => r !== roleId)];
-    const scores = Object.fromEntries(ranked.map((r, i) => [r, Math.max(2, 16 - i * 2)]));
     state.avatar.hairColor = "default";
     state.avatar.outfitColor = "default";
-    state.quizResult = {
-      ...(state.quizResult || {}),
-      scores, ranked, primaryId: roleId, secondId: ranked[1], subRoleId: null,
-      diff: 4, tieBreakSource: null, alignKey: state.quizResult?.alignKey || "neutral_benevolent"
-    };
+    state.quizResult = buildDemoQuizResult(roleId, data);
     store.saveState();
     Audio.playSelect();
     renderResultHeroPage();
@@ -43,7 +38,7 @@ export function createResultHeroModule(store, router) {
       state.avatar.hairColor = "default";
       state.avatar.outfitColor = "default";
     }
-    const role = data.roles[res.primaryId];
+    const role = data.roles[res.primaryId] || data.roles[data.roleOrder[0]];
     const roleLv = isDemo
       ? { lv: 1, tier: "basic", minExp: 0, nextExp: 200, title: role.rank }
       : store.getRoleLevelInfo();
@@ -67,14 +62,30 @@ export function createResultHeroModule(store, router) {
       }
     }
 
+    const switchWrap = $("res-switch-wrap");
+    if (switchWrap) {
+      const canSwitch = !isDemo && !res.isManualPick && !state.avatarLocked && !state.adventureStarted
+        && res.version === 2 && Array.isArray(res.candidates) && res.candidates.length === 2;
+      const isOnTop1 = canSwitch && res.primaryId === res.candidates[0];
+      const otherId = canSwitch ? (isOnTop1 ? res.candidates[1] : res.candidates[0]) : null;
+      const otherRole = otherId ? data.roles[otherId] : null;
+      if (canSwitch && otherRole) {
+        const labelKey = isOnTop1 ? "resultHero.btnSwitchCandidate" : "resultHero.btnSwitchPrimary";
+        switchWrap.innerHTML = `<button type="button" id="btn-switch-candidate" class="res-switch-btn">${esc(t(labelKey, { name: otherRole.name }))}</button>`;
+        on("btn-switch-candidate", () => onSelectCandidate?.(otherId));
+      } else {
+        switchWrap.innerHTML = "";
+      }
+    }
+
     document.body.style.setProperty("--role-accent", role.accent);
     document.body.style.setProperty("--role-glow", `${role.accent}44`);
     $("res-player-tag").textContent = isDemo ? t("resultHero.demoPlayerTag") : state.playerName;
     $("res-notif-lines").innerHTML = role.systemAlert.map((l) => `<div>${l}</div>`).join("");
-    $("res-emblem-svg").innerHTML = INSIGNIA_SVGS[res.primaryId][tier];
+    $("res-emblem-svg").innerHTML = INSIGNIA_SVGS[role.id][tier];
     $("res-rank-tag").textContent = isDemo ? role.rank : `Lv.${roleLv.lv} ${roleLv.title}`;
     $("res-hero-sprite").innerHTML = renderSpriteHtml({
-      roleId: res.primaryId, tier, ...state.avatar, size: 138
+      roleId: role.id, tier, ...state.avatar, size: 138
     });
     $("res-role-en").textContent = `${role.en} · ${role.sopRole}`;
     $("res-role-name").textContent = role.name;
@@ -100,7 +111,7 @@ export function createResultHeroModule(store, router) {
     if (subBox) {
       const partySubs = state.partyRoster.find((m) => m.isPlayer)?.roles.slice(1) || [];
       const subRoles = [...new Set([...partySubs, ...(res.subRoleId ? [res.subRoleId] : [])])]
-        .filter((sid) => sid && sid !== res.primaryId && data.roles[sid]);
+        .filter((sid) => sid && sid !== role.id && data.roles[sid]);
       if (isDemo || !subRoles.length) {
         subBox.style.display = "none";
       } else {
@@ -125,11 +136,10 @@ export function createResultHeroModule(store, router) {
       }
     }
 
-    const tieKey = { q10: "quiz.tieBreak.q10", q9: "quiz.tieBreak.q9", default: "quiz.tieBreak.default" }[res.tieBreakSource];
-    const tieLabel = tieKey ? t(tieKey) : res.tieBreakSource;
-    const pills = [
-      !isDemo && res.tieBreakSource ? `<span class="pill-badge red">${uiIcon("awaken", "ic-sm")} ${t("resultHero.pill.tieBreak", { source: tieLabel })}</span>` : ""
-    ].filter(Boolean);
+    const subRole = !isDemo && res.subRoleId ? data.roles[res.subRoleId] : null;
+    const pills = subRole
+      ? [`<span class="pill-badge gold">${uiIcon("star", "ic-sm")} ${t("resultHero.pill.subRole", { name: subRole.name })}</span>`]
+      : [];
     $("res-pills").innerHTML = pills.join("");
     $("res-pills").style.display = pills.length ? "" : "none";
     $("res-tasks-list").innerHTML = role.tasks.map((line) => `<li>${line}</li>`).join("");
@@ -160,7 +170,7 @@ export function createResultHeroModule(store, router) {
       state.avatar.hairColor = "default";
       state.avatar.outfitColor = "default";
     }
-    const role = data.roles[res.primaryId];
+    const role = data.roles[res.primaryId] || data.roles[data.roleOrder[0]];
     const tier = isDemo ? "basic" : store.getRoleLevelInfo().tier;
     state.avatarPreviewTier = tier;
     const fullTitle = tier === "mythic"
@@ -178,7 +188,7 @@ export function createResultHeroModule(store, router) {
     if ($("avatar-edit-tabs")) $("avatar-edit-tabs").style.display = isDemo ? "none" : "";
 
     updateSpriteCanvas($("avatar-main-sprite"), {
-      roleId: res.primaryId, tier, ...state.avatar, size: 186
+      roleId: role.id, tier, ...state.avatar, size: 186
     });
     $("avatar-stage-title").textContent = fullTitle;
 
