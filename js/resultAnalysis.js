@@ -173,9 +173,9 @@ export function createResultAnalysisModule(store, router) {
     fb.style.display = "block";
     const role = data.roles[res.primaryId] || data.roles[data.roleOrder[0]];
     const mainName = role.name;
-    const onlyNew = chosen.every((s) => s.role === "none");
-    const matchMain = chosen.some((s) => s.role === role.id);
-    const hasOther = chosen.some((s) => s.role !== "none" && s.role !== role.id);
+    const onlyNew = chosen.every((s) => !(s.roles?.length));
+    const matchMain = chosen.some((s) => s.roles?.includes(role.id));
+    const hasOther = chosen.some((s) => s.roles?.some((r) => r !== role.id));
     fb.innerHTML = onlyNew ? t("resultGuild.fb.newbie", { role: mainName })
       : matchMain && hasOther ? t("resultGuild.fb.multi", { role: mainName })
       : matchMain ? t("resultGuild.fb.match", { role: mainName }) : t("resultGuild.fb.bridge", { role: mainName });
@@ -206,7 +206,7 @@ export function createResultAnalysisModule(store, router) {
   function renderResultGuildPage() {
     if (!state.quizResult) return router.goToPage("page-landing");
     const advLocked = Boolean(state.adventureStarted);
-    renderRealityBlock("res-reality-grid", "res-reality-feedback", advLocked);
+    if ($("report-preview-text")) $("report-preview-text").textContent = buildBattleReportText();
     const locked = Boolean(state.guildNameLocked || advLocked);
     const chipsEl = $("guild-preset-chips");
     if (chipsEl && Array.isArray(data.config.guildNamePresets)) {
@@ -289,5 +289,5 @@ export function createResultAnalysisModule(store, router) {
     on("btn-go-party-with-me", () => { Audio.playClick(); router.goToPage("page-party-main"); router.showToast(t("resultGuild.toast.toParty", { guild: state.guildName }), "shield"); });
   }
 
-  return { renderResultDeepPage, renderResultGuildPage, buildBattleReportText, bindResultAnalysisEvents };
+  return { renderResultDeepPage, renderResultGuildPage, renderRealityBlock, buildBattleReportText, bindResultAnalysisEvents };
 }
