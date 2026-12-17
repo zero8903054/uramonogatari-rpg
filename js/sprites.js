@@ -234,3 +234,22 @@ export function renderSpriteHtml(opts) {
   const cls = opts.className ? ` ${opts.className}` : "";
   return `<span class="sf2-hd-sprite tier-${m.t}${cls}" style="width:${m.sz}px;height:${m.sz}px;" aria-hidden="true"><canvas class="sf2-anim-canvas${m.pixCls}" width="128" height="128" style="filter:${m.shadow};" data-ck="${m.ck}" data-frames="${m.frames}" data-fps="${m.fps}"></canvas></span>`;
 }
+
+export async function getSpriteFrameCanvas(opts) {
+  const m = buildSpriteMeta(opts);
+  const hId = normalizeHairColor(opts.hairColor);
+  const oId = normalizeOutfitColor(opts.outfitColor);
+  const sheet = await getRecoloredSheet(m.key, hId, oId);
+  if (!sheet) return null;
+  const sw = sheet.naturalWidth || sheet.width;
+  const sh = sheet.naturalHeight || sheet.height;
+  const cw = Math.max(1, Math.round(sw / Math.max(1, m.frames)));
+  const cv = document.createElement("canvas");
+  cv.width = cw;
+  cv.height = sh;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return null;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(sheet, 0, 0, cw, sh, 0, 0, cw, sh);
+  return cv;
+}

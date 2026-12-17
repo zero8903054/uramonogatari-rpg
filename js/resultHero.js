@@ -4,7 +4,7 @@ import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
-import { getHairColors, getOutfitColors, renderSpriteHtml, updateSpriteCanvas } from "./sprites.js?v=20261215c";
+import { getHairColors, getOutfitColors, renderSpriteHtml, updateSpriteCanvas } from "./sprites.js?v=20261217zzu";
 import { t } from "./i18n.js?v=20261216ja";
 import { buildDemoQuizResult } from "./quizScoring.js?v=20261217v2";
 import { mountSignatureBlock } from "./signature.js?v=20261217zzh";
@@ -158,6 +158,7 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
     if ($("btn-res1-direct")) {
       $("btn-res1-direct").textContent = !isDemo && state.adventureStarted ? t("landing.btnContinue") : t("resultHero.btnDirectStart");
     }
+    if ($("hero-report-bar")) $("hero-report-bar").style.display = isDemo ? "none" : "";
   }
 
   function renderResultAvatarPage() {

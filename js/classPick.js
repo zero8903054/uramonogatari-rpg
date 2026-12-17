@@ -3,7 +3,7 @@
 import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
-import { renderSpriteHtml } from "./sprites.js?v=20261215c";
+import { renderSpriteHtml } from "./sprites.js?v=20261217zzu";
 import { t } from "./i18n.js?v=20261216ja";
 import { applyCandidateSelection } from "./quizScoring.js?v=20261217v2";
 

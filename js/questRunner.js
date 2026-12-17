@@ -4,7 +4,7 @@ import { $, qsa, on, esc, nowTimeStr, todayDateStr } from "./dom.js?v=20261217zu
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS, renderRoleMiniIcon } from "./insignias.js";
-import { renderSpriteHtml } from "./sprites.js?v=20261215c";
+import { renderSpriteHtml } from "./sprites.js?v=20261217zzu";
 import { t } from "./i18n.js?v=20261216ja";
 
 export function createQuestRunnerModule(store, router, partyMod) {

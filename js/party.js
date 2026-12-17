@@ -4,7 +4,7 @@ import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
-import { getNpcAppearance, renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261215c";
+import { getNpcAppearance, renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
 import { t } from "./i18n.js?v=20261216ja";
 import { getMemberSigKey, mountSignatureBlock } from "./signature.js?v=20261217zzh";
 

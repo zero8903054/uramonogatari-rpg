@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/theme.css?v=20261217zn" />
 <link rel="stylesheet" href="css/layout.css?v=20261217zzq" />
 <link rel="stylesheet" href="css/quiz-result.css?v=20261217zzs" />
-<link rel="stylesheet" href="css/party-quest.css?v=20261217zzn" />
+<link rel="stylesheet" href="css/party-quest.css?v=20261217zzu" />
 <link rel="stylesheet" href="css/bbs.css?v=20261217zzf" />
 </head>
 <body><div class="scanlines" aria-hidden="true"></div>
@@ -137,6 +137,7 @@
       <details class="drawer-card" id="res-tasks-drawer"><summary><span class="ui-ic ic-sm ic-gold" data-icon="book"></span> <span data-i18n="resultHero.drawerTitle">查看核心職務與覺醒通知</span></summary>
         <div class="drawer-body"><div id="res-notif-lines" class="notif-mini"></div><ul id="res-tasks-list" class="clean-list"></ul></div>
       </details>
+      <div class="hero-report-bar" id="hero-report-bar"><button type="button" id="btn-hero-report-card" class="btn btn-gold btn-block btn-sm"><span class="ui-ic ic-sm" data-icon="camera"></span> <span data-i18n="reportCard.btnGenerate">產生 LINE 戰報圖卡</span></button></div>
       <div class="step-footer">
         <button id="btn-retake-quiz" class="btn btn-secondary btn-sm"><span class="ui-ic ic-sm" data-icon="reset"></span> <span data-i18n="resultHero.btnRetake">重測</span></button>
         <div class="footer-right">
@@ -197,7 +198,7 @@
         <div id="guild-lock-note" class="lock-inline-note" data-i18n="resultGuild.lockNote" style="display:none;">公會名稱已固定，如需更改請按右上角「重置」。</div>
       </div>
       <div class="sec-block"><div class="sec-label" data-i18n="resultGuild.realityLabel">現實專長</div><div id="res-reality-grid" class="reality-grid"></div><div id="res-reality-feedback" class="reality-feedback" style="display:none;"></div></div>
-      <div class="sec-block"><button id="btn-copy-report" class="btn btn-secondary btn-block"><span class="ui-ic ic-sm" data-icon="copy"></span> <span data-i18n="resultGuild.btnCopyReport">複製 LINE 戰報</span></button><details class="drawer-card slim"><summary data-i18n="resultGuild.reportDrawerTitle">預覽戰報文字</summary><pre id="report-preview-text" class="report-pre"></pre></details></div>
+      <div class="sec-block"><div class="report-btn-row"><button type="button" id="btn-guild-report-card" class="btn btn-gold"><span class="ui-ic ic-sm" data-icon="camera"></span> <span data-i18n="reportCard.btnGenerate">產生 LINE 戰報圖卡</span></button><button id="btn-copy-report" class="btn btn-secondary"><span class="ui-ic ic-sm" data-icon="copy"></span> <span data-i18n="resultGuild.btnCopyReport">複製 LINE 戰報</span></button></div><details class="drawer-card slim"><summary data-i18n="resultGuild.reportDrawerTitle">預覽戰報文字</summary><pre id="report-preview-text" class="report-pre"></pre></details></div>
       <div class="step-footer">
         <button id="btn-res3-prev" class="btn btn-secondary btn-sm" data-i18n="resultGuild.btnPrev">解析</button>
         <button id="btn-go-party-with-me" class="btn btn-primary dq-cursor" data-i18n="resultGuild.btnNext">前往公會</button>
@@ -326,10 +327,11 @@
   <button class="bnav-item" data-phase="4"><span class="ui-ic" data-icon="scroll"></span><span data-i18n="nav.phase4">副本</span></button>
 </nav>
 
+<div id="report-card-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window report-card-modal-box"><div class="mcard-head"><span class="mcard-name" data-i18n="reportCard.modalTitle">冒險者戰報圖卡</span><button type="button" id="btn-report-card-close" class="btn btn-secondary btn-sm" data-i18n="party.card.close">關閉</button></div><img id="report-card-img" class="report-card-img" alt="冒險者戰報圖卡" /><div class="report-card-hint" data-i18n="reportCard.hint">手機可點「分享圖卡」直接傳 LINE，或長按圖片儲存</div><div class="report-card-actions"><button type="button" id="btn-report-card-share" class="btn btn-gold btn-sm dq-cursor" data-i18n="reportCard.btnShare">分享圖卡</button><button type="button" id="btn-report-card-download" class="btn btn-primary btn-sm" data-i18n="reportCard.btnDownload">下載 PNG</button><button type="button" id="btn-report-card-copy" class="btn btn-secondary btn-sm" data-i18n="reportCard.btnCopyText">複製文字</button></div></div></div>
 <div id="member-card-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window member-modal-box"><div id="member-card-body"></div><button type="button" id="btn-member-card-close" class="btn btn-primary btn-block btn-sm" style="margin-top:12px;" data-i18n="party.card.close">關閉</button></div></div>
 <div id="guild-confirm-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box guild-confirm-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-gold" data-icon="guild"></span><h3 class="warn-modal-title guild-confirm-title" data-i18n="resultGuild.confirmTitle">確認公會名稱</h3></div><p id="guild-confirm-desc" class="warn-modal-desc"></p><div class="warn-modal-actions"><button type="button" id="btn-guild-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-guild-confirm" class="btn btn-gold" data-i18n="resultGuild.btnSaveGuildName">確定</button></div></div></div>
 <div id="reset-warn-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-red" data-icon="alert"></span><h3 class="warn-modal-title" data-i18n="reset.warnTitle">警告：重置所有進度</h3></div><p class="warn-modal-desc" data-i18n="reset.confirm">確定要清空所有進度（角色名、職業、外觀、公會名稱、經驗值與通關紀錄）並重新開始嗎？此操作無法復原。</p><div class="warn-modal-actions"><button type="button" id="btn-reset-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-reset-confirm" class="btn btn-danger" data-i18n="reset.btnConfirm">確定重置</button></div></div></div>
 <div id="toast" class="toast"></div>
-<script type="module" src="js/main.js?v=20261217zzt"></script>
+<script type="module" src="js/main.js?v=20261217zzu"></script>
 </body>
 </html>
