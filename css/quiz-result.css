@@ -2,7 +2,7 @@
 .landing-card{text-align:center;padding:22px 18px 18px}
 .landing-kicker{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--gold);background:var(--bg-panel-inner);border:2.5px solid var(--border-soft);padding:5px 14px;border-radius:99px;margin-bottom:14px}
 body.theme-parchment .landing-kicker{color:var(--cyan)}
-.hero-h1{margin:0 0 10px;font-size:24px;line-height:1.38;font-weight:800;color:var(--text-main)}
+.hero-h1{margin:0 0 10px;font-size:24px;line-height:1.38;font-weight:800;color:var(--text-main);text-align:left}
 .hero-h1 .hl-cyan{color:var(--gold)}
 body.theme-parchment .hero-h1 .hl-cyan{color:var(--cyan)}
 .hero-intro{margin:0 0 16px;color:var(--text-sub);font-size:13px}

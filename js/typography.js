@@ -78,13 +78,16 @@ function applyQuoteHang(root) {
 
 function applyWrapLeft(root) {
   root.querySelectorAll(WRAP_SELECTOR).forEach((el) => {
+    if (el.querySelector("br")) {
+      el.classList.add("cjk-wrap-left");
+      return;
+    }
     if (el.offsetWidth === 0 || el.offsetHeight === 0) return;
     const cs = getComputedStyle(el);
     const lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) || 14) * 1.45;
     const padV = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
     const contentH = el.getBoundingClientRect().height - padV;
-    const isMulti = Boolean(el.querySelector("br")) || contentH > lh * 1.45;
-    el.classList.toggle("cjk-wrap-left", isMulti);
+    el.classList.toggle("cjk-wrap-left", contentH > lh * 1.45);
   });
 }
 
@@ -117,8 +120,17 @@ export function initCjkTypography() {
   };
 
   run();
-  const obs = new MutationObserver(() => schedule());
-  obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  requestAnimationFrame(run);
+  document.fonts?.ready?.then(() => schedule());
+  const obs = new MutationObserver((muts) => {
+    const relevant = muts.some(
+      (m) => m.type !== "attributes" || m.target.classList?.contains("page-view") || m.target.id === "toast"
+    );
+    if (relevant) schedule();
+  });
+  obs.observe(document.body, {
+    childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class"]
+  });
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
