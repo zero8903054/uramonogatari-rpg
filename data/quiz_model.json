@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "axes": ["E", "N", "F", "J"],
+  "scaleValues": [2, 1, -1, -2],
+  "maxAxisRaw": 10,
+  "baseScore": 50,
+  "axisSpan": 26,
+  "minScore": 15,
+  "maxScore": 100,
+  "subRoleMaxDiff": 8,
+  "alignmentThreshold": 1.25,
+  "roleWeights": {
+    "bard": [0.784, 0.539, 0.294, -0.098],
+    "guide": [-0.25, 0.649, 0.719, 0.0],
+    "calculator": [-0.583, -0.175, -0.68, 0.408],
+    "recorder": [-0.746, -0.05, 0.149, -0.647],
+    "time_mage": [0.337, 0.337, -0.501, 0.722],
+    "mercenary": [0.05, -0.744, -0.446, -0.496],
+    "supply": [0.483, -0.599, 0.628, 0.116]
+  }
+}

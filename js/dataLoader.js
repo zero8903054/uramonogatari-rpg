@@ -12,14 +12,26 @@ const DATA_FILES = [
   ["shopItems", "shop.json"]
 ];
 
-const DATA_VER = "20261217z";
+const DATA_VER = "20261217v2";
 const cache = {};
+let sharedQuizModelPromise = null;
 
 async function fetchJson(key, url, embedded) {
   if (embedded && embedded[key]) return embedded[key];
   const res = await fetch(`${url}?v=${DATA_VER}`);
   if (!res.ok) throw new Error(`Failed to load ${url} (${res.status})`);
   return res.json();
+}
+
+function loadQuizModel(embedded) {
+  if (embedded && embedded.quizModel) return Promise.resolve(embedded.quizModel);
+  if (!sharedQuizModelPromise) {
+    sharedQuizModelPromise = fetchJson("quizModel", "data/quiz_model.json", null).catch((err) => {
+      sharedQuizModelPromise = null;
+      throw err;
+    });
+  }
+  return sharedQuizModelPromise;
 }
 
 export async function loadGameData(lang = "zh") {
@@ -29,20 +41,24 @@ export async function loadGameData(lang = "zh") {
   const isJa = norm === "ja";
   const prefix = isJa ? "data/ja/" : "data/";
   const uiUrl = isJa ? "data/ja/ui.json" : "data/ui_zh.json";
-  const embedded = isJa ? window.__EMBEDDED_DATA_JA__ : window.__EMBEDDED_DATA__;
+  const embedded = typeof window !== "undefined"
+    ? (isJa ? window.__EMBEDDED_DATA_JA__ : window.__EMBEDDED_DATA__)
+    : undefined;
 
   const entries = [
     ...DATA_FILES.map(([k, fn]) => [k, `${prefix}${fn}`]),
     ["ui", uiUrl]
   ];
-  const pairs = await Promise.all(
-    entries.map(async ([k, url]) => [k, await fetchJson(k, url, embedded)])
-  );
+  const [pairs, quizModel] = await Promise.all([
+    Promise.all(entries.map(async ([k, url]) => [k, await fetchJson(k, url, embedded)])),
+    loadQuizModel(embedded)
+  ]);
   const raw = Object.fromEntries(pairs);
   const packed = {
     lang: norm,
     ui: raw.ui,
     config: raw.config,
+    quizModel: quizModel,
     palettes: raw.palettes,
     roleOrder: raw.rolesPack.order,
     roles: raw.rolesPack.roles,
