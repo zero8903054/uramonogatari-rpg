@@ -143,6 +143,7 @@ export function createQuizModule(store, router, onComputeParty) {
         store.saveState();
         Audio.playSelect();
         advTimer = setTimeout(() => {
+          if (state.currentPage !== "page-quiz") return;
           if (state.quizStep < data.questions.length - 1) {
             state.quizStep++;
             if (data.questions[state.quizStep].isBoss) Audio.playBossAlert();
@@ -151,6 +152,7 @@ export function createQuizModule(store, router, onComputeParty) {
           } else {
             router.goToPage("page-loading");
             finishTimer = setTimeout(() => {
+              if (state.currentPage !== "page-loading") return;
               state.isDemoMode = false;
               state.avatar.hairColor = "default";
               state.avatar.outfitColor = "default";

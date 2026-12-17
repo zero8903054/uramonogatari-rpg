@@ -38,7 +38,7 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
       state.avatar.hairColor = "default";
       state.avatar.outfitColor = "default";
     }
-    const role = data.roles[res.primaryId];
+    const role = data.roles[res.primaryId] || data.roles[data.roleOrder[0]];
     const tier = !isDemo && res.subRoleId ? "high" : "basic";
 
     const demoBar = $("demo-role-bar");
@@ -79,10 +79,10 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
     document.body.style.setProperty("--role-glow", `${role.accent}44`);
     $("res-player-tag").textContent = isDemo ? t("resultHero.demoPlayerTag") : state.playerName;
     $("res-notif-lines").innerHTML = role.systemAlert.map((l) => `<div>${l}</div>`).join("");
-    $("res-emblem-svg").innerHTML = INSIGNIA_SVGS[res.primaryId][tier];
+    $("res-emblem-svg").innerHTML = INSIGNIA_SVGS[role.id][tier];
     $("res-rank-tag").textContent = !isDemo && res.subRoleId ? t("resultHero.rankTag.subRole") : role.rank;
     $("res-hero-sprite").innerHTML = renderSpriteHtml({
-      roleId: res.primaryId, tier, ...state.avatar, size: 138
+      roleId: role.id, tier, ...state.avatar, size: 138
     });
     $("res-role-en").textContent = `${role.en} · ${role.sopRole}`;
     $("res-role-name").textContent = role.name;
@@ -108,7 +108,7 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
       state.avatar.outfitColor = "default";
       activeAvatarTab = "gender";
     }
-    const role = data.roles[res.primaryId];
+    const role = data.roles[res.primaryId] || data.roles[data.roleOrder[0]];
     const tier = !isDemo && res.subRoleId ? "high" : "basic";
     state.avatarPreviewTier = tier;
     const fullTitle = tier === "high" ? `${t("resultAvatar.highPrefix")}${role.name}` : role.name;
@@ -122,7 +122,7 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
     });
 
     updateSpriteCanvas($("avatar-main-sprite"), {
-      roleId: res.primaryId, tier, ...state.avatar, size: 186
+      roleId: role.id, tier, ...state.avatar, size: 186
     });
     $("avatar-stage-title").textContent = fullTitle;
 

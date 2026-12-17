@@ -166,10 +166,11 @@ export function createResultAnalysisModule(store, router) {
       return;
     }
     fb.style.display = "block";
-    const mainName = data.roles[res.primaryId].name;
+    const role = data.roles[res.primaryId] || data.roles[data.roleOrder[0]];
+    const mainName = role.name;
     const onlyNew = chosen.every((s) => s.role === "none");
-    const matchMain = chosen.some((s) => s.role === res.primaryId);
-    const hasOther = chosen.some((s) => s.role !== "none" && s.role !== res.primaryId);
+    const matchMain = chosen.some((s) => s.role === role.id);
+    const hasOther = chosen.some((s) => s.role !== "none" && s.role !== role.id);
     fb.innerHTML = onlyNew
       ? t("resultGuild.fb.newbie", { role: mainName })
       : matchMain && hasOther
