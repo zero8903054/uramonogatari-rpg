@@ -48,6 +48,26 @@ export function createQuizModule(store, router, onComputeParty) {
   const { data, state } = store;
   let pickedRoleId = data.roleOrder[0];
 
+  function renderLandingPage() {
+    renderLandingInsignias();
+    const locked = Boolean(state.roleLocked && state.quizResult && !state.isDemoMode);
+    if ($("player-name-input")) {
+      $("player-name-input").disabled = locked;
+      if (locked) $("player-name-input").value = state.playerName;
+    }
+    if ($("btn-start-quiz")) $("btn-start-quiz").disabled = locked;
+    if ($("btn-choose-role")) $("btn-choose-role").disabled = locked;
+    if ($("btn-quick-demo")) $("btn-quick-demo").style.display = locked ? "none" : "";
+    const bar = $("landing-lock-bar");
+    if (bar) {
+      bar.style.display = locked ? "flex" : "none";
+      if (locked && $("landing-lock-text")) {
+        const rName = data.roles[state.quizResult.primaryId]?.name || "";
+        $("landing-lock-text").textContent = t("landing.lockNote", { role: rName });
+      }
+    }
+  }
+
   function renderPickRolePage() {
     if (!data.roles[pickedRoleId]) pickedRoleId = data.roleOrder[0];
     if ($("pick-player-badge")) $("pick-player-badge").textContent = state.playerName;
@@ -131,6 +151,8 @@ export function createQuizModule(store, router, onComputeParty) {
             router.goToPage("page-loading");
             setTimeout(() => {
               state.isDemoMode = false;
+              state.roleLocked = true;
+              state.avatarLocked = false;
               state.avatar.hairColor = "default";
               state.avatar.outfitColor = "default";
               state.quizResult = evaluateQuiz(state.answers, data);
@@ -148,6 +170,7 @@ export function createQuizModule(store, router, onComputeParty) {
 
   function bindQuizEvents() {
     on("btn-start-quiz", () => {
+      if (state.roleLocked) return router.showToast(t("lock.roleToast"), "lock");
       state.playerName = $("player-name-input").value.trim() || data.config.defaults.playerName;
       state.isDemoMode = false;
       state.quizStep = 0;
@@ -160,6 +183,7 @@ export function createQuizModule(store, router, onComputeParty) {
     });
 
     on("btn-quick-demo", () => {
+      if (state.roleLocked) return router.showToast(t("lock.roleToast"), "lock");
       state.playerName = $("player-name-input").value.trim() || data.config.defaults.demoPlayerName || data.config.defaults.playerName;
       state.isDemoMode = true;
       state.answers = { ...data.config.quiz.demoAnswers };
@@ -180,6 +204,7 @@ export function createQuizModule(store, router, onComputeParty) {
     });
 
     on("btn-choose-role", () => {
+      if (state.roleLocked) return router.showToast(t("lock.roleToast"), "lock");
       state.playerName = $("player-name-input").value.trim() || data.config.defaults.playerName;
       pickedRoleId = state.quizResult?.primaryId || data.roleOrder[0];
       store.saveState();
@@ -187,16 +212,25 @@ export function createQuizModule(store, router, onComputeParty) {
       router.goToPage("page-pick-role");
     });
 
+    on("btn-landing-continue", () => {
+      Audio.playClick();
+      router.goToPage("page-result-hero");
+    });
+    on("btn-landing-reset", () => router.resetAll());
+
     on("btn-pick-back", () => {
       Audio.playClick();
       router.goToPage("page-landing");
     });
 
     on("btn-confirm-pick-role", () => {
+      if (state.roleLocked) return router.showToast(t("lock.roleToast"), "lock");
       const roleId = data.roles[pickedRoleId] ? pickedRoleId : data.roleOrder[0];
       const ranked = [roleId, ...data.roleOrder.filter((r) => r !== roleId)];
       const scores = Object.fromEntries(ranked.map((r, i) => [r, i === 0 ? 18 : Math.max(4, 12 - i)]));
       state.isDemoMode = false;
+      state.roleLocked = true;
+      state.avatarLocked = false;
       state.avatar.hairColor = "default";
       state.avatar.outfitColor = "default";
       state.quizResult = {
@@ -215,10 +249,12 @@ export function createQuizModule(store, router, onComputeParty) {
     on("btn-prev-q", () => {
       if (state.quizStep > 0) { state.quizStep--; Audio.playClick(); renderQuizQuestion(); }
     });
-    ["btn-reset-quiz", "btn-retake-quiz"].forEach((id) =>
-      on(id, () => { state.quizStep = 0; state.answers = {}; Audio.playClick(); router.goToPage("page-landing"); })
-    );
+    on("btn-reset-quiz", () => { state.quizStep = 0; state.answers = {}; Audio.playClick(); router.goToPage("page-landing"); });
+    on("btn-retake-quiz", () => {
+      if (state.roleLocked) return router.resetAll();
+      state.quizStep = 0; state.answers = {}; Audio.playClick(); router.goToPage("page-landing");
+    });
   }
 
-  return { renderLandingInsignias, renderPickRolePage, renderQuizQuestion, bindQuizEvents };
+  return { renderLandingInsignias, renderLandingPage, renderPickRolePage, renderQuizQuestion, bindQuizEvents };
 }

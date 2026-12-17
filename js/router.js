@@ -25,6 +25,7 @@ export function createRouter(store) {
   const renderers = {};
   let toastTimer = null;
   let onGuildRenamed = () => {};
+  let onResetAll = () => {};
 
   function registerRenderers(map) {
     Object.assign(renderers, map);
@@ -32,6 +33,10 @@ export function createRouter(store) {
 
   function setGuildRenameHook(fn) {
     onGuildRenamed = fn;
+  }
+
+  function setResetHook(fn) {
+    onResetAll = fn;
   }
 
   function showToast(msg, iconName) {
@@ -65,6 +70,16 @@ export function createRouter(store) {
   }
 
   function goToPage(pageId, opts) {
+    if (
+      state.currentPage === "page-result-avatar" &&
+      pageId !== "page-result-avatar" &&
+      !state.isDemoMode &&
+      state.quizResult &&
+      !state.avatarLocked
+    ) {
+      state.avatarLocked = true;
+      store.saveState();
+    }
     state.currentPage = pageId;
     document.body.classList.toggle("in-flow", FLOW_PAGES.has(pageId));
     qsa(document, ".page-view").forEach((s) => s.classList.toggle("active", s.id === pageId));
@@ -82,9 +97,14 @@ export function createRouter(store) {
   }
 
   function applyGuildName(rawName, celebrate) {
+    if (state.guildNameLocked) {
+      showToast(t("lock.guildNameToast"), "lock");
+      return false;
+    }
     const clean = (rawName || "").trim() || data.config.defaults.guildName;
     state.guildName = clean;
     state.guildNamed = true;
+    state.guildNameLocked = true;
     if ($("guild-name-input")) $("guild-name-input").value = clean;
     store.saveState();
     updateTopHud();
@@ -93,6 +113,21 @@ export function createRouter(store) {
       Audio.playAwaken();
       showToast(t("router.toast.guildUpdated", { guild: clean }), "guild");
     }
+    return true;
+  }
+
+  function resetAll() {
+    if (!window.confirm(t("reset.confirm"))) return false;
+    store.resetAllState();
+    if ($("player-name-input")) $("player-name-input").value = "";
+    if ($("guild-name-input")) $("guild-name-input").value = "";
+    if ($("party-rename-bar")) $("party-rename-bar").style.display = "none";
+    onResetAll();
+    updateTopHud();
+    Audio.playClick();
+    goToPage("page-landing");
+    showToast(t("reset.toast.done"), "reset");
+    return true;
   }
 
   function bindGlobalNavEvents() {
@@ -108,6 +143,7 @@ export function createRouter(store) {
       $("btn-mute").querySelector(".ui-ic").innerHTML = UI_ICONS[muted ? "sound_off" : "sound_on"];
       $("btn-mute-label").textContent = t(muted ? "hud.btnMute.off" : "hud.btnMute.on");
     });
+    on("btn-global-reset", () => resetAll());
     qsa(document, ".bnav-item").forEach((btn) => {
       btn.addEventListener("click", () => {
         const phase = Number(btn.dataset.phase);
@@ -139,10 +175,12 @@ export function createRouter(store) {
   return {
     registerRenderers,
     setGuildRenameHook,
+    setResetHook,
     showToast,
     updateTopHud,
     goToPage,
     applyGuildName,
+    resetAll,
     bindGlobalNavEvents
   };
 }

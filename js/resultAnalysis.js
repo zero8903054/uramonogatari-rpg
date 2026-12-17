@@ -153,8 +153,10 @@ export function createResultAnalysisModule(store, router) {
         renderRealityFeedback();
       });
     });
+    const locked = Boolean(state.guildNameLocked);
     const chipsEl = $("guild-preset-chips");
     if (chipsEl && Array.isArray(data.config.guildNamePresets)) {
+      chipsEl.style.display = locked ? "none" : "";
       chipsEl.innerHTML = data.config.guildNamePresets
         .map((nm) => `<button type="button" class="preset-chip" data-gname="${nm}">${nm}</button>`)
         .join("");
@@ -162,7 +164,15 @@ export function createResultAnalysisModule(store, router) {
         c.addEventListener("click", () => router.applyGuildName(c.dataset.gname, true))
       );
     }
-    if ($("guild-name-input")) $("guild-name-input").value = state.guildNamed ? state.guildName : "";
+    if ($("guild-name-input")) {
+      $("guild-name-input").value = (state.guildNamed || locked) ? state.guildName : "";
+      $("guild-name-input").disabled = locked;
+    }
+    if ($("btn-save-guild-name")) {
+      $("btn-save-guild-name").disabled = locked;
+      $("btn-save-guild-name").textContent = locked ? t("lock.lockedTag") : t("resultGuild.btnSaveGuildName");
+    }
+    if ($("guild-lock-note")) $("guild-lock-note").style.display = locked ? "block" : "none";
     renderRealityFeedback();
   }
 
@@ -181,11 +191,10 @@ export function createResultAnalysisModule(store, router) {
     on("btn-save-guild-name", () => router.applyGuildName($("guild-name-input").value, true));
     on("guild-name-input", (e) => { if (e.key === "Enter") router.applyGuildName(e.target.value, true); }, "keydown");
     on("guild-name-input", (e) => {
+      if (state.guildNameLocked) return;
       const v = e.target.value.trim();
       if (v) {
         state.guildName = v;
-        state.guildNamed = true;
-        router.updateTopHud();
         if (state.quizResult) $("report-preview-text").textContent = buildBattleReportText();
       }
     }, "input");
@@ -203,7 +212,9 @@ export function createResultAnalysisModule(store, router) {
     });
 
     on("btn-go-party-with-me", () => {
-      if ($("guild-name-input")?.value.trim()) router.applyGuildName($("guild-name-input").value, false);
+      if (!state.guildNameLocked && $("guild-name-input")?.value.trim()) {
+        router.applyGuildName($("guild-name-input").value, false);
+      }
       Audio.playClick();
       router.goToPage("page-party-main");
       router.showToast(t("resultGuild.toast.toParty", { guild: state.guildName }), "shield");

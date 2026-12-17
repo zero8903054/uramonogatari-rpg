@@ -11,6 +11,9 @@ export function createStore(initialData) {
     playerName: d.playerName,
     guildName: d.guildName,
     guildNamed: false,
+    roleLocked: false,
+    avatarLocked: false,
+    guildNameLocked: false,
     avatar: { gender: "male", hairColor: "default", outfitColor: "default" },
     avatarPreviewTier: "basic",
     quizStep: 0,
@@ -43,6 +46,9 @@ export function createStore(initialData) {
         playerName: state.playerName,
         guildName: state.guildName,
         guildNamed: state.guildNamed,
+        roleLocked: state.roleLocked,
+        avatarLocked: state.avatarLocked,
+        guildNameLocked: state.guildNameLocked,
         avatar: state.avatar,
         answers: state.answers,
         quizResult: state.quizResult,
@@ -71,6 +77,9 @@ export function createStore(initialData) {
       const defGuilds = new Set([data.config.defaults.guildName, "裏物語工廠東京組", "裏物語ファクトリー東京組"]);
       if (typeof saved.guildNamed === "boolean") state.guildNamed = saved.guildNamed;
       else if (saved.guildName && !defGuilds.has(saved.guildName)) state.guildNamed = true;
+      if (typeof saved.roleLocked === "boolean") state.roleLocked = saved.roleLocked;
+      if (typeof saved.avatarLocked === "boolean") state.avatarLocked = saved.avatarLocked;
+      if (typeof saved.guildNameLocked === "boolean") state.guildNameLocked = saved.guildNameLocked;
       if (typeof saved.isDemoMode === "boolean") state.isDemoMode = saved.isDemoMode;
       ["npcSeedOffset", "guildExp", "guildGp"]
         .forEach((k) => { if (typeof saved[k] === "number") state[k] = saved[k]; });
@@ -119,6 +128,46 @@ export function createStore(initialData) {
     return { base, coopBonus, rescueBonus, total: base + coopBonus + rescueBonus, earnedGp };
   }
 
+  function resetAllState() {
+    try {
+      localStorage.removeItem(data.config.storageKey);
+      localStorage.removeItem(data.config.legacyStorageKey);
+    } catch (_) {}
+    const def = data.config.defaults;
+    Object.assign(state, {
+      currentPage: "page-landing",
+      playerName: def.playerName,
+      guildName: def.guildName,
+      guildNamed: false,
+      roleLocked: false,
+      avatarLocked: false,
+      guildNameLocked: false,
+      avatar: { gender: "male", hairColor: "default", outfitColor: "default" },
+      avatarPreviewTier: "basic",
+      quizStep: 0,
+      answers: {},
+      quizResult: null,
+      isDemoMode: false,
+      realityChecked: new Set(),
+      partySize: def.partySize,
+      npcSeedOffset: 0,
+      partyRoster: [],
+      guildExp: def.initialExp,
+      guildGp: def.initialGp,
+      clearedQuests: {},
+      ownedShop: new Set(),
+      questFilter: "lv1",
+      activeQuestId: null,
+      activeQuestMode: "internal",
+      activeQuestCoop: false,
+      activeBatonIdx: 0,
+      questChecks: {},
+      questPhotoData: null,
+      questWitnesses: new Set(),
+      peerRatings: {}
+    });
+  }
+
   function setData(nextData) {
     Object.assign(data, nextData);
   }
@@ -129,6 +178,7 @@ export function createStore(initialData) {
     setData,
     saveState,
     loadState,
+    resetAllState,
     getLevelInfo,
     getActiveQuest,
     getOwnerLabel,

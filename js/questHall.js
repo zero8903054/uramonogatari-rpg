@@ -124,17 +124,7 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
     });
     on("btn-open-shop", () => { Audio.playClick(); router.goToPage("page-quest-shop"); });
     on("btn-shop-back", () => { Audio.playClick(); router.goToPage("page-quest-hall"); });
-    on("btn-reset-guild", () => {
-      const d = data.config.defaults;
-      Object.assign(state, {
-        guildExp: d.initialExp, guildGp: d.initialGp, clearedQuests: {},
-        ownedShop: new Set(), activeQuestId: null, questFilter: "lv1"
-      });
-      store.saveState();
-      Audio.playClick();
-      router.showToast(t("questHall.toast.reset", { exp: d.initialExp }), "reset");
-      renderQuestHallPage();
-    });
+    on("btn-reset-guild", () => router.resetAll());
     qsa("qs-mode-bar", ".mode-box").forEach((box) => {
       box.addEventListener("click", () => {
         state.activeQuestMode = box.dataset.mode;

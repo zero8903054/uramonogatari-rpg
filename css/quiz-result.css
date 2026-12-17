@@ -14,6 +14,12 @@ body.theme-parchment .hero-h1 .hl-cyan{color:var(--cyan)}
 .landing-card .btn-lg{border-radius:12px;width:100%}
 .landing-sub-links{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
 .dot-sep{color:var(--text-muted)}
+.lock-banner{margin-top:12px;padding:10px 12px;border-radius:10px;border:2px solid var(--border-main);background:var(--bg-panel-inner);display:flex;flex-direction:column;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:var(--gold)}
+body.theme-parchment .lock-banner{color:var(--cyan)}
+.lock-banner-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.lock-inline-note{font-size:12px;font-weight:700;color:var(--gold);margin:0 0 8px;text-align:center}
+body.theme-parchment .lock-inline-note{color:var(--cyan)}
+.avatar-tray.is-locked .ctrl-btn:disabled,.avatar-tray.is-locked .swatch-dot-btn:disabled{opacity:0.45;cursor:not-allowed;transform:none}
 
 /* 自選職業頁 */
 .pick-role-grid{display:flex;flex-direction:column;gap:8px;margin-top:10px}

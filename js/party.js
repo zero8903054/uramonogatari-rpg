@@ -70,6 +70,12 @@ export function createPartyModule(store, router) {
   function renderPartyMainPage() {
     const roster = computePartyRoster();
     const hasBrass = state.ownedShop.has("skin_brass");
+    if ($("btn-rename-guild-party")) {
+      $("btn-rename-guild-party").style.display = state.guildNameLocked ? "none" : "";
+    }
+    if (state.guildNameLocked && $("party-rename-bar")) {
+      $("party-rename-bar").style.display = "none";
+    }
     qsa("party-size-pills", ".size-btn").forEach((b) =>
       b.classList.toggle("active", Number(b.dataset.size) === state.partySize)
     );
@@ -106,7 +112,10 @@ export function createPartyModule(store, router) {
       .join("");
   }
 
+  let galleryGender = null;
+
   function renderPartyGalleryPage() {
+    if (!galleryGender) galleryGender = state.avatar.gender;
     if ($("btn-gallery-gender-label")) {
       $("btn-gallery-gender-label").textContent = t("gallery.toggleGender");
     }
@@ -114,7 +123,7 @@ export function createPartyModule(store, router) {
       .map((rid) => {
         const r = data.roles[rid];
         const cell = (tierKey, lbl) =>
-          `<td style="color:${r.accent};"><div class="gallery-cell-pair">${INSIGNIA_SVGS[rid][tierKey]}${renderSpriteHtml({ roleId: rid, tier: tierKey, ...state.avatar, size: 96 })}</div><br/><small>${lbl}</small></td>`;
+          `<td style="color:${r.accent};"><div class="gallery-cell-pair">${INSIGNIA_SVGS[rid][tierKey]}${renderSpriteHtml({ roleId: rid, tier: tierKey, ...state.avatar, gender: galleryGender, size: 96 })}</div><br/><small>${lbl}</small></td>`;
         return `<tr><td style="text-align:left;font-weight:700;">${r.no}. ${r.name}<br/><small style="color:var(--text-muted);">${r.sopRole}</small></td>${cell("basic", r.name)}${cell("high", t("party.title.high", { role: r.name }))}${cell("mythic", t("party.title.mythic", { role: r.name }))}</tr>`;
       })
       .join("");
@@ -131,6 +140,7 @@ export function createPartyModule(store, router) {
       });
     });
     on("btn-rename-guild-party", () => {
+      if (state.guildNameLocked) return router.showToast(t("lock.guildNameToast"), "lock");
       const bar = $("party-rename-bar");
       const open = bar.style.display === "none";
       bar.style.display = open ? "block" : "none";
@@ -143,10 +153,9 @@ export function createPartyModule(store, router) {
     };
     on("btn-party-save-gname", savePartyName);
     on("party-guild-name-input", (e) => { if (e.key === "Enter") savePartyName(); }, "keydown");
-    on("btn-open-gallery", () => { Audio.playClick(); router.goToPage("page-party-gallery"); });
+    on("btn-open-gallery", () => { galleryGender = state.avatar.gender; Audio.playClick(); router.goToPage("page-party-gallery"); });
     on("btn-gallery-toggle-gender", () => {
-      state.avatar.gender = state.avatar.gender === "male" ? "female" : "male";
-      store.saveState();
+      galleryGender = (galleryGender || state.avatar.gender) === "male" ? "female" : "male";
       Audio.playSelect();
       renderPartyGalleryPage();
     });

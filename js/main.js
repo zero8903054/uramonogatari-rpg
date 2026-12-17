@@ -2,17 +2,17 @@
 
 import { $, on } from "./dom.js";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261217zc";
+import { loadGameData } from "./dataLoader.js?v=20261217zf";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
-import { createStore } from "./state.js?v=20261216ja";
-import { createRouter } from "./router.js?v=20261217z";
-import { createQuizModule } from "./quiz.js?v=20261217z";
-import { createResultHeroModule } from "./resultHero.js?v=20261217zb";
-import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261216ja";
-import { createPartyModule } from "./party.js?v=20261216ji";
-import { createQuestHallModule } from "./questHall.js?v=20261217ze";
+import { createStore } from "./state.js?v=20261217zf";
+import { createRouter } from "./router.js?v=20261217zf";
+import { createQuizModule } from "./quiz.js?v=20261217zf";
+import { createResultHeroModule } from "./resultHero.js?v=20261217zf";
+import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zf";
+import { createPartyModule } from "./party.js?v=20261217zf";
+import { createQuestHallModule } from "./questHall.js?v=20261217zf";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261217h";
 
 const DEF_PLAYER_NAMES = new Set(["匿名冒險者", "冒險者", "名無しの冒険者", "冒険者"]);
@@ -57,11 +57,16 @@ async function bootstrap() {
     if (store.state.quizResult && $("report-preview-text")) {
       $("report-preview-text").textContent = resAnalysis.buildBattleReportText();
     }
+    if (store.state.currentPage === "page-result-guild") resAnalysis.renderResultGuildPage();
     if (store.state.currentPage === "page-party-main") party.renderPartyMainPage();
     if (store.state.currentPage === "page-quest-hall") questHall.renderGuildHeroBar();
   });
+  router.setResetHook(() => {
+    party.computePartyRoster();
+  });
 
   router.registerRenderers({
+    "page-landing": quiz.renderLandingPage,
     "page-pick-role": quiz.renderPickRolePage,
     "page-quiz": quiz.renderQuizQuestion,
     "page-result-hero": resHero.renderResultHeroPage,

@@ -88,12 +88,18 @@ export function createResultHeroModule(store, router) {
     $("res-pills").style.display = pills.length ? "" : "none";
     $("res-tasks-list").innerHTML = role.tasks.map((line) => `<li>${line}</li>`).join("");
     if ($("res-tasks-drawer")) $("res-tasks-drawer").open = isDemo;
+    const retakeLbl = $("btn-retake-quiz")?.querySelector("[data-i18n]");
+    if (retakeLbl) retakeLbl.textContent = state.roleLocked ? t("lock.btnReset") : t("resultHero.btnRetake");
+    if ($("btn-res1-next")) {
+      $("btn-res1-next").textContent = !isDemo && state.avatarLocked ? t("resultHero.btnViewAvatar") : t("resultHero.btnNext");
+    }
   }
 
   function renderResultAvatarPage() {
     const res = state.quizResult;
     if (!res) return router.goToPage("page-landing");
     const isDemo = Boolean(state.isDemoMode);
+    const isLocked = !isDemo && Boolean(state.avatarLocked);
     if (isDemo) {
       state.avatar.hairColor = "default";
       state.avatar.outfitColor = "default";
@@ -104,8 +110,13 @@ export function createResultHeroModule(store, router) {
     state.avatarPreviewTier = tier;
     const fullTitle = tier === "high" ? `${t("resultAvatar.highPrefix")}${role.name}` : role.name;
 
-    if ($("btn-random-avatar")) $("btn-random-avatar").style.display = isDemo ? "none" : "";
+    if ($("btn-random-avatar")) $("btn-random-avatar").style.display = isDemo || isLocked ? "none" : "";
     if ($("avatar-demo-note")) $("avatar-demo-note").style.display = isDemo ? "block" : "none";
+    if ($("avatar-lock-note")) $("avatar-lock-note").style.display = isLocked ? "block" : "none";
+    if ($("avatar-tray")) $("avatar-tray").classList.toggle("is-locked", isLocked);
+    if ($("btn-avatar-next")) {
+      $("btn-avatar-next").textContent = !isDemo && !isLocked ? t("resultAvatar.btnConfirmNext") : t("resultAvatar.btnNext");
+    }
     qsa("avatar-edit-tabs", ".seg-tab").forEach((b) => {
       if (b.dataset.avtab === "hair" || b.dataset.avtab === "outfit") {
         b.style.display = isDemo ? "none" : "";
@@ -117,20 +128,22 @@ export function createResultHeroModule(store, router) {
     });
     $("avatar-stage-title").textContent = fullTitle;
 
-    qsa("avatar-gender-pills", ".ctrl-btn").forEach((btn) =>
-      btn.classList.toggle("active", btn.dataset.gender === state.avatar.gender)
-    );
+    qsa("avatar-gender-pills", ".ctrl-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.gender === state.avatar.gender);
+      btn.disabled = isLocked;
+    });
 
     const renderDotSwatches = (elId, labelId, list, stateKey, attr) => {
       const cur = list.find((c) => c.id === state.avatar[stateKey]) || list[0];
       if ($(labelId)) $(labelId).textContent = cur.name;
       $(elId).innerHTML = list
         .map((c) => `
-          <button type="button" class="swatch-dot-btn${c.id === state.avatar[stateKey] ? " active" : ""}" data-${attr}="${c.id}" style="background:${c.swatch};" title="${c.name}" aria-label="${c.name}"></button>
+          <button type="button" class="swatch-dot-btn${c.id === state.avatar[stateKey] ? " active" : ""}" data-${attr}="${c.id}" style="background:${c.swatch};" title="${c.name}" aria-label="${c.name}" ${isLocked ? "disabled" : ""}></button>
         `)
         .join("");
       qsa(elId, ".swatch-dot-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
+          if (!state.isDemoMode && state.avatarLocked) return;
           state.avatar[stateKey] = btn.getAttribute(`data-${attr}`);
           store.saveState();
           Audio.playSelect();
@@ -151,11 +164,23 @@ export function createResultHeroModule(store, router) {
       router.goToPage("page-result-avatar");
     });
     on("btn-res1-direct", () => {
+      if (!state.isDemoMode && !state.avatarLocked) {
+        state.avatarLocked = true;
+        store.saveState();
+      }
       Audio.playClick();
       router.goToPage("page-result-guild");
     });
     on("btn-avatar-prev", () => { Audio.playClick(); router.goToPage("page-result-hero"); });
-    on("btn-avatar-next", () => { Audio.playClick(); router.goToPage("page-result-deep"); });
+    on("btn-avatar-next", () => {
+      if (!state.isDemoMode && !state.avatarLocked) {
+        state.avatarLocked = true;
+        store.saveState();
+        router.showToast(t("lock.avatarConfirmed"), "check");
+      }
+      Audio.playClick();
+      router.goToPage("page-result-deep");
+    });
 
     qsa("avatar-edit-tabs", ".seg-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -167,6 +192,7 @@ export function createResultHeroModule(store, router) {
 
     qsa("avatar-gender-pills", ".ctrl-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (!state.isDemoMode && state.avatarLocked) return;
         state.avatar.gender = btn.dataset.gender;
         store.saveState();
         Audio.playSelect();
@@ -175,6 +201,7 @@ export function createResultHeroModule(store, router) {
     });
 
     on("btn-random-avatar", () => {
+      if (!state.isDemoMode && state.avatarLocked) return;
       const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
       state.avatar = {
         gender: pick(["male", "female"]),

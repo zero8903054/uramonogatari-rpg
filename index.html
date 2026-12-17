@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" />
 <link rel="stylesheet" href="css/theme.css?v=20261217e" />
 <link rel="stylesheet" href="css/layout.css?v=20261217j" />
-<link rel="stylesheet" href="css/quiz-result.css?v=20261217z" />
+<link rel="stylesheet" href="css/quiz-result.css?v=20261217zf" />
 <link rel="stylesheet" href="css/party-quest.css?v=20261217zd" />
 </head>
 <body><div class="scanlines" aria-hidden="true"></div>
@@ -24,6 +24,7 @@
     <button type="button" class="hud-icon-btn" id="btn-lang" data-i18n-title="hud.btnLang.title" title="切換語言（中文／日本語）"><span class="hud-lang-lbl" id="btn-lang-label" data-i18n="hud.btnLang.label">日本語</span></button>
     <button type="button" class="hud-icon-btn" id="btn-theme" data-i18n-title="hud.btnTheme.title" title="切換主題"><span class="ui-ic" data-icon="theme_parchment"></span><span class="hud-theme-lbl" id="btn-theme-label" data-i18n="hud.btnTheme.label">面板顏色</span></button>
     <button type="button" class="hud-icon-btn" id="btn-mute" data-i18n-title="hud.btnMute.title" title="切換音效"><span class="ui-ic" data-icon="sound_on"></span><span class="hud-btn-lbl" id="btn-mute-label">音效</span></button>
+    <button type="button" class="hud-icon-btn" id="btn-global-reset" data-i18n-title="hud.btnReset.title" title="重置全部進度"><span class="ui-ic" data-icon="reset"></span><span class="hud-btn-lbl" data-i18n="hud.btnReset.label">重置</span></button>
   </div>
 </div></header>
 
@@ -39,6 +40,7 @@
       <button id="btn-start-quiz" class="btn btn-primary btn-lg dq-cursor" data-i18n="landing.btnStartQuiz">覺醒測驗</button>
       <button id="btn-choose-role" class="btn btn-secondary btn-lg" data-i18n="landing.btnChooseRole">自選職業</button>
     </div>
+    <div id="landing-lock-bar" class="lock-banner" style="display:none;"><span id="landing-lock-text"></span><div class="lock-banner-actions"><button id="btn-landing-continue" class="btn btn-primary btn-sm dq-cursor" data-i18n="landing.btnContinue">繼續冒險</button><button id="btn-landing-reset" class="btn btn-danger btn-sm" data-i18n="lock.btnReset">重置</button></div></div>
     <div class="landing-sub-links">
       <button id="btn-quick-demo" class="text-link"><span class="ui-ic ic-sm" data-icon="spark"></span> <span data-i18n="landing.btnQuickDemo">示範角色</span></button>
       <button id="btn-jump-party" class="text-link"><span class="ui-ic ic-sm" data-icon="shield"></span> <span data-i18n="landing.btnJumpParty">模擬編隊預覽</span></button>
@@ -121,7 +123,8 @@
         <div id="avatar-main-sprite"></div><div class="avatar-stage-caption" id="avatar-stage-title">吟遊詩人</div>
       </div>
       <div class="seg-tabs" id="avatar-edit-tabs"><button type="button" class="seg-tab active" data-avtab="gender" data-i18n="resultAvatar.tab.gender">性別</button><button type="button" class="seg-tab" data-avtab="hair" data-i18n="resultAvatar.tab.hair">髮色</button><button type="button" class="seg-tab" data-avtab="outfit" data-i18n="resultAvatar.tab.outfit">服裝</button></div>
-      <div class="avatar-tray">
+      <div class="avatar-tray" id="avatar-tray">
+        <div id="avatar-lock-note" class="lock-inline-note" data-i18n="resultAvatar.lockNote" style="display:none;">外觀已固定，如需重新設定請按右上角「重置」。</div>
         <div class="tray-pane active" data-avpane="gender"><div class="ctrl-pills" id="avatar-gender-pills"><button type="button" class="ctrl-btn active" data-gender="male" data-i18n="resultAvatar.gender.male">男性</button><button type="button" class="ctrl-btn" data-gender="female" data-i18n="resultAvatar.gender.female">女性</button></div><div id="avatar-demo-note" class="muted-note" data-i18n="resultAvatar.demoNote" style="display:none;text-align:left;margin-top:10px;">示範模式固定顯示原版配色，完成測驗後可自由更換髮色與服裝</div></div>
         <div class="tray-pane" data-avpane="hair"><div class="tray-caption" id="avatar-hair-name">原版髮色</div><div class="swatch-dot-row" id="avatar-hair-pills"></div></div>
         <div class="tray-pane" data-avpane="outfit"><div class="tray-caption" id="avatar-outfit-name">職業原色</div><div class="swatch-dot-row" id="avatar-color-pills"></div></div>
@@ -159,6 +162,7 @@
         <div class="sec-label" data-i18n="resultGuild.guildNameLabel">公會名稱</div>
         <div class="guild-name-row"><input id="guild-name-input" class="text-input" type="text" maxlength="24" data-i18n-ph="resultGuild.guildNameInput.ph" placeholder="輸入你的公會名稱..." /><button id="btn-save-guild-name" class="btn btn-gold btn-sm" data-i18n="resultGuild.btnSaveGuildName">套用</button></div>
         <div class="guild-preset-chips" id="guild-preset-chips"></div>
+        <div id="guild-lock-note" class="lock-inline-note" data-i18n="resultGuild.lockNote" style="display:none;">公會名稱已固定，如需更改請按右上角「重置」。</div>
       </div>
       <div class="sec-block"><div class="sec-label" data-i18n="resultGuild.realityLabel">現實專長</div><div id="res-reality-grid" class="reality-grid"></div><div id="res-reality-feedback" class="reality-feedback" style="display:none;"></div></div>
       <div class="sec-block"><button id="btn-copy-report" class="btn btn-secondary btn-block"><span class="ui-ic ic-sm" data-icon="copy"></span> <span data-i18n="resultGuild.btnCopyReport">複製 LINE 戰報</span></button><details class="drawer-card slim"><summary data-i18n="resultGuild.reportDrawerTitle">預覽戰報文字</summary><pre id="report-preview-text" class="report-pre"></pre></details></div>
@@ -290,6 +294,6 @@
 </nav>
 
 <div id="toast" class="toast"></div>
-<script type="module" src="js/main.js?v=20261217ze"></script>
+<script type="module" src="js/main.js?v=20261217zf"></script>
 </body>
 </html>
