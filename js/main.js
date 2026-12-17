@@ -2,7 +2,7 @@
 
 import { $, on } from "./dom.js";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261217x";
+import { loadGameData } from "./dataLoader.js?v=20261217y";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
@@ -12,7 +12,7 @@ import { createQuizModule } from "./quiz.js?v=20261217g";
 import { createResultHeroModule } from "./resultHero.js?v=20261216jb";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261216ja";
 import { createPartyModule } from "./party.js?v=20261216ji";
-import { createQuestHallModule } from "./questHall.js?v=20261217v";
+import { createQuestHallModule } from "./questHall.js?v=20261217y";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261217h";
 
 const DEF_PLAYER_NAMES = new Set(["匿名冒險者", "冒險者", "名無しの冒険者", "冒険者"]);
