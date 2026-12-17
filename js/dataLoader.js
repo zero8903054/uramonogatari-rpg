@@ -12,7 +12,7 @@ const DATA_FILES = [
   ["shopItems", "shop.json"]
 ];
 
-const DATA_VER = "20261217zp";
+const DATA_VER = "20261217zq";
 const cache = {};
 
 async function fetchJson(key, url, embedded) {

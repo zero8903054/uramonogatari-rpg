@@ -43,21 +43,21 @@
       "tier": "basic",
       "minExp": 0,
       "nextExp": 200,
-      "title": "実戦級"
+      "title": "入門"
     },
     {
       "lv": 2,
       "tier": "high",
       "minExp": 200,
       "nextExp": 650,
-      "title": "上級"
+      "title": "応用"
     },
     {
       "lv": 3,
       "tier": "mythic",
       "minExp": 650,
       "nextExp": 650,
-      "title": "神域級"
+      "title": "実践"
     }
   ],
   "quiz": {

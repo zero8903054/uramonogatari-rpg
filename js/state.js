@@ -113,9 +113,9 @@ export function createStore(initialData) {
 
   function getRoleLevelInfo(exp = state.roleExp) {
     const lvls = data.config.roleLevels || [
-      { lv: 1, tier: "basic", minExp: 0, nextExp: 200, title: "實戰級" },
-      { lv: 2, tier: "high", minExp: 200, nextExp: 650, title: "高階級" },
-      { lv: 3, tier: "mythic", minExp: 650, nextExp: 650, title: "神域級" }
+      { lv: 1, tier: "basic", minExp: 0, nextExp: 200, title: "入門" },
+      { lv: 2, tier: "high", minExp: 200, nextExp: 650, title: "應用" },
+      { lv: 3, tier: "mythic", minExp: 650, nextExp: 650, title: "實戰" }
     ];
     for (let i = lvls.length - 1; i >= 0; i--) {
       if (exp >= lvls[i].minExp) return lvls[i];
