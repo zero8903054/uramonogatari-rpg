@@ -14,7 +14,7 @@ import { createQuizModule } from "./quiz.js?v=20261217zv";
 import { createClassPickModule } from "./classPick.js?v=20261217zr";
 import { createResultHeroModule } from "./resultHero.js?v=20261217zr";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zx";
-import { createPartyModule } from "./party.js?v=20261217zy";
+import { createPartyModule } from "./party.js?v=20261217zz";
 import { createQuestHallModule } from "./questHall.js?v=20261217zh";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261217zu";
 

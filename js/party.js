@@ -103,10 +103,6 @@ export function createPartyModule(store, router) {
     if (nameLocked && $("party-rename-bar")) {
       $("party-rename-bar").style.display = "none";
     }
-    qsa("party-size-pills", ".size-btn").forEach((b) => {
-      b.classList.toggle("active", Number(b.dataset.size) === state.partySize);
-      b.disabled = advLocked;
-    });
     const cnt = (tierKey) => roster.filter((m) => m.tier === tierKey).length;
     $("party-summary-banner").innerHTML = `
       <span>${esc(state.guildName)} · ${t("party.sizeUnit", { n: state.partySize })}</span>
@@ -198,15 +194,6 @@ export function createPartyModule(store, router) {
   }
 
   function bindPartyEvents() {
-    qsa("party-size-pills", ".size-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (state.adventureStarted) return;
-        state.partySize = Number(btn.dataset.size);
-        Audio.playSelect();
-        store.saveState();
-        renderPartyMainPage();
-      });
-    });
     on("btn-rename-guild-party", () => {
       if (state.guildNameLocked) return router.showToast(t("lock.guildNameToast"), "lock");
       const bar = $("party-rename-bar");
