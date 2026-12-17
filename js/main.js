@@ -2,13 +2,13 @@
 
 import { $, on } from "./dom.js";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261217y";
+import { loadGameData } from "./dataLoader.js?v=20261217z";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
 import { createStore } from "./state.js?v=20261216ja";
-import { createRouter } from "./router.js?v=20261216je";
-import { createQuizModule } from "./quiz.js?v=20261217g";
+import { createRouter } from "./router.js?v=20261217z";
+import { createQuizModule } from "./quiz.js?v=20261217z";
 import { createResultHeroModule } from "./resultHero.js?v=20261216jb";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261216ja";
 import { createPartyModule } from "./party.js?v=20261216ji";
@@ -62,6 +62,7 @@ async function bootstrap() {
   });
 
   router.registerRenderers({
+    "page-pick-role": quiz.renderPickRolePage,
     "page-quiz": quiz.renderQuizQuestion,
     "page-result-hero": resHero.renderResultHeroPage,
     "page-result-avatar": resHero.renderResultAvatarPage,

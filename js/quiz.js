@@ -46,6 +46,30 @@ export function evaluateQuiz(answersMap, data) {
 
 export function createQuizModule(store, router, onComputeParty) {
   const { data, state } = store;
+  let pickedRoleId = data.roleOrder[0];
+
+  function renderPickRolePage() {
+    if (!data.roles[pickedRoleId]) pickedRoleId = data.roleOrder[0];
+    if ($("pick-player-badge")) $("pick-player-badge").textContent = state.playerName;
+    const grid = $("pick-role-grid");
+    if (!grid) return;
+    grid.innerHTML = data.roleOrder
+      .map((rid) => {
+        const r = data.roles[rid];
+        const act = rid === pickedRoleId ? " active" : "";
+        return `<button type="button" class="pick-role-card${act}" data-role="${rid}"><span class="pick-role-emblem" style="color:${r.accent}">${INSIGNIA_SVGS[rid].basic}</span><span class="pick-role-body"><span class="pick-role-head"><span class="pick-role-name">${r.name}</span><span class="pick-role-sop">${r.sopRole}</span></span><span class="pick-role-desc">${r.summary}</span></span></button>`;
+      })
+      .join("");
+    qsa("pick-role-grid", ".pick-role-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pickedRoleId = btn.dataset.role;
+        qsa("pick-role-grid", ".pick-role-card").forEach((b) =>
+          b.classList.toggle("active", b.dataset.role === pickedRoleId)
+        );
+        Audio.playSelect();
+      });
+    });
+  }
 
   function renderLandingInsignias() {
     const el = $("landing-insignias");
@@ -155,6 +179,38 @@ export function createQuizModule(store, router, onComputeParty) {
       router.showToast(t("quiz.toast.demoLoaded"), "spark");
     });
 
+    on("btn-choose-role", () => {
+      state.playerName = $("player-name-input").value.trim() || data.config.defaults.playerName;
+      pickedRoleId = state.quizResult?.primaryId || data.roleOrder[0];
+      store.saveState();
+      Audio.playClick();
+      router.goToPage("page-pick-role");
+    });
+
+    on("btn-pick-back", () => {
+      Audio.playClick();
+      router.goToPage("page-landing");
+    });
+
+    on("btn-confirm-pick-role", () => {
+      const roleId = data.roles[pickedRoleId] ? pickedRoleId : data.roleOrder[0];
+      const ranked = [roleId, ...data.roleOrder.filter((r) => r !== roleId)];
+      const scores = Object.fromEntries(ranked.map((r, i) => [r, i === 0 ? 18 : Math.max(4, 12 - i)]));
+      state.isDemoMode = false;
+      state.avatar.hairColor = "default";
+      state.avatar.outfitColor = "default";
+      state.quizResult = {
+        scores, ranked, primaryId: roleId, secondId: ranked[1], subRoleId: null,
+        diff: 6, tieBreakSource: null, orderScore: 0, driveScore: 2,
+        alignKey: "neutral_benevolent", isManualPick: true
+      };
+      store.saveState();
+      onComputeParty();
+      Audio.playAwaken();
+      router.goToPage("page-result-hero");
+      router.showToast(t("pickRole.toast.picked", { role: data.roles[roleId].name }), "awaken");
+    });
+
     on("btn-jump-party", () => { Audio.playClick(); router.goToPage("page-party-main"); });
     on("btn-prev-q", () => {
       if (state.quizStep > 0) { state.quizStep--; Audio.playClick(); renderQuizQuestion(); }
@@ -164,5 +220,5 @@ export function createQuizModule(store, router, onComputeParty) {
     );
   }
 
-  return { renderLandingInsignias, renderQuizQuestion, bindQuizEvents };
+  return { renderLandingInsignias, renderPickRolePage, renderQuizQuestion, bindQuizEvents };
 }

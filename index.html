@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" />
 <link rel="stylesheet" href="css/theme.css?v=20261217e" />
 <link rel="stylesheet" href="css/layout.css?v=20261217j" />
-<link rel="stylesheet" href="css/quiz-result.css?v=20261217g" />
+<link rel="stylesheet" href="css/quiz-result.css?v=20261217z" />
 <link rel="stylesheet" href="css/party-quest.css?v=20261217v" />
 </head>
 <body><div class="scanlines" aria-hidden="true"></div>
@@ -35,12 +35,28 @@
     <p class="hero-intro" data-i18n="landing.heroIntro">開始測驗，解鎖專屬職業與公會任務。</p>
     <div id="landing-cover" class="landing-cover-slot"><img class="cover-unified" src="assets/landing_cover.webp?v=20261216f" alt="裏物語工廠七大職業冒險者懸崖備戰動態像素封面" width="768" height="512" decoding="async" /></div>
     <div class="input-group"><input id="player-name-input" class="text-input" type="text" maxlength="18" data-i18n-ph="landing.playerName.ph" placeholder="輸入冒險者暱稱（空白也可直接開始）" aria-label="冒險者暱稱" /></div>
-    <button id="btn-start-quiz" class="btn btn-primary btn-block btn-lg dq-cursor" data-i18n="landing.btnStartQuiz">覺醒測驗</button>
+    <div class="landing-cta-row">
+      <button id="btn-start-quiz" class="btn btn-primary btn-lg dq-cursor" data-i18n="landing.btnStartQuiz">覺醒測驗</button>
+      <button id="btn-choose-role" class="btn btn-secondary btn-lg" data-i18n="landing.btnChooseRole">自選職業</button>
+    </div>
     <div class="landing-sub-links">
       <button id="btn-quick-demo" class="text-link"><span class="ui-ic ic-sm" data-icon="spark"></span> <span data-i18n="landing.btnQuickDemo">示範角色</span></button>
       <button id="btn-jump-party" class="text-link"><span class="ui-ic ic-sm" data-icon="shield"></span> <span data-i18n="landing.btnJumpParty">模擬編隊預覽</span></button>
     </div>
   </div></section>
+
+  <!-- 1B. 自選職業 -->
+  <section id="page-pick-role" class="page-view">
+    <div class="flow-topbar">
+      <button id="btn-pick-back" class="ghost-btn" data-i18n="pickRole.btnBack">返回</button>
+      <span id="pick-player-badge" class="pill-badge">冒險者</span>
+    </div>
+    <div class="sys-window">
+      <div class="view-head compact"><div><h2 class="view-title" data-i18n="pickRole.title">自選職業</h2><div class="view-sub" data-i18n="pickRole.sub">跳過測驗，直接挑選你想擔任的公會職業</div></div></div>
+      <div id="pick-role-grid" class="pick-role-grid"></div>
+      <div class="step-footer"><button id="btn-confirm-pick-role" class="btn btn-primary btn-block btn-lg dq-cursor" data-i18n="pickRole.btnConfirm">以此職業開始</button></div>
+    </div>
+  </section>
 
   <!-- 2. 測驗 -->
   <section id="page-quiz" class="page-view">
@@ -271,6 +287,6 @@
 </nav>
 
 <div id="toast" class="toast"></div>
-<script type="module" src="js/main.js?v=20261217y"></script>
+<script type="module" src="js/main.js?v=20261217z"></script>
 </body>
 </html>

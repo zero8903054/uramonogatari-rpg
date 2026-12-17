@@ -6,7 +6,7 @@ import { UI_ICONS, uiIcon } from "./icons.js";
 import { t } from "./i18n.js?v=20261216ja";
 
 const PAGE_TO_PHASE = {
-  "page-landing": 1, "page-quiz": 1, "page-loading": 1,
+  "page-landing": 1, "page-pick-role": 1, "page-quiz": 1, "page-loading": 1,
   "page-result-hero": 2, "page-result-avatar": 2, "page-result-deep": 2, "page-result-guild": 2,
   "page-party-main": 3, "page-party-gallery": 3,
   "page-quest-hall": 4, "page-quest-shop": 4, "page-quest-setup": 4,
@@ -14,7 +14,7 @@ const PAGE_TO_PHASE = {
 };
 
 const FLOW_PAGES = new Set([
-  "page-quiz", "page-loading",
+  "page-pick-role", "page-quiz", "page-loading",
   "page-quest-setup", "page-quest-relay", "page-quest-proof", "page-quest-peer"
 ]);
 
