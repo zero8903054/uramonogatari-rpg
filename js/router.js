@@ -69,6 +69,23 @@ export function createRouter(store) {
     if ($("btn-lang-label")) $("btn-lang-label").textContent = t("hud.btnLang.label");
   }
 
+  function syncResultSubsteps() {
+    const decided = !state.isDemoMode && Boolean(state.adventureStarted || (state.avatarLocked && state.guildNameLocked));
+    ["page-result-hero", "page-result-avatar", "page-result-deep", "page-result-guild"].forEach((pid) => {
+      const strip = $(pid)?.querySelector(".substep-strip");
+      if (!strip) return;
+      strip.classList.toggle("is-decided", decided);
+      const p1 = strip.querySelector('[data-i18n="result.substep.1"]');
+      const p2 = strip.querySelector('[data-i18n="result.substep.2"]');
+      const p3 = strip.querySelector('[data-i18n="result.substep.3"]');
+      const p4 = strip.querySelector('[data-i18n="result.substep.4"]');
+      if (p1) p1.textContent = t(decided ? "result.substepDecided.1" : "result.substep.1");
+      if (p2) p2.style.display = decided ? "none" : "";
+      if (p3) p3.textContent = t(decided ? "result.substepDecided.3" : "result.substep.3");
+      if (p4) p4.style.display = decided ? "none" : "";
+    });
+  }
+
   function goToPage(pageId, opts) {
     if (
       state.currentPage === "page-result-avatar" &&
@@ -93,6 +110,7 @@ export function createRouter(store) {
         (p <= 2 && Boolean(state.quizResult) && activePhase > p) || (p === 3 && activePhase > 3)
       );
     });
+    syncResultSubsteps();
     renderers[pageId]?.();
     if (!opts?.noScroll) window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -109,6 +127,7 @@ export function createRouter(store) {
     if ($("guild-name-input")) $("guild-name-input").value = clean;
     store.saveState();
     updateTopHud();
+    syncResultSubsteps();
     onGuildRenamed(clean);
     if (celebrate) {
       Audio.playAwaken();

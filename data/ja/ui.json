@@ -65,6 +65,8 @@
   "result.substep.2": "2 見た目",
   "result.substep.3": "3 分析",
   "result.substep.4": "4 ギルド",
+  "result.substepDecided.1": "基本ステータス",
+  "result.substepDecided.3": "能力分析",
   "resultHero.drawerTitle": "主な役割と覚醒ログを見る",
   "resultHero.btnRetake": "再診断",
   "resultHero.btnNext": "見た目を編集",

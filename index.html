@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" />
 <link rel="stylesheet" href="css/theme.css?v=20261217zn" />
-<link rel="stylesheet" href="css/layout.css?v=20261217zu" />
-<link rel="stylesheet" href="css/quiz-result.css?v=20261217zx" />
+<link rel="stylesheet" href="css/layout.css?v=20261217zzc" />
+<link rel="stylesheet" href="css/quiz-result.css?v=20261217zzc" />
 <link rel="stylesheet" href="css/party-quest.css?v=20261217zz" />
 <link rel="stylesheet" href="css/bbs.css?v=20261217zza" />
 </head>
@@ -169,13 +169,13 @@
     <div class="substep-strip"><button class="substep-pill done" data-goto="page-result-hero" data-i18n="result.substep.1">1 職業</button><button class="substep-pill done" data-goto="page-result-avatar" data-i18n="result.substep.2">2 外觀</button><span class="substep-pill active" data-i18n="result.substep.3">3 解析</span><button class="substep-pill" data-goto="page-result-guild" data-i18n="result.substep.4">4 公會</button></div>
     <div class="sys-window">
       <div class="seg-tabs" id="deep-analysis-tabs"><button type="button" class="seg-tab active" data-deeptab="radar" data-i18n="resultDeep.tab.radar">戰力分析</button><button type="button" class="seg-tab" data-deeptab="align" data-i18n="resultDeep.tab.align">協作陣營</button><button type="button" class="seg-tab" data-deeptab="partner" data-i18n="resultDeep.tab.partner">搭檔與盲點</button></div>
-      <div class="deep-pane active" data-deeppane="radar"><div class="aptitude-grid"><div class="radar-wrap" id="res-radar-wrap"></div><div class="stat-rows" id="res-stat-rows"></div></div><div id="res-spectrum-box" class="spectrum-box"></div></div>
+      <div class="deep-pane active" data-deeppane="radar"><div class="aptitude-grid"><div class="radar-wrap" id="res-radar-wrap"></div><div class="stat-rows" id="res-stat-rows"></div></div><div id="res-spectrum-box" class="spectrum-box"></div><div id="deep-reality-box" class="deep-reality-box" style="display:none;"><div class="sec-label" data-i18n="resultGuild.realityLabel">現實專長</div><div id="deep-reality-grid" class="reality-grid"></div><div id="deep-reality-feedback" class="reality-feedback" style="display:none;"></div></div></div>
       <div class="deep-pane" data-deeppane="align"><div class="align-grid-wrap"><div class="align-matrix" id="res-align-matrix"></div><div class="align-detail" id="res-align-detail"></div></div></div>
       <div class="deep-pane" data-deeppane="partner"><div class="two-col">
         <div class="info-card partner"><div class="card-kicker green" data-i18n="resultDeep.partner.kicker">最佳夥伴</div><div class="partner-head"><div class="partner-emblem" id="res-partner-svg"></div><div><div id="res-partner-name" class="partner-title"></div><div id="res-partner-en" class="muted-en"></div></div></div><div id="res-partner-reason" class="card-desc"></div></div>
         <div class="info-card debuff"><div class="card-kicker red" data-i18n="resultDeep.debuff.kicker">盲點提醒</div><div id="res-debuff-title" class="partner-title"></div><div id="res-debuff-desc" class="card-desc"></div></div>
       </div></div>
-      <div class="step-footer">
+      <div id="deep-step-footer" class="step-footer">
         <button id="btn-res2-prev" class="btn btn-secondary btn-sm" data-i18n="resultDeep.btnPrev">外觀</button>
         <button id="btn-res2-next" class="btn btn-primary dq-cursor" data-i18n="resultDeep.btnNext">公會命名</button>
       </div>
@@ -326,6 +326,6 @@
 <div id="guild-confirm-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box guild-confirm-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-gold" data-icon="guild"></span><h3 class="warn-modal-title guild-confirm-title" data-i18n="resultGuild.confirmTitle">確認公會名稱</h3></div><p id="guild-confirm-desc" class="warn-modal-desc"></p><div class="warn-modal-actions"><button type="button" id="btn-guild-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-guild-confirm" class="btn btn-gold" data-i18n="resultGuild.btnSaveGuildName">確定</button></div></div></div>
 <div id="reset-warn-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-red" data-icon="alert"></span><h3 class="warn-modal-title" data-i18n="reset.warnTitle">警告：重置所有進度</h3></div><p class="warn-modal-desc" data-i18n="reset.confirm">確定要清空所有進度（角色名、職業、外觀、公會名稱、經驗值與通關紀錄）並重新開始嗎？此操作無法復原。</p><div class="warn-modal-actions"><button type="button" id="btn-reset-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-reset-confirm" class="btn btn-danger" data-i18n="reset.btnConfirm">確定重置</button></div></div></div>
 <div id="toast" class="toast"></div>
-<script type="module" src="js/main.js?v=20261217zzb"></script>
+<script type="module" src="js/main.js?v=20261217zzc"></script>
 </body>
 </html>

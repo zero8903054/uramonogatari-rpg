@@ -116,6 +116,13 @@ export function createResultAnalysisModule(store, router) {
     $("res-partner-name").textContent = `${partner.name}（${partner.sopRole}）`;
     $("res-partner-en").textContent = partner.en;
     $("res-partner-reason").textContent = role.partnerReason;
+    if ($("deep-reality-box")) {
+      const showReality = !state.isDemoMode;
+      $("deep-reality-box").style.display = showReality ? "block" : "none";
+      if (showReality) renderRealityBlock("deep-reality-grid", "deep-reality-feedback", Boolean(state.adventureStarted));
+    }
+    const decided = !state.isDemoMode && Boolean(state.adventureStarted || (state.avatarLocked && state.guildNameLocked));
+    if ($("deep-step-footer")) $("deep-step-footer").style.display = decided ? "none" : "";
     syncDeepTabUi();
   }
 
@@ -155,53 +162,51 @@ export function createResultAnalysisModule(store, router) {
     ].filter((line) => line !== null).join("\n");
   }
 
-  function renderRealityFeedback() {
+  function renderRealityFeedback(fbId = "res-reality-feedback") {
     const res = state.quizResult;
     if (!res) return;
-    const fb = $("res-reality-feedback");
+    const fb = $(fbId);
     const chosen = data.realitySkills.filter((s) => state.realityChecked.has(s.id));
-    if (!chosen.length) {
-      fb.style.display = "none";
-      $("report-preview-text").textContent = buildBattleReportText();
-      return;
-    }
+    if ($("report-preview-text")) $("report-preview-text").textContent = buildBattleReportText();
+    if (!fb) return;
+    if (!chosen.length) { fb.style.display = "none"; return; }
     fb.style.display = "block";
     const role = data.roles[res.primaryId] || data.roles[data.roleOrder[0]];
     const mainName = role.name;
     const onlyNew = chosen.every((s) => s.role === "none");
     const matchMain = chosen.some((s) => s.role === role.id);
     const hasOther = chosen.some((s) => s.role !== "none" && s.role !== role.id);
-    fb.innerHTML = onlyNew
-      ? t("resultGuild.fb.newbie", { role: mainName })
-      : matchMain && hasOther
-        ? t("resultGuild.fb.multi", { role: mainName })
-        : matchMain
-          ? t("resultGuild.fb.match", { role: mainName })
-          : t("resultGuild.fb.bridge", { role: mainName });
-    $("report-preview-text").textContent = buildBattleReportText();
+    fb.innerHTML = onlyNew ? t("resultGuild.fb.newbie", { role: mainName })
+      : matchMain && hasOther ? t("resultGuild.fb.multi", { role: mainName })
+      : matchMain ? t("resultGuild.fb.match", { role: mainName }) : t("resultGuild.fb.bridge", { role: mainName });
+  }
+
+  function renderRealityBlock(gridId, fbId, readOnly) {
+    const grid = $(gridId);
+    if (!grid) return;
+    if (readOnly) {
+      const picked = data.realitySkills.filter((sk) => state.realityChecked.has(sk.id));
+      grid.innerHTML = picked.length
+        ? picked.map((sk) => `<div class="reality-chip checked is-readonly">${uiIcon("check", "ic-sm ic-green")}<span>${sk.label}</span></div>`).join("")
+        : `<div class="muted-note">${t("resultGuild.realityEmpty")}</div>`;
+    } else {
+      grid.innerHTML = data.realitySkills.map((sk) => {
+        const chk = state.realityChecked.has(sk.id);
+        return `<label class="reality-chip${chk ? " checked" : ""}"><input type="checkbox" data-skill="${sk.id}" ${chk ? "checked" : ""} style="accent-color:var(--gold);"/><span>${sk.label}</span></label>`;
+      }).join("");
+      qsa(gridId, "input").forEach((inp) => inp.addEventListener("change", () => {
+        state.realityChecked[inp.checked ? "add" : "delete"](inp.dataset.skill);
+        inp.closest(".reality-chip").classList.toggle("checked", inp.checked);
+        Audio.playClick(); store.saveState(); renderRealityFeedback(fbId);
+      }));
+    }
+    renderRealityFeedback(fbId);
   }
 
   function renderResultGuildPage() {
     if (!state.quizResult) return router.goToPage("page-landing");
     const advLocked = Boolean(state.adventureStarted);
-    if (advLocked) {
-      const picked = data.realitySkills.filter((sk) => state.realityChecked.has(sk.id));
-      $("res-reality-grid").innerHTML = picked.length
-        ? picked.map((sk) => `<div class="reality-chip checked is-readonly">${uiIcon("check", "ic-sm ic-green")}<span>${sk.label}</span></div>`).join("")
-        : `<div class="muted-note">${t("resultGuild.realityEmpty")}</div>`;
-    } else {
-      $("res-reality-grid").innerHTML = data.realitySkills.map((sk) => {
-        const chk = state.realityChecked.has(sk.id);
-        return `<label class="reality-chip${chk ? " checked" : ""}"><input type="checkbox" data-skill="${sk.id}" ${chk ? "checked" : ""} style="accent-color:var(--gold);"/><span>${sk.label}</span></label>`;
-      }).join("");
-      qsa("res-reality-grid", "input").forEach((inp) => inp.addEventListener("change", () => {
-        state.realityChecked[inp.checked ? "add" : "delete"](inp.dataset.skill);
-        inp.closest(".reality-chip").classList.toggle("checked", inp.checked);
-        Audio.playClick();
-        store.saveState();
-        renderRealityFeedback();
-      }));
-    }
+    renderRealityBlock("res-reality-grid", "res-reality-feedback", advLocked);
     const locked = Boolean(state.guildNameLocked || advLocked);
     const chipsEl = $("guild-preset-chips");
     if (chipsEl && Array.isArray(data.config.guildNamePresets)) {
@@ -231,7 +236,6 @@ export function createResultAnalysisModule(store, router) {
       $("btn-save-guild-name").textContent = t("resultGuild.btnSaveGuildName");
     }
     if ($("guild-lock-note")) $("guild-lock-note").style.display = "none";
-    renderRealityFeedback();
   }
 
   let pendingGuildName = "";
@@ -279,18 +283,10 @@ export function createResultAnalysisModule(store, router) {
 
     on("btn-copy-report", () => {
       const fail = () => router.showToast(t("resultGuild.toast.copyFail"), "copy");
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(buildBattleReportText())
-          .then(() => { Audio.playCheck(); router.showToast(t("resultGuild.toast.copyOk"), "copy"); })
-          .catch(fail);
-      } else fail();
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(buildBattleReportText()).then(() => { Audio.playCheck(); router.showToast(t("resultGuild.toast.copyOk"), "copy"); }).catch(fail);
+      else fail();
     });
-
-    on("btn-go-party-with-me", () => {
-      Audio.playClick();
-      router.goToPage("page-party-main");
-      router.showToast(t("resultGuild.toast.toParty", { guild: state.guildName }), "shield");
-    });
+    on("btn-go-party-with-me", () => { Audio.playClick(); router.goToPage("page-party-main"); router.showToast(t("resultGuild.toast.toParty", { guild: state.guildName }), "shield"); });
   }
 
   return { renderResultDeepPage, renderResultGuildPage, buildBattleReportText, bindResultAnalysisEvents };
