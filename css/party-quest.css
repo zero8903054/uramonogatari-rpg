@@ -57,12 +57,14 @@ body.theme-parchment .exp-track{background:rgba(79,53,36,0.16);border-color:var(
 .q-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:5px}
 .q-card:hover:not(.locked){background:var(--bg-option-hover)}
 .q-card.locked{opacity:0.52;filter:grayscale(0.35)}
-.q-card-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.q-code{font-family:var(--font-en);font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--green);color:#04101e}
+.q-card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.q-code-group{display:inline-flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.q-code{font-family:var(--font-en);font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--green);color:#04101e;white-space:nowrap;flex-shrink:0}
 .q-code.lv2{background:var(--gold);color:#1c1203}
 .q-code.lv3{background:var(--red);color:#ffffff}
 body.theme-parchment .q-code,body.theme-parchment .q-code.lv2,body.theme-parchment .q-code.lv3{color:#ffffff}
-.q-exp-line{font-family:var(--font-en);font-size:11px;font-weight:800;color:var(--gold)}
+.q-real-name{font-size:11px;font-weight:700;color:var(--text-muted);line-height:1.2}
+.q-exp-line{font-family:var(--font-en);font-size:11px;font-weight:800;color:var(--gold);white-space:nowrap;flex-shrink:0}
 .q-name{font-weight:800;font-size:14.5px}
 .q-mid{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1}
 .q-mid-text{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
@@ -76,7 +78,7 @@ body.theme-parchment .q-code,body.theme-parchment .q-code.lv2,body.theme-parchme
 
 /* 副本出擊 4 步驟 */
 .quest-brief-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:11px 13px}
-.brief-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.brief-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
 .brief-title{margin:0 0 4px;font-size:18px;color:var(--gold)}
 body.theme-parchment .brief-title{color:var(--cyan)}
 .brief-desc{margin:0;font-size:13px;color:var(--text-sub)}
