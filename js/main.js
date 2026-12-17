@@ -3,19 +3,19 @@
 import { $, on } from "./dom.js";
 import { initCjkTypography } from "./typography.js?v=20261217zw";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261217zzzb";
+import { loadGameData } from "./dataLoader.js?v=20261217zzzc";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261217zzu";
 import { createStore } from "./state.js?v=20261217zzu";
-import { createRouter } from "./router.js?v=20261217zzq";
+import { createRouter } from "./router.js?v=20261217zzzc";
 import { createBbsModule } from "./bbs.js?v=20261217zzj";
 import { createQuizModule } from "./quiz.js?v=20261217zza";
 import { createClassPickModule } from "./classPick.js?v=20261217zzu";
-import { createResultHeroModule } from "./resultHero.js?v=20261217zzza";
+import { createResultHeroModule } from "./resultHero.js?v=20261217zzzc";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zzy";
 import { createReportCardModule } from "./reportCard.js?v=20261217zzv";
-import { createPartyModule } from "./party.js?v=20261217zzu";
+import { createPartyModule } from "./party.js?v=20261217zzzc";
 import { createQuestHallModule } from "./questHall.js?v=20261217zzk";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261217zzu";
 

@@ -85,17 +85,6 @@ export function createRouter(store) {
   }
 
   function goToPage(pageId, opts) {
-    if (
-      state.currentPage === "page-result-avatar" &&
-      pageId !== "page-result-avatar" &&
-      pageId !== "page-result-hero" &&
-      !state.isDemoMode &&
-      state.quizResult &&
-      !state.avatarLocked
-    ) {
-      state.avatarLocked = true;
-      store.saveState();
-    }
     state.currentPage = pageId;
     document.body.classList.toggle("in-flow", FLOW_PAGES.has(pageId));
     qsa(document, ".page-view").forEach((s) => s.classList.toggle("active", s.id === pageId));

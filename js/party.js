@@ -242,7 +242,12 @@ export function createPartyModule(store, router) {
     };
     on("btn-member-card-close", closeMemberCard);
     on("member-card-modal", (e) => { if (e.target === $("member-card-modal")) closeMemberCard(); });
-    on("btn-party-to-quests", () => {
+    const closeStartWarn = () => {
+      Audio.playClick();
+      if ($("start-adv-modal")) $("start-adv-modal").style.display = "none";
+    };
+    const commitStartAdventure = () => {
+      if ($("start-adv-modal")) $("start-adv-modal").style.display = "none";
       if (!state.isDemoMode && state.quizResult && !state.adventureStarted) {
         state.adventureStarted = true;
         state.roleLocked = true;
@@ -251,6 +256,19 @@ export function createPartyModule(store, router) {
         state.guildNamed = true;
         store.saveState();
         router.updateTopHud();
+      }
+      Audio.playAwaken();
+      router.goToPage("page-quest-hall");
+    };
+    on("btn-start-adv-cancel", closeStartWarn);
+    on("btn-start-adv-confirm", commitStartAdventure);
+    on("start-adv-modal", (e) => { if (e.target === $("start-adv-modal")) closeStartWarn(); });
+    on("btn-party-to-quests", () => {
+      if (!state.isDemoMode && state.quizResult && !state.adventureStarted) {
+        const modal = $("start-adv-modal");
+        if (modal) { Audio.playClick(); modal.style.display = "flex"; return; }
+        commitStartAdventure();
+        return;
       }
       Audio.playClick();
       router.goToPage("page-quest-hall");

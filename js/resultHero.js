@@ -254,11 +254,6 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
     });
     on("btn-avatar-prev", () => { Audio.playClick(); router.goToPage("page-result-hero"); });
     on("btn-avatar-next", () => {
-      if (!state.isDemoMode && !state.avatarLocked) {
-        state.avatarLocked = true;
-        store.saveState();
-        router.showToast(t("lock.avatarConfirmed"), "check");
-      }
       Audio.playClick();
       router.goToPage("page-result-deep");
     });
