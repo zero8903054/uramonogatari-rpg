@@ -41,7 +41,7 @@ export function createRouter(store) {
 
   function showToast(msg, iconName) {
     const el = $("toast");
-    el.innerHTML = (iconName ? `${uiIcon(iconName, "ic-gold")} ` : "") + esc(msg);
+    el.innerHTML = (iconName ? `${uiIcon(iconName, "ic-gold")}` : "") + `<span class="toast-msg">${esc(msg)}</span>`;
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), data.config.defaults.toastDurationMs);

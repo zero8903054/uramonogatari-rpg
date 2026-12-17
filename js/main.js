@@ -1,13 +1,14 @@
 // 應用程式進入點：雙語資料載入、模組初始化、即時語系切換與路由綁定
 
 import { $, on } from "./dom.js";
+import { initCjkTypography } from "./typography.js?v=20261217zs";
 import * as Audio from "./audio.js";
 import { loadGameData } from "./dataLoader.js?v=20261217zr";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
 import { createStore } from "./state.js?v=20261217zq";
-import { createRouter } from "./router.js?v=20261217zr";
+import { createRouter } from "./router.js?v=20261217zs";
 import { createQuizModule } from "./quiz.js?v=20261217zr";
 import { createClassPickModule } from "./classPick.js?v=20261217zr";
 import { createResultHeroModule } from "./resultHero.js?v=20261217zr";
@@ -138,6 +139,7 @@ async function bootstrap() {
   questRunner.bindQuestRunnerEvents();
 
   router.goToPage("page-landing", { noScroll: true });
+  initCjkTypography();
   document.addEventListener("dblclick", (e) => e.preventDefault(), { passive: false });
 }
 

@@ -25,12 +25,12 @@ body.theme-parchment .hero-h1 .hl-cyan{color:var(--cyan)}
 body.theme-parchment .landing-hero-role{color:var(--cyan)}
 .lock-banner-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lock-banner-actions .btn{width:100%;padding:11px 10px;white-space:nowrap}
-.lock-inline-note{font-size:12px;font-weight:700;color:var(--gold);margin:0 0 8px;text-align:center}
+.lock-inline-note{font-size:12px;font-weight:700;color:var(--gold);margin:0 0 8px;text-align:left}
 body.theme-parchment .lock-inline-note{color:var(--cyan)}
 .avatar-tray.is-locked .ctrl-btn:disabled,.avatar-tray.is-locked .swatch-dot-btn:disabled{opacity:0.45;cursor:not-allowed;transform:none}
 .swatch-dot-btn.is-shop-locked{opacity:0.48;filter:saturate(0.45)}
 .swatch-dot-btn.is-shop-locked::after{content:"🔒";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,0.9)}
-.swatch-shop-hint{text-align:center;font-size:11px;color:var(--text-muted);margin-top:8px}
+.swatch-shop-hint{text-align:left;font-size:11px;color:var(--text-muted);margin-top:8px}
 
 /* 自選職業頁 */
 .pick-role-grid{display:flex;flex-direction:column;gap:8px;margin-top:10px}
