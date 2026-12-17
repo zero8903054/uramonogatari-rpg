@@ -1,7 +1,7 @@
 // 應用程式進入點：雙語資料載入、模組初始化、即時語系切換與路由綁定
 
 import { $, on } from "./dom.js";
-import { initCjkTypography } from "./typography.js?v=20261217zt";
+import { initCjkTypography } from "./typography.js?v=20261217zw";
 import * as Audio from "./audio.js";
 import { loadGameData } from "./dataLoader.js?v=20261217zv";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";

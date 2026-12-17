@@ -2,7 +2,7 @@
 
 const CJK_RE = /[\u3040-\u30ff\u3400-\u9fff]/;
 const CLAUSE_RE =
-  /(?:[^，。、！？；：」』）】》…—・｜×／,!?;:\n]|(?<!\s)\.(?!\s|$))+(?:[，。、！？；：」』）】》…—・｜×／,!?;:]+\s*|\.(?:\s+|$))?/g;
+  /(?:[^，。、！？；：」』）】》…—・｜×／,!?;:\n]|(?<!\s)[.:](?!\s|$))+(?:[，。、！？；：」』）】》…—・｜×／,!?;]+\s*|[.:](?:\s+|$))?/g;
 const SKIP_TAGS = new Set([
   "SCRIPT", "STYLE", "TEXTAREA", "INPUT", "SELECT", "OPTION", "PRE", "CODE", "SVG", "CANVAS", "IMG"
 ]);
