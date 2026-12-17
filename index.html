@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/theme.css?v=20261217zn" />
 <link rel="stylesheet" href="css/layout.css?v=20261217zu" />
 <link rel="stylesheet" href="css/quiz-result.css?v=20261217zx" />
-<link rel="stylesheet" href="css/party-quest.css?v=20261217zu" />
+<link rel="stylesheet" href="css/party-quest.css?v=20261217zy" />
 <link rel="stylesheet" href="css/bbs.css?v=20261217zv" />
 </head>
 <body><div class="scanlines" aria-hidden="true"></div>
@@ -214,7 +214,6 @@
     <div id="party-guild-stats" class="guild-hero-bar"></div>
     <div class="size-pills" id="party-size-pills"><button class="size-btn" data-size="4">4人</button><button class="size-btn" data-size="5">5人</button><button class="size-btn active" data-size="6">6人</button><button class="size-btn" data-size="7">7人</button><button class="size-btn" data-size="8">8人</button></div>
     <div id="party-parade-bar" class="dq-parade-bar"></div>
-    <div id="party-cards-grid" class="party-grid"></div>
     <details class="drawer-card slim"><summary><span class="ui-ic ic-sm ic-green" data-icon="check"></span> <span data-i18n="party.coverageDrawerTitle">職務編成狀態預覽</span></summary><div id="party-coverage-strip" class="coverage-strip"></div></details>
     <div id="guild-history-box" class="guild-history-box"></div>
     <div class="step-footer">
@@ -324,9 +323,10 @@
   <button class="bnav-item" data-phase="4"><span class="ui-ic" data-icon="scroll"></span><span data-i18n="nav.phase4">副本</span></button>
 </nav>
 
+<div id="member-card-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window member-modal-box"><div id="member-card-body"></div><button type="button" id="btn-member-card-close" class="btn btn-primary btn-block btn-sm" style="margin-top:12px;" data-i18n="party.card.close">關閉</button></div></div>
 <div id="guild-confirm-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box guild-confirm-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-gold" data-icon="guild"></span><h3 class="warn-modal-title guild-confirm-title" data-i18n="resultGuild.confirmTitle">確認公會名稱</h3></div><p id="guild-confirm-desc" class="warn-modal-desc"></p><div class="warn-modal-actions"><button type="button" id="btn-guild-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-guild-confirm" class="btn btn-gold" data-i18n="resultGuild.btnSaveGuildName">確定</button></div></div></div>
 <div id="reset-warn-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-red" data-icon="alert"></span><h3 class="warn-modal-title" data-i18n="reset.warnTitle">警告：重置所有進度</h3></div><p class="warn-modal-desc" data-i18n="reset.confirm">確定要清空所有進度（角色名、職業、外觀、公會名稱、經驗值與通關紀錄）並重新開始嗎？此操作無法復原。</p><div class="warn-modal-actions"><button type="button" id="btn-reset-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-reset-confirm" class="btn btn-danger" data-i18n="reset.btnConfirm">確定重置</button></div></div></div>
 <div id="toast" class="toast"></div>
-<script type="module" src="js/main.js?v=20261217zx"></script>
+<script type="module" src="js/main.js?v=20261217zy"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
-import { getNpcAppearance, renderSpriteHtml } from "./sprites.js?v=20261215c";
+import { getNpcAppearance, getHairColors, getOutfitColors, renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261215c";
 import { t } from "./i18n.js?v=20261216ja";
 
 export function createPartyModule(store, router) {
@@ -115,30 +115,68 @@ export function createPartyModule(store, router) {
       ${cnt("basic") ? `<span class="pill-badge green">${t("party.badge.basic", { n: cnt("basic") })}</span>` : ""}
       ${hasBrass ? `<span class="pill-badge gold">${uiIcon("medal", "ic-sm")} ${t("party.badge.brass")}</span>` : ""}
     `;
+    const lvOf = (m) => {
+      if (m.isPlayer) return store.getRoleLevelInfo();
+      const lvls = data.config.roleLevels || [{ lv: 1, tier: "basic", title: "入門" }, { lv: 2, tier: "high", title: "應用" }, { lv: 3, tier: "mythic", title: "實戰" }];
+      return lvls.find((x) => x.tier === m.tier) || lvls[0];
+    };
     const paradeBar = $("party-parade-bar");
-    const renderSlot = (m) =>
-      `<div class="parade-slot${m.isPlayer ? " is-player" : ""}">${renderSpriteHtml(memberSpriteOpts(m, 64))}<span class="parade-name">${esc(m.shortName || m.name)}</span></div>`;
+    const renderSlot = (m, idx) => {
+      const pr = data.roles[m.roles[0]];
+      const lv = lvOf(m).lv;
+      return `<button type="button" class="parade-slot${m.isPlayer ? " is-player" : ""}" data-member-idx="${idx}">${renderSpriteHtml(memberSpriteOpts(m, 64))}<span class="parade-name"><span class="parade-emblem" style="color:${pr.accent};">${INSIGNIA_SVGS[m.roles[0]][m.tier]}</span><span class="parade-lv">Lv.${lv}</span><span>${esc(m.shortName || m.name)}</span></span></button>`;
+    };
     const isTwoRows = roster.length >= 6;
     paradeBar.classList.toggle("is-two-rows", isTwoRows);
-    if (isTwoRows) {
-      const split = Math.ceil(roster.length / 2);
-      const rows = [roster.slice(0, split), roster.slice(split)];
-      paradeBar.innerHTML = rows.map((row) => `<div class="parade-row">${row.map(renderSlot).join("")}</div>`).join("");
-    } else {
-      paradeBar.innerHTML = `<div class="parade-row">${roster.map(renderSlot).join("")}</div>`;
-    }
-    $("party-cards-grid").innerHTML = roster
-      .map((m) => {
-        const pr = data.roles[m.roles[0]];
-        const subs = m.roles.slice(1).map((id) => data.roles[id].name);
-        const subText = subs.length ? t("party.sub.multi", { subs: subs.join("、") }) : t("party.sub.single", { sop: pr.sopRole });
-        return `<div class="member-card tier-${m.tier}${hasBrass ? " brass-skin" : ""}"><div class="member-top"><div class="member-visuals"><div class="member-insignia" style="color:${pr.accent};">${INSIGNIA_SVGS[m.roles[0]][m.tier]}</div><div class="member-sprite-box">${renderSpriteHtml(memberSpriteOpts(m, 72))}</div></div><div class="member-meta"><div class="member-name">${m.isPlayer ? uiIcon("hero_mark", "ic-sm ic-gold") : ""}${esc(m.name)}</div><div class="member-title">${m.fullTitle}</div><div class="member-sub">${subText}</div></div></div></div>`;
-      })
-      .join("");
+    const indexed = roster.map((m, i) => [m, i]);
+    const rowsHtml = isTwoRows
+      ? [indexed.slice(0, Math.ceil(roster.length / 2)), indexed.slice(Math.ceil(roster.length / 2))]
+          .map((row) => `<div class="parade-row">${row.map(([m, i]) => renderSlot(m, i)).join("")}</div>`).join("")
+      : `<div class="parade-row">${indexed.map(([m, i]) => renderSlot(m, i)).join("")}</div>`;
+    paradeBar.innerHTML = `${rowsHtml}<div class="parade-hint">${t("party.paradeHint")}</div>`;
+    qsa("party-parade-bar", ".parade-slot").forEach((btn) => btn.addEventListener("click", () => {
+      openMemberCard(Number(btn.dataset.memberIdx));
+    }));
     $("party-coverage-strip").innerHTML = data.roleOrder
       .map((id) => `<span class="pill-badge green">${uiIcon("check", "ic-sm")} ${data.roles[id].name}：${roster.filter((m) => m.roles.includes(id)).map((m) => m.shortName || m.name).join("＋")}</span>`)
       .join("");
     renderGuildHistory();
+  }
+
+  function openMemberCard(idx) {
+    const m = state.partyRoster[idx];
+    const modal = $("member-card-modal"), body = $("member-card-body");
+    if (!m || !modal || !body) return;
+    const pr = data.roles[m.roles[0]];
+    const lvls = data.config.roleLevels || [{ lv: 1, tier: "basic", title: "入門" }, { lv: 2, tier: "high", title: "應用" }, { lv: 3, tier: "mythic", title: "實戰" }];
+    const lvInfo = m.isPlayer ? store.getRoleLevelInfo() : (lvls.find((x) => x.tier === m.tier) || lvls[0]);
+    const app = m.isPlayer ? state.avatar : getNpcAppearance(m.name);
+    const hairName = getHairColors().find((c) => c.id === (app.hairColor || "default"))?.name || getHairColors()[0]?.name || "";
+    const outfitName = getOutfitColors().find((c) => c.id === (app.outfitColor || "default"))?.name || getOutfitColors()[0]?.name || "";
+    const genderTxt = t(app.gender === "female" ? "resultAvatar.gender.female" : "resultAvatar.gender.male");
+    const lvVal = m.isPlayer ? `Lv.${lvInfo.lv} ${lvInfo.title}（${state.roleExp} EXP）` : `Lv.${lvInfo.lv} ${lvInfo.title}`;
+    const subs = m.roles.slice(1).filter((sid) => data.roles[sid]);
+    const subHtml = subs.length
+      ? `<div class="sub-insignias-box"><div class="sub-insignias-label">${t("resultHero.subInsigniasLabel")}</div><div class="sub-insignias-row">${subs.map((sid) => `<span class="sub-insignia-chip"><span class="sub-insignia-svg" style="color:${data.roles[sid].accent};">${INSIGNIA_SVGS[sid].basic}</span><span>${data.roles[sid].name}</span></span>`).join("")}</div></div>`
+      : "";
+    const badges = m.isPlayer ? (data.shopItems || []).filter((it) => (it.category || "badge") === "badge" && !it.consumable && state.ownedShop.has(it.id)) : [];
+    const badgeHtml = badges.length
+      ? `<div class="sub-insignias-box owned-badges-box"><div class="sub-insignias-label">${t("resultHero.ownedBadgesLabel")}</div><div class="sub-insignias-row">${badges.map((it) => `<span class="owned-badge-chip">${uiIcon(it.icon, "ic-sm ic-gold")}<span>${it.name}</span></span>`).join("")}</div></div>`
+      : "";
+    body.innerHTML = `
+      <div class="mcard-head"><span class="mcard-name">${m.isPlayer ? uiIcon("hero_mark", "ic-sm ic-gold") : ""}${esc(m.name)}</span><span class="pill-badge gold">Lv.${lvInfo.lv} ${esc(lvInfo.title)}</span></div>
+      <div class="mcard-visual"><div class="mcard-emblem" style="color:${pr.accent};">${INSIGNIA_SVGS[m.roles[0]][m.tier]}</div><div>${renderSpriteHtml(memberSpriteOpts(m, 126))}</div></div>
+      <div class="mcard-role-block"><div class="result-en">${esc(pr.en)} · ${esc(pr.sopRole)}</div><div class="mcard-role-title">${esc(m.fullTitle)}</div><div class="reveal-summary" style="margin-bottom:0;">${esc(pr.summary)}</div></div>
+      <div class="mcard-stats">
+        <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.level")}</span><span class="mcard-stat-v">${esc(lvVal)}</span></div>
+        <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.gender")}</span><span class="mcard-stat-v">${esc(genderTxt)}</span></div>
+        <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.hair")}</span><span class="mcard-stat-v">${esc(hairName)}</span></div>
+        <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.outfit")}</span><span class="mcard-stat-v">${esc(outfitName)}</span></div>
+      </div>${subHtml}${badgeHtml}<blockquote class="result-quote">${esc(pr.quote)}</blockquote>
+    `;
+    modal.style.display = "flex";
+    hydrateRecolors(body);
+    Audio.playSelect();
   }
 
   let galleryGender = null;
@@ -196,6 +234,12 @@ export function createPartyModule(store, router) {
       Audio.playClick();
       router.goToPage(state.quizResult ? "page-result-guild" : "page-landing");
     });
+    const closeMemberCard = () => {
+      Audio.playClick();
+      if ($("member-card-modal")) $("member-card-modal").style.display = "none";
+    };
+    on("btn-member-card-close", closeMemberCard);
+    on("member-card-modal", (e) => { if (e.target === $("member-card-modal")) closeMemberCard(); });
     on("btn-party-to-quests", () => {
       if (!state.isDemoMode && state.quizResult && !state.adventureStarted) {
         state.adventureStarted = true;

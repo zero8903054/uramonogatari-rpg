@@ -15,24 +15,30 @@ body.theme-parchment .dq-parade-bar{background:linear-gradient(180deg,#21362a 0%
 .parade-row{display:flex;align-items:flex-end;justify-content:center;gap:8px;width:100%;padding-bottom:4px;border-bottom:2px solid rgba(255,216,77,0.16)}
 .parade-row:last-child{padding-bottom:0;border-bottom:none}
 body.theme-parchment .parade-row{border-bottom-color:rgba(230,198,116,0.22)}
-.parade-slot{display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 1 auto;min-width:0}
+.parade-slot{cursor:pointer;border:none;background:transparent;padding:3px 2px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 1 auto;min-width:0;transition:transform 0.12s ease,background 0.12s ease;font-family:var(--font-body)}
+.parade-slot:hover,.parade-slot:focus-visible{background:rgba(255,216,77,0.14);transform:translateY(-2px);outline:none}
 .parade-slot .sf2-sprite-wrap{max-width:100%}
-.parade-name{font-size:10px;font-weight:800;color:#ffffff;background:rgba(4,12,32,0.7);padding:1px 6px;border-radius:99px;white-space:nowrap}
-.parade-slot.is-player .parade-name{color:#1c1203;background:var(--gold)}
-.party-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.member-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
-.member-card.tier-basic, .member-card.tier-high, .member-card.tier-mythic{border-color:var(--border-main)}
-.member-card.brass-skin{background:linear-gradient(150deg,#1b2c22 0%,#111d16 100%);border-color:var(--border-main);color:#f6efe0}
-.member-top{display:flex;align-items:center;gap:8px}
-.member-visuals{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.member-insignia{width:54px;height:54px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.member-insignia svg{width:52px;height:52px}
-.member-sprite-box{width:68px;height:72px;display:flex;align-items:center;justify-content:center}
-.member-meta{min-width:0;flex:1}
-.member-name{font-size:11px;font-weight:700;color:var(--text-muted);display:flex;align-items:center;gap:3px}
-.member-title{font-size:15px;font-weight:800;line-height:1.2}
-.member-sub{font-size:11px;color:var(--text-sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.member-card.brass-skin .member-sub{color:#d6cbb2}
+.parade-name{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#ffffff;background:rgba(4,12,32,0.78);border:1.5px solid rgba(255,255,255,0.28);padding:2px 6px 2px 4px;border-radius:99px;white-space:nowrap}
+.parade-slot.is-player .parade-name{color:#1c1203;background:var(--gold);border-color:#ffffff}
+.parade-emblem{width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.parade-emblem svg{width:14px;height:14px;display:block}
+.parade-slot.is-player .parade-emblem{background:rgba(10,28,74,0.85);border-radius:50%;padding:1px;width:16px;height:16px}
+.parade-lv{font-family:var(--font-en);font-size:9.5px;font-weight:900;color:var(--gold)}
+.parade-slot.is-player .parade-lv{color:#5c2d00}
+.parade-hint{font-size:11px;color:var(--text-muted);text-align:center;margin-top:2px}
+.member-modal-box{width:100%;max-width:390px;max-height:88vh;overflow-y:auto}
+.mcard-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.mcard-name{font-size:17px;font-weight:800;color:var(--text-main);display:inline-flex;align-items:center;gap:5px}
+.mcard-visual{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 8px;border-radius:10px;background:var(--bg-panel-inner);border:2px solid var(--border-soft);margin-bottom:10px}
+.mcard-emblem{width:76px;height:76px;display:flex;align-items:center;justify-content:center}
+.mcard-emblem svg{width:74px;height:74px}
+.mcard-role-block{text-align:center;margin-bottom:10px}
+.mcard-role-title{font-size:20px;font-weight:800;color:var(--gold);margin:2px 0}
+body.theme-parchment .mcard-role-title{color:var(--cyan)}
+.mcard-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.mcard-stat{padding:7px 9px;border-radius:8px;border:2px solid var(--border-soft);background:var(--bg-panel-inner);font-size:12px}
+.mcard-stat-k{font-size:10.5px;color:var(--text-muted);font-weight:700;display:block;margin-bottom:2px}
+.mcard-stat-v{font-weight:800;color:var(--text-main)}
 .coverage-strip{display:flex;flex-wrap:wrap;gap:6px;padding:0 11px 11px;font-size:11.5px}
 
 /* 21 圖鑑（白框＋圓角表格） */
