@@ -122,7 +122,7 @@
 
   <!-- 4. 結果 1/4：主卡 -->
   <section id="page-result-hero" class="page-view">
-    <div class="substep-strip"><span class="substep-pill active" data-i18n="result.substep.1">職業</span><button class="substep-pill" data-goto="page-result-avatar" data-i18n="result.substep.2">專長設定</button><button class="substep-pill" data-goto="page-result-deep" data-i18n="result.substep.3">解析</button><button class="substep-pill" data-goto="page-result-guild" data-i18n="result.substep.4">公會</button></div>
+    <div class="substep-strip"><span class="substep-pill active" data-i18n="result.substep.1">職業概要</span><button class="substep-pill" data-goto="page-result-avatar" data-i18n="result.substep.2">角色設定</button><button class="substep-pill" data-goto="page-result-deep" data-i18n="result.substep.3">戰力分析</button><button class="substep-pill" data-goto="page-result-guild" data-i18n="result.substep.4">公會設定</button></div>
     <div class="sys-window">
       <div id="demo-role-bar" class="demo-role-bar" style="display:none;"></div>
       <div id="res-switch-wrap" class="res-switch-wrap"></div>
@@ -142,16 +142,17 @@
         <button id="btn-retake-quiz" class="btn btn-secondary btn-sm"><span class="ui-ic ic-sm" data-icon="reset"></span> <span data-i18n="resultHero.btnRetake">重測</span></button>
         <div class="footer-right">
           <button id="btn-res1-next" class="btn btn-secondary btn-sm" style="display:none;" data-i18n="resultHero.btnNext">編輯角色外觀</button>
-          <button id="btn-res1-direct" class="btn btn-primary dq-cursor" data-i18n="resultHero.btnDirectStart">專長設定</button>
+          <button id="btn-res1-direct" class="btn btn-primary dq-cursor" data-i18n="resultHero.btnDirectStart">角色設定</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. 結果 2/4：外觀與專長設定 -->
+  <!-- 5. 結果 2/4：角色設定（現實專長＋外觀） -->
   <section id="page-result-avatar" class="page-view">
-    <div class="substep-strip"><button class="substep-pill done" data-goto="page-result-hero" data-i18n="result.substep.1">職業</button><span class="substep-pill active" data-i18n="result.substep.2">專長設定</span><button class="substep-pill" data-goto="page-result-deep" data-i18n="result.substep.3">解析</button><button class="substep-pill" data-goto="page-result-guild" data-i18n="result.substep.4">公會</button></div>
+    <div class="substep-strip"><button class="substep-pill done" data-goto="page-result-hero" data-i18n="result.substep.1">職業概要</button><span class="substep-pill active" data-i18n="result.substep.2">角色設定</span><button class="substep-pill" data-goto="page-result-deep" data-i18n="result.substep.3">戰力分析</button><button class="substep-pill" data-goto="page-result-guild" data-i18n="result.substep.4">公會設定</button></div>
     <div class="sys-window">
+      <div class="sec-block" id="avatar-reality-block" style="margin-bottom:14px;"><div class="sec-label" data-i18n="resultGuild.realityLabel">現實專長</div><div id="res-reality-grid" class="reality-grid"></div><div id="res-reality-feedback" class="reality-feedback" style="display:none;"></div></div>
       <div class="avatar-stage-bg">
         <div id="avatar-main-sprite"></div><div class="avatar-stage-caption" id="avatar-stage-title">吟遊詩人</div>
       </div>
@@ -162,7 +163,6 @@
         <div class="tray-pane active" data-avpane="hair"><div class="tray-caption" id="avatar-hair-name">原版髮色</div><div class="swatch-dot-row" id="avatar-hair-pills"></div></div>
         <div class="tray-pane" data-avpane="outfit"><div class="tray-caption" id="avatar-outfit-name">職業原色</div><div class="swatch-dot-row" id="avatar-color-pills"></div></div>
       </div>
-      <div class="sec-block" id="avatar-reality-block" style="margin-top:12px;"><div class="sec-label" data-i18n="resultGuild.realityLabel">現實專長</div><div id="res-reality-grid" class="reality-grid"></div><div id="res-reality-feedback" class="reality-feedback" style="display:none;"></div></div>
       <div class="step-footer">
         <button id="btn-avatar-prev" class="btn btn-secondary btn-sm" data-i18n="resultAvatar.btnPrev">能力主頁</button>
         <button id="btn-avatar-next" class="btn btn-primary dq-cursor" data-i18n="resultAvatar.btnNext">能力解析</button>
@@ -172,7 +172,7 @@
 
   <!-- 6. 結果 3/4：三分頁深度解析 -->
   <section id="page-result-deep" class="page-view">
-    <div class="substep-strip"><button class="substep-pill done" data-goto="page-result-hero" data-i18n="result.substep.1">職業</button><button class="substep-pill done" data-goto="page-result-avatar" data-i18n="result.substep.2">專長設定</button><span class="substep-pill active" data-i18n="result.substep.3">解析</span><button class="substep-pill" data-goto="page-result-guild" data-i18n="result.substep.4">公會</button></div>
+    <div class="substep-strip"><button class="substep-pill done" data-goto="page-result-hero" data-i18n="result.substep.1">職業概要</button><button class="substep-pill done" data-goto="page-result-avatar" data-i18n="result.substep.2">角色設定</button><span class="substep-pill active" data-i18n="result.substep.3">戰力分析</span><button class="substep-pill" data-goto="page-result-guild" data-i18n="result.substep.4">公會設定</button></div>
     <div class="sys-window">
       <div class="seg-tabs" id="deep-analysis-tabs"><button type="button" class="seg-tab active" data-deeptab="radar" data-i18n="resultDeep.tab.radar">戰力分析</button><button type="button" class="seg-tab" data-deeptab="align" data-i18n="resultDeep.tab.align">協作陣營</button><button type="button" class="seg-tab" data-deeptab="partner" data-i18n="resultDeep.tab.partner">搭檔與盲點</button></div>
       <div class="deep-pane active" data-deeppane="radar"><div class="aptitude-grid"><div class="radar-wrap" id="res-radar-wrap"></div><div class="stat-rows" id="res-stat-rows"></div></div><div id="res-spectrum-box" class="spectrum-box"></div><div id="deep-reality-box" class="deep-reality-box" style="display:none;"><div class="sec-label" data-i18n="resultGuild.realityLabel">現實專長</div><div id="deep-reality-grid" class="reality-grid"></div><div id="deep-reality-feedback" class="reality-feedback" style="display:none;"></div></div></div>
@@ -190,7 +190,7 @@
 
   <!-- 7. 結果 4/4：公會與戰報 -->
   <section id="page-result-guild" class="page-view">
-    <div class="substep-strip"><button class="substep-pill done" data-goto="page-result-hero" data-i18n="result.substep.1">職業</button><button class="substep-pill done" data-goto="page-result-avatar" data-i18n="result.substep.2">專長設定</button><button class="substep-pill done" data-goto="page-result-deep" data-i18n="result.substep.3">解析</button><span class="substep-pill active" data-i18n="result.substep.4">公會</span></div>
+    <div class="substep-strip"><button class="substep-pill done" data-goto="page-result-hero" data-i18n="result.substep.1">職業概要</button><button class="substep-pill done" data-goto="page-result-avatar" data-i18n="result.substep.2">角色設定</button><button class="substep-pill done" data-goto="page-result-deep" data-i18n="result.substep.3">戰力分析</button><span class="substep-pill active" data-i18n="result.substep.4">公會設定</span></div>
     <div class="sys-window">
       <div class="sec-block guild-name-card" id="guild-name-setup">
         <div class="sec-label" data-i18n="resultGuild.guildNameLabel">公會名稱</div>
@@ -332,6 +332,6 @@
 <div id="guild-confirm-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box guild-confirm-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-gold" data-icon="guild"></span><h3 class="warn-modal-title guild-confirm-title" data-i18n="resultGuild.confirmTitle">確認公會名稱</h3></div><p id="guild-confirm-desc" class="warn-modal-desc"></p><div class="warn-modal-actions"><button type="button" id="btn-guild-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-guild-confirm" class="btn btn-gold" data-i18n="resultGuild.btnSaveGuildName">確定</button></div></div></div>
 <div id="reset-warn-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-red" data-icon="alert"></span><h3 class="warn-modal-title" data-i18n="reset.warnTitle">警告：重置所有進度</h3></div><p class="warn-modal-desc" data-i18n="reset.confirm">確定要清空所有進度（角色名、職業、外觀、公會名稱、經驗值與通關紀錄）並重新開始嗎？此操作無法復原。</p><div class="warn-modal-actions"><button type="button" id="btn-reset-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-reset-confirm" class="btn btn-danger" data-i18n="reset.btnConfirm">確定重置</button></div></div></div>
 <div id="toast" class="toast"></div>
-<script type="module" src="js/main.js?v=20261217zzza"></script>
+<script type="module" src="js/main.js?v=20261217zzzb"></script>
 </body>
 </html>

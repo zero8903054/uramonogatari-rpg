@@ -3,7 +3,7 @@
 import { $, on } from "./dom.js";
 import { initCjkTypography } from "./typography.js?v=20261217zw";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261217zzza";
+import { loadGameData } from "./dataLoader.js?v=20261217zzzb";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261217zzu";
