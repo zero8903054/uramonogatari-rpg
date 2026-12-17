@@ -29,6 +29,7 @@ export function createStore(initialData) {
     roleExp: d.initialExp,
     guildGp: d.initialGp,
     clearedQuests: {},
+    questHistory: [],
     ownedShop: new Set(),
     questFilter: "lv1",
     activeQuestId: null,
@@ -62,6 +63,7 @@ export function createStore(initialData) {
         roleExp: state.roleExp,
         guildGp: state.guildGp,
         clearedQuests: state.clearedQuests,
+        questHistory: state.questHistory.slice(0, 30),
         realityChecked: [...state.realityChecked],
         ownedShop: [...state.ownedShop]
       };
@@ -98,6 +100,7 @@ export function createStore(initialData) {
           outfitColor: normalizeOutfitColor(saved.avatar.outfitColor)
         };
       }
+      if (Array.isArray(saved.questHistory)) state.questHistory = saved.questHistory;
       if (Array.isArray(saved.realityChecked)) state.realityChecked = new Set(saved.realityChecked);
       if (Array.isArray(saved.ownedShop)) state.ownedShop = new Set(saved.ownedShop);
     } catch (_) {}
@@ -177,6 +180,7 @@ export function createStore(initialData) {
       roleExp: def.initialExp,
       guildGp: def.initialGp,
       clearedQuests: {},
+      questHistory: [],
       ownedShop: new Set(),
       questFilter: "lv1",
       activeQuestId: null,

@@ -12,7 +12,7 @@ const DATA_FILES = [
   ["shopItems", "shop.json"]
 ];
 
-const DATA_VER = "20261217zr";
+const DATA_VER = "20261217zu";
 const cache = {};
 let sharedQuizModelPromise = null;
 

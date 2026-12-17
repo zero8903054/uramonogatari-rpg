@@ -206,43 +206,75 @@ export function createResultAnalysisModule(store, router) {
     const chipsEl = $("guild-preset-chips");
     if (chipsEl && Array.isArray(data.config.guildNamePresets)) {
       chipsEl.style.display = locked ? "none" : "";
-      chipsEl.innerHTML = data.config.guildNamePresets.map((nm) => `<button type="button" class="preset-chip" data-gname="${nm}">${nm}</button>`).join("");
-      qsa("guild-preset-chips", ".preset-chip").forEach((c) => c.addEventListener("click", () => router.applyGuildName(c.dataset.gname, true)));
+      const curVal = ($("guild-name-input")?.value || "").trim();
+      chipsEl.innerHTML = data.config.guildNamePresets
+        .map((nm) => `<button type="button" class="preset-chip${nm === curVal ? " active" : ""}" data-gname="${nm}">${nm}</button>`)
+        .join("");
+      qsa("guild-preset-chips", ".preset-chip").forEach((c) => c.addEventListener("click", () => {
+        if (state.guildNameLocked || state.adventureStarted) return;
+        const nm = c.dataset.gname;
+        if ($("guild-name-input")) $("guild-name-input").value = nm;
+        state.guildName = nm;
+        qsa("guild-preset-chips", ".preset-chip").forEach((b) => b.classList.toggle("active", b === c));
+        Audio.playClick();
+        if (state.quizResult) $("report-preview-text").textContent = buildBattleReportText();
+      }));
     }
     if ($("guild-name-input")) {
       $("guild-name-input").value = (state.guildNamed || locked) ? state.guildName : "";
       $("guild-name-input").disabled = locked;
     }
     if ($("btn-save-guild-name")) {
-      $("btn-save-guild-name").style.display = advLocked ? "none" : "";
+      $("btn-save-guild-name").style.display = locked ? "none" : "";
       $("btn-save-guild-name").disabled = locked;
-      $("btn-save-guild-name").textContent = locked ? t("lock.lockedTag") : t("resultGuild.btnSaveGuildName");
+      $("btn-save-guild-name").textContent = t("resultGuild.btnSaveGuildName");
     }
     if ($("guild-lock-note")) $("guild-lock-note").style.display = locked ? "block" : "none";
     renderRealityFeedback();
   }
 
+  let pendingGuildName = "";
+  const closeGuildConfirm = (playSfx = false) => {
+    if (playSfx) Audio.playClick();
+    pendingGuildName = "";
+    if ($("guild-confirm-modal")) $("guild-confirm-modal").style.display = "none";
+  };
+
+  function openGuildConfirm(rawName) {
+    if (state.guildNameLocked || state.adventureStarted) return router.showToast(t("lock.guildNameToast"), "lock");
+    const clean = (rawName || "").trim();
+    if (!clean) return router.showToast(t("resultGuild.toast.needName"), "alert");
+    pendingGuildName = clean;
+    const modal = $("guild-confirm-modal");
+    if (!modal) return router.applyGuildName(clean, true);
+    if ($("guild-confirm-desc")) $("guild-confirm-desc").textContent = t("resultGuild.confirmDesc", { guild: clean });
+    Audio.playClick();
+    modal.style.display = "flex";
+  }
+
   function bindResultAnalysisEvents() {
     qsa("deep-analysis-tabs", ".seg-tab").forEach((btn) => btn.addEventListener("click", () => {
-      activeDeepTab = btn.dataset.deeptab;
-      Audio.playClick();
-      syncDeepTabUi();
+      activeDeepTab = btn.dataset.deeptab; Audio.playClick(); syncDeepTabUi();
     }));
     on("btn-res2-prev", () => { Audio.playClick(); router.goToPage("page-result-avatar"); });
     on("btn-res2-next", () => { Audio.playClick(); router.goToPage("page-result-guild"); });
     on("btn-res3-prev", () => { Audio.playClick(); router.goToPage("page-result-deep"); });
 
-    on("btn-save-guild-name", () => router.applyGuildName($("guild-name-input").value, true));
-    on("guild-name-input", (e) => { if (e.key === "Enter") router.applyGuildName(e.target.value, true); }, "keydown");
+    on("btn-save-guild-name", () => openGuildConfirm($("guild-name-input")?.value));
+    on("guild-name-input", (e) => { if (e.key === "Enter") openGuildConfirm(e.target.value); }, "keydown");
+    on("btn-guild-cancel", () => closeGuildConfirm(true));
+    on("guild-confirm-modal", (e) => { if (e.target === $("guild-confirm-modal")) closeGuildConfirm(true); });
+    on("btn-guild-confirm", () => {
+      const nm = pendingGuildName;
+      closeGuildConfirm(false);
+      if (nm) router.applyGuildName(nm, true);
+    });
     on("guild-name-input", (e) => {
       if (state.guildNameLocked) return;
       const v = e.target.value.trim();
-      if (v) {
-        state.guildName = v;
-        if (state.quizResult) $("report-preview-text").textContent = buildBattleReportText();
-      }
+      qsa("guild-preset-chips", ".preset-chip").forEach((b) => b.classList.toggle("active", b.dataset.gname === v));
+      if (v) { state.guildName = v; if (state.quizResult) $("report-preview-text").textContent = buildBattleReportText(); }
     }, "input");
-    qsa("guild-preset-chips", ".preset-chip").forEach((c) => c.addEventListener("click", () => router.applyGuildName(c.dataset.gname, true)));
 
     on("btn-copy-report", () => {
       const fail = () => router.showToast(t("resultGuild.toast.copyFail"), "copy");
@@ -254,9 +286,6 @@ export function createResultAnalysisModule(store, router) {
     });
 
     on("btn-go-party-with-me", () => {
-      if (!state.guildNameLocked && $("guild-name-input")?.value.trim()) {
-        router.applyGuildName($("guild-name-input").value, false);
-      }
       Audio.playClick();
       router.goToPage("page-party-main");
       router.showToast(t("resultGuild.toast.toParty", { guild: state.guildName }), "shield");

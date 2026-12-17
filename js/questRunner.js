@@ -1,6 +1,6 @@
 // 階段 4（後段）：7 棒冒險日誌接力 2/4、合照與雙人見證 3/4、夥伴互評結算 4/4
 
-import { $, qsa, on, esc, nowTimeStr } from "./dom.js";
+import { $, qsa, on, esc, nowTimeStr, todayDateStr } from "./dom.js?v=20261217zu";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS, renderRoleMiniIcon } from "./insignias.js";
@@ -180,7 +180,19 @@ export function createQuestRunnerModule(store, router, partyMod) {
     on("qr-photo-input", (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       const rd = new FileReader();
-      rd.onload = () => { state.questPhotoData = rd.result; Audio.playCheck(); router.showToast(t("questProof.toast.uploaded"), "camera"); renderQuestProofPage(); };
+      rd.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const maxW = 480, sc = im.width > maxW ? maxW / im.width : 1;
+          const cv = document.createElement("canvas");
+          cv.width = Math.round(im.width * sc); cv.height = Math.round(im.height * sc);
+          cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+          state.questPhotoData = cv.toDataURL("image/jpeg", 0.72);
+          Audio.playCheck(); router.showToast(t("questProof.toast.uploaded"), "camera"); renderQuestProofPage();
+        };
+        im.onerror = () => { state.questPhotoData = rd.result; Audio.playCheck(); router.showToast(t("questProof.toast.uploaded"), "camera"); renderQuestProofPage(); };
+        im.src = rd.result;
+      };
       rd.readAsDataURL(f);
     }, "change");
     on("btn-demo-photo", () => { state.questPhotoData = buildDemoPhotoSvg(store.getActiveQuest()?.name); Audio.playCheck(); router.showToast(t("questProof.toast.demoPhoto"), "camera"); renderQuestProofPage(); });
@@ -191,6 +203,12 @@ export function createQuestRunnerModule(store, router, partyMod) {
       const q = store.getActiveQuest(), rew = store.calcQuestReward(q), oldLv = store.getLevelInfo().lv;
       state.guildExp += rew.total; state.roleExp += rew.total; state.guildGp += rew.earnedGp;
       state.clearedQuests[q.id] = (state.clearedQuests[q.id] || 0) + 1;
+      state.questHistory.unshift({
+        id: q.id, code: q.code, name: q.name, realName: q.realName || "",
+        date: todayDateStr(), exp: rew.total, gp: rew.earnedGp,
+        mode: state.activeQuestMode, photo: state.questPhotoData || null
+      });
+      if (state.questHistory.length > 30) state.questHistory.length = 30;
       state.activeQuestId = null;
       const newLv = store.getLevelInfo().lv;
       store.saveState();

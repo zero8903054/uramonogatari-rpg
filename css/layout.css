@@ -154,6 +154,10 @@ body.theme-parchment .toast{background:#fbf7ec;border-color:#4f3524;color:#2b1d1
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .warn-modal{position:fixed;inset:0;z-index:400;background:rgba(4,10,26,0.78);display:flex;align-items:center;justify-content:center;padding:16px}
 .warn-modal-box{width:100%;max-width:380px;border-color:var(--red)!important}
+.guild-confirm-box{border-color:var(--gold)!important}
+.guild-confirm-title{color:var(--gold)!important}
+body.theme-parchment .guild-confirm-box{border-color:var(--cyan)!important}
+body.theme-parchment .guild-confirm-title{color:var(--cyan)!important}
 .warn-modal-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .warn-modal-title{margin:0;font-size:16px;font-weight:800;color:var(--red)}
 .warn-modal-desc{margin:0 0 14px;font-size:13px;line-height:1.6;color:var(--text-main)}

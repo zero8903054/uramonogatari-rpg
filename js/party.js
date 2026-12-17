@@ -67,11 +67,36 @@ export function createPartyModule(store, router) {
     return roster;
   }
 
+  function renderGuildHistory() {
+    const box = $("guild-history-box");
+    if (!box) return;
+    let list = Array.isArray(state.questHistory) ? state.questHistory : [];
+    if (!list.length && Object.keys(state.clearedQuests || {}).length) {
+      list = Object.keys(state.clearedQuests).map((qid) => {
+        const q = data.quests.find((x) => x.id === qid);
+        return q ? { id: q.id, code: q.code, name: q.name, realName: q.realName || "", date: "—", exp: q.baseExp, gp: data.config.rewards.baseClearGp, photo: null } : null;
+      }).filter(Boolean);
+    }
+    const cards = list.length
+      ? `<div class="history-list">${list.map((h) => `<div class="history-card"><div class="history-meta"><span class="q-code">${esc(h.code)}</span><span class="history-date">${uiIcon("clock", "ic-sm")} ${esc(h.date)}</span><span class="history-rew">+${h.exp} EXP · +${h.gp} GP</span></div><div class="history-title">${esc(h.name)}${h.realName ? ` <small class="q-real-name">${esc(h.realName)}</small>` : ""}</div>${h.photo ? `<img class="history-photo" src="${h.photo}" alt="${esc(h.name)}" loading="lazy" />` : ""}</div>`).join("")}</div>`
+      : `<div class="history-empty">${t("party.historyEmpty")}</div>`;
+    box.innerHTML = `<div class="history-head"><span class="sec-label" style="margin:0;">${uiIcon("book", "ic-sm ic-gold")} ${t("party.historyTitle")}</span><span class="pill-badge gold">${t("party.historyCount", { n: list.length })}</span></div>${cards}`;
+  }
+
   function renderPartyMainPage() {
     const roster = computePartyRoster();
     const hasBrass = state.ownedShop.has("skin_brass");
     const advLocked = Boolean(state.adventureStarted);
     const nameLocked = Boolean(state.guildNameLocked || advLocked);
+    if ($("party-page-title")) $("party-page-title").textContent = state.guildName || t("party.title");
+    const statsEl = $("party-guild-stats");
+    if (statsEl) {
+      const info = store.getLevelInfo(), lvls = data.config.levels;
+      const maxExp = lvls[lvls.length - 1].minExp;
+      const expTxt = info.lv < lvls.length ? `${state.guildExp} / ${info.nextExp} EXP` : `${state.guildExp} EXP · MAX`;
+      const pct = Math.min(100, Math.round((state.guildExp / maxExp) * 100));
+      statsEl.innerHTML = `<div class="exp-head"><span class="exp-lv">${esc(info.name)}</span><span class="exp-nums"><b>${expTxt}</b> · <span class="cyan">GP <b>${state.guildGp}</b></span></span></div><div class="exp-track"><div class="exp-fill" style="width:${pct}%;"></div></div>`;
+    }
     if ($("btn-rename-guild-party")) {
       $("btn-rename-guild-party").style.display = nameLocked ? "none" : "";
     }
@@ -113,6 +138,7 @@ export function createPartyModule(store, router) {
     $("party-coverage-strip").innerHTML = data.roleOrder
       .map((id) => `<span class="pill-badge green">${uiIcon("check", "ic-sm")} ${data.roles[id].name}：${roster.filter((m) => m.roles.includes(id)).map((m) => m.shortName || m.name).join("＋")}</span>`)
       .join("");
+    renderGuildHistory();
   }
 
   let galleryGender = null;
