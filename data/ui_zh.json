@@ -22,7 +22,7 @@
   "pickRole.btnBack": "返回",
   "pickRole.title": "自選職業",
   "pickRole.sub": "跳過測驗，直接挑選你想擔任的公會職業",
-  "pickRole.btnConfirm": "以此職業開始",
+  "pickRole.btnConfirm": "開始冒險",
   "pickRole.toast.picked": "已選擇【{role}】，可自由編輯外觀與建立公會！",
   "quiz.btnReset": "離開",
   "quiz.bossBanner": "關鍵抉擇回合（+3 PT）",

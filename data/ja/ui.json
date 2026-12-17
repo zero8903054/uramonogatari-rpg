@@ -22,7 +22,7 @@
   "pickRole.btnBack": "戻る",
   "pickRole.title": "ジョブ選択",
   "pickRole.sub": "診断をスキップして担当したいジョブを直接選ぶ",
-  "pickRole.btnConfirm": "このジョブで開始",
+  "pickRole.btnConfirm": "冒険を始める",
   "pickRole.toast.picked": "【{role}】を選択しました！見た目編集とギルド編成へ進めます",
   "quiz.btnReset": "戻る",
   "quiz.bossBanner": "運命の分岐ターン（+3 PT）",
