@@ -55,6 +55,7 @@
   "resultHero.roleExpHint": "完成公會任務可累積經驗晉升職業階級",
   "resultHero.roleExpMax": "{exp} EXP · MAX",
   "resultHero.subInsigniasLabel": "兼職兵科章",
+  "resultHero.ownedBadgesLabel": "已獲得勳章與稱號",
   "resultHero.pill.subRole": "副職：{name}",
   "resultHero.pill.tieBreak": "{source}決勝",
   "resultHero.genderLabel": "性別",

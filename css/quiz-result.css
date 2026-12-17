@@ -114,6 +114,10 @@ body.theme-parchment .role-exp-track{background:rgba(79,53,36,0.16)}
 .sub-insignia-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:99px;border:2px solid var(--border-main);background:var(--bg-option);font-size:12px;font-weight:800;color:var(--text-main)}
 .sub-insignia-svg{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .sub-insignia-svg svg{width:24px;height:24px}
+.owned-badges-box{border-color:var(--gold)}
+body.theme-parchment .owned-badges-box{border-color:var(--cyan)}
+.owned-badge-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;border:2px solid var(--gold);background:var(--gold-dim);font-size:11.5px;font-weight:800;color:var(--text-main)}
+body.theme-parchment .owned-badge-chip{border-color:var(--cyan);background:var(--cyan-dim)}
 .result-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
 .result-quote{margin:8px auto 0;max-width:460px;font-style:italic;color:var(--text-main);font-size:13px;border-left:3px solid var(--gold);padding-left:10px;text-align:left}
 .notif-mini{font-family:var(--font-en);font-size:11.5px;color:var(--text-sub);padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--border-soft)}

@@ -112,6 +112,19 @@ export function createResultHeroModule(store, router) {
       }
     }
 
+    const badgeBox = $("res-owned-badges");
+    if (badgeBox) {
+      const ownedBadges = (data.shopItems || []).filter(
+        (it) => (it.category || "badge") === "badge" && !it.consumable && state.ownedShop.has(it.id)
+      );
+      if (isDemo || !ownedBadges.length) {
+        badgeBox.style.display = "none";
+      } else {
+        badgeBox.style.display = "block";
+        badgeBox.innerHTML = `<div class="sub-insignias-label">${t("resultHero.ownedBadgesLabel")}</div><div class="sub-insignias-row">${ownedBadges.map((it) => `<span class="owned-badge-chip">${uiIcon(it.icon, "ic-sm ic-gold")}<span>${it.name}</span></span>`).join("")}</div>`;
+      }
+    }
+
     const tieKey = { q10: "quiz.tieBreak.q10", q9: "quiz.tieBreak.q9", default: "quiz.tieBreak.default" }[res.tieBreakSource];
     const tieLabel = tieKey ? t(tieKey) : res.tieBreakSource;
     const pills = [

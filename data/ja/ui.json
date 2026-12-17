@@ -55,6 +55,7 @@
   "resultHero.roleExpHint": "クエスト達成で経験値が貯まりジョブ位階が昇格",
   "resultHero.roleExpMax": "{exp} EXP · MAX",
   "resultHero.subInsigniasLabel": "兼任ジョブ紋章",
+  "resultHero.ownedBadgesLabel": "獲得済み勲章・称号",
   "resultHero.pill.subRole": "サブ職：{name}",
   "resultHero.pill.tieBreak": "{source}で決定",
   "resultHero.genderLabel": "性別",
