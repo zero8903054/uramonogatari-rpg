@@ -133,18 +133,43 @@ export function createResultHeroModule(store, router) {
       btn.disabled = isLocked;
     });
 
+    const isColorUnlocked = (c) => !c.shopId || state.ownedShop.has(c.shopId);
     const renderDotSwatches = (elId, labelId, list, stateKey, attr) => {
       const cur = list.find((c) => c.id === state.avatar[stateKey]) || list[0];
       if ($(labelId)) $(labelId).textContent = cur.name;
       $(elId).innerHTML = list
-        .map((c) => `
-          <button type="button" class="swatch-dot-btn${c.id === state.avatar[stateKey] ? " active" : ""}" data-${attr}="${c.id}" style="background:${c.swatch};" title="${c.name}" aria-label="${c.name}" ${isLocked ? "disabled" : ""}></button>
-        `)
+        .map((c) => {
+          const shopLocked = !isColorUnlocked(c);
+          const boughtDye = Boolean(c.shopId && state.ownedShop.has(c.shopId));
+          const lockedOut = shopLocked || (isLocked && !boughtDye);
+          const cls = `swatch-dot-btn${c.id === state.avatar[stateKey] ? " active" : ""}${shopLocked ? " is-shop-locked" : ""}`;
+          return `
+          <button type="button" class="${cls}" data-${attr}="${c.id}" style="background:${c.swatch};" title="${c.name}" aria-label="${c.name}" ${!shopLocked && lockedOut ? "disabled" : ""}></button>
+        `;
+        })
         .join("");
+      const pane = $(elId).closest(".tray-pane");
+      if (pane && !pane.querySelector(".swatch-shop-hint")) {
+        const hint = document.createElement("div");
+        hint.className = "swatch-shop-hint";
+        pane.appendChild(hint);
+      }
+      const hintEl = pane?.querySelector(".swatch-shop-hint");
+      if (hintEl) hintEl.textContent = t("resultAvatar.shopHint");
+
       qsa(elId, ".swatch-dot-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          if (!state.isDemoMode && state.avatarLocked) return;
-          state.avatar[stateKey] = btn.getAttribute(`data-${attr}`);
+          const id = btn.getAttribute(`data-${attr}`);
+          const c = list.find((x) => x.id === id);
+          if (!c) return;
+          if (!isColorUnlocked(c)) {
+            Audio.playClick();
+            router.showToast(t("resultAvatar.shopLockedToast", { name: c.name }), "lock");
+            return;
+          }
+          const boughtDye = Boolean(c.shopId && state.ownedShop.has(c.shopId));
+          if (!state.isDemoMode && state.avatarLocked && !boughtDye) return;
+          state.avatar[stateKey] = id;
           store.saveState();
           Audio.playSelect();
           renderResultAvatarPage();
@@ -203,10 +228,12 @@ export function createResultHeroModule(store, router) {
     on("btn-random-avatar", () => {
       if (!state.isDemoMode && state.avatarLocked) return;
       const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      const availHair = getHairColors().filter((c) => !c.shopId || state.ownedShop.has(c.shopId));
+      const availOutfit = getOutfitColors().filter((c) => !c.shopId || state.ownedShop.has(c.shopId));
       state.avatar = {
         gender: pick(["male", "female"]),
-        hairColor: pick(getHairColors()).id,
-        outfitColor: pick(getOutfitColors()).id
+        hairColor: pick(availHair).id,
+        outfitColor: pick(availOutfit).id
       };
       store.saveState();
       Audio.playAwaken();

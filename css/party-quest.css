@@ -80,6 +80,8 @@ body.theme-parchment .q-check-box.done{background:var(--green);color:#ffffff}
 .shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .shop-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:6px}
 .shop-card.owned{border-color:var(--border-main);background:var(--green-dim)}
+.shop-swatch-dot{display:inline-block;width:30px;height:30px;border-radius:50%;border:2.5px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.35);flex-shrink:0}
+body.theme-parchment .shop-swatch-dot{border-color:#4f3524}
 
 /* 副本出擊 4 步驟 */
 .quest-brief-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:11px 13px}

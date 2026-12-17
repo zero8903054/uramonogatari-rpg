@@ -7,6 +7,7 @@ import { t } from "./i18n.js?v=20261216ja";
 
 export function createQuestHallModule(store, router, onEnsureParty, onStartMission) {
   const { data, state } = store;
+  let activeShopCat = "badge";
 
   function renderGuildHeroBar() {
     const info = store.getLevelInfo();
@@ -66,11 +67,29 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
 
   function renderQuestShopPage() {
     $("shop-gp-balance").textContent = state.guildGp;
-    $("shop-grid").innerHTML = data.shopItems
+    qsa("shop-filter-tabs", ".seg-tab").forEach((b) =>
+      b.classList.toggle("active", b.dataset.shopcat === activeShopCat)
+    );
+    const items = data.shopItems.filter((it) => (it.category || "badge") === activeShopCat);
+    $("shop-grid").innerHTML = items
       .map((it) => {
         const own = state.ownedShop.has(it.id);
         const ok = state.guildGp >= it.cost;
-        return `<div class="shop-card${own ? " owned" : ""}"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="color:var(--gold);">${uiIcon(it.icon, "ic-xl")}</span><span class="pill-badge ${own ? "green" : "gold"}">${own ? `${uiIcon("check", "ic-sm")} ${t("questShop.ownedTag")}` : `${it.cost} GP`}</span></div><div style="font-weight:800;font-size:14.5px;">${it.name}</div><div style="font-size:12px;color:var(--text-sub);flex:1;">${it.desc}</div><button class="btn ${own ? "btn-secondary" : "btn-gold"} btn-sm btn-buy-shop" data-id="${it.id}" ${own || !ok ? "disabled" : ""} style="margin-top:6px;">${own ? t("questShop.btnOwned") : ok ? t("questShop.btnBuy", { cost: it.cost }) : t("questShop.btnNotEnough", { diff: it.cost - state.guildGp })}</button></div>`;
+        const isDye = it.category === "hair" || it.category === "outfit";
+        const avatarKey = it.category === "hair" ? "hairColor" : "outfitColor";
+        const equipped = isDye && own && state.avatar[avatarKey] === it.colorId;
+        const visual = it.swatch
+          ? `<span class="shop-swatch-dot" style="background:${it.swatch};"></span>`
+          : `<span style="color:var(--gold);">${uiIcon(it.icon, "ic-xl")}</span>`;
+        let btnHtml;
+        if (own && isDye) {
+          btnHtml = equipped
+            ? `<button class="btn btn-secondary btn-sm" disabled style="margin-top:6px;">${t("questShop.btnEquipped")}</button>`
+            : `<button class="btn btn-primary btn-sm btn-equip-dye" data-id="${it.id}" style="margin-top:6px;">${t("questShop.btnEquip")}</button>`;
+        } else {
+          btnHtml = `<button class="btn ${own ? "btn-secondary" : "btn-gold"} btn-sm btn-buy-shop" data-id="${it.id}" ${own || !ok ? "disabled" : ""} style="margin-top:6px;">${own ? t("questShop.btnOwned") : ok ? t("questShop.btnBuy", { cost: it.cost }) : t("questShop.btnNotEnough", { diff: it.cost - state.guildGp })}</button>`;
+        }
+        return `<div class="shop-card${own ? " owned" : ""}"><div style="display:flex;justify-content:space-between;align-items:center;">${visual}<span class="pill-badge ${own ? "green" : "gold"}">${own ? `${uiIcon("check", "ic-sm")} ${t("questShop.ownedTag")}` : `${it.cost} GP`}</span></div><div style="font-weight:800;font-size:14.5px;">${it.name}</div><div style="font-size:12px;color:var(--text-sub);flex:1;">${it.desc}</div>${btnHtml}</div>`;
       })
       .join("");
 
@@ -84,6 +103,19 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
         Audio.playLevelUp();
         router.showToast(t("questShop.toast.bought", { name: it.name }), it.icon);
         router.updateTopHud();
+        renderQuestShopPage();
+      });
+    });
+
+    qsa("shop-grid", ".btn-equip-dye").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const it = data.shopItems.find((x) => x.id === btn.dataset.id);
+        if (!it || !state.ownedShop.has(it.id)) return;
+        if (it.category === "hair") state.avatar.hairColor = it.colorId;
+        if (it.category === "outfit") state.avatar.outfitColor = it.colorId;
+        store.saveState();
+        Audio.playSelect();
+        router.showToast(t("questShop.toast.equipped", { name: it.name }), "spark");
         renderQuestShopPage();
       });
     });
@@ -120,6 +152,13 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
         state.questFilter = btn.dataset.filter;
         Audio.playClick();
         renderQuestHallPage();
+      });
+    });
+    qsa("shop-filter-tabs", ".seg-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeShopCat = btn.dataset.shopcat;
+        Audio.playClick();
+        renderQuestShopPage();
       });
     });
     on("btn-open-shop", () => { Audio.playClick(); router.goToPage("page-quest-shop"); });

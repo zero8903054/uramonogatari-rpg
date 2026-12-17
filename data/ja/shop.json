@@ -4,27 +4,131 @@
     "name": "深緑×白金 紋章フレーム",
     "cost": 40,
     "icon": "medal",
-    "desc": "メンバーカードに「深緑 × 白金」プレミアム塗装フレームを解放"
+    "desc": "メンバーカードに「深緑 × 白金」プレミアム塗装フレームを解放",
+    "category": "badge"
   },
   {
     "id": "badge_firefighter",
     "name": "「緊急レスキュー英雄」限定勲章",
     "cost": 60,
     "icon": "flame",
-    "desc": "遅延アラートの緊急ヘルプで仲間を救った義理堅い相棒を表彰"
+    "desc": "遅延アラートの緊急ヘルプで仲間を救った義理堅い相棒を表彰",
+    "category": "badge"
   },
   {
     "id": "title_water",
     "name": "称号：ご縁の開拓者",
     "cost": 80,
     "icon": "wave",
-    "desc": "一般公募イベントや同ランク合同開催を牽引した証として名刺に表示"
+    "desc": "一般公募イベントや同ランク合同開催を牽引した証として名刺に表示",
+    "category": "badge"
   },
   {
     "id": "badge_kaga",
     "name": "加賀合宿 記念スタンプ",
     "cost": 100,
     "icon": "onsen",
-    "desc": "東京裏物語ファクトリー伝説の加賀温泉・囲炉裏語らいの刻印を復刻"
+    "desc": "東京裏物語ファクトリー伝説の加賀温泉・囲炉裏語らいの刻印を復刻",
+    "category": "badge"
+  },
+  {
+    "id": "hair_silver",
+    "category": "hair",
+    "colorId": "silver",
+    "swatch": "#b0b8c6",
+    "cost": 25,
+    "icon": "spark",
+    "name": "髪色：月銀ミスト",
+    "desc": "キャラクター専用の髪色を解放。購入後はいつでも変更可能"
+  },
+  {
+    "id": "hair_cobalt",
+    "category": "hair",
+    "colorId": "cobalt",
+    "swatch": "#4a6aa2",
+    "cost": 25,
+    "icon": "spark",
+    "name": "髪色：深海コバルト",
+    "desc": "キャラクター専用の髪色を解放。購入後はいつでも変更可能"
+  },
+  {
+    "id": "hair_emerald",
+    "category": "hair",
+    "colorId": "emerald",
+    "swatch": "#44866c",
+    "cost": 30,
+    "icon": "spark",
+    "name": "髪色：翡翠エメラルド",
+    "desc": "キャラクター専用の髪色を解放。購入後はいつでも変更可能"
+  },
+  {
+    "id": "hair_violet",
+    "category": "hair",
+    "colorId": "violet",
+    "swatch": "#8062a2",
+    "cost": 30,
+    "icon": "spark",
+    "name": "髪色：黄昏バイオレット",
+    "desc": "キャラクター専用の髪色を解放。購入後はいつでも変更可能"
+  },
+  {
+    "id": "hair_obsidian",
+    "category": "hair",
+    "colorId": "obsidian",
+    "swatch": "#424654",
+    "cost": 35,
+    "icon": "spark",
+    "name": "髪色：漆黒オブシディアン",
+    "desc": "キャラクター専用の髪色を解放。購入後はいつでも変更可能"
+  },
+  {
+    "id": "outfit_emerald",
+    "category": "outfit",
+    "colorId": "emerald",
+    "swatch": "#3e765c",
+    "cost": 25,
+    "icon": "spark",
+    "name": "衣装：深森エメラルド",
+    "desc": "キャラクター専用の衣装カラーを解放。購入後はいつでも変更可能"
+  },
+  {
+    "id": "outfit_amethyst",
+    "category": "outfit",
+    "colorId": "amethyst",
+    "swatch": "#6a4e8a",
+    "cost": 25,
+    "icon": "spark",
+    "name": "衣装：星穹アメジスト",
+    "desc": "キャラクター専用の衣装カラーを解放。購入後はいつでも変更可能"
+  },
+  {
+    "id": "outfit_ochre",
+    "category": "outfit",
+    "colorId": "ochre",
+    "swatch": "#a67844",
+    "cost": 30,
+    "icon": "spark",
+    "name": "衣装：旅人オーカー",
+    "desc": "キャラクター専用の衣装カラーを解放。購入後はいつでも変更可能"
+  },
+  {
+    "id": "outfit_ivory",
+    "category": "outfit",
+    "colorId": "ivory",
+    "swatch": "#b2a692",
+    "cost": 35,
+    "icon": "spark",
+    "name": "衣装：神殿アイボリー",
+    "desc": "キャラクター専用の衣装カラーを解放。購入後はいつでも変更可能"
+  },
+  {
+    "id": "outfit_charcoal",
+    "category": "outfit",
+    "colorId": "charcoal",
+    "swatch": "#4a505e",
+    "cost": 35,
+    "icon": "spark",
+    "name": "衣装：暗影チャコール",
+    "desc": "キャラクター専用の衣装カラーを解放。購入後はいつでも変更可能"
   }
 ]

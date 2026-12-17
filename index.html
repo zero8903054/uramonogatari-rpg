@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" />
 <link rel="stylesheet" href="css/theme.css?v=20261217e" />
 <link rel="stylesheet" href="css/layout.css?v=20261217j" />
-<link rel="stylesheet" href="css/quiz-result.css?v=20261217zf" />
-<link rel="stylesheet" href="css/party-quest.css?v=20261217zd" />
+<link rel="stylesheet" href="css/quiz-result.css?v=20261217zg" />
+<link rel="stylesheet" href="css/party-quest.css?v=20261217zg" />
 </head>
 <body><div class="scanlines" aria-hidden="true"></div>
 
@@ -225,7 +225,8 @@
 
   <!-- 11. 公會商店 -->
   <section id="page-quest-shop" class="page-view"><div class="sys-window">
-    <div class="view-head"><div><h2 class="view-title" data-i18n="questShop.title">公會商店</h2><div class="view-sub" data-i18n="questShop.sub">使用 GP 兌換塗裝與勳章</div></div><span class="pill-badge gold"><b id="shop-gp-balance">30</b> GP</span></div>
+    <div class="view-head"><div><h2 class="view-title" data-i18n="questShop.title">公會商店</h2><div class="view-sub" data-i18n="questShop.sub">使用 GP 兌換塗裝、勳章與髮色／服裝染劑</div></div><span class="pill-badge gold"><b id="shop-gp-balance">30</b> GP</span></div>
+    <div class="seg-tabs" id="shop-filter-tabs"><button class="seg-tab active" data-shopcat="badge" data-i18n="questShop.tab.badge">勳章塗裝</button><button class="seg-tab" data-shopcat="hair" data-i18n="questShop.tab.hair">頭髮顏色</button><button class="seg-tab" data-shopcat="outfit" data-i18n="questShop.tab.outfit">衣服顏色</button></div>
     <div id="shop-grid" class="shop-grid"></div>
     <div class="step-footer"><button id="btn-shop-back" class="btn btn-primary btn-block dq-cursor" data-i18n="questShop.btnBack">返回任務大廳</button></div>
   </div></section>
@@ -294,6 +295,6 @@
 </nav>
 
 <div id="toast" class="toast"></div>
-<script type="module" src="js/main.js?v=20261217zf"></script>
+<script type="module" src="js/main.js?v=20261217zg"></script>
 </body>
 </html>
