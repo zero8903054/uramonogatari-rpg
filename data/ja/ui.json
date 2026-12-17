@@ -96,6 +96,7 @@
   "resultGuild.guildNameInput.ph": "ギルド名を入力...",
   "resultGuild.btnSaveGuildName": "決定",
   "resultGuild.realityLabel": "リアルの得意分野",
+  "resultGuild.realityEmpty": "選択済みの項目はありません",
   "resultGuild.btnCopyReport": "LINE用レポートをコピー",
   "resultGuild.reportDrawerTitle": "レポート本文をプレビュー",
   "resultGuild.btnPrev": "分析",

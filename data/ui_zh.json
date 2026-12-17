@@ -96,6 +96,7 @@
   "resultGuild.guildNameInput.ph": "輸入你的公會名稱...",
   "resultGuild.btnSaveGuildName": "套用",
   "resultGuild.realityLabel": "現實專長",
+  "resultGuild.realityEmpty": "尚未勾選現實專長",
   "resultGuild.btnCopyReport": "複製 LINE 戰報",
   "resultGuild.reportDrawerTitle": "預覽戰報文字",
   "resultGuild.btnPrev": "解析",

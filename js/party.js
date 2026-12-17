@@ -70,15 +70,18 @@ export function createPartyModule(store, router) {
   function renderPartyMainPage() {
     const roster = computePartyRoster();
     const hasBrass = state.ownedShop.has("skin_brass");
+    const advLocked = Boolean(state.adventureStarted);
+    const nameLocked = Boolean(state.guildNameLocked || advLocked);
     if ($("btn-rename-guild-party")) {
-      $("btn-rename-guild-party").style.display = state.guildNameLocked ? "none" : "";
+      $("btn-rename-guild-party").style.display = nameLocked ? "none" : "";
     }
-    if (state.guildNameLocked && $("party-rename-bar")) {
+    if (nameLocked && $("party-rename-bar")) {
       $("party-rename-bar").style.display = "none";
     }
-    qsa("party-size-pills", ".size-btn").forEach((b) =>
-      b.classList.toggle("active", Number(b.dataset.size) === state.partySize)
-    );
+    qsa("party-size-pills", ".size-btn").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.size) === state.partySize);
+      b.disabled = advLocked;
+    });
     const cnt = (tierKey) => roster.filter((m) => m.tier === tierKey).length;
     $("party-summary-banner").innerHTML = `
       <span>${esc(state.guildName)} · ${t("party.sizeUnit", { n: state.partySize })}</span>
@@ -133,6 +136,7 @@ export function createPartyModule(store, router) {
   function bindPartyEvents() {
     qsa("party-size-pills", ".size-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (state.adventureStarted) return;
         state.partySize = Number(btn.dataset.size);
         Audio.playSelect();
         store.saveState();
@@ -166,7 +170,19 @@ export function createPartyModule(store, router) {
       Audio.playClick();
       router.goToPage(state.quizResult ? "page-result-guild" : "page-landing");
     });
-    on("btn-party-to-quests", () => { Audio.playClick(); router.goToPage("page-quest-hall"); });
+    on("btn-party-to-quests", () => {
+      if (!state.isDemoMode && state.quizResult && !state.adventureStarted) {
+        state.adventureStarted = true;
+        state.roleLocked = true;
+        state.avatarLocked = true;
+        state.guildNameLocked = true;
+        state.guildNamed = true;
+        store.saveState();
+        router.updateTopHud();
+      }
+      Audio.playClick();
+      router.goToPage("page-quest-hall");
+    });
   }
 
   return { computePartyRoster, renderPartyMainPage, renderPartyGalleryPage, bindPartyEvents, memberSpriteOpts };

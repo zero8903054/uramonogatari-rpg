@@ -89,6 +89,7 @@ export function createResultHeroModule(store, router) {
     $("res-tasks-list").innerHTML = role.tasks.map((line) => `<li>${line}</li>`).join("");
     if ($("res-tasks-drawer")) $("res-tasks-drawer").open = isDemo;
     const isGenderLocked = !isDemo && Boolean(state.avatarLocked);
+    if ($("hero-gender-pills")) $("hero-gender-pills").style.display = isGenderLocked ? "none" : "";
     qsa("hero-gender-pills", ".hero-gender-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.gender === state.avatar.gender);
       btn.disabled = isGenderLocked;
@@ -96,7 +97,11 @@ export function createResultHeroModule(store, router) {
     const retakeLbl = $("btn-retake-quiz")?.querySelector("[data-i18n]");
     if (retakeLbl) retakeLbl.textContent = state.roleLocked ? t("lock.btnReset") : t("resultHero.btnRetake");
     if ($("btn-res1-next")) {
-      $("btn-res1-next").textContent = !isDemo && state.avatarLocked ? t("resultHero.btnViewAvatar") : t("resultHero.btnNext");
+      $("btn-res1-next").style.display = isGenderLocked ? "none" : "";
+      $("btn-res1-next").textContent = t("resultHero.btnNext");
+    }
+    if ($("btn-res1-direct")) {
+      $("btn-res1-direct").textContent = !isDemo && state.adventureStarted ? t("landing.btnContinue") : t("resultHero.btnDirectStart");
     }
   }
 
@@ -192,7 +197,7 @@ export function createResultHeroModule(store, router) {
         store.saveState();
       }
       Audio.playClick();
-      router.goToPage("page-result-guild");
+      router.goToPage(!state.isDemoMode && state.adventureStarted ? "page-quest-hall" : "page-result-guild");
     });
     on("btn-avatar-prev", () => { Audio.playClick(); router.goToPage("page-result-hero"); });
     on("btn-avatar-next", () => {

@@ -14,6 +14,7 @@ export function createStore(initialData) {
     roleLocked: false,
     avatarLocked: false,
     guildNameLocked: false,
+    adventureStarted: false,
     avatar: { gender: "male", hairColor: "default", outfitColor: "default" },
     avatarPreviewTier: "basic",
     quizStep: 0,
@@ -49,6 +50,7 @@ export function createStore(initialData) {
         roleLocked: state.roleLocked,
         avatarLocked: state.avatarLocked,
         guildNameLocked: state.guildNameLocked,
+        adventureStarted: state.adventureStarted,
         avatar: state.avatar,
         answers: state.answers,
         quizResult: state.quizResult,
@@ -80,6 +82,7 @@ export function createStore(initialData) {
       if (typeof saved.roleLocked === "boolean") state.roleLocked = saved.roleLocked;
       if (typeof saved.avatarLocked === "boolean") state.avatarLocked = saved.avatarLocked;
       if (typeof saved.guildNameLocked === "boolean") state.guildNameLocked = saved.guildNameLocked;
+      if (typeof saved.adventureStarted === "boolean") state.adventureStarted = saved.adventureStarted;
       if (typeof saved.isDemoMode === "boolean") state.isDemoMode = saved.isDemoMode;
       ["npcSeedOffset", "guildExp", "guildGp"]
         .forEach((k) => { if (typeof saved[k] === "number") state[k] = saved[k]; });
@@ -142,6 +145,7 @@ export function createStore(initialData) {
       roleLocked: false,
       avatarLocked: false,
       guildNameLocked: false,
+      adventureStarted: false,
       avatar: { gender: "male", hairColor: "default", outfitColor: "default" },
       avatarPreviewTier: "basic",
       quizStep: 0,

@@ -138,22 +138,30 @@ export function createResultAnalysisModule(store, router) {
 
   function renderResultGuildPage() {
     if (!state.quizResult) return router.goToPage("page-landing");
-    $("res-reality-grid").innerHTML = data.realitySkills
-      .map((sk) => {
-        const chk = state.realityChecked.has(sk.id);
-        return `<label class="reality-chip${chk ? " checked" : ""}"><input type="checkbox" data-skill="${sk.id}" ${chk ? "checked" : ""} style="accent-color:var(--gold);"/><span>${sk.label}</span></label>`;
-      })
-      .join("");
-    qsa("res-reality-grid", "input").forEach((inp) => {
-      inp.addEventListener("change", () => {
-        state.realityChecked[inp.checked ? "add" : "delete"](inp.dataset.skill);
-        inp.closest(".reality-chip").classList.toggle("checked", inp.checked);
-        Audio.playClick();
-        store.saveState();
-        renderRealityFeedback();
+    const advLocked = Boolean(state.adventureStarted);
+    if (advLocked) {
+      const picked = data.realitySkills.filter((sk) => state.realityChecked.has(sk.id));
+      $("res-reality-grid").innerHTML = picked.length
+        ? picked.map((sk) => `<div class="reality-chip checked is-readonly">${uiIcon("check", "ic-sm ic-green")}<span>${sk.label}</span></div>`).join("")
+        : `<div class="muted-note">${t("resultGuild.realityEmpty")}</div>`;
+    } else {
+      $("res-reality-grid").innerHTML = data.realitySkills
+        .map((sk) => {
+          const chk = state.realityChecked.has(sk.id);
+          return `<label class="reality-chip${chk ? " checked" : ""}"><input type="checkbox" data-skill="${sk.id}" ${chk ? "checked" : ""} style="accent-color:var(--gold);"/><span>${sk.label}</span></label>`;
+        })
+        .join("");
+      qsa("res-reality-grid", "input").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          state.realityChecked[inp.checked ? "add" : "delete"](inp.dataset.skill);
+          inp.closest(".reality-chip").classList.toggle("checked", inp.checked);
+          Audio.playClick();
+          store.saveState();
+          renderRealityFeedback();
+        });
       });
-    });
-    const locked = Boolean(state.guildNameLocked);
+    }
+    const locked = Boolean(state.guildNameLocked || advLocked);
     const chipsEl = $("guild-preset-chips");
     if (chipsEl && Array.isArray(data.config.guildNamePresets)) {
       chipsEl.style.display = locked ? "none" : "";
@@ -169,6 +177,7 @@ export function createResultAnalysisModule(store, router) {
       $("guild-name-input").disabled = locked;
     }
     if ($("btn-save-guild-name")) {
+      $("btn-save-guild-name").style.display = advLocked ? "none" : "";
       $("btn-save-guild-name").disabled = locked;
       $("btn-save-guild-name").textContent = locked ? t("lock.lockedTag") : t("resultGuild.btnSaveGuildName");
     }

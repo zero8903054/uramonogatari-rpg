@@ -2,16 +2,16 @@
 
 import { $, on } from "./dom.js";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261217zj";
+import { loadGameData } from "./dataLoader.js?v=20261217zl";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
-import { createStore } from "./state.js?v=20261217zf";
+import { createStore } from "./state.js?v=20261217zl";
 import { createRouter } from "./router.js?v=20261217zi";
 import { createQuizModule } from "./quiz.js?v=20261217zf";
-import { createResultHeroModule } from "./resultHero.js?v=20261217zj";
-import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zf";
-import { createPartyModule } from "./party.js?v=20261217zf";
+import { createResultHeroModule } from "./resultHero.js?v=20261217zl";
+import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zl";
+import { createPartyModule } from "./party.js?v=20261217zl";
 import { createQuestHallModule } from "./questHall.js?v=20261217zh";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261217h";
 
