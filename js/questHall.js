@@ -36,9 +36,9 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
     const iconSrc = (q, isCleared) => {
       const id = q.icon || q.id;
       if (isCleared) {
-        return (window.EMBEDDED_QUEST_ICONS_COLOR && window.EMBEDDED_QUEST_ICONS_COLOR[id]) || `assets/quest_icons_color/${id}.webp?v=20261217zd`;
+        return (window.EMBEDDED_QUEST_ICONS_COLOR && window.EMBEDDED_QUEST_ICONS_COLOR[id]) || `assets/quest_icons_color/${id}.webp?v=20261217ze`;
       }
-      return (window.EMBEDDED_QUEST_ICONS && window.EMBEDDED_QUEST_ICONS[id]) || `assets/quest_icons/${id}.webp?v=20261217y`;
+      return (window.EMBEDDED_QUEST_ICONS && window.EMBEDDED_QUEST_ICONS[id]) || `assets/quest_icons/${id}.webp?v=20261217ze`;
     };
 
     $("quest-cards-grid").innerHTML = data.quests
