@@ -1,5 +1,15 @@
 [
   {
+    "id": "ticket_rename_guild",
+    "name": "公會更名卷軸",
+    "cost": 30,
+    "icon": "scroll",
+    "desc": "可重新命名公會名稱一次（消耗品，輸入新名稱確認後立即扣點生效）",
+    "category": "badge",
+    "action": "rename_guild",
+    "consumable": true
+  },
+  {
     "id": "skin_brass",
     "name": "白金領章塗裝",
     "cost": 40,

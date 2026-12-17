@@ -145,6 +145,9 @@ body.theme-parchment .brief-title{color:var(--cyan)}
 .star-group{display:inline-flex;align-items:center;gap:2px}
 .star-group button{cursor:pointer;background:none;border:none;padding:3px;color:var(--gold);display:inline-flex;align-items:center;justify-content:center}
 .star-group button .ui-ic{width:20px;height:20px}
+.shop-rename-form{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.shop-rename-form .input-dq{width:100%;padding:7px 10px;font-size:15px}
+.shop-rename-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 
 @media (max-width:600px){
   .parade-row{gap:4px}

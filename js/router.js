@@ -96,8 +96,8 @@ export function createRouter(store) {
     if (!opts?.noScroll) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function applyGuildName(rawName, celebrate) {
-    if (state.guildNameLocked) {
+  function applyGuildName(rawName, celebrate, opts) {
+    if (state.guildNameLocked && !opts?.force) {
       showToast(t("lock.guildNameToast"), "lock");
       return false;
     }

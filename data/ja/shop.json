@@ -1,5 +1,15 @@
 [
   {
+    "id": "ticket_rename_guild",
+    "name": "ギルド改名スクロール",
+    "cost": 30,
+    "icon": "scroll",
+    "desc": "ギルド名を1回変更できる消耗品（新しい名前を確定すると即座に反映）",
+    "category": "badge",
+    "action": "rename_guild",
+    "consumable": true
+  },
+  {
     "id": "skin_brass",
     "name": "深緑×白金 紋章フレーム",
     "cost": 40,

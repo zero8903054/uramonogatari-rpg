@@ -1,6 +1,6 @@
 // 階段 4（前段）：公會副本大廳、公會商店與出擊模式設定 1/4
 
-import { $, qsa, on } from "./dom.js";
+import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { t } from "./i18n.js?v=20261216ja";
@@ -8,6 +8,7 @@ import { t } from "./i18n.js?v=20261216ja";
 export function createQuestHallModule(store, router, onEnsureParty, onStartMission) {
   const { data, state } = store;
   let activeShopCat = "badge";
+  let renameFormOpen = false;
 
   function renderGuildHeroBar() {
     const info = store.getLevelInfo();
@@ -73,7 +74,8 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
     const items = data.shopItems.filter((it) => (it.category || "badge") === activeShopCat);
     $("shop-grid").innerHTML = items
       .map((it) => {
-        const own = state.ownedShop.has(it.id);
+        const isRename = it.action === "rename_guild";
+        const own = !isRename && state.ownedShop.has(it.id);
         const ok = state.guildGp >= it.cost;
         const isDye = it.category === "hair" || it.category === "outfit";
         const avatarKey = it.category === "hair" ? "hairColor" : "outfitColor";
@@ -81,17 +83,59 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
         const visual = it.swatch
           ? `<span class="shop-swatch-dot" style="background:${it.swatch};"></span>`
           : `<span style="color:var(--gold);">${uiIcon(it.icon, "ic-xl")}</span>`;
+        const badgeHtml = isRename
+          ? `<span class="pill-badge gold">${t("questShop.consumableTag")} · ${it.cost} GP</span>`
+          : `<span class="pill-badge ${own ? "green" : "gold"}">${own ? `${uiIcon("check", "ic-sm")} ${t("questShop.ownedTag")}` : `${it.cost} GP`}</span>`;
         let btnHtml;
-        if (own && isDye) {
+        if (isRename && renameFormOpen) {
+          btnHtml = `<div class="shop-rename-form"><input id="shop-rename-input" class="input-dq" type="text" maxlength="20" value="${esc(state.guildName)}" placeholder="${t("questShop.renamePh")}" /><div class="shop-rename-actions"><button type="button" class="btn btn-secondary btn-sm" id="btn-shop-rename-cancel">${t("questShop.btnCancel")}</button><button type="button" class="btn btn-gold btn-sm" id="btn-shop-rename-confirm" data-id="${it.id}">${t("questShop.btnRenameConfirm", { cost: it.cost })}</button></div></div>`;
+        } else if (isRename) {
+          btnHtml = `<button class="btn btn-gold btn-sm btn-open-rename" data-id="${it.id}" ${!ok ? "disabled" : ""} style="margin-top:6px;">${ok ? t("questShop.btnBuy", { cost: it.cost }) : t("questShop.btnNotEnough", { diff: it.cost - state.guildGp })}</button>`;
+        } else if (own && isDye) {
           btnHtml = equipped
             ? `<button class="btn btn-secondary btn-sm" disabled style="margin-top:6px;">${t("questShop.btnEquipped")}</button>`
             : `<button class="btn btn-primary btn-sm btn-equip-dye" data-id="${it.id}" style="margin-top:6px;">${t("questShop.btnEquip")}</button>`;
         } else {
           btnHtml = `<button class="btn ${own ? "btn-secondary" : "btn-gold"} btn-sm btn-buy-shop" data-id="${it.id}" ${own || !ok ? "disabled" : ""} style="margin-top:6px;">${own ? t("questShop.btnOwned") : ok ? t("questShop.btnBuy", { cost: it.cost }) : t("questShop.btnNotEnough", { diff: it.cost - state.guildGp })}</button>`;
         }
-        return `<div class="shop-card${own ? " owned" : ""}"><div style="display:flex;justify-content:space-between;align-items:center;">${visual}<span class="pill-badge ${own ? "green" : "gold"}">${own ? `${uiIcon("check", "ic-sm")} ${t("questShop.ownedTag")}` : `${it.cost} GP`}</span></div><div style="font-weight:800;font-size:14.5px;">${it.name}</div><div style="font-size:12px;color:var(--text-sub);flex:1;">${it.desc}</div>${btnHtml}</div>`;
+        return `<div class="shop-card${own ? " owned" : ""}"><div style="display:flex;justify-content:space-between;align-items:center;">${visual}${badgeHtml}</div><div style="font-weight:800;font-size:14.5px;">${it.name}</div><div style="font-size:12px;color:var(--text-sub);flex:1;">${it.desc}</div>${btnHtml}</div>`;
       })
       .join("");
+
+    qsa("shop-grid", ".btn-open-rename").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const it = data.shopItems.find((x) => x.id === btn.dataset.id);
+        if (!it || state.guildGp < it.cost) return;
+        renameFormOpen = true;
+        Audio.playClick();
+        renderQuestShopPage();
+        const inp = $("shop-rename-input");
+        if (inp) { inp.focus(); inp.select(); }
+      });
+    });
+
+    if (renameFormOpen) {
+      const submitRename = () => {
+        const btn = $("btn-shop-rename-confirm");
+        const it = data.shopItems.find((x) => x.id === btn?.dataset.id);
+        const nextName = ($("shop-rename-input")?.value || "").trim();
+        if (!nextName) return router.showToast(t("questShop.toast.needGuildName"), "alert");
+        if (state.guildNamed && nextName === state.guildName) {
+          return router.showToast(t("questShop.toast.sameGuildName"), "alert");
+        }
+        if (!it || state.guildGp < it.cost) return;
+        state.guildGp -= it.cost;
+        renameFormOpen = false;
+        router.applyGuildName(nextName, false, { force: true });
+        Audio.playLevelUp();
+        router.showToast(t("questShop.toast.renamed", { cost: it.cost, guild: nextName }), "guild");
+        renderGuildHeroBar();
+        renderQuestShopPage();
+      };
+      on("btn-shop-rename-cancel", () => { renameFormOpen = false; Audio.playClick(); renderQuestShopPage(); });
+      on("btn-shop-rename-confirm", submitRename);
+      on("shop-rename-input", (e) => { if (e.key === "Enter") submitRename(); }, "keydown");
+    }
 
     qsa("shop-grid", ".btn-buy-shop").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -157,12 +201,13 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
     qsa("shop-filter-tabs", ".seg-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeShopCat = btn.dataset.shopcat;
+        renameFormOpen = false;
         Audio.playClick();
         renderQuestShopPage();
       });
     });
-    on("btn-open-shop", () => { Audio.playClick(); router.goToPage("page-quest-shop"); });
-    on("btn-shop-back", () => { Audio.playClick(); router.goToPage("page-quest-hall"); });
+    on("btn-open-shop", () => { renameFormOpen = false; Audio.playClick(); router.goToPage("page-quest-shop"); });
+    on("btn-shop-back", () => { renameFormOpen = false; Audio.playClick(); router.goToPage("page-quest-hall"); });
     on("btn-reset-guild", () => router.resetAll());
     qsa("qs-mode-bar", ".mode-box").forEach((box) => {
       box.addEventListener("click", () => {
