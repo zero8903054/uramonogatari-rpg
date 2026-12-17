@@ -150,6 +150,10 @@ export function createResultHeroModule(store, router) {
       Audio.playClick();
       router.goToPage("page-result-avatar");
     });
+    on("btn-res1-direct", () => {
+      Audio.playClick();
+      router.goToPage("page-result-guild");
+    });
     on("btn-avatar-prev", () => { Audio.playClick(); router.goToPage("page-result-hero"); });
     on("btn-avatar-next", () => { Audio.playClick(); router.goToPage("page-result-deep"); });
 
