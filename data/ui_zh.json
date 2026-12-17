@@ -87,7 +87,7 @@
   "signature.placeholder": "輸入專屬簽名檔（留空將顯示預設）",
   "signature.toastSaved": "簽名檔已更新！",
   "signature.toastReset": "已恢復預設簽名檔",
-  "resultHero.subInsigniasLabel": "兼職兵科章",
+  "resultHero.subInsigniasLabel": "兼任職業",
   "resultHero.ownedBadgesLabel": "已獲得勳章與稱號",
   "resultHero.pill.subRole": "副職：{name}",
   "resultHero.pill.tieBreak": "{source}決勝",

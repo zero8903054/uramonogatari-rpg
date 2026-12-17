@@ -87,7 +87,7 @@
   "signature.placeholder": "自分のひとことを入力（空欄で初期値）",
   "signature.toastSaved": "ひとことを更新しました！",
   "signature.toastReset": "初期のひとことに戻しました",
-  "resultHero.subInsigniasLabel": "兼任ジョブ紋章",
+  "resultHero.subInsigniasLabel": "兼任ジョブ",
   "resultHero.ownedBadgesLabel": "獲得済み勲章・称号",
   "resultHero.pill.subRole": "サブ職：{name}",
   "resultHero.pill.tieBreak": "{source}で決定",
