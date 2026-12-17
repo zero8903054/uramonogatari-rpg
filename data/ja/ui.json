@@ -88,7 +88,7 @@
   "signature.toastSaved": "ひとことを更新した！",
   "signature.toastReset": "初期セリフに戻した",
   "resultHero.subInsigniasLabel": "兼任ジョブ",
-  "resultHero.ownedBadgesLabel": "獲得した勲章・称号",
+  "resultHero.ownedBadgesLabel": "勲章",
   "resultHero.pill.subRole": "サブ職：{name}",
   "resultHero.pill.tieBreak": "{source}で決定",
   "resultHero.genderLabel": "性別",
