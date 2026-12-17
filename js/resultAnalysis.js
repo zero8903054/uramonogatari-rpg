@@ -223,13 +223,14 @@ export function createResultAnalysisModule(store, router) {
     if ($("guild-name-input")) {
       $("guild-name-input").value = (state.guildNamed || locked) ? state.guildName : "";
       $("guild-name-input").disabled = locked;
+      $("guild-name-input").classList.toggle("is-locked-display", locked);
     }
     if ($("btn-save-guild-name")) {
       $("btn-save-guild-name").style.display = locked ? "none" : "";
       $("btn-save-guild-name").disabled = locked;
       $("btn-save-guild-name").textContent = t("resultGuild.btnSaveGuildName");
     }
-    if ($("guild-lock-note")) $("guild-lock-note").style.display = locked ? "block" : "none";
+    if ($("guild-lock-note")) $("guild-lock-note").style.display = "none";
     renderRealityFeedback();
   }
 

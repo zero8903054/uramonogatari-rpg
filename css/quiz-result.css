@@ -257,6 +257,8 @@ body.theme-parchment .swatch-dot-btn.active{box-shadow:0 0 0 3px var(--cyan)}
 .reality-chip{cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-option);font-size:12px}
 .reality-chip.checked{border-color:var(--border-main);background:var(--gold-dim);font-weight:800}
 .reality-chip.is-readonly{cursor:default;pointer-events:none}
+#guild-name-input.is-locked-display{color:#ffffff;-webkit-text-fill-color:#ffffff;text-align:center;font-weight:800;opacity:1}
+body.theme-parchment #guild-name-input.is-locked-display{color:#2b1d15;-webkit-text-fill-color:#2b1d15}
 .reality-feedback{margin-top:8px;padding:9px 11px;border-radius:10px;background:var(--bg-panel-inner);border:2.5px solid var(--border-main);font-size:12px;color:var(--text-sub)}
 
 /* 四維性格光譜長條 */
