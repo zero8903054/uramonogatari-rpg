@@ -14,25 +14,26 @@ export function mountSignatureBlock(container, { store, router, sigKey, defaultT
   const maxLen = store.data.config.defaults?.signatureMaxLen || 80;
 
   function renderView() {
-    const custom = store.getCustomSignature(sigKey);
+    const custom = editable ? store.getCustomSignature(sigKey) : "";
     const shown = custom || defaultText || "";
-    if (!editable) {
-      container.innerHTML = `<blockquote class="result-quote sig-quote">${esc(shown)}</blockquote>`;
-      return;
-    }
+    const editBtn = editable
+      ? `<button type="button" class="sig-edit-btn">${uiIcon("edit", "ic-sm")} <span>${t("signature.btnEdit")}</span></button>`
+      : "";
     container.innerHTML = `
       <div class="sig-box">
         <div class="sig-head">
           <span class="sig-label">${t("signature.label")}</span>
-          <button type="button" class="sig-edit-btn">${uiIcon("edit", "ic-sm")} <span>${t("signature.btnEdit")}</span></button>
+          ${editBtn}
         </div>
         <blockquote class="result-quote sig-quote">${esc(shown)}</blockquote>
       </div>
     `;
-    container.querySelector(".sig-edit-btn")?.addEventListener("click", () => {
-      Audio.playClick();
-      renderEdit();
-    });
+    if (editable) {
+      container.querySelector(".sig-edit-btn")?.addEventListener("click", () => {
+        Audio.playClick();
+        renderEdit();
+      });
+    }
   }
 
   function renderEdit() {

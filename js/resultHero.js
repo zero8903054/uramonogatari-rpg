@@ -7,7 +7,7 @@ import { INSIGNIA_SVGS } from "./insignias.js";
 import { getHairColors, getOutfitColors, renderSpriteHtml, updateSpriteCanvas } from "./sprites.js?v=20261215c";
 import { t } from "./i18n.js?v=20261216ja";
 import { buildDemoQuizResult } from "./quizScoring.js?v=20261217v2";
-import { mountSignatureBlock } from "./signature.js?v=20261217zze";
+import { mountSignatureBlock } from "./signature.js?v=20261217zzh";
 
 export function createResultHeroModule(store, router, onSelectCandidate) {
   const { data, state } = store;

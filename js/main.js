@@ -12,9 +12,9 @@ import { createRouter } from "./router.js?v=20261217zzc";
 import { createBbsModule } from "./bbs.js?v=20261217zzf";
 import { createQuizModule } from "./quiz.js?v=20261217zza";
 import { createClassPickModule } from "./classPick.js?v=20261217zr";
-import { createResultHeroModule } from "./resultHero.js?v=20261217zze";
+import { createResultHeroModule } from "./resultHero.js?v=20261217zzh";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zzc";
-import { createPartyModule } from "./party.js?v=20261217zze";
+import { createPartyModule } from "./party.js?v=20261217zzh";
 import { createQuestHallModule } from "./questHall.js?v=20261217zh";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261217zu";
 

@@ -6,7 +6,7 @@ import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { getNpcAppearance, renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261215c";
 import { t } from "./i18n.js?v=20261216ja";
-import { getMemberSigKey, mountSignatureBlock } from "./signature.js?v=20261217zze";
+import { getMemberSigKey, mountSignatureBlock } from "./signature.js?v=20261217zzh";
 
 export function createPartyModule(store, router) {
   const { data, state } = store;
@@ -191,7 +191,7 @@ export function createPartyModule(store, router) {
       </div>${subHtml}${badgeHtml}<div id="mcard-sig-slot" class="sig-slot"></div>
     `;
     mountSignatureBlock($("mcard-sig-slot"), {
-      store, router, sigKey: getMemberSigKey(m), defaultText: pr.quote, editable: true
+      store, router, sigKey: getMemberSigKey(m), defaultText: pr.quote, editable: Boolean(m.isPlayer)
     });
     modal.style.display = "flex";
     hydrateRecolors(body);
