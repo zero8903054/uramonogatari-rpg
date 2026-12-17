@@ -119,16 +119,10 @@ export function createPartyModule(store, router) {
     const renderSlot = (m, idx) => {
       const pr = data.roles[m.roles[0]];
       const lv = lvOf(m).lv;
-      return `<button type="button" class="parade-slot${m.isPlayer ? " is-player" : ""}" data-member-idx="${idx}"><span class="parade-top"><span class="parade-side"><span class="parade-emblem" style="color:${pr.accent};">${INSIGNIA_SVGS[m.roles[0]][m.tier]}</span><span class="parade-lv">Lv.${lv}</span></span>${renderSpriteHtml(memberSpriteOpts(m, 58))}</span><span class="parade-name">${esc(m.shortName || m.name)}</span></button>`;
+      return `<button type="button" class="parade-slot${m.isPlayer ? " is-player" : ""}" data-member-idx="${idx}">${renderSpriteHtml(memberSpriteOpts(m, 64))}<span class="parade-name"><span class="parade-emblem" style="color:${pr.accent};">${INSIGNIA_SVGS[m.roles[0]][m.tier]}</span><span class="parade-lv">Lv.${lv}</span><span>${esc(m.shortName || m.name)}</span></span></button>`;
     };
-    const isTwoRows = roster.length >= 6;
-    paradeBar.classList.toggle("is-two-rows", isTwoRows);
-    const indexed = roster.map((m, i) => [m, i]);
-    const rowsHtml = isTwoRows
-      ? [indexed.slice(0, Math.ceil(roster.length / 2)), indexed.slice(Math.ceil(roster.length / 2))]
-          .map((row) => `<div class="parade-row">${row.map(([m, i]) => renderSlot(m, i)).join("")}</div>`).join("")
-      : `<div class="parade-row">${indexed.map(([m, i]) => renderSlot(m, i)).join("")}</div>`;
-    paradeBar.innerHTML = `${rowsHtml}<div class="parade-hint">${t("party.paradeHint")}</div>`;
+    const slotsHtml = roster.map((m, i) => renderSlot(m, i)).join("");
+    paradeBar.innerHTML = `<div class="parade-wrap">${slotsHtml}</div><div class="parade-hint">${t("party.paradeHint")}</div>`;
     qsa("party-parade-bar", ".parade-slot").forEach((btn) => btn.addEventListener("click", () => {
       openMemberCard(Number(btn.dataset.memberIdx));
     }));
