@@ -114,7 +114,6 @@ export function createResultHeroModule(store, router) {
     state.avatarPreviewTier = tier;
     const fullTitle = tier === "high" ? `${t("resultAvatar.highPrefix")}${role.name}` : role.name;
 
-    if ($("btn-random-avatar")) $("btn-random-avatar").style.display = isDemo || isLocked ? "none" : "";
     if ($("avatar-demo-note")) $("avatar-demo-note").style.display = isDemo ? "block" : "none";
     if ($("avatar-lock-note")) $("avatar-lock-note").style.display = isLocked ? "block" : "none";
     if ($("avatar-tray")) $("avatar-tray").classList.toggle("is-locked", isLocked);
@@ -210,11 +209,7 @@ export function createResultHeroModule(store, router) {
       btn.addEventListener("click", () => {
         activeAvatarTab = btn.dataset.avtab;
         Audio.playClick();
-        if (isDemo) {
-      qsa("page-result-avatar", ".tray-pane").forEach((p) => p.classList.remove("active"));
-    } else {
-      syncAvatarTabUi();
-    }
+        syncAvatarTabUi();
       });
     });
 
@@ -226,21 +221,6 @@ export function createResultHeroModule(store, router) {
         Audio.playSelect();
         renderResultHeroPage();
       });
-    });
-
-    on("btn-random-avatar", () => {
-      if (!state.isDemoMode && state.avatarLocked) return;
-      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-      const availHair = getHairColors().filter((c) => !c.shopId || state.ownedShop.has(c.shopId));
-      const availOutfit = getOutfitColors().filter((c) => !c.shopId || state.ownedShop.has(c.shopId));
-      state.avatar = {
-        ...state.avatar,
-        hairColor: pick(availHair).id,
-        outfitColor: pick(availOutfit).id
-      };
-      store.saveState();
-      Audio.playAwaken();
-      renderResultAvatarPage();
     });
   }
 
