@@ -34,7 +34,7 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
     const tgtLv = Number(state.questFilter.slice(2));
     const lvls = data.config.levels;
     const iconSrc = (qid) =>
-      (window.EMBEDDED_QUEST_ICONS && window.EMBEDDED_QUEST_ICONS[qid]) || `assets/quest_icons/${qid}.webp?v=20261217t`;
+      (window.EMBEDDED_QUEST_ICONS && window.EMBEDDED_QUEST_ICONS[qid]) || `assets/quest_icons/${qid}.webp?v=20261217u`;
 
     $("quest-cards-grid").innerHTML = data.quests
       .filter((q) => q.lv === tgtLv)
