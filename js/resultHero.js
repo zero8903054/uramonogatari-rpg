@@ -151,10 +151,7 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
     });
     const retakeLbl = $("btn-retake-quiz")?.querySelector("[data-i18n]");
     if (retakeLbl) retakeLbl.textContent = state.roleLocked ? t("lock.btnReset") : t("resultHero.btnRetake");
-    if ($("btn-res1-next")) {
-      $("btn-res1-next").style.display = isGenderLocked ? "none" : "";
-      $("btn-res1-next").textContent = t("resultHero.btnNext");
-    }
+    if ($("btn-res1-next")) $("btn-res1-next").style.display = "none";
     if ($("btn-res1-direct")) {
       $("btn-res1-direct").textContent = !isDemo && state.adventureStarted ? t("landing.btnContinue") : t("resultHero.btnDirectStart");
     }
@@ -247,12 +244,13 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
       router.goToPage("page-result-avatar");
     });
     on("btn-res1-direct", () => {
-      if (!state.isDemoMode && !state.avatarLocked) {
-        state.avatarLocked = true;
-        store.saveState();
-      }
       Audio.playClick();
-      router.goToPage(!state.isDemoMode && state.adventureStarted ? "page-quest-hall" : "page-result-guild");
+      if (!state.isDemoMode && state.adventureStarted) {
+        router.goToPage("page-quest-hall");
+        return;
+      }
+      state.avatarPreviewTier = state.isDemoMode ? "basic" : store.getRoleLevelInfo().tier;
+      router.goToPage("page-result-avatar");
     });
     on("btn-avatar-prev", () => { Audio.playClick(); router.goToPage("page-result-hero"); });
     on("btn-avatar-next", () => {
