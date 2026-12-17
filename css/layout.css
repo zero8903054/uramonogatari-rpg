@@ -14,7 +14,7 @@ body.theme-parchment .hud-lv-tag{background:var(--cyan);color:#fff8ea}
 .hud-res-row{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
 .hud-mini-exp{width:68px;height:5px;border-radius:99px;background:rgba(255,255,255,0.16);overflow:hidden;display:block;flex-shrink:0}
 body.theme-parchment .hud-mini-exp{background:rgba(79,53,36,0.18)}
-.hud-mini-exp-fill{display:block;height:100%;width:0%;background:var(--gold);border-radius:99px;transition:width 0.4s ease}
+.hud-mini-exp-fill{display:block;height:100%;width:0%;background:#ffd84d;border-radius:99px;transition:width 0.4s ease}
 .hud-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0}
 .hud-res-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;background:var(--bg-panel-inner);border:2px solid var(--border-soft);font-family:var(--font-en);font-size:11px;font-weight:700;color:var(--text-main);white-space:nowrap}
 .hud-exp-num{color:var(--gold)}
