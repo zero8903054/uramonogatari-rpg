@@ -21,28 +21,28 @@
       "name": "Lv.1 初級ギルド",
       "minExp": 0,
       "nextExp": 300,
-      "unlockText": "初級クエスト｜初級任務を3回達成（300 EXP）でLv.2へ昇格"
+      "unlockText": "初級クエスト解放｜初級クエスト3回達成（300 EXP）でLv.2へ昇格"
     },
     {
       "lv": 2,
       "name": "Lv.2 中級ギルド",
       "minExp": 300,
       "nextExp": 1050,
-      "unlockText": "中級遠征解放｜中級任務を3回達成（累計1050 EXP）でLv.3へ昇格"
+      "unlockText": "中級遠征解放｜中級クエスト3回達成（累計1050 EXP）でLv.3へ昇格"
     },
     {
       "lv": 3,
       "name": "Lv.3 上級ギルド",
       "minExp": 1050,
       "nextExp": 1650,
-      "unlockText": "大型戦役解放｜以降は大型戦役1回（+600 EXP）ごとに1レベル昇格"
+      "unlockText": "大型決戦解放｜以降は大型決戦1回（+600 EXP）ごとに1レベル昇格"
     }
   ],
   "guildLevelCurve": {
     "maxLevel": 99,
     "postLv3StepExp": 600,
     "postLv3Name": "Lv.{lv} 上級ギルド",
-    "postLv3UnlockText": "全ランク任務解放｜大型戦役1回（+600 EXP）ごとにさらに1レベル昇格"
+    "postLv3UnlockText": "全ランク解放｜大型決戦1回（+600 EXP）ごとにさらに1レベル昇格"
   },
   "roleLevelCurve": {
     "maxLevel": 99,
@@ -120,8 +120,8 @@
     "maxBodyLength": 200,
     "maxPushLength": 60,
     "categories": [
-      { "id": "proposal", "tag": "[企画提案]" },
-      { "id": "details", "tag": "[イベント内容]" },
+      { "id": "proposal", "tag": "[企画募集]" },
+      { "id": "details", "tag": "[開催案内]" },
       { "id": "chat", "tag": "[雑談]" },
       { "id": "urgent", "tag": "[緊急連絡]" },
       { "id": "payment", "tag": "[会費・精算]" }
