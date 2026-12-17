@@ -116,22 +116,54 @@ export function createStore(initialData) {
 
   function getLevelInfo(exp = state.guildExp) {
     const lvls = data.config.levels;
-    for (let i = lvls.length - 1; i >= 0; i--) {
-      if (exp >= lvls[i].minExp) return lvls[i];
+    const curve = data.config.guildLevelCurve || {};
+    const maxLv = curve.maxLevel || 99;
+    const step = curve.postLv3StepExp || 600;
+    const base3 = lvls[lvls.length - 1];
+    const calcPct = (min, next, isMax) => (isMax ? 100 : Math.min(100, Math.max(0, Math.round(((exp - min) / Math.max(1, next - min)) * 100))));
+    if (exp >= base3.minExp) {
+      const extra = Math.min(maxLv - base3.lv, Math.floor((exp - base3.minExp) / step));
+      const lv = base3.lv + extra;
+      const minExp = base3.minExp + extra * step;
+      const isMax = lv >= maxLv;
+      const nextExp = isMax ? minExp : minExp + step;
+      const name = extra === 0 ? base3.name : (curve.postLv3Name || "Lv.{lv} 上級公會").replace("{lv}", lv);
+      const unlockText = extra === 0 ? base3.unlockText : (curve.postLv3UnlockText || base3.unlockText);
+      return { lv, name, minExp, nextExp, isMax, pct: calcPct(minExp, nextExp, isMax), unlockText };
     }
-    return lvls[0];
+    for (let i = lvls.length - 1; i >= 0; i--) {
+      if (exp >= lvls[i].minExp) {
+        const cur = lvls[i];
+        return { ...cur, isMax: false, pct: calcPct(cur.minExp, cur.nextExp, false) };
+      }
+    }
+    return { ...lvls[0], isMax: false, pct: calcPct(lvls[0].minExp, lvls[0].nextExp, false) };
   }
 
   function getRoleLevelInfo(exp = state.roleExp) {
-    const lvls = data.config.roleLevels || [
-      { lv: 1, tier: "basic", minExp: 0, nextExp: 200, title: "入門" },
-      { lv: 2, tier: "high", minExp: 200, nextExp: 650, title: "應用" },
-      { lv: 3, tier: "mythic", minExp: 650, nextExp: 650, title: "實戰" }
+    const curve = data.config.roleLevelCurve || {};
+    const maxLv = curve.maxLevel || 99;
+    const baseStep = curve.baseStep || 40;
+    const stepInc = curve.stepInc || 15;
+    const tiers = curve.tiers || [
+      { minLv: 1, tier: "basic", title: "入門" },
+      { minLv: 5, tier: "high", title: "應用" },
+      { minLv: 15, tier: "mythic", title: "實戰" }
     ];
-    for (let i = lvls.length - 1; i >= 0; i--) {
-      if (exp >= lvls[i].minExp) return lvls[i];
+    let lv = 1, minExp = 0;
+    while (lv < maxLv) {
+      const need = baseStep + stepInc * (lv - 1);
+      if (exp < minExp + need) {
+        const tInfo = [...tiers].reverse().find((x) => lv >= x.minLv) || tiers[0];
+        const nextExp = minExp + need;
+        const pct = Math.min(100, Math.max(0, Math.round(((exp - minExp) / need) * 100)));
+        return { lv, tier: tInfo.tier, title: tInfo.title, minExp, nextExp, isMax: false, pct };
+      }
+      minExp += need;
+      lv++;
     }
-    return lvls[0];
+    const tInfo = tiers[tiers.length - 1];
+    return { lv: maxLv, tier: tInfo.tier, title: tInfo.title, minExp, nextExp: minExp, isMax: true, pct: 100 };
   }
 
   function getActiveQuest() {

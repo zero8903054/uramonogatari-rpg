@@ -92,11 +92,9 @@ export function createPartyModule(store, router) {
     if ($("party-page-title")) $("party-page-title").textContent = state.guildName || t("party.title");
     const statsEl = $("party-guild-stats");
     if (statsEl) {
-      const info = store.getLevelInfo(), lvls = data.config.levels;
-      const maxExp = lvls[lvls.length - 1].minExp;
-      const expTxt = info.lv < lvls.length ? `${state.guildExp} / ${info.nextExp} EXP` : `${state.guildExp} EXP · MAX`;
-      const pct = Math.min(100, Math.round((state.guildExp / maxExp) * 100));
-      statsEl.innerHTML = `<div class="exp-head"><span class="exp-lv">${esc(info.name)}</span><span class="exp-nums"><b>${expTxt}</b> · <span class="cyan">GP <b>${state.guildGp}</b></span></span></div><div class="exp-track"><div class="exp-fill" style="width:${pct}%;"></div></div>`;
+      const info = store.getLevelInfo();
+      const expTxt = info.isMax ? `${state.guildExp} EXP · MAX` : `${state.guildExp} / ${info.nextExp} EXP`;
+      statsEl.innerHTML = `<div class="exp-head"><span class="exp-lv">${esc(info.name)}</span><span class="exp-nums"><b>${expTxt}</b> · <span class="cyan">GP <b>${state.guildGp}</b></span></span></div><div class="exp-track"><div class="exp-fill" style="width:${info.pct}%;"></div></div>`;
     }
     if ($("btn-rename-guild-party")) {
       $("btn-rename-guild-party").style.display = nameLocked ? "none" : "";
@@ -114,7 +112,7 @@ export function createPartyModule(store, router) {
     `;
     const lvOf = (m) => {
       if (m.isPlayer) return store.getRoleLevelInfo();
-      const lvls = data.config.roleLevels || [{ lv: 1, tier: "basic", title: "入門" }, { lv: 2, tier: "high", title: "應用" }, { lv: 3, tier: "mythic", title: "實戰" }];
+      const lvls = data.config.roleLevels || [{ lv: 1, tier: "basic", title: "入門" }, { lv: 5, tier: "high", title: "應用" }, { lv: 15, tier: "mythic", title: "實戰" }];
       return lvls.find((x) => x.tier === m.tier) || lvls[0];
     };
     const paradeBar = $("party-parade-bar");
@@ -145,7 +143,7 @@ export function createPartyModule(store, router) {
     const modal = $("member-card-modal"), body = $("member-card-body");
     if (!m || !modal || !body) return;
     const pr = data.roles[m.roles[0]];
-    const lvls = data.config.roleLevels || [{ lv: 1, tier: "basic", title: "入門" }, { lv: 2, tier: "high", title: "應用" }, { lv: 3, tier: "mythic", title: "實戰" }];
+    const lvls = data.config.roleLevels || [{ lv: 1, tier: "basic", title: "入門" }, { lv: 5, tier: "high", title: "應用" }, { lv: 15, tier: "mythic", title: "實戰" }];
     const lvInfo = m.isPlayer ? store.getRoleLevelInfo() : (lvls.find((x) => x.tier === m.tier) || lvls[0]);
     const lvVal = m.isPlayer ? `Lv.${lvInfo.lv} ${lvInfo.title}（${state.roleExp} EXP）` : `Lv.${lvInfo.lv} ${lvInfo.title}`;
     const skills = m.isPlayer

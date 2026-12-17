@@ -49,17 +49,14 @@ export function createRouter(store) {
 
   function updateTopHud() {
     const info = store.getLevelInfo();
-    const lvls = data.config.levels;
-    const maxExp = lvls[lvls.length - 1].minExp;
     const isParchment = state.theme === "parchment";
     if ($("btn-brand-home")) $("btn-brand-home").classList.toggle("is-unclaimed", !state.guildNamed);
     if ($("hud-res-pill")) $("hud-res-pill").classList.toggle("is-unclaimed", !state.guildNamed);
     if ($("hud-guild-name")) $("hud-guild-name").textContent = state.guildName;
     $("hud-lv").textContent = `LV.${info.lv}`;
-    $("hud-exp").textContent =
-      info.lv < lvls.length ? `${state.guildExp}/${info.nextExp}` : `${state.guildExp} MAX`;
+    $("hud-exp").textContent = info.isMax ? `${state.guildExp} MAX` : `${state.guildExp}/${info.nextExp}`;
     if ($("hud-exp-bar")) {
-      $("hud-exp-bar").style.width = `${Math.min(100, Math.round((state.guildExp / maxExp) * 100))}%`;
+      $("hud-exp-bar").style.width = `${info.pct}%`;
     }
     $("hud-gp").textContent = state.guildGp;
     document.body.classList.toggle("theme-parchment", isParchment);

@@ -215,7 +215,7 @@ export function createQuestRunnerModule(store, router, partyMod) {
       if (newLv > oldLv) {
         Audio.playLevelUp();
         router.showToast(t("questPeer.toast.levelUp", { guild: state.guildName, lv: newLv, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "crown");
-        state.questFilter = `lv${newLv}`;
+        state.questFilter = `lv${Math.min(3, newLv)}`;
       } else {
         Audio.playAwaken();
         router.showToast(t("questPeer.toast.cleared", { guild: state.guildName, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "trophy");

@@ -77,7 +77,7 @@
   "resultHero.demoPlayerTag": "見本プレビュー（原版カラー）",
   "resultHero.rankTag.subRole": "上級覚醒",
   "resultHero.roleExpLabel": "ジョブ経験 Lv.{lv}（{title}）",
-  "resultHero.roleExpHint": "任務クリア（任務EXPの50%）・投稿（+5）・コメント（+1）で個人経験値が貯まり昇格",
+  "resultHero.roleExpHint": "任務（50%）・投稿（+5）・コメント（+1）で昇格｜Lv.5 応用・Lv.15 実践（最大Lv.99）",
   "resultHero.roleExpMax": "{exp} EXP · MAX",
   "signature.label": "ひとこと",
   "signature.btnEdit": "編集",

@@ -77,7 +77,7 @@
   "resultHero.demoPlayerTag": "示範預覽（原版配色）",
   "resultHero.rankTag.subRole": "高階覺醒",
   "resultHero.roleExpLabel": "職業經驗 Lv.{lv}（{title}）",
-  "resultHero.roleExpHint": "解任務（任務經驗 50%）、發文（+5）與留言（+1）可累積個人經驗晉升階級",
+  "resultHero.roleExpHint": "解任務（50%）、發文（+5）、留言（+1）升等｜Lv.5 應用・Lv.15 實戰（最高 Lv.99）",
   "resultHero.roleExpMax": "{exp} EXP · MAX",
   "signature.label": "簽名檔",
   "signature.btnEdit": "編輯",

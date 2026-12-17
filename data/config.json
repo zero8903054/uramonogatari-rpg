@@ -20,46 +20,44 @@
       "lv": 1,
       "name": "Lv.1 初級公會",
       "minExp": 0,
-      "nextExp": 200,
-      "unlockText": "初級任務｜可與同級 Lv.1 公會結盟合辦（+20% EXP）"
+      "nextExp": 300,
+      "unlockText": "初級任務｜完成 3 個初級任務（300 EXP）晉升 Lv.2"
     },
     {
       "lv": 2,
       "name": "Lv.2 中級公會",
-      "minExp": 200,
-      "nextExp": 650,
-      "unlockText": "中級遠征（合宿／讀書會／體能特訓）｜開放 Lv.2 同級結盟合辦"
+      "minExp": 300,
+      "nextExp": 1050,
+      "unlockText": "中級遠征解鎖｜完成 3 個中級任務（累積 1050 EXP）晉升 Lv.3"
     },
     {
       "lv": 3,
       "name": "Lv.3 上級公會",
-      "minExp": 650,
-      "nextExp": 1500,
-      "unlockText": "史詩戰役《工作坊年度戰役》｜開放 Lv.3 上級公會同盟"
+      "minExp": 1050,
+      "nextExp": 1650,
+      "unlockText": "大型戰役解鎖｜之後每完成 1 場大型戰役（+600 EXP）再升 1 級"
     }
   ],
+  "guildLevelCurve": {
+    "maxLevel": 99,
+    "postLv3StepExp": 600,
+    "postLv3Name": "Lv.{lv} 上級公會",
+    "postLv3UnlockText": "全階級任務解鎖｜每完成 1 場大型戰役（+600 EXP）再升 1 級"
+  },
+  "roleLevelCurve": {
+    "maxLevel": 99,
+    "baseStep": 40,
+    "stepInc": 15,
+    "tiers": [
+      { "minLv": 1, "tier": "basic", "title": "入門" },
+      { "minLv": 5, "tier": "high", "title": "應用" },
+      { "minLv": 15, "tier": "mythic", "title": "實戰" }
+    ]
+  },
   "roleLevels": [
-    {
-      "lv": 1,
-      "tier": "basic",
-      "minExp": 0,
-      "nextExp": 200,
-      "title": "入門"
-    },
-    {
-      "lv": 2,
-      "tier": "high",
-      "minExp": 200,
-      "nextExp": 650,
-      "title": "應用"
-    },
-    {
-      "lv": 3,
-      "tier": "mythic",
-      "minExp": 650,
-      "nextExp": 650,
-      "title": "實戰"
-    }
+    { "lv": 1, "tier": "basic", "minExp": 0, "nextExp": 40, "title": "入門" },
+    { "lv": 5, "tier": "high", "minExp": 250, "nextExp": 350, "title": "應用" },
+    { "lv": 15, "tier": "mythic", "minExp": 1925, "nextExp": 2175, "title": "實戰" }
   ],
   "quiz": {
     "version": 2,

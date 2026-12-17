@@ -12,16 +12,11 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
 
   function renderGuildHeroBar() {
     const info = store.getLevelInfo();
-    const lvls = data.config.levels;
-    const maxUnlockExp = lvls[lvls.length - 1].minExp;
     $("qh-lv-name").textContent = `${state.guildName} · ${info.name}`;
     $("qh-lv-unlock").textContent = info.unlockText;
     $("qh-gp-text").textContent = state.guildGp;
-    $("qh-exp-text").textContent =
-      info.lv < lvls.length
-        ? `${state.guildExp} / ${info.nextExp} EXP`
-        : `${state.guildExp} EXP · MAX`;
-    $("qh-exp-fill").style.width = `${Math.min(100, Math.round((state.guildExp / maxUnlockExp) * 100))}%`;
+    $("qh-exp-text").textContent = info.isMax ? `${state.guildExp} EXP · MAX` : `${state.guildExp} / ${info.nextExp} EXP`;
+    $("qh-exp-fill").style.width = `${info.pct}%`;
     router.updateTopHud();
   }
 

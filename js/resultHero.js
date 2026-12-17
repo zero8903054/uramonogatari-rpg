@@ -100,13 +100,9 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
       if (isDemo) {
         expBox.style.display = "none";
       } else {
-        const lvls = data.config.roleLevels || [];
-        const isMax = lvls.length > 0 && roleLv.lv >= lvls[lvls.length - 1].lv;
-        const span = Math.max(1, roleLv.nextExp - roleLv.minExp);
-        const pct = isMax ? 100 : Math.min(100, Math.round(((state.roleExp - roleLv.minExp) / span) * 100));
-        const numTxt = isMax ? t("resultHero.roleExpMax", { exp: state.roleExp }) : `${state.roleExp} / ${roleLv.nextExp} EXP`;
+        const numTxt = roleLv.isMax ? t("resultHero.roleExpMax", { exp: state.roleExp }) : `${state.roleExp} / ${roleLv.nextExp} EXP`;
         expBox.style.display = "block";
-        expBox.innerHTML = `<div class="role-exp-head"><span>${t("resultHero.roleExpLabel", { lv: roleLv.lv, title: roleLv.title })}</span><span>${numTxt}</span></div><div class="role-exp-track"><div class="role-exp-fill" style="width:${pct}%;"></div></div><div class="role-exp-hint">${t("resultHero.roleExpHint")}</div>`;
+        expBox.innerHTML = `<div class="role-exp-head"><span>${t("resultHero.roleExpLabel", { lv: roleLv.lv, title: roleLv.title })}</span><span>${numTxt}</span></div><div class="role-exp-track"><div class="role-exp-fill" style="width:${roleLv.pct}%;"></div></div><div class="role-exp-hint">${t("resultHero.roleExpHint")}</div>`;
       }
     }
 
