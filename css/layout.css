@@ -13,7 +13,7 @@ body.theme-parchment .hud-lv-tag{background:var(--cyan);color:#fff8ea}
 .hud-guild-text strong{font-size:13px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
 .hud-mini-exp{width:84px;height:5px;border-radius:99px;background:rgba(255,255,255,0.16);overflow:hidden;display:block}
 body.theme-parchment .hud-mini-exp{background:rgba(79,53,36,0.18)}
-.hud-mini-exp-fill{display:block;height:100%;width:0%;background:linear-gradient(90deg,#e09f15,var(--gold));border-radius:99px;transition:width 0.4s ease}
+.hud-mini-exp-fill{display:block;height:100%;width:0%;background:var(--gold);border-radius:99px;transition:width 0.4s ease}
 .hud-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0}
 .hud-res-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;background:var(--bg-panel-inner);border:2.5px solid var(--border-soft);font-family:var(--font-en);font-size:11.5px;font-weight:700;color:var(--text-main)}
 .hud-exp-num{color:var(--gold)}
