@@ -21,8 +21,10 @@ function drawCard(ctx, x, y, w, h, r, fill, stroke, lw = 3) {
   if (stroke) { ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.stroke(); }
 }
 
-function loadSvgImage(svgStr, color) {
-  const colored = svgStr.replace(/currentColor/g, color).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
+function loadSvgImage(svgStr, color, size = 160) {
+  let colored = svgStr.replace(/currentColor/g, color);
+  if (!/xmlns=/.test(colored)) colored = colored.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
+  colored = colored.replace("<svg ", `<svg width="${size}" height="${size}" `);
   return new Promise((resolve) => {
     const im = new Image();
     im.onload = () => resolve(im);
