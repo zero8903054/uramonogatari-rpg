@@ -65,6 +65,11 @@ body.theme-parchment .exp-track{background:rgba(79,53,36,0.16);border-color:var(
 body.theme-parchment .q-code,body.theme-parchment .q-code.lv2,body.theme-parchment .q-code.lv3{color:#ffffff}
 .q-real-name{font-size:11px;font-weight:700;color:var(--text-muted);line-height:1.2}
 .q-exp-line{font-family:var(--font-en);font-size:11px;font-weight:800;color:var(--gold);white-space:nowrap;flex-shrink:0}
+.q-name-row{display:flex;align-items:center;gap:7px}
+.q-check-box{width:18px;height:18px;border-radius:5px;border:2px solid var(--border-main);background:rgba(0,0,0,0.22);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:900;line-height:1;color:transparent;transition:background 0.16s ease,color 0.16s ease}
+body.theme-parchment .q-check-box{background:rgba(255,255,255,0.6)}
+.q-check-box.done{background:var(--green);border-color:var(--border-main);color:#04101e;box-shadow:0 0 6px rgba(79,227,154,0.45)}
+body.theme-parchment .q-check-box.done{background:var(--green);color:#ffffff}
 .q-name{font-weight:800;font-size:14.5px}
 .q-mid{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1}
 .q-mid-text{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
