@@ -1,33 +1,73 @@
 // 階段 2（後兩頁）：七維雷達與陣營九宮格 3/4、現實專長／公會命名／LINE 戰報 4/4
 
-import { $, qsa, on } from "./dom.js";
+import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
 
-function buildRadarSvg(scores, accent, roleOrder, roles) {
+const raAxes = [["E", "E", "I"], ["N", "N", "S"], ["F", "F", "T"], ["J", "J", "P"]];
+
+function buildRadarSvg(scores, accent, roleOrder, roles, maxScore) {
   const cx = 112, cy = 112, maxR = 76, n = roleOrder.length;
-  const maxVal = Math.max(8, ...Object.values(scores));
+  const maxVal = Math.max(maxScore || 8, ...Object.values(scores || {}));
   const pt = (i, r) => {
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   };
   const fmt = (p) => p.map((v) => v.toFixed(1)).join(",");
 
-  const grids = [0.33, 0.66, 1]
-    .map((lv) => `<polygon points="${roleOrder.map((_, i) => fmt(pt(i, maxR * lv))).join(" ")}" fill="none" stroke="rgba(163,196,220,0.28)" stroke-width="1"/>`)
-    .join("");
+  const grids = [0.33, 0.66, 1].map((lv) =>
+    `<polygon points="${roleOrder.map((_, i) => fmt(pt(i, maxR * lv))).join(" ")}" fill="none" stroke="rgba(163,196,220,0.28)" stroke-width="1"/>`
+  ).join("");
   let axes = "", labels = "";
   const dataPts = roleOrder.map((rid, i) => {
     const [ax, ay] = pt(i, maxR);
     const [lx, ly] = pt(i, maxR + 18);
     axes += `<line x1="${cx}" y1="${cy}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="rgba(163,196,220,0.22)" stroke-width="1"/>`;
     labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">${roles[rid].short}</text>`;
-    return pt(i, maxR * Math.max(0.14, scores[rid] / maxVal));
+    return pt(i, maxR * Math.max(0.14, (scores?.[rid] ?? 0) / maxVal));
   });
   const dots = dataPts.map(([x, y]) => `<rect x="${(x - 3).toFixed(1)}" y="${(y - 3).toFixed(1)}" width="6" height="6" fill="${accent}"/>`).join("");
   return `<svg width="224" height="224" viewBox="0 0 224 224" style="color:var(--text-main);">${grids}${axes}<polygon points="${dataPts.map(fmt).join(" ")}" fill="${accent}" fill-opacity="0.24" stroke="${accent}" stroke-width="2"/>${dots}${labels}</svg>`;
+}
+
+function raBuildSpectrumHtml(tp) {
+  if (!tp || !tp.pct) return "";
+  const balancedSet = new Set(tp.balancedAxes || []);
+  const rows = raAxes.map(([key, pos, neg]) => {
+    const posPct = Math.min(100, Math.max(0, Math.round(Number(tp.pct[key] ?? 50))));
+    const negPct = 100 - posPct;
+    const isBal = balancedSet.has(key);
+    const knobLeft = 100 - posPct;
+    const fillLeft = Math.min(50, knobLeft);
+    const fillWidth = Math.abs(knobLeft - 50);
+    const posCls = !isBal && posPct > 50 ? " is-dominant" : "";
+    const negCls = !isBal && negPct > 50 ? " is-dominant" : "";
+    const balHtml = isBal ? `<div style="text-align:center;margin-top:-4px;"><span class="spectrum-balanced-tag">${esc(t("resultDeep.spectrum.balanced"))}</span></div>` : "";
+    return `<div class="spectrum-row"><div class="spectrum-pole${posCls}"><span>${esc(t(`resultDeep.spectrum.pole${pos}`))}</span><span>${posPct}%</span></div><div class="spectrum-track" aria-label="${pos}/${neg} ${posPct}%/${negPct}%"><div class="spectrum-fill" style="left:${fillLeft}%;width:${fillWidth}%;"></div><div class="spectrum-mid"></div><div class="spectrum-knob" style="left:${knobLeft}%;"></div></div><div class="spectrum-pole${negCls}"><span>${negPct}%</span><span>${esc(t(`resultDeep.spectrum.pole${neg}`))}</span></div></div>${balHtml}`;
+  }).join("");
+  return `<div class="spectrum-head"><span class="spectrum-title">${esc(t("resultDeep.spectrum.title"))}</span><span class="spectrum-code-pill">${esc(t("resultDeep.spectrum.codeLabel"))} · ${esc(tp.code || "----")}</span></div>${rows}`;
+}
+
+function raFormatTraitReportLine(res) {
+  const tp = res?.traitProfile;
+  if (!tp || !tp.code || !tp.pct) return null;
+  const summary = raAxes.map(([key, pos], idx) => {
+    const ch = tp.code[idx] || pos;
+    const posPct = Math.round(Number(tp.pct[key] ?? 50));
+    return `${ch}${ch === pos ? posPct : 100 - posPct}`;
+  }).join(" / ");
+  return t("resultGuild.report.trait", { code: tp.code, summary });
+}
+
+function raFormatCandidatesReportLine(res, roles) {
+  if (!Array.isArray(res?.candidates) || res.candidates.length !== 2 || res.isManualPick) return null;
+  const chosenRole = roles[res.primaryId];
+  const otherId = res.candidates.find((id) => id !== res.primaryId) || res.secondId;
+  const otherRole = otherId ? roles[otherId] : null;
+  if (!chosenRole || !otherRole) return null;
+  return t("resultGuild.report.candidates", { chosen: chosenRole.name, other: otherRole.name });
 }
 
 export function createResultAnalysisModule(store, router) {
@@ -35,29 +75,28 @@ export function createResultAnalysisModule(store, router) {
   let activeDeepTab = "radar";
 
   function syncDeepTabUi() {
-    qsa("deep-analysis-tabs", ".seg-tab").forEach((b) =>
-      b.classList.toggle("active", b.dataset.deeptab === activeDeepTab)
-    );
-    qsa("page-result-deep", ".deep-pane").forEach((p) =>
-      p.classList.toggle("active", p.dataset.deeppane === activeDeepTab)
-    );
+    qsa("deep-analysis-tabs", ".seg-tab").forEach((b) => b.classList.toggle("active", b.dataset.deeptab === activeDeepTab));
+    qsa("page-result-deep", ".deep-pane").forEach((p) => p.classList.toggle("active", p.dataset.deeppane === activeDeepTab));
   }
 
   function renderResultDeepPage() {
     const res = state.quizResult;
     if (!res) return router.goToPage("page-landing");
-    const role = data.roles[res.primaryId];
-    const partner = data.roles[role.partnerId];
-    const align = data.alignments[res.alignKey];
-    const maxScore = data.config.quiz.maxPossibleScore;
+    const role = data.roles[res.primaryId] || data.roles[data.roleOrder[0]];
+    const partner = data.roles[role.partnerId] || data.roles[data.roleOrder[0]];
+    const align = data.alignments[res.alignKey] || Object.values(data.alignments)[0];
+    const isV2 = res.version === 2;
+    const maxScore = isV2 ? (data.quizModel?.maxScore ?? 100) : data.config.quiz.maxPossibleScore;
+    const ranked = Array.isArray(res.ranked) && res.ranked.length ? res.ranked : data.roleOrder;
 
-    $("res-radar-wrap").innerHTML = buildRadarSvg(res.scores, role.accent, data.roleOrder, data.roles);
-    $("res-stat-rows").innerHTML = res.ranked
-      .map((rid, i) => {
-        const r = data.roles[rid], sc = res.scores[rid], pct = Math.round((sc / maxScore) * 100);
-        return `<div><div class="stat-row-head"><span style="display:inline-flex;align-items:center;gap:4px;">${i === 0 ? uiIcon("star", "ic-sm ic-gold") : ""}${r.name} <small style="color:var(--text-muted);font-weight:400;">(${r.sopRole})</small></span><span style="font-family:var(--font-en);color:${r.accent};">${sc} PT (${pct}%)</span></div><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${Math.max(4, pct)}%;background:${r.accent};"></div></div></div>`;
-      })
-      .join("");
+    $("res-radar-wrap").innerHTML = buildRadarSvg(res.scores, role.accent, data.roleOrder, data.roles, maxScore);
+    $("res-stat-rows").innerHTML = ranked.map((rid, i) => {
+      const r = data.roles[rid], sc = res.scores?.[rid] ?? 0;
+      const pct = Math.min(100, Math.max(0, Math.round((sc / maxScore) * 100)));
+      const valText = isV2 ? `${sc} / ${maxScore}` : `${sc} PT (${pct}%)`;
+      return `<div><div class="stat-row-head"><span style="display:inline-flex;align-items:center;gap:4px;">${i === 0 ? uiIcon("star", "ic-sm ic-gold") : ""}${r.name} <small style="color:var(--text-muted);font-weight:400;">(${r.sopRole})</small></span><span style="font-family:var(--font-en);color:${r.accent};">${valText}</span></div><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${Math.max(4, pct)}%;background:${r.accent};"></div></div></div>`;
+    }).join("");
+    if ($("res-spectrum-box")) $("res-spectrum-box").innerHTML = raBuildSpectrumHtml(res.traitProfile);
 
     const cols = [["lawful", t("resultDeep.col.lawful")], ["neutral", t("resultDeep.col.neutral")], ["chaotic", t("resultDeep.col.chaotic")]];
     const rows = [["benevolent", t("resultDeep.row.benevolent")], ["pragmatic", t("resultDeep.row.pragmatic")], ["maverick", t("resultDeep.row.maverick")]];
@@ -83,19 +122,22 @@ export function createResultAnalysisModule(store, router) {
   function buildBattleReportText() {
     const res = state.quizResult;
     if (!res) return "";
-    const role = data.roles[res.primaryId];
-    const align = data.alignments[res.alignKey];
+    const role = data.roles[res.primaryId] || data.roles[data.roleOrder[0]];
+    const align = data.alignments[res.alignKey] || Object.values(data.alignments)[0];
+    const isV2 = res.version === 2;
+    const v2Max = data.quizModel?.maxScore ?? 100;
     const { barScaleMaxScore, barBlocks } = data.config.quiz;
+    const barMax = isV2 ? v2Max : barScaleMaxScore;
+    const ranked = Array.isArray(res.ranked) && res.ranked.length ? res.ranked : data.roleOrder;
     const sub = res.subRoleId ? t("resultGuild.report.subRole", { role: role.name, sub: data.roles[res.subRoleId].name }) : "";
     const mainTag = t("resultGuild.report.mainTag");
     const padSpace = " ".repeat(mainTag.length);
-    const bars = res.ranked
-      .map((rid, i) => {
-        const sc = res.scores[rid];
-        const blk = Math.min(barBlocks, Math.round((sc / barScaleMaxScore) * barBlocks));
-        return `${i ? padSpace : mainTag} ${data.roles[rid].name.padEnd(4, "　")} ${"■".repeat(blk)}${"□".repeat(barBlocks - blk)} ${sc} PT`;
-      })
-      .join("\n");
+    const bars = ranked.map((rid, i) => {
+      const sc = res.scores?.[rid] ?? 0;
+      const blk = Math.min(barBlocks, Math.max(0, Math.round((sc / barMax) * barBlocks)));
+      const valLabel = isV2 ? `${sc} / ${v2Max}` : `${sc} PT`;
+      return `${i ? padSpace : mainTag} ${data.roles[rid].name.padEnd(4, "　")} ${"■".repeat(blk)}${"□".repeat(barBlocks - blk)} ${valLabel}`;
+    }).join("\n");
     const chk = data.realitySkills.filter((s) => state.realityChecked.has(s.id)).map((s) => s.label);
     return [
       t("resultGuild.report.header", { guild: state.guildName }),
@@ -103,12 +145,14 @@ export function createResultAnalysisModule(store, router) {
       t("resultGuild.report.guild", { guild: state.guildName }),
       t("resultGuild.report.mainRole", { role: role.name, sop: role.sopRole, sub }),
       t("resultGuild.report.align", { name: align.name, title: align.title }),
+      raFormatTraitReportLine(res),
+      raFormatCandidatesReportLine(res, data.roles),
       role.quote,
       "",
       t("resultGuild.report.aptitude"),
       bars + (chk.length ? `\n${t("resultGuild.report.skills", { skills: chk.join("、") })}` : ""),
       t("resultGuild.report.footer")
-    ].join("\n");
+    ].filter((line) => line !== null).join("\n");
   }
 
   function renderRealityFeedback() {
@@ -138,42 +182,32 @@ export function createResultAnalysisModule(store, router) {
 
   function renderResultGuildPage() {
     if (!state.quizResult) return router.goToPage("page-landing");
-    $("res-reality-grid").innerHTML = data.realitySkills
-      .map((sk) => {
-        const chk = state.realityChecked.has(sk.id);
-        return `<label class="reality-chip${chk ? " checked" : ""}"><input type="checkbox" data-skill="${sk.id}" ${chk ? "checked" : ""} style="accent-color:var(--gold);"/><span>${sk.label}</span></label>`;
-      })
-      .join("");
-    qsa("res-reality-grid", "input").forEach((inp) => {
-      inp.addEventListener("change", () => {
-        state.realityChecked[inp.checked ? "add" : "delete"](inp.dataset.skill);
-        inp.closest(".reality-chip").classList.toggle("checked", inp.checked);
-        Audio.playClick();
-        store.saveState();
-        renderRealityFeedback();
-      });
-    });
+    $("res-reality-grid").innerHTML = data.realitySkills.map((sk) => {
+      const chk = state.realityChecked.has(sk.id);
+      return `<label class="reality-chip${chk ? " checked" : ""}"><input type="checkbox" data-skill="${sk.id}" ${chk ? "checked" : ""} style="accent-color:var(--gold);"/><span>${sk.label}</span></label>`;
+    }).join("");
+    qsa("res-reality-grid", "input").forEach((inp) => inp.addEventListener("change", () => {
+      state.realityChecked[inp.checked ? "add" : "delete"](inp.dataset.skill);
+      inp.closest(".reality-chip").classList.toggle("checked", inp.checked);
+      Audio.playClick();
+      store.saveState();
+      renderRealityFeedback();
+    }));
     const chipsEl = $("guild-preset-chips");
     if (chipsEl && Array.isArray(data.config.guildNamePresets)) {
-      chipsEl.innerHTML = data.config.guildNamePresets
-        .map((nm) => `<button type="button" class="preset-chip" data-gname="${nm}">${nm}</button>`)
-        .join("");
-      qsa("guild-preset-chips", ".preset-chip").forEach((c) =>
-        c.addEventListener("click", () => router.applyGuildName(c.dataset.gname, true))
-      );
+      chipsEl.innerHTML = data.config.guildNamePresets.map((nm) => `<button type="button" class="preset-chip" data-gname="${nm}">${nm}</button>`).join("");
+      qsa("guild-preset-chips", ".preset-chip").forEach((c) => c.addEventListener("click", () => router.applyGuildName(c.dataset.gname, true)));
     }
     if ($("guild-name-input")) $("guild-name-input").value = state.guildNamed ? state.guildName : "";
     renderRealityFeedback();
   }
 
   function bindResultAnalysisEvents() {
-    qsa("deep-analysis-tabs", ".seg-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeDeepTab = btn.dataset.deeptab;
-        Audio.playClick();
-        syncDeepTabUi();
-      });
-    });
+    qsa("deep-analysis-tabs", ".seg-tab").forEach((btn) => btn.addEventListener("click", () => {
+      activeDeepTab = btn.dataset.deeptab;
+      Audio.playClick();
+      syncDeepTabUi();
+    }));
     on("btn-res2-prev", () => { Audio.playClick(); router.goToPage("page-result-avatar"); });
     on("btn-res2-next", () => { Audio.playClick(); router.goToPage("page-result-guild"); });
     on("btn-res3-prev", () => { Audio.playClick(); router.goToPage("page-result-deep"); });
@@ -182,16 +216,13 @@ export function createResultAnalysisModule(store, router) {
     on("guild-name-input", (e) => { if (e.key === "Enter") router.applyGuildName(e.target.value, true); }, "keydown");
     on("guild-name-input", (e) => {
       const v = e.target.value.trim();
-      if (v) {
-        state.guildName = v;
-        state.guildNamed = true;
-        router.updateTopHud();
-        if (state.quizResult) $("report-preview-text").textContent = buildBattleReportText();
-      }
+      if (!v) return;
+      state.guildName = v;
+      state.guildNamed = true;
+      router.updateTopHud();
+      if (state.quizResult) $("report-preview-text").textContent = buildBattleReportText();
     }, "input");
-    qsa("guild-preset-chips", ".preset-chip").forEach((c) =>
-      c.addEventListener("click", () => router.applyGuildName(c.dataset.gname, true))
-    );
+    qsa("guild-preset-chips", ".preset-chip").forEach((c) => c.addEventListener("click", () => router.applyGuildName(c.dataset.gname, true)));
 
     on("btn-copy-report", () => {
       const fail = () => router.showToast(t("resultGuild.toast.copyFail"), "copy");
