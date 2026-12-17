@@ -195,14 +195,19 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
     const renderDotSwatches = (elId, labelId, list, stateKey, attr) => {
       const cur = list.find((c) => c.id === state.avatar[stateKey]) || list[0];
       if ($(labelId)) $(labelId).textContent = cur.name;
-      $(elId).innerHTML = list
+      const selectable = list.filter((c) => {
+        if (!isColorUnlocked(c)) return false;
+        if (!isLocked) return true;
+        return Boolean(c.shopId && state.ownedShop.has(c.shopId));
+      });
+      const shown = selectable.length ? selectable : [cur];
+      $(elId).innerHTML = shown
         .map((c) => {
-          const shopLocked = !isColorUnlocked(c);
           const boughtDye = Boolean(c.shopId && state.ownedShop.has(c.shopId));
-          const lockedOut = shopLocked || (isLocked && !boughtDye);
-          const cls = `swatch-dot-btn${c.id === state.avatar[stateKey] ? " active" : ""}${shopLocked ? " is-shop-locked" : ""}`;
+          const disabled = isLocked && !boughtDye;
+          const cls = `swatch-dot-btn${c.id === state.avatar[stateKey] ? " active" : ""}`;
           return `
-          <button type="button" class="${cls}" data-${attr}="${c.id}" style="background:${c.swatch};" title="${c.name}" aria-label="${c.name}" ${!shopLocked && lockedOut ? "disabled" : ""}></button>
+          <button type="button" class="${cls}" data-${attr}="${c.id}" style="background:${c.swatch};" title="${c.name}" aria-label="${c.name}" ${disabled ? "disabled" : ""}></button>
         `;
         })
         .join("");
@@ -219,12 +224,7 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
         btn.addEventListener("click", () => {
           const id = btn.getAttribute(`data-${attr}`);
           const c = list.find((x) => x.id === id);
-          if (!c) return;
-          if (!isColorUnlocked(c)) {
-            Audio.playClick();
-            router.showToast(t("resultAvatar.shopLockedToast", { name: c.name }), "lock");
-            return;
-          }
+          if (!c || !isColorUnlocked(c)) return;
           const boughtDye = Boolean(c.shopId && state.ownedShop.has(c.shopId));
           if (!state.isDemoMode && state.avatarLocked && !boughtDye) return;
           state.avatar[stateKey] = id;
