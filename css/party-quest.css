@@ -6,19 +6,20 @@ body{margin:0;padding:0;min-height:100vh;min-height:100dvh;background-color:var(
 /* 公會成員佇列與角色卡 */
 .dq-parade-bar{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px 8px;margin-bottom:10px;border-radius:10px;border:3px solid var(--border-main);background:linear-gradient(180deg,rgba(16,42,105,0.88) 0%,rgba(8,22,58,0.94) 100%)}
 body.theme-parchment .dq-parade-bar{background:linear-gradient(180deg,#21362a 0%,#16241c 100%);border-color:var(--border-main)}
-.parade-row{display:flex;align-items:flex-end;justify-content:center;gap:8px;width:100%;padding-bottom:4px;border-bottom:2px solid rgba(255,216,77,0.16)}
+.parade-row{display:flex;align-items:flex-end;justify-content:space-around;gap:6px;width:100%;padding-bottom:6px;border-bottom:2px solid rgba(255,216,77,0.16)}
 .parade-row:last-child{padding-bottom:0;border-bottom:none}
 body.theme-parchment .parade-row{border-bottom-color:rgba(230,198,116,0.22)}
-.parade-slot{cursor:pointer;border:none;background:transparent;padding:3px 2px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 1 auto;min-width:0;transition:transform 0.12s ease,background 0.12s ease;font-family:var(--font-body)}
+.parade-slot{cursor:pointer;border:none;background:transparent;padding:4px 2px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:4px;flex:1 1 0;min-width:0;transition:transform 0.12s ease,background 0.12s ease;font-family:var(--font-body)}
 .parade-slot:hover,.parade-slot:focus-visible{background:rgba(255,216,77,0.14);transform:translateY(-2px);outline:none}
-.parade-slot .sf2-sprite-wrap{max-width:100%}
-.parade-name{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#ffffff;background:rgba(4,12,32,0.78);border:1.5px solid rgba(255,255,255,0.28);padding:2px 6px 2px 4px;border-radius:99px;white-space:nowrap}
+.parade-top{display:inline-flex;align-items:center;justify-content:center;gap:3px;max-width:100%}
+.parade-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex-shrink:0}
+.parade-slot .sf2-sprite-wrap{max-width:100%;flex-shrink:0}
+.parade-name{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#ffffff;background:rgba(4,12,32,0.78);border:1.5px solid rgba(255,255,255,0.28);padding:2px 9px;border-radius:99px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .parade-slot.is-player .parade-name{color:#1c1203;background:var(--gold);border-color:#ffffff}
-.parade-emblem{width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.parade-emblem svg{width:14px;height:14px;display:block}
-.parade-slot.is-player .parade-emblem{background:rgba(10,28,74,0.85);border-radius:50%;padding:1px;width:16px;height:16px}
-.parade-lv{font-family:var(--font-en);font-size:9.5px;font-weight:900;color:var(--gold)}
-.parade-slot.is-player .parade-lv{color:#5c2d00}
+.parade-emblem{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.parade-emblem svg{width:22px;height:22px;display:block}
+.parade-lv{font-family:var(--font-en);font-size:9.5px;font-weight:900;color:var(--gold);background:rgba(4,12,32,0.82);border:1.5px solid rgba(255,216,77,0.45);border-radius:99px;padding:1px 5px;line-height:1.25;white-space:nowrap}
+.parade-slot.is-player .parade-lv{border-color:#ffffff}
 .parade-hint{font-size:11px;color:var(--text-muted);text-align:center;margin-top:2px}
 .member-modal-box{width:100%;max-width:390px;max-height:88vh;overflow-y:auto}
 .mcard-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
