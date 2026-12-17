@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" />
 <link rel="stylesheet" href="css/theme.css?v=20261217zn" />
-<link rel="stylesheet" href="css/layout.css?v=20261217zzn" />
+<link rel="stylesheet" href="css/layout.css?v=20261217zzq" />
 <link rel="stylesheet" href="css/quiz-result.css?v=20261217zzc" />
 <link rel="stylesheet" href="css/party-quest.css?v=20261217zzn" />
 <link rel="stylesheet" href="css/bbs.css?v=20261217zzf" />
@@ -16,12 +16,17 @@
 <body><div class="scanlines" aria-hidden="true"></div>
 
 <header class="top-hud"><div class="hud-inner">
-  <button type="button" class="hud-guild-chip is-unclaimed" id="btn-brand-home" data-i18n-title="hud.btnBrandHome.title" title="回到首頁">
-    <span class="hud-lv-tag" id="hud-lv">LV.1</span>
-    <span class="hud-guild-text"><strong id="hud-guild-name">裏物語工廠東京組</strong><span class="hud-mini-exp"><span class="hud-mini-exp-fill" id="hud-exp-bar"></span></span></span>
-  </button>
+  <div class="hud-guild-stack is-unclaimed" id="hud-guild-stack">
+    <button type="button" class="hud-guild-chip is-unclaimed" id="btn-brand-home" data-i18n-title="hud.btnBrandHome.title" title="回到首頁">
+      <span class="hud-lv-tag" id="hud-lv">LV.1</span>
+      <strong class="hud-guild-name" id="hud-guild-name">裏物語工廠東京組</strong>
+    </button>
+    <div class="hud-res-row">
+      <span class="hud-res-pill is-unclaimed" id="hud-res-pill" data-i18n-title="hud.resPill.title" title="公會經驗與點數"><span class="hud-exp-num" id="hud-exp">0/300</span><span class="hud-res-sep">·</span><span class="cyan">GP</span><b id="hud-gp">30</b></span>
+      <span class="hud-mini-exp"><span class="hud-mini-exp-fill" id="hud-exp-bar"></span></span>
+    </div>
+  </div>
   <div class="hud-actions">
-    <span class="hud-res-pill is-unclaimed" id="hud-res-pill" data-i18n-title="hud.resPill.title" title="公會經驗與點數"><span class="hud-exp-num" id="hud-exp">0/200</span><span class="hud-res-sep">·</span><span class="cyan">GP</span><b id="hud-gp">30</b></span>
     <button type="button" class="hud-icon-btn" id="btn-lang" data-i18n-title="hud.btnLang.title" title="切換語言（中文／日本語）"><span class="hud-lang-lbl" id="btn-lang-label" data-i18n="hud.btnLang.label">日本語</span></button>
     <button type="button" class="hud-icon-btn" id="btn-theme" data-i18n-title="hud.btnTheme.title" title="切換主題"><span class="ui-ic" data-icon="theme_parchment"></span><span class="hud-theme-lbl" id="btn-theme-label" data-i18n="hud.btnTheme.label">面板顏色</span></button>
     <button type="button" class="hud-icon-btn" id="btn-mute" data-i18n-title="hud.btnMute.title" title="切換音效"><span class="ui-ic" data-icon="sound_on"></span><span class="hud-btn-lbl" id="btn-mute-label">音效</span></button>
@@ -325,6 +330,6 @@
 <div id="guild-confirm-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box guild-confirm-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-gold" data-icon="guild"></span><h3 class="warn-modal-title guild-confirm-title" data-i18n="resultGuild.confirmTitle">確認公會名稱</h3></div><p id="guild-confirm-desc" class="warn-modal-desc"></p><div class="warn-modal-actions"><button type="button" id="btn-guild-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-guild-confirm" class="btn btn-gold" data-i18n="resultGuild.btnSaveGuildName">確定</button></div></div></div>
 <div id="reset-warn-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-red" data-icon="alert"></span><h3 class="warn-modal-title" data-i18n="reset.warnTitle">警告：重置所有進度</h3></div><p class="warn-modal-desc" data-i18n="reset.confirm">確定要清空所有進度（角色名、職業、外觀、公會名稱、經驗值與通關紀錄）並重新開始嗎？此操作無法復原。</p><div class="warn-modal-actions"><button type="button" id="btn-reset-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-reset-confirm" class="btn btn-danger" data-i18n="reset.btnConfirm">確定重置</button></div></div></div>
 <div id="toast" class="toast"></div>
-<script type="module" src="js/main.js?v=20261217zzp"></script>
+<script type="module" src="js/main.js?v=20261217zzq"></script>
 </body>
 </html>

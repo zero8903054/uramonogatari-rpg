@@ -50,6 +50,7 @@ export function createRouter(store) {
   function updateTopHud() {
     const info = store.getLevelInfo();
     const isParchment = state.theme === "parchment";
+    if ($("hud-guild-stack")) $("hud-guild-stack").classList.toggle("is-unclaimed", !state.guildNamed);
     if ($("btn-brand-home")) $("btn-brand-home").classList.toggle("is-unclaimed", !state.guildNamed);
     if ($("hud-res-pill")) $("hud-res-pill").classList.toggle("is-unclaimed", !state.guildNamed);
     if ($("hud-guild-name")) $("hud-guild-name").textContent = state.guildName;

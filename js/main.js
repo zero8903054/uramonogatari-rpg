@@ -8,7 +8,7 @@ import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261215c";
 import { createStore } from "./state.js?v=20261217zzk";
-import { createRouter } from "./router.js?v=20261217zzk";
+import { createRouter } from "./router.js?v=20261217zzq";
 import { createBbsModule } from "./bbs.js?v=20261217zzj";
 import { createQuizModule } from "./quiz.js?v=20261217zza";
 import { createClassPickModule } from "./classPick.js?v=20261217zr";
