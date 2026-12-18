@@ -412,7 +412,7 @@
   "campaign.btnStartEpilogue": "凱旋記へ進む",
   "campaign.hallBadge": "踏破 {cur}/{total}",
   "campaign.conqueringBadge": "攻略中",
-  "campaign.btnHallStart": "遠征を開始（全{n}章）",
+  "campaign.btnHallStart": "遠征を開始",
   "campaign.btnHallContinue": "遠征マップへ（{cur}/{total}）",
   "campaign.btnHallViewMap": "制覇マップを見る",
   "campaign.btnRailOpenMap": "全体マップ",
