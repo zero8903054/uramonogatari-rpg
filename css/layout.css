@@ -145,15 +145,14 @@ body.theme-parchment .pill-badge.red{color:#9c1a1a;border-color:var(--border-mai
 }
 .loading-box{text-align:center;padding:48px 16px}
 .loading-spinner{width:42px;height:42px;border:3.5px solid rgba(255,255,255,0.2);border-top-color:var(--gold);border-radius:50%;margin:0 auto 12px;animation:spin 0.7s linear infinite}
-.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(16px);background:rgba(13,35,89,0.96);border:3px solid #ffffff;outline:1.5px solid #040a1a;color:#ffffff;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,0.45);opacity:0;pointer-events:none;transition:all 0.22s ease;z-index:300;width:max-content;max-width:90vw;display:flex;align-items:flex-start;gap:6px;text-align:left}
+.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.94);background:rgba(13,35,89,0.96);border:3px solid #ffffff;outline:1.5px solid #040a1a;color:#ffffff;padding:11px 18px;border-radius:10px;font-weight:700;font-size:13px;box-shadow:0 10px 28px rgba(0,0,0,0.55);opacity:0;pointer-events:none;transition:opacity 0.2s ease,transform 0.2s ease;z-index:300;width:max-content;max-width:86vw;display:flex;align-items:flex-start;gap:7px;text-align:left}
 .toast .ui-ic{margin-top:2px}
 .toast-msg{display:block;flex:1;min-width:0;text-align:left}
 .cjk-seg{display:inline-block;max-width:100%;text-indent:0}
 .cjk-hang-quote{padding-left:calc(var(--cjk-pad-l,0px) + 1em)!important;text-indent:-1em!important;text-align:left!important}
 .cjk-wrap-left{text-align:left!important}
-body.in-flow .toast{bottom:20px}
 body.theme-parchment .toast{background:#fbf7ec;border-color:#4f3524;color:#2b1d15}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .warn-modal{position:fixed;inset:0;z-index:400;background:rgba(4,10,26,0.78);display:flex;align-items:center;justify-content:center;padding:16px}
 .warn-modal-box{width:100%;max-width:380px;border-color:var(--red)!important}
 .guild-confirm-box{border-color:var(--gold)!important}
