@@ -121,9 +121,11 @@ body.theme-parchment .camp-battle-box.is-march .camp-battle-head{color:#1f5e42}
 .dq-battle-exp-pill{padding:1px 7px;border-radius:99px;background:#ffe47a;color:#000000;font-size:10.5px;font-weight:900}
 .dq-battle-stage{width:100%;min-height:118px;background:#000000;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:8px 6px}
 .dq-battle-sprite{width:112px;height:112px;max-width:100%;object-fit:contain;display:block;image-rendering:pixelated;image-rendering:crisp-edges;user-select:none;pointer-events:none}
-.dq-event-dialog{position:relative;width:100%;background:#000000;color:#ffffff;border:2.5px solid #ffffff;border-radius:6px;padding:8px 18px 8px 10px;text-align:left;line-height:1.5;font-size:12px;font-weight:800;letter-spacing:0.3px;box-shadow:inset 0 0 0 1.5px #000000,inset 0 0 0 2.5px rgba(255,255,255,0.72)}
+.dq-event-dialog{position:relative;width:100%;background:#000000;color:#ffffff;border:2.5px solid #ffffff;border-radius:6px;padding:8px 18px 8px 9px;display:flex;align-items:flex-start;gap:5px;text-align:left;line-height:1.5;font-size:12px;font-weight:800;letter-spacing:0.3px;box-shadow:inset 0 0 0 1.5px #000000,inset 0 0 0 2.5px rgba(255,255,255,0.72)}
+.dq-event-arrow{flex:0 0 auto;color:#ffffff;line-height:1.5;user-select:none}
+.dq-event-lines{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
 .dq-event-text{display:block;color:#ffffff;word-break:break-word}
-.dq-event-bonus{display:block;margin-top:3px;color:#ffe47a;word-break:break-word}
+.dq-event-bonus{display:block;color:#ffe47a;word-break:break-word}
 .dq-event-caret{position:absolute;right:6px;bottom:5px;font-size:10px;line-height:1;color:#ffffff;animation:dqCaretBlink 0.95s steps(2,start) infinite}
 @keyframes dqCaretBlink{
   0%,49%{opacity:1}

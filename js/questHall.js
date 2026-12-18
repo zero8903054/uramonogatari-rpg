@@ -4,8 +4,8 @@ import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261219h";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219h";
+import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261219i";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219i";
 
 export function createQuestHallModule(store, router, onEnsureParty, onStartMission, onOpenCampaign) {
   const { data, state } = store;
