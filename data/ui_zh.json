@@ -421,6 +421,8 @@
   "campaign.scrollBottomBoss": "第 3/3 段・魔王關現身！",
   "campaign.scrollBottomEnd": "第 3/3 段・遠征終點",
   "campaign.marchKicker": "旅途行進中",
+  "campaign.eventKicker": "突發事件",
+  "campaign.eventTapHint": "點擊換事件",
   "campaign.battleKicker": "遭遇敵人",
   "campaign.battleKickerBoss": "BOSS 決戰！",
   "campaign.battleKickerEpilogue": "凱旋見證",

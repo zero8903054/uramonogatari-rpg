@@ -421,6 +421,8 @@
   "campaign.scrollBottomBoss": "第3/3段・魔王戦へ！",
   "campaign.scrollBottomEnd": "第3/3段・遠征終端",
   "campaign.marchKicker": "遠征行軍中",
+  "campaign.eventKicker": "ハプニング",
+  "campaign.eventTapHint": "タップでつぎへ",
   "campaign.battleKicker": "出現モンスター",
   "campaign.battleKickerBoss": "BOSS 決戦！",
   "campaign.battleKickerEpilogue": "凱旋の証",

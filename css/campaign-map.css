@@ -89,20 +89,39 @@ body.theme-parchment .camp-role-chip{background:rgba(79,53,36,0.1)}
 .dscroll-bottom-seal.is-sealed{background:rgba(79,53,36,0.16);color:#5e4228;border:1px dashed rgba(79,53,36,0.45)}
 .dscroll-bottom-seal.is-end{background:rgba(166,27,38,0.15);color:#7d111a;border:1px solid rgba(166,27,38,0.45)}
 
-/* 右上（卷軸上方）：區域魔王／遭遇敵人＋英雄對戰點陣圖＋敵人名稱 */
-.camp-battle-box{flex:0 0 auto;background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:7px 6px;display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center}
+/* 右上（卷軸上方）：區域魔王／遭遇敵人／勇者鬥惡龍風格突發事件框 */
+.camp-battle-box{flex:0 0 auto;width:100%;background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:7px 6px;display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;font-family:var(--font-body);color:var(--text-main)}
+.camp-battle-box.is-clickable{cursor:pointer;transition:transform 0.14s ease,box-shadow 0.14s ease}
+.camp-battle-box.is-clickable:hover{transform:translateY(-1px);box-shadow:0 0 0 2px var(--gold-dim)}
 .camp-battle-box.is-boss{background:var(--red-dim);border-color:#ff5b5b;box-shadow:0 0 10px rgba(255,91,91,0.35)}
 body.theme-parchment .camp-battle-box.is-boss{border-color:#9e1c24;background:rgba(158,28,36,0.12)}
 .camp-battle-box.is-epilogue{background:var(--gold-dim);border-color:var(--gold)}
+.camp-battle-box.is-event{background:#050b1c;border-color:#ffffff;box-shadow:inset 0 0 0 1.5px #050b1c,inset 0 0 0 3px rgba(255,255,255,0.65)}
+body.theme-parchment .camp-battle-box.is-event{background:#091124;border-color:#2b1806;box-shadow:inset 0 0 0 1.5px #f5e6c8,0 2px 6px rgba(43,24,6,0.28)}
+.camp-battle-head-row{width:100%;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
 .camp-battle-head{font-size:10px;font-weight:900;letter-spacing:0.4px;color:var(--gold);line-height:1.15}
 body.theme-parchment .camp-battle-head{color:#7a2e12}
+.camp-battle-box.is-event .camp-battle-head{color:#ffe47a}
+body.theme-parchment .camp-battle-box.is-event .camp-battle-head{color:#ffe47a}
+.camp-event-hint{font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:99px;background:rgba(255,255,255,0.14);color:#e6f2ff;border:1px solid rgba(255,255,255,0.45);white-space:nowrap}
+body.theme-parchment .camp-battle-box.is-march .camp-event-hint{background:rgba(31,94,66,0.14);color:#1f5e42;border-color:rgba(31,94,66,0.45)}
 .camp-battle-box.is-boss .camp-battle-head{color:#ff7878}
 body.theme-parchment .camp-battle-box.is-boss .camp-battle-head{color:#9e1c24}
 .camp-battle-box.is-march .camp-battle-head{color:var(--cyan)}
 body.theme-parchment .camp-battle-box.is-march .camp-battle-head{color:#1f5e42}
 .camp-battle-frame{width:100%;aspect-ratio:16 / 10;border-radius:6px;overflow:hidden;border:2px solid var(--border-main);background:#0c162e}
+.camp-battle-box.is-event .camp-battle-frame{border-color:#ffffff;border-radius:4px}
 .camp-stage-canvas,.camp-battle-img{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 .camp-battle-enemy-name{font-size:11px;font-weight:900;color:var(--text-main);line-height:1.25;word-break:break-word}
+
+/* 勇者鬥惡龍風格黑底雙白框對話視窗 */
+.dq-event-dialog{position:relative;width:100%;background:#040a18;color:#ffffff;border:2px solid #ffffff;border-radius:5px;padding:6px 14px 6px 7px;text-align:left;line-height:1.42;font-size:10.5px;font-weight:800;letter-spacing:0.2px;box-shadow:inset 0 0 0 1.5px #040a18,inset 0 0 0 2.5px rgba(255,255,255,0.72)}
+.dq-event-text{display:block;color:#ffffff;word-break:break-word}
+.dq-event-caret{position:absolute;right:5px;bottom:4px;font-size:9px;line-height:1;color:#ffffff;animation:dqCaretBlink 0.85s steps(2,start) infinite}
+@keyframes dqCaretBlink{
+  0%,49%{opacity:1}
+  50%,100%{opacity:0}
+}
 
 .q-camp-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:800;background:var(--gold-dim);border:1.5px solid var(--border-main);color:var(--gold)}
 body.theme-parchment .q-camp-pill{color:#6f3210;background:rgba(181,120,30,0.16)}
@@ -124,4 +143,5 @@ body.theme-parchment .q-camp-pill{color:#6f3210;background:rgba(181,120,30,0.16)
   .camp-battle-box{padding:9px 8px}
   .camp-battle-head{font-size:11px}
   .camp-battle-enemy-name{font-size:12.5px}
+  .dq-event-dialog{font-size:11.5px;padding:7px 16px 7px 8px}
 }

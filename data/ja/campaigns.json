@@ -424,7 +424,8 @@
         "sceneMode": "victory",
         "bgKey": "camp_meadow"
       }
-    ]
+    ],
+    "mapKey": "lv3_01"
   },
   "lv2_02": {
     "questId": "lv2_02",
@@ -589,7 +590,8 @@
         "sceneMode": "battle",
         "bgKey": "fortress_gate"
       }
-    ]
+    ],
+    "mapKey": "lv2_02"
   },
   "lv2_03": {
     "questId": "lv2_03",
@@ -754,7 +756,8 @@
         "sceneMode": "battle",
         "bgKey": "fortress_gate"
       }
-    ]
+    ],
+    "mapKey": "lv2_03"
   },
   "lv2_04": {
     "questId": "lv2_04",
@@ -919,7 +922,8 @@
         "sceneMode": "battle",
         "bgKey": "fortress_gate"
       }
-    ]
+    ],
+    "mapKey": "lv2_04"
   },
   "lv2_05": {
     "questId": "lv2_05",
@@ -1864,6 +1868,7 @@
         "sceneMode": "battle",
         "bgKey": "fortress_gate"
       }
-    ]
+    ],
+    "mapKey": "lv2_05"
   }
 }

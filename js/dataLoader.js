@@ -10,10 +10,11 @@ const DATA_FILES = [
   ["npcs", "npcs.json"],
   ["questsPack", "quests.json"],
   ["campaigns", "campaigns.json"],
+  ["randomEvents", "random_events.json"],
   ["shopItems", "shop.json"]
 ];
 
-const DATA_VER = "20261218k";
+const DATA_VER = "20261218n";
 const cache = {};
 let sharedQuizModelPromise = null;
 
@@ -69,6 +70,7 @@ export async function loadGameData(lang = "zh") {
     npcs: raw.npcs,
     quests: raw.questsPack.quests,
     campaigns: raw.campaigns || {},
+    randomEvents: Array.isArray(raw.randomEvents) ? raw.randomEvents : [],
     memoSamples: raw.questsPack.memoSamples,
     shopItems: raw.shopItems
   };
