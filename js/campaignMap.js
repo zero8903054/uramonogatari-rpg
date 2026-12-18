@@ -213,41 +213,6 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
     });
   }
 
-  function renderQuestHallRail() {
-    const layout = $("qh-layout"), rail = $("qh-campaign-rail");
-    if (!layout || !rail) return;
-    const startedIds = getStartedCampaignIds(data, state);
-    if (!startedIds.length) {
-      layout.classList.remove("has-campaign-rail");
-      rail.style.display = "none";
-      rail.innerHTML = "";
-      return;
-    }
-    const curId = startedIds.includes(state.activeCampaignId) ? state.activeCampaignId : startedIds[0];
-    const camp = getCampaignById(data, curId);
-    if (!camp) return;
-    const prog = getCampaignProgress(state, camp);
-    layout.classList.add("has-campaign-rail");
-    rail.style.display = "";
-    const tabsHtml = startedIds.length > 1
-      ? `<div class="qh-rail-tabs">${startedIds.map((id) => {
-          const c = getCampaignById(data, id);
-          return `<button type="button" class="qh-rail-tab${id === curId ? " active" : ""}" data-rail-cid="${id}" title="${esc(c?.title || "")}">${esc((c?.title || id).slice(0, 4))}</button>`;
-        }).join("")}</div>`
-      : "";
-    rail.innerHTML = `${tabsHtml}${renderScrollMapHtml(camp, prog, { compact: true, interactive: true })}<button type="button" class="btn btn-gold btn-sm qh-rail-open-btn" id="btn-rail-open-camp">${esc(t("campaign.btnRailOpenMap"))}</button>`;
-    qsa(rail, ".qh-rail-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        state.activeCampaignId = tab.dataset.railCid;
-        store.saveState();
-        Audio.playClick();
-        renderQuestHallRail();
-      });
-    });
-    qsa(rail, "[data-stage-idx]").forEach((node) => node.addEventListener("click", () => { Audio.playClick(); openCampaign(curId); }));
-    on("btn-rail-open-camp", () => { Audio.playClick(); openCampaign(curId); });
-  }
-
   function bindCampaignMapEvents() {
     on("btn-camp-back", () => {
       Audio.playClick();
@@ -255,5 +220,5 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
     });
   }
 
-  return { openCampaign, ensureCampaignStarted, renderCampaignMapPage, renderQuestHallRail, bindCampaignMapEvents };
+  return { openCampaign, ensureCampaignStarted, renderCampaignMapPage, bindCampaignMapEvents };
 }

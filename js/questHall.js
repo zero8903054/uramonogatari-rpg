@@ -4,9 +4,9 @@ import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261218c";
+import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261218d";
 
-export function createQuestHallModule(store, router, onEnsureParty, onStartMission, onOpenCampaign, onRenderHallRail) {
+export function createQuestHallModule(store, router, onEnsureParty, onStartMission, onOpenCampaign) {
   const { data, state } = store;
   let activeShopCat = "badge";
   let renameFormOpen = false;
@@ -51,6 +51,9 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
         const checkBox = `<span class="q-check-box${isCleared ? " done" : ""}" aria-hidden="true">${isCleared ? "✓" : ""}</span>`;
         const camp = getCampaignById(data, q.id);
         const campProg = camp ? getCampaignProgress(state, camp) : null;
+        const conqueringTag = campProg && campProg.started && !campProg.isAllCleared
+          ? `<span class="q-conquering-badge">${t("campaign.conqueringBadge")}</span>`
+          : "";
         const campMeta = campProg
           ? ` · <span class="q-camp-pill">${t("campaign.hallBadge", { cur: campProg.clearedCount, total: campProg.total })}</span>`
           : "";
@@ -67,7 +70,7 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
         } else {
           actionBtn = `<button class="btn btn-primary btn-sm btn-block btn-open-quest dq-cursor" data-qid="${q.id}">${t("questHall.btnAccept")}</button>`;
         }
-        return `<div class="q-card${locked ? " locked" : ""}${isCleared ? " cleared" : ""}"><div class="q-card-top"><span class="q-code-group"><span class="q-code${q.lv > 1 ? ` lv${q.lv}` : ""}">${q.code}</span>${realTag}</span><span class="q-exp-line">+${q.baseExp} / +${pubExp} EXP</span></div><div class="q-name-row">${checkBox}<span class="q-name">${q.name}</span></div><div class="q-mid"><div class="q-mid-text"><div class="q-meta">${uiIcon("clock", "ic-sm")} ${q.duration}${campMeta}${cleared ? ` · ${uiIcon("check", "ic-sm ic-green")} ${t("questHall.cleared", { n: cleared })}` : ""}</div><div class="q-desc">${q.summary}</div></div><img class="q-anim-icon${q.lv === 3 ? " lv3" : ""}${isCleared ? " is-color" : ""}" src="${iconSrc(q, isCleared)}" alt="" width="76" height="76" loading="lazy" decoding="async" /></div>${actionBtn}</div>`;
+        return `<div class="q-card${locked ? " locked" : ""}${isCleared ? " cleared" : ""}${conqueringTag ? " is-conquering" : ""}"><div class="q-card-top"><span class="q-code-group"><span class="q-code${q.lv > 1 ? ` lv${q.lv}` : ""}">${q.code}</span>${realTag}${conqueringTag}</span><span class="q-exp-line">+${q.baseExp} / +${pubExp} EXP</span></div><div class="q-name-row">${checkBox}<span class="q-name">${q.name}</span></div><div class="q-mid"><div class="q-mid-text"><div class="q-meta">${uiIcon("clock", "ic-sm")} ${q.duration}${campMeta}${cleared ? ` · ${uiIcon("check", "ic-sm ic-green")} ${t("questHall.cleared", { n: cleared })}` : ""}</div><div class="q-desc">${q.summary}</div></div><img class="q-anim-icon${q.lv === 3 ? " lv3" : ""}${isCleared ? " is-color" : ""}" src="${iconSrc(q, isCleared)}" alt="" width="76" height="76" loading="lazy" decoding="async" /></div>${actionBtn}</div>`;
       })
       .join("");
 
@@ -84,7 +87,6 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
         onOpenCampaign(btn.dataset.qid);
       });
     });
-    onRenderHallRail?.();
   }
 
   function renderQuestShopPage() {

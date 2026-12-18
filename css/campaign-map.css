@@ -1,14 +1,13 @@
-/* 多階段戰役長條卷軸地圖、左欄三態收合與任務大廳右側進度軌（雙主題適配） */
+/* 多階段戰役長條卷軸地圖、左欄三態收合與大廳閃動攻略中標記（雙主題適配） */
 
-.qh-layout{display:block}
-.qh-layout.has-campaign-rail{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:start}
-.qh-layout.has-campaign-rail .quest-grid{grid-template-columns:1fr}
-.qh-map-rail{position:sticky;top:58px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.qh-rail-tabs{display:flex;flex-wrap:wrap;gap:4px}
-.qh-rail-tab{cursor:pointer;flex:1 1 auto;padding:4px 5px;border-radius:7px;border:2px solid var(--border-main);background:var(--bg-panel-inner);color:var(--text-sub);font-family:var(--font-body);font-size:10px;font-weight:800;text-align:center;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qh-rail-tab.active{background:var(--gold-dim);color:var(--gold)}
-body.theme-parchment .qh-rail-tab.active{background:#8b3a1a;color:#fff}
-.qh-rail-open-btn{width:100%;padding:6px 4px;font-size:10.5px}
+/* 任務大廳：已開打系列任務閃動「攻略中」標記 */
+.q-card.is-conquering{box-shadow:0 0 0 2px var(--gold-dim)}
+.q-conquering-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:900;letter-spacing:0.4px;background:#ff4f5e;color:#fff;border:1.5px solid #ffd84d;box-shadow:0 0 8px rgba(255,216,77,0.55);white-space:nowrap;flex-shrink:0;animation:campConquerBlink 1.15s ease-in-out infinite}
+body.theme-parchment .q-conquering-badge{background:#b82520;color:#fff8ea;border-color:#59210e;box-shadow:0 0 6px rgba(184,37,32,0.4)}
+@keyframes campConquerBlink{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:0.32;transform:scale(0.96)}
+}
 
 /* 戰役地圖專頁雙欄：左章節選關 + 右長條卷軸 */
 .camp-hero-bar{padding:10px 12px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-panel-inner);margin-bottom:10px}
@@ -109,8 +108,6 @@ body.theme-parchment .q-camp-pill{color:#6f3210;background:rgba(181,120,30,0.16)
 }
 
 @media (min-width:640px){
-  .qh-layout.has-campaign-rail{grid-template-columns:minmax(0,1fr) 156px;gap:12px}
-  .qh-layout.has-campaign-rail .quest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .camp-layout{grid-template-columns:minmax(0,1fr) 178px;gap:14px}
   .dscroll-paper{padding:9px 8px}
   .dscroll-scene-spot{font-size:11px}

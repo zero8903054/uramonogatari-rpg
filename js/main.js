@@ -3,11 +3,11 @@
 import { $, on } from "./dom.js";
 import { initCjkTypography } from "./typography.js?v=20261217zw";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261218c";
+import { loadGameData } from "./dataLoader.js?v=20261218d";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261217zzu";
-import { createStore } from "./state.js?v=20261218c";
+import { createStore } from "./state.js?v=20261218d";
 import { createRouter } from "./router.js?v=20261218a";
 import { createBbsModule } from "./bbs.js?v=20261217zzj";
 import { createQuizModule } from "./quiz.js?v=20261217zza";
@@ -16,8 +16,8 @@ import { createResultHeroModule } from "./resultHero.js?v=20261217zzzc";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zzy";
 import { createReportCardModule } from "./reportCard.js?v=20261217zzv";
 import { createPartyModule } from "./party.js?v=20261217zzzc";
-import { createCampaignMapModule } from "./campaignMap.js?v=20261218c";
-import { createQuestHallModule } from "./questHall.js?v=20261218c";
+import { createCampaignMapModule } from "./campaignMap.js?v=20261218d";
+import { createQuestHallModule } from "./questHall.js?v=20261218d";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261218b";
 
 const DEF_PLAYER_NAMES = new Set(["匿名冒險者", "冒險者", "名無しの冒険者", "冒険者"]);
@@ -65,8 +65,7 @@ async function bootstrap() {
     router,
     party.computePartyRoster,
     questRunner.initQuestMission,
-    campaignMap.openCampaign,
-    campaignMap.renderQuestHallRail
+    campaignMap.openCampaign
   );
 
   router.setGuildRenameHook(() => {

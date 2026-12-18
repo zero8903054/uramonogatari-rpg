@@ -411,6 +411,7 @@
   "campaign.btnFightBoss": "決戰魔王城！",
   "campaign.btnStartEpilogue": "開啟凱旋記",
   "campaign.hallBadge": "地圖 {cur}/{total}",
+  "campaign.conqueringBadge": "攻略中",
   "campaign.btnHallStart": "開始戰役（共 {n} 階段）",
   "campaign.btnHallContinue": "進入戰役地圖（{cur}/{total}）",
   "campaign.btnHallViewMap": "檢視通關地圖",
