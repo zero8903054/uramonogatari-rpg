@@ -5,7 +5,7 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { renderScrollMapHtml } from "./scrollArt.js?v=20261218c";
+import { renderScrollMapHtml } from "./scrollArt.js?v=20261218f";
 
 export const renderDemonMapHtml = renderScrollMapHtml;
 
