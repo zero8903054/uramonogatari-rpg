@@ -3,8 +3,9 @@
 import { $, qsa, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
+import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
 
-const DEV_VER = "20261219a";
+const DEV_VER = "20261219c";
 
 const DEV_SCENE_ASSETS = [
   { key: "party_cheer", group: "sprites", label: "小隊歡呼動圖 (party_cheer)" },
@@ -58,11 +59,6 @@ function resolveQuestIconSrc(qid, colored) {
   return w?.EMBEDDED_QUEST_ICONS?.[qid] || `assets/quest_icons/${qid}.webp?v=${DEV_VER}`;
 }
 
-function resolveHeroSpriteSrc(key) {
-  const w = typeof window !== "undefined" ? window : null;
-  return w?.EMBEDDED_SPRITES?.[key] || `assets/sprites_sf2_hd/${key}.webp?v=${DEV_VER}`;
-}
-
 export function createDevGalleryModule(store) {
   let activeTab = "all";
   let isOpen = false;
@@ -113,17 +109,19 @@ export function createDevGalleryModule(store) {
   function renderSpritesSec() {
     const roles = store.data.roleOrder || [];
     const tiers = ["basic", "high", "mythic"];
-    const genders = ["m", "f"];
+    const genders = ["male", "female"];
+    const tierLbls = { basic: "入門", high: "應用", mythic: "實戰" };
     const cards = [];
     for (const rid of roles) {
       const rName = store.data.roles?.[rid]?.name || rid;
       for (const g of genders) {
         for (const tr of tiers) {
-          const key = `${rid}_${g}_${tr}`;
+          const gLbl = g === "male" ? "男" : "女";
+          const spriteHtml = renderSpriteHtml({ roleId: rid, gender: g, tier: tr, size: 72 });
           cards.push(`<div class="dev-media-card">
-            <div class="dev-sprite-box"><img src="${resolveHeroSpriteSrc(key)}" alt="${esc(key)}" loading="lazy" decoding="async" /></div>
-            <div class="dev-card-lbl">${esc(rName)} (${g.toUpperCase()})</div>
-            <div class="dev-card-sub">${esc(tr)}</div>
+            <div class="dev-sprite-box">${spriteHtml}</div>
+            <div class="dev-card-lbl">${esc(rName)}（${gLbl}）</div>
+            <div class="dev-card-sub">${esc(tierLbls[tr] || tr)} · ${esc(rid)}_${g}_${tr}</div>
           </div>`);
         }
       }
@@ -164,6 +162,9 @@ export function createDevGalleryModule(store) {
     if (activeTab === "all" || activeTab === "sprites") parts.push(renderSpritesSec());
     body.innerHTML = parts.join("");
     body.scrollTop = 0;
+    if (activeTab === "all" || activeTab === "sprites") {
+      hydrateRecolors(body);
+    }
   }
 
   function openDevGallery() {
