@@ -4,8 +4,9 @@ import { $, qsa, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219e";
 
-const DEV_VER = "20261219d";
+const DEV_VER = "20261219e";
 
 const DEV_SCENE_ASSETS = [
   { key: "party_cheer", group: "sprites", label: "小隊歡呼動圖 (party_cheer)" },
@@ -65,11 +66,9 @@ export function createDevGalleryModule(store) {
 
   function renderEventsSec() {
     const events = Array.isArray(store.data.randomEvents) ? store.data.randomEvents : [];
-    const cards = events.map((ev, idx) => `<div class="dev-dq-card">
-      <div class="dev-dq-id"><span>#${String(idx + 1).padStart(2, "0")} · ${esc(ev.id)}</span><span>DQ</span></div>
-      <img class="dev-dq-img" src="${resolveEventSrc(ev.img)}" alt="${esc(ev.text)}" loading="lazy" decoding="async" />
-      <div class="dq-event-dialog"><span class="dq-event-text">▶ ${esc(ev.text)}</span><span class="dq-event-caret" aria-hidden="true">▼</span></div>
-    </div>`).join("");
+    const cards = events.map((ev, idx) =>
+      renderDqBattleEventHtml(ev, { label: `#${String(idx + 1).padStart(2, "0")} · ${ev.id}` })
+    ).join("");
     return `<section><h4 class="dev-sec-title">${esc(t("devGallery.secEvents"))} (${events.length})</h4><div class="dev-events-grid">${cards}</div></section>`;
   }
 

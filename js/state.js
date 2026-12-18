@@ -38,6 +38,7 @@ export function createStore(initialData) {
     activeQuestId: null,
     activeQuestMode: "internal",
     activeQuestCoop: false,
+    activeRandomEventId: null,
     activeBatonIdx: 0,
     questChecks: {},
     questPhotoData: null,
@@ -188,13 +189,15 @@ export function createStore(initialData) {
     const coopBonus = state.activeQuestCoop ? Math.round(base * r.coopBonusRate) : 0;
     const rescueCount = Object.values(state.questChecks).filter((c) => c.rescued).length;
     const rescueBonus = rescueCount * r.rescueBonusExp;
-    const total = base + coopBonus + rescueBonus;
+    const activeEv = (data.randomEvents || []).find((x) => x.id === state.activeRandomEventId);
+    const eventBonus = Number(activeEv?.expBonus || 0);
+    const total = base + coopBonus + rescueBonus + eventBonus;
     const roleExp = Math.round(total * (r.roleExpQuestRate ?? 0.5));
     const earnedGp =
       r.baseClearGp +
       rescueCount * r.rescueBonusGp +
       (state.activeQuestCoop ? r.coopBonusGp : 0);
-    return { base, coopBonus, rescueBonus, total, roleExp, earnedGp };
+    return { base, coopBonus, rescueBonus, eventBonus, total, roleExp, earnedGp };
   }
 
   function addRoleExp(amount) {
@@ -242,6 +245,7 @@ export function createStore(initialData) {
       activeQuestId: null,
       activeQuestMode: "internal",
       activeQuestCoop: false,
+      activeRandomEventId: null,
       activeBatonIdx: 0,
       questChecks: {},
       questPhotoData: null,

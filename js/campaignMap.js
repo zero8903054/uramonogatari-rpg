@@ -5,7 +5,7 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { renderScrollMapHtml } from "./scrollArt.js?v=20261218n";
+import { renderScrollMapHtml } from "./scrollArt.js?v=20261219e";
 import { mountStageAnimator, stopStageAnimator } from "./stageAnimator.js?v=20261219d";
 
 export const renderDemonMapHtml = renderScrollMapHtml;
@@ -68,34 +68,6 @@ export function buildStageVirtualQuest(data, questId, stageIdx) {
 export function createCampaignMapModule(store, router, onEnsureParty, onStartStageMission) {
   const { data, state } = store;
   const expandedClearedSet = new Set();
-  const stageEventRolls = new Map();
-
-  function pickStageRandomEvent(campId, prog, forceCycle = false) {
-    const events = Array.isArray(data.randomEvents) ? data.randomEvents : [];
-    if (!events.length || prog.isAllCleared) return null;
-    const cur = prog.visibleStages.find(({ idx }) => idx === prog.nextIdx) || prog.visibleStages[0];
-    const st = cur?.st;
-    const baseMode = st?.sceneMode || (st?.isEpilogue ? "victory" : st?.isBoss ? "battle" : "march");
-    if (baseMode !== "march") return null;
-    const key = `${campId}:${cur.idx}`;
-    if (!forceCycle && stageEventRolls.has(key)) {
-      const idx = stageEventRolls.get(key);
-      return idx === null ? null : events[idx % events.length];
-    }
-    const prev = stageEventRolls.has(key) ? stageEventRolls.get(key) : undefined;
-    let next;
-    if (forceCycle) {
-      // 點擊換事件：從隨機事件開始逐一輪播 10 個事件，保證不重複跳過
-      next = prev === null || prev === undefined
-        ? Math.floor(Math.random() * events.length)
-        : (prev + 1) % events.length;
-    } else {
-      // 初次進入行軍格：70% 觸發 DQ 荒謬隨機事件，30% 顯示 20 秒行軍
-      next = Math.random() < 0.7 ? Math.floor(Math.random() * events.length) : null;
-    }
-    stageEventRolls.set(key, next);
-    return next === null ? null : events[next % events.length];
-  }
 
   function ensureCampaignStarted(questId) {
     if (!state.campaignProgress || typeof state.campaignProgress !== "object") {
@@ -205,26 +177,13 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
       .join("");
 
     const validExpanded = [...expandedClearedSet].filter((i) => prog.clearedSet.has(i)).length;
-    const hasEvents = Array.isArray(data.randomEvents) && data.randomEvents.length > 0;
-    const activeEvent = pickStageRandomEvent(campId, prog, false);
     $("camp-demon-map").innerHTML = renderScrollMapHtml(camp, prog, {
       compact: false,
       interactive: true,
-      expandedClearedCount: validExpanded,
-      randomEvent: activeEvent,
-      canRollEvent: hasEvents
+      expandedClearedCount: validExpanded
     });
     if ($("camp-stage-canvas")) mountStageAnimator($("camp-stage-canvas"));
     else stopStageAnimator();
-
-    const rollBtn = $("camp-demon-map").querySelector('[data-action="roll-event"]');
-    if (rollBtn) {
-      rollBtn.addEventListener("click", () => {
-        Audio.playClick();
-        pickStageRandomEvent(campId, prog, true);
-        renderCampaignMapPage();
-      });
-    }
 
     qsa("camp-stage-list", ".btn-start-stage").forEach((btn) => {
       btn.addEventListener("click", () => {

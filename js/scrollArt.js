@@ -3,7 +3,7 @@
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 
-const MAP_ASSET_VER = "20261218n";
+const MAP_ASSET_VER = "20261219e";
 
 function getScrollMapSrc(campaign) {
   const key = campaign?.mapKey || campaign?.questId || "lv3_01";
@@ -20,9 +20,30 @@ function getCheerSrc() {
     || `assets/campaign_sprites/party_cheer.webp?v=${MAP_ASSET_VER}`;
 }
 
-function getRandomEventSrc(imgKey) {
+export function getRandomEventSrc(imgKey) {
   return (typeof window !== "undefined" && window.EMBEDDED_CAMPAIGN_EVENTS?.[imgKey])
     || `assets/campaign_events/${imgKey}.webp?v=${MAP_ASSET_VER}`;
+}
+
+export function renderDqBattleEventHtml(ev, opts = {}) {
+  if (!ev) return "";
+  const expBonus = Number(ev.expBonus || 0);
+  const headLeft = opts.label || t("questSetup.eventTitle");
+  const headRight = expBonus > 0 ? `+${expBonus} EXP` : "";
+  const bonusLine = expBonus > 0
+    ? `<span class="dq-event-bonus">▶ ${esc(t("questSetup.eventBonusLine", { exp: expBonus }))}</span>`
+    : "";
+  return `<div class="dq-battle-box" role="region" aria-label="${esc(headLeft)}">
+    <div class="dq-battle-bar"><span>${esc(headLeft)}</span>${headRight ? `<span class="dq-battle-exp-pill">${esc(headRight)}</span>` : ""}</div>
+    <div class="dq-battle-stage">
+      <img class="dq-battle-sprite" src="${getRandomEventSrc(ev.img)}" alt="${esc(ev.text)}" width="128" height="96" decoding="async" />
+    </div>
+    <div class="dq-event-dialog">
+      <span class="dq-event-text">▶ ${esc(ev.text)}</span>
+      ${bonusLine}
+      <span class="dq-event-caret" aria-hidden="true">▼</span>
+    </div>
+  </div>`;
 }
 
 export function renderScrollMapHtml(campaign, progress, opts = {}) {
@@ -69,38 +90,25 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
     ? `✓ ${t("campaign.statusAllCleared")}`
     : `▶ ${st.code || ""}`;
 
-  // 右上獨立框（卷軸上方）：全破播歡呼；行軍格隨機觸發 DQ 風格無厘頭事件或 20 秒行軍；戰鬥格播 10 動作戰鬥
+  // 右上獨立框（卷軸上方）：全破播歡呼；進行中依 sceneMode 播 20 秒行軍或 10 動作戰鬥
   const baseMode = st.sceneMode || (st.isEpilogue ? "victory" : st.isBoss ? "battle" : "march");
-  const randEv = !progress.isAllCleared && baseMode === "march" ? (opts.randomEvent || null) : null;
-  const mode = progress.isAllCleared
-    ? "cheer"
-    : baseMode === "victory"
-      ? "cheer"
-      : randEv
-        ? "event"
-        : baseMode;
+  const mode = progress.isAllCleared ? "cheer" : baseMode === "victory" ? "cheer" : baseMode;
   const bgKey = st.bgKey || "camp_meadow";
   const monKey = st.enemyArt || (st.isBoss ? "boss" : "slime");
-  const canRollEvent = Boolean(opts.canRollEvent) && (mode === "event" || mode === "march");
   const kicker = mode === "cheer"
     ? (progress.isAllCleared ? t("campaign.cheerKicker") : t("campaign.battleKickerEpilogue"))
-    : mode === "event"
-      ? t("campaign.eventKicker")
-      : mode === "march"
-        ? t("campaign.marchKicker")
-        : st.isBoss
-          ? t("campaign.battleKickerBoss")
-          : t("campaign.battleKicker");
+    : mode === "march"
+      ? t("campaign.marchKicker")
+      : st.isBoss
+        ? t("campaign.battleKickerBoss")
+        : t("campaign.battleKicker");
   const caption = mode === "cheer"
     ? t("campaign.cheerCaption")
-    : mode === "event"
-      ? randEv.text
-      : mode === "march"
-        ? spotLabel
-        : (st.enemyName || spotLabel);
+    : mode === "march"
+      ? spotLabel
+      : (st.enemyName || spotLabel);
   const boxCls = [
     "camp-battle-box",
-    mode === "event" ? "is-event" : "",
     mode === "march" ? "is-march" : "",
     mode === "battle" && st.isBoss ? "is-boss" : "",
     mode === "cheer" ? "is-epilogue" : ""
@@ -108,22 +116,13 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
 
   const mediaHtml = mode === "cheer"
     ? `<img class="camp-battle-img" src="${getCheerSrc()}" alt="${esc(caption)}" width="160" height="100" decoding="async" />`
-    : mode === "event"
-      ? `<img class="camp-battle-img" src="${getRandomEventSrc(randEv.img)}" alt="${esc(caption)}" width="160" height="100" decoding="async" />`
-      : `<canvas id="camp-stage-canvas" class="camp-stage-canvas" width="200" height="125" data-mode="${esc(mode)}" data-bg="${esc(bgKey)}" data-mon="${esc(monKey)}" data-boss="${st.isBoss ? "1" : "0"}" aria-label="${esc(caption)}"></canvas>`;
+    : `<canvas id="camp-stage-canvas" class="camp-stage-canvas" width="200" height="125" data-mode="${esc(mode)}" data-bg="${esc(bgKey)}" data-mon="${esc(monKey)}" data-boss="${st.isBoss ? "1" : "0"}" aria-label="${esc(caption)}"></canvas>`;
 
-  const headRight = canRollEvent
-    ? `<span class="camp-event-hint">${esc(t("campaign.eventTapHint"))}</span>`
-    : "";
-  const footerHtml = mode === "event"
-    ? `<div class="dq-event-dialog" role="note"><span class="dq-event-text">▶ ${esc(randEv.text)}</span><span class="dq-event-caret" aria-hidden="true">▼</span></div>`
-    : `<div class="camp-battle-enemy-name">${esc(caption)}</div>`;
-  const boxInner = `<div class="camp-battle-head-row"><span class="camp-battle-head">${esc(kicker)}</span>${headRight}</div>
+  const sceneBoxHtml = `<div class="${boxCls}">
+      <div class="camp-battle-head-row"><span class="camp-battle-head">${esc(kicker)}</span></div>
       <div class="camp-battle-frame">${mediaHtml}</div>
-      ${footerHtml}`;
-  const sceneBoxHtml = canRollEvent
-    ? `<button type="button" class="${boxCls} is-clickable" data-action="roll-event" aria-label="${esc(t("campaign.eventTapHint"))}">${boxInner}</button>`
-    : `<div class="${boxCls}">${boxInner}</div>`;
+      <div class="camp-battle-enemy-name">${esc(caption)}</div>
+    </div>`;
 
   const sceneTag = interactive ? "button" : "div";
   const sceneAttrs = interactive && curEntry

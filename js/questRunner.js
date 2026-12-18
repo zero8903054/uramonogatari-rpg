@@ -18,8 +18,13 @@ export function createQuestRunnerModule(store, router, partyMod) {
   }
 
   function initQuestMission(qid, stageIdx = null) {
+    const events = Array.isArray(data.randomEvents) ? data.randomEvents : [];
+    const rolledEv = events.length && Math.random() < 0.1
+      ? events[Math.floor(Math.random() * events.length)]
+      : null;
     Object.assign(state, {
       activeQuestId: qid, activeStageIdx: stageIdx, activeQuestMode: "internal", activeQuestCoop: false,
+      activeRandomEventId: rolledEv ? rolledEv.id : null,
       activeBatonIdx: 0, questChecks: {}, questPhotoData: null, questWitnesses: new Set()
     });
     if (stageIdx != null) {
@@ -156,7 +161,7 @@ export function createQuestRunnerModule(store, router, partyMod) {
     if (!q) return router.goToPage("page-quest-hall");
     const rew = store.calcQuestReward(q);
     const defRate = data.config.defaults.defaultPeerRating;
-    $("peer-reward-banner").innerHTML = `<div><b>${t("questPeer.banner.quest")}</b>${esc(q.name)}</div><div><b>${t("questPeer.banner.exp")}</b><span style="color:var(--gold);font-weight:800;">+${rew.total} EXP</span>${state.activeQuestCoop ? t("questPeer.banner.coop", { pct: Math.round(data.config.rewards.coopBonusRate * 100) }) : ""}</div><div><b>${t("questPeer.banner.roleExp")}</b><span style="color:var(--cyan);font-weight:800;">+${rew.roleExp} EXP</span></div>`;
+    $("peer-reward-banner").innerHTML = `<div><b>${t("questPeer.banner.quest")}</b>${esc(q.name)}</div><div><b>${t("questPeer.banner.exp")}</b><span style="color:var(--gold);font-weight:800;">+${rew.total} EXP</span>${state.activeQuestCoop ? t("questPeer.banner.coop", { pct: Math.round(data.config.rewards.coopBonusRate * 100) }) : ""}${rew.eventBonus > 0 ? t("questPeer.banner.event", { exp: rew.eventBonus }) : ""}</div><div><b>${t("questPeer.banner.roleExp")}</b><span style="color:var(--cyan);font-weight:800;">+${rew.roleExp} EXP</span></div>`;
     $("peer-list").innerHTML = state.partyRoster
       .filter((m) => !m.isPlayer)
       .map((m) => {
