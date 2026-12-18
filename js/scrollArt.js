@@ -3,7 +3,7 @@
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 
-const MAP_ASSET_VER = "20261218k";
+const MAP_ASSET_VER = "20261218m";
 
 function getScrollMapSrc() {
   return (typeof window !== "undefined" && window.EMBEDDED_SCROLL_MAP)
@@ -85,7 +85,7 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
 
   const mediaHtml = mode === "cheer"
     ? `<img class="camp-battle-img" src="${getCheerSrc()}" alt="${esc(caption)}" width="160" height="100" decoding="async" />`
-    : `<canvas id="camp-stage-canvas" class="camp-stage-canvas" width="160" height="100" data-mode="${esc(mode)}" data-bg="${esc(bgKey)}" data-mon="${esc(monKey)}" data-boss="${st.isBoss ? "1" : "0"}" aria-label="${esc(caption)}"></canvas>`;
+    : `<canvas id="camp-stage-canvas" class="camp-stage-canvas" width="200" height="125" data-mode="${esc(mode)}" data-bg="${esc(bgKey)}" data-mon="${esc(monKey)}" data-boss="${st.isBoss ? "1" : "0"}" aria-label="${esc(caption)}"></canvas>`;
 
   const sceneTag = interactive ? "button" : "div";
   const sceneAttrs = interactive && curEntry

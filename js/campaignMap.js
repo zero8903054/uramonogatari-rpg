@@ -5,8 +5,8 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { renderScrollMapHtml } from "./scrollArt.js?v=20261218k";
-import { mountStageAnimator, stopStageAnimator } from "./stageAnimator.js?v=20261218i";
+import { renderScrollMapHtml } from "./scrollArt.js?v=20261218m";
+import { mountStageAnimator, stopStageAnimator } from "./stageAnimator.js?v=20261218m";
 
 export const renderDemonMapHtml = renderScrollMapHtml;
 
