@@ -3,11 +3,16 @@
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 
-const MAP_ASSET_VER = "20261218i";
+const MAP_ASSET_VER = "20261218k";
 
 function getScrollMapSrc() {
   return (typeof window !== "undefined" && window.EMBEDDED_SCROLL_MAP)
     || `assets/campaign_scroll_map.webp?v=${MAP_ASSET_VER}`;
+}
+
+function getCheerSrc() {
+  return (typeof window !== "undefined" && window.EMBEDDED_CAMPAIGN_SPRITES?.party_cheer)
+    || `assets/campaign_sprites/party_cheer.webp?v=${MAP_ASSET_VER}`;
 }
 
 export function renderScrollMapHtml(campaign, progress, opts = {}) {
@@ -54,24 +59,33 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
     ? `✓ ${t("campaign.statusAllCleared")}`
     : `▶ ${st.code || ""}`;
 
-  // 右上獨立框（卷軸上方）：依 sceneMode 切換「正側面往右走 20 秒行軍捲軸」或「10 動作 20 秒戰鬥動畫」
-  const mode = st.sceneMode || (st.isEpilogue ? "victory" : st.isBoss ? "battle" : "march");
+  // 右上獨立框（卷軸上方）：任務全結束改播「小人們歡呼」循環動圖；進行中依 sceneMode 播 20 秒行軍或 10 動作戰鬥
+  const baseMode = st.sceneMode || (st.isEpilogue ? "victory" : st.isBoss ? "battle" : "march");
+  const mode = progress.isAllCleared ? "cheer" : baseMode === "victory" ? "cheer" : baseMode;
   const bgKey = st.bgKey || "camp_meadow";
   const monKey = st.enemyArt || (st.isBoss ? "boss" : "slime");
-  const kicker = mode === "victory"
-    ? t("campaign.battleKickerEpilogue")
+  const kicker = mode === "cheer"
+    ? (progress.isAllCleared ? t("campaign.cheerKicker") : t("campaign.battleKickerEpilogue"))
     : mode === "march"
       ? t("campaign.marchKicker")
       : st.isBoss
         ? t("campaign.battleKickerBoss")
         : t("campaign.battleKicker");
-  const caption = mode === "march" ? spotLabel : (st.enemyName || spotLabel);
+  const caption = mode === "cheer"
+    ? t("campaign.cheerCaption")
+    : mode === "march"
+      ? spotLabel
+      : (st.enemyName || spotLabel);
   const boxCls = [
     "camp-battle-box",
     mode === "march" ? "is-march" : "",
     mode === "battle" && st.isBoss ? "is-boss" : "",
-    mode === "victory" ? "is-epilogue" : ""
+    mode === "cheer" ? "is-epilogue" : ""
   ].filter(Boolean).join(" ");
+
+  const mediaHtml = mode === "cheer"
+    ? `<img class="camp-battle-img" src="${getCheerSrc()}" alt="${esc(caption)}" width="160" height="100" decoding="async" />`
+    : `<canvas id="camp-stage-canvas" class="camp-stage-canvas" width="160" height="100" data-mode="${esc(mode)}" data-bg="${esc(bgKey)}" data-mon="${esc(monKey)}" data-boss="${st.isBoss ? "1" : "0"}" aria-label="${esc(caption)}"></canvas>`;
 
   const sceneTag = interactive ? "button" : "div";
   const sceneAttrs = interactive && curEntry
@@ -81,9 +95,7 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
   return `<div class="camp-right-stack">
     <div class="${boxCls}">
       <div class="camp-battle-head">${esc(kicker)}</div>
-      <div class="camp-battle-frame">
-        <canvas id="camp-stage-canvas" class="camp-stage-canvas" width="160" height="100" data-mode="${esc(mode)}" data-bg="${esc(bgKey)}" data-mon="${esc(monKey)}" data-boss="${st.isBoss ? "1" : "0"}" aria-label="${esc(caption)}"></canvas>
-      </div>
+      <div class="camp-battle-frame">${mediaHtml}</div>
       <div class="camp-battle-enemy-name">${esc(caption)}</div>
     </div>
 

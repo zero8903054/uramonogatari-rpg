@@ -424,6 +424,8 @@
   "campaign.battleKicker": "出現モンスター",
   "campaign.battleKickerBoss": "BOSS 決戦！",
   "campaign.battleKickerEpilogue": "凱旋の証",
+  "campaign.cheerKicker": "クエスト制覇！",
+  "campaign.cheerCaption": "冒険パーティ大歓声！",
   "campaign.epilogueBanner": "終章「{epilogue}」解放済",
   "campaign.toast.epilogueUnlocked": "決戦クリア！【{guild}】魔王城を攻略し、終章「{epilogue}」が解放された！（ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP）",
   "campaign.toast.stageCleared": "【{stage}】踏破！マップの霧が晴れたぞ（ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP）",
