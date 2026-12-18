@@ -19,6 +19,7 @@ import { createPartyModule } from "./party.js?v=20261217zzzc";
 import { createCampaignMapModule } from "./campaignMap.js?v=20261218n";
 import { createQuestHallModule } from "./questHall.js?v=20261218m";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261218b";
+import { createDevGalleryModule } from "./devGallery.js?v=20261219a";
 
 const DEF_PLAYER_NAMES = new Set(["匿名冒險者", "冒險者", "名無しの冒険者", "冒険者"]);
 const DEF_GUILD_NAMES = new Set(["裏物語工廠東京組", "裏物語ファクトリー東京組"]);
@@ -67,6 +68,7 @@ async function bootstrap() {
     questRunner.initQuestMission,
     campaignMap.openCampaign
   );
+  const devGallery = createDevGalleryModule(store);
 
   router.setGuildRenameHook(() => {
     if (store.state.quizResult && $("report-preview-text")) {
@@ -144,6 +146,7 @@ async function bootstrap() {
     quiz.renderLandingInsignias();
     router.updateTopHud();
     router.goToPage(store.state.currentPage, { noScroll: true });
+    devGallery.refreshIfOpen();
     store.saveState();
   }
 
@@ -167,6 +170,7 @@ async function bootstrap() {
   campaignMap.bindCampaignMapEvents();
   questHall.bindQuestHallEvents();
   questRunner.bindQuestRunnerEvents();
+  devGallery.bindDevGalleryEvents();
 
   router.goToPage("page-landing", { noScroll: true });
   initCjkTypography();

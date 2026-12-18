@@ -431,5 +431,21 @@
   "campaign.epilogueBanner": "終章「{epilogue}」解放済",
   "campaign.toast.epilogueUnlocked": "決戦クリア！【{guild}】魔王城を攻略し、終章「{epilogue}」が解放された！（ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP）",
   "campaign.toast.stageCleared": "【{stage}】踏破！マップの霧が晴れたぞ（ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP）",
-  "campaign.toast.allCleared": "全章制覇！【{guild}】遠征を完遂した！（ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP）"
+  "campaign.toast.allCleared": "全章制覇！【{guild}】遠征を完遂した！（ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP）",
+  "hud.btnDev.label": "開発者モード",
+  "hud.btnDev.title": "開発者モード：全イベントと画像を一括プレビュー",
+  "devGallery.title": "開発者モード｜全イベント＆ドット絵ギャラリー",
+  "devGallery.tabAll": "すべて表示",
+  "devGallery.tabEvents": "DQイベント",
+  "devGallery.tabMaps": "巻物マップ",
+  "devGallery.tabScenes": "バトル＆背景",
+  "devGallery.tabQuests": "クエスト図鑑",
+  "devGallery.tabSprites": "キャラ図鑑",
+  "devGallery.secEvents": "ドラクエ風・ハプニングイベント集",
+  "devGallery.secMaps": "5つの遠征マップ（3段連続アニメ巻物）",
+  "devGallery.secScenes": "バトル・歓声アニメ・背景＆カバー",
+  "devGallery.secQuests": "全クエストアイコン（未達成グレー vs 達成カラー）",
+  "devGallery.secSprites": "全キャラ 7職 × 男女 × 3ランク スプライト",
+  "devGallery.gray": "未達成・グレー",
+  "devGallery.color": "達成・カラー"
 }

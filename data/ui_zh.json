@@ -431,5 +431,21 @@
   "campaign.epilogueBanner": "終章「{epilogue}」已開啟",
   "campaign.toast.epilogueUnlocked": "戰役破關！【{guild}】擊破魔王城，終章「{epilogue}」已開啟！（公會 +{exp}／個人 +{roleExp} EXP／+{gp} GP）",
   "campaign.toast.stageCleared": "【{stage}】通關！地圖已向下驅散迷霧（公會 +{exp}／個人 +{roleExp} EXP／+{gp} GP）",
-  "campaign.toast.allCleared": "全階段制霸！【{guild}】完成遠征大業！（公會 +{exp}／個人 +{roleExp} EXP／+{gp} GP）"
+  "campaign.toast.allCleared": "全階段制霸！【{guild}】完成遠征大業！（公會 +{exp}／個人 +{roleExp} EXP／+{gp} GP）",
+  "hud.btnDev.label": "開發者模式",
+  "hud.btnDev.title": "開發者模式：一鍵預覽所有事件與圖片",
+  "devGallery.title": "開發者模式｜全事件與圖資預覽",
+  "devGallery.tabAll": "全部一覽",
+  "devGallery.tabEvents": "DQ 突發事件",
+  "devGallery.tabMaps": "長卷軸地圖",
+  "devGallery.tabScenes": "戰鬥與場景",
+  "devGallery.tabQuests": "任務小人圖",
+  "devGallery.tabSprites": "角色精靈",
+  "devGallery.secEvents": "勇者鬥惡龍風格・無厘頭突發事件",
+  "devGallery.secMaps": "五條戰役獨立動態長卷軸地圖",
+  "devGallery.secScenes": "戰鬥精靈・歡呼動圖・捲軸背景與封面",
+  "devGallery.secQuests": "全部任務小人圖示（灰階 vs 彩色）",
+  "devGallery.secSprites": "全角色 7 職業 × 2 性別 × 3 位階精靈",
+  "devGallery.gray": "未通關・灰階",
+  "devGallery.color": "已通關・彩色"
 }

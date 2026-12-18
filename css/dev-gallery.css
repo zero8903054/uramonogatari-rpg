@@ -1,0 +1,58 @@
+/* 開發者模式：一鍵預覽全部 DQ 突發事件、長卷軸地圖、戰鬥場景、任務圖示與角色精靈 */
+
+.hud-dev-btn{border-color:var(--gold);color:var(--gold);background:rgba(255,216,77,0.14)}
+body.theme-parchment .hud-dev-btn{border-color:#8b2622;color:#8b2622;background:rgba(139,38,34,0.1)}
+
+.dev-modal-box{width:100%;max-width:740px;max-height:90vh;display:flex;flex-direction:column;padding:12px;border-color:var(--gold)!important}
+body.theme-parchment .dev-modal-box{border-color:#4f3524!important}
+.dev-modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:2px solid var(--border-soft);flex-shrink:0}
+.dev-modal-title{margin:0;font-size:15px;font-weight:900;color:var(--gold);display:flex;align-items:center;gap:6px}
+body.theme-parchment .dev-modal-title{color:#7a2e12}
+
+.dev-tabs{display:flex;gap:5px;flex-wrap:wrap;padding:8px 0;border-bottom:1.5px dashed var(--border-soft);flex-shrink:0}
+.dev-tab{cursor:pointer;border:2px solid var(--border-soft);background:var(--bg-panel-inner);color:var(--text-sub);border-radius:99px;padding:4px 10px;font-family:var(--font-body);font-size:11.5px;font-weight:800;transition:all 0.14s ease}
+.dev-tab.active{background:var(--gold);color:#1c1203;border-color:var(--border-main)}
+body.theme-parchment .dev-tab.active{background:#8b2622;color:#fff8ea;border-color:#4f3524}
+
+.dev-body{flex:1 1 auto;overflow-y:auto;padding-top:10px;display:flex;flex-direction:column;gap:16px}
+.dev-sec-title{margin:0 0 8px;font-size:13px;font-weight:900;color:var(--gold);display:flex;align-items:center;gap:6px}
+body.theme-parchment .dev-sec-title{color:#7a2e12}
+
+/* ① DQ 突發事件格 */
+.dev-events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.dev-dq-card{background:#050b1c;border:2.5px solid #ffffff;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 1.5px #050b1c,inset 0 0 0 3px rgba(255,255,255,0.55)}
+.dev-dq-id{font-family:var(--font-en);font-size:10px;font-weight:900;color:#ffe47a;display:flex;justify-content:space-between;align-items:center}
+.dev-dq-img{width:100%;aspect-ratio:16 / 10;display:block;border-radius:4px;border:1.5px solid #ffffff;background:#0a1329;image-rendering:pixelated;image-rendering:crisp-edges;object-fit:cover}
+
+/* ② 5 張長卷軸動態地圖 */
+.dev-maps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}
+.dev-map-card{background:var(--bg-panel-inner);border:2px solid var(--border-main);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center}
+.dev-map-img{width:100%;height:auto;display:block;border-radius:5px;border:1.5px solid #593312;background:#0c162e;image-rendering:pixelated;image-rendering:crisp-edges}
+.dev-card-lbl{font-size:11px;font-weight:800;color:var(--text-main);line-height:1.25}
+.dev-card-sub{font-family:var(--font-en);font-size:9.5px;color:var(--text-muted);line-height:1.2}
+
+/* ③ 戰鬥・歡呼・背景 */
+.dev-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
+.dev-media-card{background:var(--bg-panel-inner);border:2px solid var(--border-soft);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center}
+.dev-media-box{width:100%;height:84px;border-radius:5px;background:repeating-conic-gradient(#1b2540 0% 25%,#121a30 0% 50%) 50% / 12px 12px;border:1.5px solid var(--border-soft);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3px}
+.dev-media-box img{max-width:100%;max-height:100%;object-fit:contain;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+
+/* ④ 任務小人灰階 vs 彩色對照 */
+.dev-quests-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.dev-quest-card{background:var(--bg-panel-inner);border:2px solid var(--border-soft);border-radius:8px;padding:7px;display:flex;flex-direction:column;gap:5px}
+.dev-quest-pair{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.dev-quest-slot{background:repeating-conic-gradient(#1b2540 0% 25%,#121a30 0% 50%) 50% / 10px 10px;border:1.5px solid var(--border-soft);border-radius:5px;padding:3px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dev-quest-slot img{width:64px;height:48px;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges}
+.dev-quest-tag{font-size:9px;font-weight:800;color:var(--text-muted)}
+
+/* ⑤ 42 角色精靈 */
+.dev-sprites-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:7px}
+.dev-sprite-box{width:100%;height:56px;border-radius:5px;background:repeating-conic-gradient(#1b2540 0% 25%,#121a30 0% 50%) 50% / 10px 10px;border:1.5px solid var(--border-soft);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3px}
+.dev-sprite-box img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges}
+
+@media (max-width:520px){
+  .hud-dev-btn{padding:0 6px;font-size:10.5px}
+  .dev-modal-box{padding:10px;max-height:92vh}
+  .dev-events-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .dev-maps-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+}

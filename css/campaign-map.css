@@ -2,11 +2,11 @@
 
 /* 任務大廳：已開打系列任務閃動「攻略中」標記 */
 .q-card.is-conquering{box-shadow:0 0 0 2px var(--gold-dim)}
-.q-conquering-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:900;letter-spacing:0.4px;background:#ff4f5e;color:#fff;border:1.5px solid #ffd84d;box-shadow:0 0 8px rgba(255,216,77,0.55);white-space:nowrap;flex-shrink:0;animation:campConquerBlink 1.15s ease-in-out infinite}
+.q-conquering-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:900;letter-spacing:0.4px;background:#ff4f5e;color:#fff;border:1.5px solid #ffd84d;box-shadow:0 0 8px rgba(255,216,77,0.55);white-space:nowrap;flex-shrink:0;animation:campConquerBlink 2.6s ease-in-out infinite}
 body.theme-parchment .q-conquering-badge{background:#b82520;color:#fff8ea;border-color:#59210e;box-shadow:0 0 6px rgba(184,37,32,0.4)}
 @keyframes campConquerBlink{
   0%,100%{opacity:1;transform:scale(1)}
-  50%{opacity:0.32;transform:scale(0.96)}
+  50%{opacity:0.38;transform:scale(0.97)}
 }
 
 /* 戰役地圖專頁雙欄：左章節選關 + 右（上：區域魔王對戰框／下：3 段連貫長型卷軸，底邊對齊最下任務） */
