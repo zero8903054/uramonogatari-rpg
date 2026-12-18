@@ -6,7 +6,7 @@ import { INSIGNIA_SVGS } from "./insignias.js";
 import { getSpriteFrameCanvas } from "./sprites.js?v=20261217zzu";
 import { t, getLang } from "./i18n.js?v=20261216ja";
 
-const W = 720, H = 1080;
+const RC_W = 720, RC_H = 1080;
 
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -71,11 +71,11 @@ export async function renderBattleReportCanvas(store) {
   ]);
 
   const cv = document.createElement("canvas");
-  cv.width = W; cv.height = H;
+  cv.width = RC_W; cv.height = RC_H;
   const ctx = cv.getContext("2d");
 
-  ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
-  drawCard(ctx, 20, 20, W - 40, H - 40, 22, pal.panel, pal.border, 6);
+  ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, RC_W, RC_H);
+  drawCard(ctx, 20, 20, RC_W - 40, RC_H - 40, 22, pal.panel, pal.border, 6);
 
   // 頂部標頭列（公會名＋位階）
   ctx.font = `800 22px ${font}`; ctx.fillStyle = pal.gold; ctx.textBaseline = "middle";
@@ -83,15 +83,15 @@ export async function renderBattleReportCanvas(store) {
   const lvBadge = `Lv.${roleLv.lv} ${roleLv.title}`;
   ctx.font = `800 20px ${font}`;
   const bw = Math.max(126, ctx.measureText(lvBadge).width + 34);
-  drawCard(ctx, W - 48 - bw, 42, bw, 40, 20, pal.gold, null);
+  drawCard(ctx, RC_W - 48 - bw, 42, bw, 40, 20, pal.gold, null);
   ctx.fillStyle = pal.goldText; ctx.textAlign = "center";
-  ctx.fillText(lvBadge, W - 48 - bw / 2, 62); ctx.textAlign = "left";
+  ctx.fillText(lvBadge, RC_W - 48 - bw / 2, 62); ctx.textAlign = "left";
 
   // 角色主舞台（兵科章＋像素角色＋簽名檔）
-  drawCard(ctx, 44, 98, W - 88, 396, 16, pal.inner, pal.soft, 3);
-  const rad = ctx.createRadialGradient(W / 2, 232, 16, W / 2, 232, 210);
+  drawCard(ctx, 44, 98, RC_W - 88, 396, 16, pal.inner, pal.soft, 3);
+  const rad = ctx.createRadialGradient(RC_W / 2, 232, 16, RC_W / 2, 232, 210);
   rad.addColorStop(0, pal.glow); rad.addColorStop(1, "transparent");
-  ctx.fillStyle = rad; ctx.fillRect(46, 100, W - 92, 260);
+  ctx.fillStyle = rad; ctx.fillRect(46, 100, RC_W - 92, 260);
 
   const pName = state.playerName || data.config.defaults.playerName;
   ctx.font = `800 19px ${font}`;
@@ -110,19 +110,19 @@ export async function renderBattleReportCanvas(store) {
 
   ctx.textAlign = "center";
   ctx.font = `700 17px ${font}`; ctx.fillStyle = pal.muted;
-  ctx.fillText(`${role.en} · ${role.sopRole}`, W / 2, 340);
+  ctx.fillText(`${role.en} · ${role.sopRole}`, RC_W / 2, 340);
   ctx.font = `900 40px ${font}`; ctx.fillStyle = pal.gold;
-  ctx.fillText(role.name, W / 2, 382);
+  ctx.fillText(role.name, RC_W / 2, 382);
   ctx.font = `600 19px ${font}`; ctx.fillStyle = pal.sub;
-  ctx.fillText(role.summary, W / 2, 418, W - 128);
+  ctx.fillText(role.summary, RC_W / 2, 418, RC_W - 128);
 
   const sig = store.getSignature("__player__", role.quote);
   ctx.textAlign = "left"; ctx.fillStyle = pal.gold; ctx.fillRect(72, 444, 5, 34);
   ctx.font = `600 18px ${font}`; ctx.fillStyle = pal.text;
-  wrapText(ctx, sig, W - 168, 2).forEach((ln, idx) => ctx.fillText(ln, 88, 453 + idx * 21));
+  wrapText(ctx, sig, RC_W - 168, 2).forEach((ln, idx) => ctx.fillText(ln, 88, 453 + idx * 21));
 
   // 七維戰力條區
-  drawCard(ctx, 44, 512, W - 88, 336, 16, pal.inner, pal.soft, 3);
+  drawCard(ctx, 44, 512, RC_W - 88, 336, 16, pal.inner, pal.soft, 3);
   ctx.font = `800 19px ${font}`; ctx.fillStyle = pal.gold;
   ctx.fillText(t("reportCard.statsTitle"), 66, 542);
 
@@ -139,14 +139,14 @@ export async function renderBattleReportCanvas(store) {
     ctx.font = `500 14px ${font}`; ctx.fillStyle = pal.muted;
     ctx.fillText(r.sopRole, 66 + nw + 8, y + 1);
     ctx.textAlign = "right"; ctx.font = `800 16px ${font}`; ctx.fillStyle = r.accent;
-    ctx.fillText(isV2 ? `${sc} / ${maxScore}` : `${sc} PT · ${pct}%`, W - 66, y);
+    ctx.fillText(isV2 ? `${sc} / ${maxScore}` : `${sc} PT · ${pct}%`, RC_W - 66, y);
     ctx.textAlign = "left";
-    drawCard(ctx, 66, y + 12, W - 132, 11, 6, pal.barBg, null);
-    drawCard(ctx, 66, y + 12, Math.max(12, Math.round(((W - 132) * pct) / 100)), 11, 6, r.accent, null);
+    drawCard(ctx, 66, y + 12, RC_W - 132, 11, 6, pal.barBg, null);
+    drawCard(ctx, 66, y + 12, Math.max(12, Math.round(((RC_W - 132) * pct) / 100)), 11, 6, r.accent, null);
   });
 
   // 底部雙欄：協作陣營＆人格代碼 ／ 最佳夥伴＆現實專長
-  const colW = (W - 102) / 2;
+  const colW = (RC_W - 102) / 2;
   const skills = data.realitySkills.filter((s) => state.realityChecked.has(s.id)).map((s) => s.label.split("/")[0].trim());
   const skTxt = skills.length ? `${t("resultGuild.realityLabel")}：${skills.slice(0, 3).join("・")}` : t("resultGuild.realityEmpty");
   [
@@ -163,8 +163,8 @@ export async function renderBattleReportCanvas(store) {
   const now = new Date();
   const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")}`;
   ctx.font = `700 15px ${font}`; ctx.fillStyle = pal.muted;
-  ctx.fillText(t("html.title"), 48, H - 46);
-  ctx.textAlign = "right"; ctx.fillText(dateStr, W - 48, H - 46); ctx.textAlign = "left";
+  ctx.fillText(t("html.title"), 48, RC_H - 46);
+  ctx.textAlign = "right"; ctx.fillText(dateStr, RC_W - 48, RC_H - 46); ctx.textAlign = "left";
   return cv;
 }
 

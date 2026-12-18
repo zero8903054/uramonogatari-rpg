@@ -17,11 +17,19 @@ export function createQuestRunnerModule(store, router, partyMod) {
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
-  function initQuestMission(qid) {
+  function initQuestMission(qid, stageIdx = null) {
     Object.assign(state, {
-      activeQuestId: qid, activeQuestMode: "internal", activeQuestCoop: false,
+      activeQuestId: qid, activeStageIdx: stageIdx, activeQuestMode: "internal", activeQuestCoop: false,
       activeBatonIdx: 0, questChecks: {}, questPhotoData: null, questWitnesses: new Set()
     });
+    if (stageIdx != null) {
+      state.activeCampaignId = qid;
+      if (!state.campaignProgress || typeof state.campaignProgress !== "object") state.campaignProgress = {};
+      const rec = state.campaignProgress[qid] || { started: true, cleared: [] };
+      rec.started = true;
+      if (!Array.isArray(rec.cleared)) rec.cleared = [];
+      state.campaignProgress[qid] = rec;
+    }
     store.getActiveQuest().checklist.forEach((_, i) => {
       state.questChecks[i] = { status: "pending", memo: "", draft: "", submittedAt: "", verifiedBy: "", overdue: false, rescued: false };
     });
@@ -46,6 +54,11 @@ export function createQuestRunnerModule(store, router, partyMod) {
     const rewCfg = data.config.rewards;
     const vCnt = q.checklist.filter((_, i) => state.questChecks[i].status === "verified").length;
     $("qr-relay-title").textContent = q.name;
+    const sopRelay = $("qr-sop-rule");
+    if (sopRelay) {
+      sopRelay.style.display = q.sopRule ? "" : "none";
+      sopRelay.innerHTML = q.sopRule ? `${uiIcon("bulb", "ic-sm ic-gold")}<span>${esc(q.sopRule)}</span>` : "";
+    }
     $("qr-relay-progress-pill").textContent = `${vCnt} / ${q.checklist.length}`;
     $("qr-relay-progress-pill").className = "pill-badge " + (vCnt === q.checklist.length ? "green" : "gold");
 
@@ -209,18 +222,42 @@ export function createQuestRunnerModule(store, router, partyMod) {
         mode: state.activeQuestMode, photo: state.questPhotoData || null
       });
       if (state.questHistory.length > 30) state.questHistory.length = 30;
+      const isStage = Boolean(q.parentQuestId && q.stageIdx != null);
+      let campAllCleared = false;
+      if (isStage) {
+        if (!state.campaignProgress || typeof state.campaignProgress !== "object") state.campaignProgress = {};
+        const rec = state.campaignProgress[q.parentQuestId] || { started: true, cleared: [] };
+        rec.started = true;
+        const set = new Set(Array.isArray(rec.cleared) ? rec.cleared : []);
+        set.add(q.stageIdx);
+        rec.cleared = [...set].sort((a, b) => a - b);
+        state.campaignProgress[q.parentQuestId] = rec;
+        state.activeCampaignId = q.parentQuestId;
+        const camp = data.campaigns?.[q.parentQuestId];
+        if (camp && rec.cleared.length >= camp.stages.length) {
+          campAllCleared = true;
+          state.clearedQuests[q.parentQuestId] = (state.clearedQuests[q.parentQuestId] || 0) + 1;
+        }
+      }
       state.activeQuestId = null;
+      state.activeStageIdx = null;
       const newLv = store.getLevelInfo().lv;
       store.saveState();
       if (newLv > oldLv) {
         Audio.playLevelUp();
         router.showToast(t("questPeer.toast.levelUp", { guild: state.guildName, lv: newLv, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "crown");
         state.questFilter = `lv${Math.min(3, newLv)}`;
+      } else if (campAllCleared) {
+        Audio.playLevelUp();
+        router.showToast(t("campaign.toast.allCleared", { guild: state.guildName, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "crown");
+      } else if (isStage) {
+        Audio.playAwaken();
+        router.showToast(t("campaign.toast.stageCleared", { stage: q.tag, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "trophy");
       } else {
         Audio.playAwaken();
         router.showToast(t("questPeer.toast.cleared", { guild: state.guildName, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "trophy");
       }
-      router.goToPage("page-quest-hall");
+      router.goToPage(isStage ? "page-campaign-map" : "page-quest-hall");
     });
   }
 

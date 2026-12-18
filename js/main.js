@@ -3,12 +3,12 @@
 import { $, on } from "./dom.js";
 import { initCjkTypography } from "./typography.js?v=20261217zw";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261217zzzc";
+import { loadGameData } from "./dataLoader.js?v=20261218a";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261217zzu";
-import { createStore } from "./state.js?v=20261217zzu";
-import { createRouter } from "./router.js?v=20261217zzzc";
+import { createStore } from "./state.js?v=20261218a";
+import { createRouter } from "./router.js?v=20261218a";
 import { createBbsModule } from "./bbs.js?v=20261217zzj";
 import { createQuizModule } from "./quiz.js?v=20261217zza";
 import { createClassPickModule } from "./classPick.js?v=20261217zzu";
@@ -16,8 +16,9 @@ import { createResultHeroModule } from "./resultHero.js?v=20261217zzzc";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261217zzy";
 import { createReportCardModule } from "./reportCard.js?v=20261217zzv";
 import { createPartyModule } from "./party.js?v=20261217zzzc";
-import { createQuestHallModule } from "./questHall.js?v=20261217zzk";
-import { createQuestRunnerModule } from "./questRunner.js?v=20261217zzu";
+import { createCampaignMapModule } from "./campaignMap.js?v=20261218a";
+import { createQuestHallModule } from "./questHall.js?v=20261218a";
+import { createQuestRunnerModule } from "./questRunner.js?v=20261218a";
 
 const DEF_PLAYER_NAMES = new Set(["匿名冒險者", "冒險者", "名無しの冒険者", "冒険者"]);
 const DEF_GUILD_NAMES = new Set(["裏物語工廠東京組", "裏物語ファクトリー東京組"]);
@@ -53,11 +54,19 @@ async function bootstrap() {
   const resAnalysis = createResultAnalysisModule(store, router);
   const reportCard = createReportCardModule(store, router, resAnalysis.buildBattleReportText);
   const questRunner = createQuestRunnerModule(store, router, party);
-  const questHall = createQuestHallModule(
+  const campaignMap = createCampaignMapModule(
     store,
     router,
     party.computePartyRoster,
     questRunner.initQuestMission
+  );
+  const questHall = createQuestHallModule(
+    store,
+    router,
+    party.computePartyRoster,
+    questRunner.initQuestMission,
+    campaignMap.openCampaign,
+    campaignMap.renderQuestHallRail
   );
 
   router.setGuildRenameHook(() => {
@@ -94,6 +103,7 @@ async function bootstrap() {
     "page-party-main": party.renderPartyMainPage,
     "page-party-gallery": party.renderPartyGalleryPage,
     "page-quest-hall": questHall.renderQuestHallPage,
+    "page-campaign-map": campaignMap.renderCampaignMapPage,
     "page-quest-shop": questHall.renderQuestShopPage,
     "page-quest-setup": questHall.renderQuestSetupPage,
     "page-quest-relay": questRunner.renderQuestRelayPage,
@@ -155,6 +165,7 @@ async function bootstrap() {
   resAnalysis.bindResultAnalysisEvents();
   reportCard.bindReportCardEvents();
   party.bindPartyEvents();
+  campaignMap.bindCampaignMapEvents();
   questHall.bindQuestHallEvents();
   questRunner.bindQuestRunnerEvents();
 

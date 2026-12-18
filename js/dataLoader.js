@@ -9,10 +9,11 @@ const DATA_FILES = [
   ["realitySkills", "reality_skills.json"],
   ["npcs", "npcs.json"],
   ["questsPack", "quests.json"],
+  ["campaigns", "campaigns.json"],
   ["shopItems", "shop.json"]
 ];
 
-const DATA_VER = "20261217zzzc";
+const DATA_VER = "20261218a";
 const cache = {};
 let sharedQuizModelPromise = null;
 
@@ -67,6 +68,7 @@ export async function loadGameData(lang = "zh") {
     realitySkills: raw.realitySkills,
     npcs: raw.npcs,
     quests: raw.questsPack.quests,
+    campaigns: raw.campaigns || {},
     memoSamples: raw.questsPack.memoSamples,
     shopItems: raw.shopItems
   };

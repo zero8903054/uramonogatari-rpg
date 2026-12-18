@@ -4,8 +4,9 @@ import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { t } from "./i18n.js?v=20261216ja";
+import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261218a";
 
-export function createQuestHallModule(store, router, onEnsureParty, onStartMission) {
+export function createQuestHallModule(store, router, onEnsureParty, onStartMission, onOpenCampaign, onRenderHallRail) {
   const { data, state } = store;
   let activeShopCat = "badge";
   let renameFormOpen = false;
@@ -48,17 +49,42 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
         const reqExp = lvls[q.lv - 1]?.minExp || 0;
         const realTag = q.realName ? `<span class="q-real-name">${q.realName}</span>` : "";
         const checkBox = `<span class="q-check-box${isCleared ? " done" : ""}" aria-hidden="true">${isCleared ? "✓" : ""}</span>`;
-        return `<div class="q-card${locked ? " locked" : ""}${isCleared ? " cleared" : ""}"><div class="q-card-top"><span class="q-code-group"><span class="q-code${q.lv > 1 ? ` lv${q.lv}` : ""}">${q.code}</span>${realTag}</span><span class="q-exp-line">+${q.baseExp} / +${pubExp} EXP</span></div><div class="q-name-row">${checkBox}<span class="q-name">${q.name}</span></div><div class="q-mid"><div class="q-mid-text"><div class="q-meta">${uiIcon("clock", "ic-sm")} ${q.duration}${cleared ? ` · ${uiIcon("check", "ic-sm ic-green")} ${t("questHall.cleared", { n: cleared })}` : ""}</div><div class="q-desc">${q.summary}</div></div><img class="q-anim-icon${q.lv === 3 ? " lv3" : ""}${isCleared ? " is-color" : ""}" src="${iconSrc(q, isCleared)}" alt="" width="76" height="76" loading="lazy" decoding="async" /></div>${locked ? `<button class="btn btn-secondary btn-sm btn-block" disabled>${uiIcon("lock", "ic-sm")} ${t("questHall.btnLocked", { exp: reqExp })}</button>` : `<button class="btn btn-primary btn-sm btn-block btn-open-quest dq-cursor" data-qid="${q.id}">${t("questHall.btnAccept")}</button>`}</div>`;
+        const camp = getCampaignById(data, q.id);
+        const campProg = camp ? getCampaignProgress(state, camp) : null;
+        const campMeta = campProg
+          ? ` · <span class="q-camp-pill">${t("campaign.hallBadge", { cur: campProg.clearedCount, total: campProg.total })}</span>`
+          : "";
+        let actionBtn;
+        if (locked) {
+          actionBtn = `<button class="btn btn-secondary btn-sm btn-block" disabled>${uiIcon("lock", "ic-sm")} ${t("questHall.btnLocked", { exp: reqExp })}</button>`;
+        } else if (camp) {
+          const cLbl = campProg.isAllCleared
+            ? t("campaign.btnHallViewMap")
+            : campProg.started
+              ? t("campaign.btnHallContinue", { cur: campProg.clearedCount, total: campProg.total })
+              : t("campaign.btnHallStart", { n: campProg.total });
+          actionBtn = `<button class="btn btn-primary btn-sm btn-block btn-open-campaign dq-cursor" data-qid="${q.id}">${cLbl}</button>`;
+        } else {
+          actionBtn = `<button class="btn btn-primary btn-sm btn-block btn-open-quest dq-cursor" data-qid="${q.id}">${t("questHall.btnAccept")}</button>`;
+        }
+        return `<div class="q-card${locked ? " locked" : ""}${isCleared ? " cleared" : ""}"><div class="q-card-top"><span class="q-code-group"><span class="q-code${q.lv > 1 ? ` lv${q.lv}` : ""}">${q.code}</span>${realTag}</span><span class="q-exp-line">+${q.baseExp} / +${pubExp} EXP</span></div><div class="q-name-row">${checkBox}<span class="q-name">${q.name}</span></div><div class="q-mid"><div class="q-mid-text"><div class="q-meta">${uiIcon("clock", "ic-sm")} ${q.duration}${campMeta}${cleared ? ` · ${uiIcon("check", "ic-sm ic-green")} ${t("questHall.cleared", { n: cleared })}` : ""}</div><div class="q-desc">${q.summary}</div></div><img class="q-anim-icon${q.lv === 3 ? " lv3" : ""}${isCleared ? " is-color" : ""}" src="${iconSrc(q, isCleared)}" alt="" width="76" height="76" loading="lazy" decoding="async" /></div>${actionBtn}</div>`;
       })
       .join("");
 
     qsa("quest-cards-grid", ".btn-open-quest").forEach((btn) => {
       btn.addEventListener("click", () => {
         Audio.playClick();
-        onStartMission(btn.dataset.qid);
+        onStartMission(btn.dataset.qid, null);
         router.goToPage("page-quest-setup");
       });
     });
+    qsa("quest-cards-grid", ".btn-open-campaign").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        Audio.playAwaken();
+        onOpenCampaign(btn.dataset.qid);
+      });
+    });
+    onRenderHallRail?.();
   }
 
   function renderQuestShopPage() {
@@ -170,6 +196,11 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
     $("qs-duration").innerHTML = `${uiIcon("clock", "ic-sm")} ${q.duration} ｜ ${q.tag}`;
     $("qs-title").textContent = q.name;
     $("qs-summary").textContent = q.summary;
+    const sopEl = $("qs-sop-rule");
+    if (sopEl) {
+      sopEl.style.display = q.sopRule ? "" : "none";
+      sopEl.innerHTML = q.sopRule ? `${uiIcon("bulb", "ic-sm ic-gold")}<span>${esc(q.sopRule)}</span>` : "";
+    }
     $("qs-exp-internal").textContent = `+${q.baseExp} EXP`;
     $("qs-exp-public").textContent = `+${Math.round(q.baseExp * data.config.rewards.publicMultiplier)} EXP`;
     qsa("qs-mode-bar", ".mode-box").forEach((b) =>
@@ -216,7 +247,10 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
       Audio.playSelect();
       renderQuestSetupPage();
     }, "change");
-    on("btn-setup-back", () => { Audio.playClick(); router.goToPage("page-quest-hall"); });
+    on("btn-setup-back", () => {
+      Audio.playClick();
+      router.goToPage(state.activeStageIdx != null && state.activeCampaignId ? "page-campaign-map" : "page-quest-hall");
+    });
     on("btn-setup-next", () => { Audio.playAwaken(); router.goToPage("page-quest-relay"); });
   }
 

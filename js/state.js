@@ -1,6 +1,7 @@
 // 全域狀態管理、localStorage 持久化、公會等級與獎勵試算
 
 import { normalizeHairColor, normalizeOutfitColor } from "./sprites.js?v=20261217zzu";
+import { buildStageVirtualQuest } from "./campaignMap.js?v=20261218a";
 
 export function createStore(initialData) {
   const data = { ...initialData };
@@ -28,7 +29,7 @@ export function createStore(initialData) {
     guildExp: d.initialExp,
     roleExp: d.initialExp,
     guildGp: d.initialGp,
-    clearedQuests: {},
+    clearedQuests: {}, campaignProgress: {}, activeCampaignId: null, activeStageIdx: null,
     questHistory: [],
     bbsPosts: null,
     signatures: {},
@@ -64,7 +65,7 @@ export function createStore(initialData) {
         guildExp: state.guildExp,
         roleExp: state.roleExp,
         guildGp: state.guildGp,
-        clearedQuests: state.clearedQuests,
+        clearedQuests: state.clearedQuests, campaignProgress: state.campaignProgress, activeCampaignId: state.activeCampaignId,
         questHistory: state.questHistory.slice(0, 30),
         bbsPosts: Array.isArray(state.bbsPosts) ? state.bbsPosts.slice(0, 50) : null,
         signatures: state.signatures,
@@ -106,9 +107,9 @@ export function createStore(initialData) {
       }
       if (Array.isArray(saved.questHistory)) state.questHistory = saved.questHistory;
       if (Array.isArray(saved.bbsPosts)) state.bbsPosts = saved.bbsPosts;
-      if (saved.signatures && typeof saved.signatures === "object" && !Array.isArray(saved.signatures)) {
-        state.signatures = { ...saved.signatures };
-      }
+      if (saved.signatures && typeof saved.signatures === "object" && !Array.isArray(saved.signatures)) state.signatures = { ...saved.signatures };
+      if (saved.campaignProgress && typeof saved.campaignProgress === "object" && !Array.isArray(saved.campaignProgress)) state.campaignProgress = saved.campaignProgress;
+      if (typeof saved.activeCampaignId === "string") state.activeCampaignId = saved.activeCampaignId;
       if (Array.isArray(saved.realityChecked)) state.realityChecked = new Set(saved.realityChecked);
       if (Array.isArray(saved.ownedShop)) state.ownedShop = new Set(saved.ownedShop);
     } catch (_) {}
@@ -167,6 +168,9 @@ export function createStore(initialData) {
   }
 
   function getActiveQuest() {
+    if (state.activeQuestId && state.activeStageIdx != null) {
+      return buildStageVirtualQuest(data, state.activeQuestId, state.activeStageIdx);
+    }
     return data.quests.find((q) => q.id === state.activeQuestId) || null;
   }
 
@@ -229,7 +233,7 @@ export function createStore(initialData) {
       guildExp: def.initialExp,
       roleExp: def.initialExp,
       guildGp: def.initialGp,
-      clearedQuests: {},
+      clearedQuests: {}, campaignProgress: {}, activeCampaignId: null, activeStageIdx: null,
       questHistory: [],
       bbsPosts: null,
       signatures: {},
