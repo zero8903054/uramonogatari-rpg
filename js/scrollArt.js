@@ -3,7 +3,7 @@
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 
-const MAP_ASSET_VER = "20261219f";
+const MAP_ASSET_VER = "20261219g";
 
 function getScrollMapSrc(campaign) {
   const key = campaign?.mapKey || campaign?.questId || "lv3_01";
