@@ -1,6 +1,15 @@
 // 20 秒粗像素 Canvas 動畫引擎：正側面小人往右走（20 秒視差捲動）＋ GPT 實繪 6 動作主角 × 6 怪物 10 動作 20 秒循環戰鬥
 
-const SA_VER = "20261219j", SA_W = 200, SA_H = 125;
+const SA_VER = "20261219m", SA_W = 200, SA_H = 125;
+const FX_DEFS = {
+  shield: 12,
+  slash: 12,
+  double_slash: 12,
+  charge: 12,
+  beam: 12,
+  crit: 12,
+  spark: 10
+};
 const stageImgCache = new Map();
 let stageRafId = 0, flashCv = null, flashCtx = null;
 
@@ -18,20 +27,25 @@ const saBgUrl = (k = "camp_meadow") =>
 const saSpriteUrl = (k) =>
   (typeof window !== "undefined" && window.EMBEDDED_CAMPAIGN_SPRITES?.[k]) || `assets/campaign_sprites/${k}.webp?v=${SA_VER}`;
 
-function drawSparks(ctx, cx, cy, count, radius, col1, col2, phase) {
-  for (let i = 0; i < count; i++) {
-    const ang = (Math.PI * 2 * i) / count + phase * 1.6;
-    const d = radius * (0.3 + phase * 0.9);
-    const x = Math.round(cx + Math.cos(ang) * d), y = Math.round(cy + Math.sin(ang) * d * 0.78);
-    ctx.fillStyle = i % 2 === 0 ? col1 : col2;
-    ctx.fillRect(x, y, 2, 2);
-    if (i % 3 === 0) ctx.fillRect(x + 1, y - 1, 1, 1);
-  }
+function drawFxStrip(ctx, fxMap, key, prog, cx, cy, dw, dh) {
+  const im = fxMap?.[key];
+  const nf = FX_DEFS[key] || 12;
+  if (!im || !im.complete || !im.naturalWidth) return;
+  const clamped = Math.max(0, Math.min(0.999, prog));
+  const fi = Math.floor(clamped * nf);
+  const fw = im.naturalWidth / nf;
+  ctx.drawImage(im, fi * fw, 0, fw, im.naturalHeight, Math.round(cx - dw / 2), Math.round(cy - dh / 2), dw, dh);
 }
 
-function drawArcWave(ctx, x, y, r, color, thick = 3) {
-  ctx.strokeStyle = color; ctx.lineWidth = thick;
-  ctx.beginPath(); ctx.arc(x, y, r, -Math.PI * 0.44, Math.PI * 0.44); ctx.stroke();
+function drawPixelOrb(ctx, cx, cy, sec) {
+  const pulse = Math.floor(sec * 12) % 2;
+  const x = Math.round(cx), y = Math.round(cy);
+  ctx.fillStyle = "#581c87";
+  ctx.fillRect(x - 6, y - 4, 12, 8); ctx.fillRect(x - 4, y - 6, 8, 12);
+  ctx.fillStyle = "#c084fc";
+  ctx.fillRect(x - 4, y - 4, 8, 8);
+  ctx.fillStyle = pulse ? "#fef08a" : "#ffffff";
+  ctx.fillRect(x - 2, y - 2, 4, 4);
 }
 
 function drawScrollingBg(ctx, bgImg, sec, staticMode) {
@@ -96,7 +110,7 @@ function renderMarchFrame(ctx, sec, bgImg, walkImg, bgKey) {
   }
 }
 
-function renderBattleFrame(ctx, sec, bgImg, battleImg, monImg, isBoss) {
+function renderBattleFrame(ctx, sec, bgImg, battleImg, monImg, fxMap, isBoss) {
   const loopT = sec % 20, beat = Math.floor(loopT / 2), p = (loopT % 2) / 2, sinP = Math.sin(p * Math.PI);
   const hSize = 68, mSize = isBoss ? 72 : 62;
   let hx = 22, hy = 112 - hSize, pose = 0;
@@ -152,12 +166,11 @@ function renderBattleFrame(ctx, sec, bgImg, battleImg, monImg, isBoss) {
   ctx.fillRect(hx + 18, 108, 28, 5);
   ctx.fillRect(mx + 12, 108, mSize - 24, 5);
 
-  // Beat 7 聚氣神聖光柱
+  // Beat 7 聚氣：全點陣神聖光柱精靈（pixelfx holy/blessing）
   if (beat === 7) {
-    ctx.fillStyle = "rgba(255,224,102,0.24)"; ctx.fillRect(hx + 16, 6, 36, 104);
-    drawSparks(ctx, hx + 34, hy + 24, 10, 28, "#ffd84d", "#7dd3fc", 1 - p);
+    drawFxStrip(ctx, fxMap, "charge", (p * 1.6) % 1, hx + 34, hy + 24, 62, 96);
   }
-  // Beat 3 閃避青色殘影
+  // Beat 3 閃避青色像素殘影
   if (beat === 3 && battleImg?.complete && battleImg.naturalWidth && p > 0.14 && p < 0.86) {
     const fw = battleImg.naturalWidth / 6;
     drawTintedSprite(ctx, battleImg, 3 * fw, 0, fw, battleImg.naturalHeight, hx + 12, hy + 5, hSize, hSize, 0.35, "rgba(56,189,248,0.85)");
@@ -175,40 +188,40 @@ function renderBattleFrame(ctx, sec, bgImg, battleImg, monImg, isBoss) {
     drawTintedSprite(ctx, monImg, 0, 0, monImg.naturalWidth, monImg.naturalHeight, mx, my + bob, mSize, mSize, 1, monTint);
   }
 
-  // 俐落像素打擊／防禦／魔彈／絕招特效
-  if (beat === 1 && p > 0.32 && p < 0.78) {
-    drawArcWave(ctx, hx + 54, hy + 38, 18, "#38bdf8", 3);
-    drawSparks(ctx, hx + 58, hy + 38, 9, 22, "#ffd84d", "#fff", (p - 0.32) * 2);
-  } else if (beat === 2 && p > 0.34 && p < 0.76) {
-    drawSparks(ctx, mx + 16, 76, 9, 22, "#fff", "#ffd84d", (p - 0.34) * 2.2);
-  } else if (beat === 3 && p > 0.36 && p < 0.82) {
-    ctx.fillStyle = "rgba(255,84,84,0.75)"; ctx.fillRect(mx - 14, 102, 32, 4);
-    drawSparks(ctx, mx, 100, 8, 18, "#ff6b6b", "#ffd84d", p);
+  // 全部我方戰鬥特效皆為真實點陣精靈圖（零向量弧線／零平滑方塊）
+  if (beat === 1 && p > 0.30 && p < 0.86) {
+    const t = (p - 0.30) / 0.56;
+    drawFxStrip(ctx, fxMap, "shield", t, hx + 48, hy + 36, 76, 60);
+    drawFxStrip(ctx, fxMap, "spark", t, hx + 56, hy + 36, 56, 42);
+  } else if (beat === 2 && p > 0.26 && p < 0.82) {
+    const t = (p - 0.26) / 0.56;
+    drawFxStrip(ctx, fxMap, "slash", t, mx + 12, 74, 82, 64);
+    if (p > 0.36) drawFxStrip(ctx, fxMap, "spark", (p - 0.36) / 0.46, mx + 18, 76, 60, 44);
+  } else if (beat === 3 && p > 0.36 && p < 0.84) {
+    drawFxStrip(ctx, fxMap, "spark", (p - 0.36) / 0.48, mx - 2, 98, 60, 44);
   } else if (beat === 4) {
-    if (p < 0.54) {
-      const ox = Math.round(mx + 6 - (p / 0.54) * (mx - hx - 48));
-      ctx.fillStyle = "#c084fc"; ctx.fillRect(ox - 6, 74, 12, 12);
-      ctx.fillStyle = "#fef08a"; ctx.fillRect(ox - 3, 77, 6, 6);
+    if (p < 0.52) {
+      const ox = Math.round(mx + 6 - (p / 0.52) * (mx - hx - 48));
+      drawPixelOrb(ctx, ox, 80, sec);
     } else {
-      drawArcWave(ctx, hx + 54, 80, 18, "#38bdf8", 3);
-      drawSparks(ctx, hx + 58, 80, 10, 24, "#c084fc", "#fff", (p - 0.54) * 2.2);
+      const t = (p - 0.52) / 0.48;
+      drawFxStrip(ctx, fxMap, "slash", t, hx + 52, 78, 82, 64);
+      drawFxStrip(ctx, fxMap, "crit", t, hx + 60, 78, 68, 50);
     }
-  } else if (beat === 5 && p > 0.28 && p < 0.84) {
-    drawArcWave(ctx, mx + 12, 72, 20, "#ffd84d", 3); drawArcWave(ctx, mx + 18, 82, 16, "#38bdf8", 2);
-    drawSparks(ctx, mx + 18, 76, 10, 24, "#ffd84d", "#fff", p);
-  } else if (beat === 6 && p > 0.32 && p < 0.82) {
-    drawSparks(ctx, hx + 54, hy + 38, 10, 22, "#ff9e3b", "#fff", p);
-    ctx.fillStyle = "rgba(235,220,190,0.82)"; ctx.fillRect(hx + 8, 105, 8, 4);
-  } else if (beat === 8) {
-    const bx = Math.round(hx + 58 + p * 82), bw = Math.max(10, bx - hx - 54);
-    ctx.fillStyle = "rgba(255,216,77,0.48)"; ctx.fillRect(hx + 56, 64, bw, 28);
-    ctx.fillStyle = "#ffffff"; ctx.fillRect(hx + 56, 72, bw, 12);
-    drawArcWave(ctx, Math.min(mx + 24, bx), 78, 26, "#ffd84d", 4);
-    if (p > 0.24) drawSparks(ctx, mx + mSize / 2, 76, 14, 34, "#ff5b5b", "#ffd84d", p);
+  } else if (beat === 5 && p > 0.24 && p < 0.88) {
+    const t = (p - 0.24) / 0.64;
+    drawFxStrip(ctx, fxMap, "double_slash", t, mx + 14, 74, 90, 64);
+    drawFxStrip(ctx, fxMap, "spark", (t * 1.4) % 1, mx + 18, 76, 62, 46);
+  } else if (beat === 6 && p > 0.30 && p < 0.86) {
+    const t = (p - 0.30) / 0.56;
+    drawFxStrip(ctx, fxMap, "shield", t, hx + 46, hy + 36, 78, 62);
+    drawFxStrip(ctx, fxMap, "spark", t, hx + 56, hy + 36, 58, 44);
+  } else if (beat === 8 && p > 0.10) {
+    const t = Math.min(1, (p - 0.10) / 0.85);
+    drawFxStrip(ctx, fxMap, "beam", (t * 1.8) % 1, hx + 106, 76, 134, 58);
+    if (p > 0.22) drawFxStrip(ctx, fxMap, "crit", (p - 0.22) / 0.78, mx + mSize / 2, 76, 92, 66);
   } else if (beat === 9 && p < 0.65) {
-    ctx.fillStyle = "rgba(220,220,235,0.68)";
-    ctx.fillRect(mx + 18, Math.round(my + 8 - p * 16), 5, 5);
-    ctx.fillRect(mx + 34, Math.round(my + 16 - p * 14), 4, 4);
+    drawFxStrip(ctx, fxMap, "spark", p / 0.65, mx + 24, my + 16, 48, 36);
   }
   ctx.restore();
 }
@@ -231,13 +244,16 @@ export function mountStageAnimator(canvasEl) {
   const walkImg = mode === "march" ? loadStageImg(saSpriteUrl("hero_walk")) : null;
   const battleImg = mode === "battle" ? loadStageImg(saSpriteUrl("hero_battle")) : null;
   const monImg = mode === "battle" ? loadStageImg(saSpriteUrl(`mon_${monKey}`)) : null;
+  const fxMap = mode === "battle"
+    ? Object.fromEntries(Object.keys(FX_DEFS).map((k) => [k, loadStageImg(saSpriteUrl(`fx_${k}`))]))
+    : null;
   const t0 = performance.now();
 
   function tick(now) {
     if (!canvasEl.isConnected) { stageRafId = 0; return; }
     const sec = (now - t0) / 1000;
     ctx.imageSmoothingEnabled = false;
-    if (mode === "battle") renderBattleFrame(ctx, sec, bgImg, battleImg, monImg, isBoss);
+    if (mode === "battle") renderBattleFrame(ctx, sec, bgImg, battleImg, monImg, fxMap, isBoss);
     else renderMarchFrame(ctx, sec, bgImg, walkImg, bgKey);
     stageRafId = requestAnimationFrame(tick);
   }

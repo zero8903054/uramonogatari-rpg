@@ -6,7 +6,7 @@ import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderScrollMapHtml } from "./scrollArt.js?v=20261219i";
-import { mountStageAnimator, stopStageAnimator } from "./stageAnimator.js?v=20261219j";
+import { mountStageAnimator, stopStageAnimator } from "./stageAnimator.js?v=20261219m";
 
 export const renderDemonMapHtml = renderScrollMapHtml;
 

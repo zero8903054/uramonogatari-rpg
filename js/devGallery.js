@@ -6,12 +6,19 @@ import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
 import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219i";
 
-const DEV_VER = "20261219j";
+const DEV_VER = "20261219m";
 
 const DEV_SCENE_ASSETS = [
   { key: "party_cheer", group: "sprites", label: "小隊歡呼動圖 (party_cheer)" },
   { key: "hero_walk", group: "sprites", label: "英雄正側面行軍 (hero_walk)", stripFrames: 4, fps: 6 },
   { key: "hero_battle", group: "sprites", label: "英雄 6 招式戰鬥 (hero_battle)", stripFrames: 6, fps: 3 },
+  { key: "fx_shield", group: "sprites", label: "點陣特效：盾防護罩 (fx_shield)", stripFrames: 12, fps: 10 },
+  { key: "fx_slash", group: "sprites", label: "點陣特效：斬擊弧光 (fx_slash)", stripFrames: 12, fps: 12 },
+  { key: "fx_double_slash", group: "sprites", label: "點陣特效：二連十字斬 (fx_double_slash)", stripFrames: 12, fps: 12 },
+  { key: "fx_charge", group: "sprites", label: "點陣特效：舉劍聚氣光柱 (fx_charge)", stripFrames: 12, fps: 10 },
+  { key: "fx_beam", group: "sprites", label: "點陣特效：黃金絕招光束 (fx_beam)", stripFrames: 12, fps: 12 },
+  { key: "fx_crit", group: "sprites", label: "點陣特效：重創爆擊星爆 (fx_crit)", stripFrames: 12, fps: 12 },
+  { key: "fx_spark", group: "sprites", label: "點陣特效：打擊火花 (fx_spark)", stripFrames: 10, fps: 12 },
   { key: "mon_slime", group: "sprites", label: "史萊姆王 16 格呼吸 (mon_slime)" },
   { key: "mon_golem", group: "sprites", label: "岩石魔像 16 格呼吸 (mon_golem)" },
   { key: "mon_wyvern", group: "sprites", label: "火炎飛龍 16 格呼吸 (mon_wyvern)" },
@@ -86,10 +93,12 @@ export function createDevGalleryModule(store) {
         const ctx = it.cv.getContext("2d");
         if (!ctx) continue;
         const fi = Math.floor(sec * it.fps) % it.frames;
-        const fw = it.im.naturalWidth / it.frames;
+        const fw = it.im.naturalWidth / it.frames, fh = it.im.naturalHeight;
+        const sc = Math.min(it.cv.width / fw, it.cv.height / fh);
+        const dw = Math.round(fw * sc), dh = Math.round(fh * sc);
         ctx.imageSmoothingEnabled = false;
         ctx.clearRect(0, 0, it.cv.width, it.cv.height);
-        ctx.drawImage(it.im, fi * fw, 0, fw, it.im.naturalHeight, 0, 0, it.cv.width, it.cv.height);
+        ctx.drawImage(it.im, fi * fw, 0, fw, fh, Math.round((it.cv.width - dw) / 2), Math.round((it.cv.height - dh) / 2), dw, dh);
       }
     }, 120);
   }
