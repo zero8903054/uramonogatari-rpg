@@ -190,14 +190,15 @@ export function createStore(initialData) {
     const rescueCount = Object.values(state.questChecks).filter((c) => c.rescued).length;
     const rescueBonus = rescueCount * r.rescueBonusExp;
     const activeEv = (data.randomEvents || []).find((x) => x.id === state.activeRandomEventId);
-    const eventBonus = Number(activeEv?.expBonus || 0);
+    const eventBonusRate = Number(activeEv?.expBonusRate || 0);
+    const eventBonus = eventBonusRate > 0 ? Math.round(base * eventBonusRate) : 0;
     const total = base + coopBonus + rescueBonus + eventBonus;
     const roleExp = Math.round(total * (r.roleExpQuestRate ?? 0.5));
     const earnedGp =
       r.baseClearGp +
       rescueCount * r.rescueBonusGp +
       (state.activeQuestCoop ? r.coopBonusGp : 0);
-    return { base, coopBonus, rescueBonus, eventBonus, total, roleExp, earnedGp };
+    return { base, coopBonus, rescueBonus, eventBonusRate, eventBonus, total, roleExp, earnedGp };
   }
 
   function addRoleExp(amount) {

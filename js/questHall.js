@@ -4,8 +4,8 @@ import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261219e";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219e";
+import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261219f";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219f";
 
 export function createQuestHallModule(store, router, onEnsureParty, onStartMission, onOpenCampaign) {
   const { data, state } = store;
@@ -204,12 +204,6 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
       sopEl.style.display = q.sopRule ? "" : "none";
       sopEl.innerHTML = q.sopRule ? `${uiIcon("bulb", "ic-sm ic-gold")}<span>${esc(q.sopRule)}</span>` : "";
     }
-    const evEl = $("qs-random-event");
-    const activeEv = (data.randomEvents || []).find((x) => x.id === state.activeRandomEventId) || null;
-    if (evEl) {
-      evEl.style.display = activeEv ? "" : "none";
-      evEl.innerHTML = activeEv ? renderDqBattleEventHtml(activeEv) : "";
-    }
     $("qs-exp-internal").textContent = `+${q.baseExp} EXP`;
     $("qs-exp-public").textContent = `+${Math.round(q.baseExp * data.config.rewards.publicMultiplier)} EXP`;
     qsa("qs-mode-bar", ".mode-box").forEach((b) =>
@@ -218,10 +212,16 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
     $("qs-coop-check").checked = state.activeQuestCoop;
 
     const rew = store.calcQuestReward(q);
+    const evEl = $("qs-random-event");
+    const activeEv = (data.randomEvents || []).find((x) => x.id === state.activeRandomEventId) || null;
+    if (evEl) {
+      evEl.style.display = activeEv ? "" : "none";
+      evEl.innerHTML = activeEv ? renderDqBattleEventHtml(activeEv, { expGain: rew.eventBonus }) : "";
+    }
     const tags = [
       state.activeQuestMode === "public" ? t("questSetup.tag.public", { mult: data.config.rewards.publicMultiplier.toFixed(1) }) : "",
       rew.coopBonus > 0 ? t("questSetup.tag.coop", { exp: rew.coopBonus }) : "",
-      rew.eventBonus > 0 ? t("questSetup.tag.event", { exp: rew.eventBonus }) : ""
+      rew.eventBonus > 0 ? t("questSetup.tag.event", { pct: Math.round(rew.eventBonusRate * 100), exp: rew.eventBonus }) : ""
     ].filter(Boolean);
     $("qs-total-exp").textContent = `+${rew.total} EXP${tags.length ? `（${tags.join("・")}）` : ""}`;
   }

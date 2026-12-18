@@ -3,7 +3,7 @@
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 
-const MAP_ASSET_VER = "20261219e";
+const MAP_ASSET_VER = "20261219f";
 
 function getScrollMapSrc(campaign) {
   const key = campaign?.mapKey || campaign?.questId || "lv3_01";
@@ -27,16 +27,19 @@ export function getRandomEventSrc(imgKey) {
 
 export function renderDqBattleEventHtml(ev, opts = {}) {
   if (!ev) return "";
-  const expBonus = Number(ev.expBonus || 0);
+  const pct = Math.round(Number(ev.expBonusRate || 0) * 100);
+  const expGain = Number(opts.expGain || 0);
   const headLeft = opts.label || t("questSetup.eventTitle");
-  const headRight = expBonus > 0 ? `+${expBonus} EXP` : "";
-  const bonusLine = expBonus > 0
-    ? `<span class="dq-event-bonus">▶ ${esc(t("questSetup.eventBonusLine", { exp: expBonus }))}</span>`
+  const headRight = pct > 0 ? `+${pct}% EXP` : "";
+  const bonusLine = pct > 0
+    ? (expGain > 0
+      ? `<span class="dq-event-bonus">▶ ${esc(t("questSetup.eventBonusLine", { pct, exp: expGain }))}</span>`
+      : `<span class="dq-event-bonus">▶ ${esc(t("questSetup.eventBonusPctOnly", { pct }))}</span>`)
     : "";
   return `<div class="dq-battle-box" role="region" aria-label="${esc(headLeft)}">
     <div class="dq-battle-bar"><span>${esc(headLeft)}</span>${headRight ? `<span class="dq-battle-exp-pill">${esc(headRight)}</span>` : ""}</div>
     <div class="dq-battle-stage">
-      <img class="dq-battle-sprite" src="${getRandomEventSrc(ev.img)}" alt="${esc(ev.text)}" width="128" height="96" decoding="async" />
+      <img class="dq-battle-sprite" src="${getRandomEventSrc(ev.img)}" alt="${esc(ev.text)}" width="56" height="56" decoding="async" />
     </div>
     <div class="dq-event-dialog">
       <span class="dq-event-text">▶ ${esc(ev.text)}</span>

@@ -2,61 +2,61 @@
   {
     "id": "ev_01",
     "img": "ev_01",
-    "expBonus": 15,
+    "expBonusRate": 0.15,
     "text": "みちばたで でかいイヌが ゆうしゃを さんぽさせていた。"
   },
   {
     "id": "ev_02",
     "img": "ev_02",
-    "expBonus": 20,
+    "expBonusRate": 0.2,
     "text": "スライムが ろじうらで まじめに たこやきを やいていた。"
   },
   {
     "id": "ev_03",
     "img": "ev_03",
-    "expBonus": 10,
+    "expBonusRate": 0.1,
     "text": "ゴブリンが 2ひき みちのまんなかで バドミントンに むちゅうだ。"
   },
   {
     "id": "ev_04",
     "img": "ev_04",
-    "expBonus": 25,
+    "expBonusRate": 0.25,
     "text": "じゅうそうびの オークが ミニさんりんしゃで ばくそうしていった。"
   },
   {
     "id": "ev_05",
     "img": "ev_05",
-    "expBonus": 18,
+    "expBonusRate": 0.18,
     "text": "がいこつへいが いわにすわって とらねこを もふもふしている。"
   },
   {
     "id": "ev_06",
     "img": "ev_06",
-    "expBonus": 22,
+    "expBonusRate": 0.22,
     "text": "トレントが とくだい タピオカミルクティーを かかえて さんぽ中だ。"
   },
   {
     "id": "ev_07",
     "img": "ev_07",
-    "expBonus": 40,
+    "expBonusRate": 0.4,
     "text": "レッドドラゴンが アヒルのひなの おうだんを まもっていた。"
   },
   {
     "id": "ev_08",
     "img": "ev_08",
-    "expBonus": 30,
+    "expBonusRate": 0.3,
     "text": "おうさまが どぶのフタに むかって しんけんに つりをしている。"
   },
   {
     "id": "ev_09",
     "img": "ev_09",
-    "expBonus": 35,
+    "expBonusRate": 0.35,
     "text": "ミミックが サングラスで ハンモックにねて ヤシのみを のんでいた。"
   },
   {
     "id": "ev_10",
     "img": "ev_10",
-    "expBonus": 50,
+    "expBonusRate": 0.5,
     "text": "ガーゴイルが 2ひき ゴミだしとうばんを じゃんけんで あらそっている。"
   }
 ]
