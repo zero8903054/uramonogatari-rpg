@@ -415,6 +415,8 @@
   "campaign.btnHallContinue": "進入戰役地圖（{cur}/{total}）",
   "campaign.btnHallViewMap": "檢視通關地圖",
   "campaign.btnRailOpenMap": "開啟完整地圖",
+  "campaign.epilogueBanner": "終章「{epilogue}」已開啟",
+  "campaign.toast.epilogueUnlocked": "戰役破關！【{guild}】擊破魔王城，終章「{epilogue}」已開啟！（公會 +{exp}／個人 +{roleExp} EXP／+{gp} GP）",
   "campaign.toast.stageCleared": "【{stage}】通關！地圖已向下驅散迷霧（公會 +{exp}／個人 +{roleExp} EXP／+{gp} GP）",
   "campaign.toast.allCleared": "全階段制霸！【{guild}】完成遠征大業！（公會 +{exp}／個人 +{roleExp} EXP／+{gp} GP）"
 }

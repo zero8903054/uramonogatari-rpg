@@ -415,6 +415,8 @@
   "campaign.btnHallContinue": "遠征マップへ（{cur}/{total}）",
   "campaign.btnHallViewMap": "制覇マップを見る",
   "campaign.btnRailOpenMap": "全体マップ",
+  "campaign.epilogueBanner": "終章「{epilogue}」解放済",
+  "campaign.toast.epilogueUnlocked": "決戦クリア！【{guild}】魔王城を攻略し、終章「{epilogue}」が解放された！（ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP）",
   "campaign.toast.stageCleared": "【{stage}】踏破！マップの霧が晴れたぞ（ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP）",
   "campaign.toast.allCleared": "全章制覇！【{guild}】遠征を完遂した！（ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP）"
 }

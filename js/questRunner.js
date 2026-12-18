@@ -223,27 +223,38 @@ export function createQuestRunnerModule(store, router, partyMod) {
       });
       if (state.questHistory.length > 30) state.questHistory.length = 30;
       const isStage = Boolean(q.parentQuestId && q.stageIdx != null);
-      let campAllCleared = false;
+      let campAllCleared = false, epilogueJustUnlocked = false, epilogueName = "";
       if (isStage) {
         if (!state.campaignProgress || typeof state.campaignProgress !== "object") state.campaignProgress = {};
         const rec = state.campaignProgress[q.parentQuestId] || { started: true, cleared: [] };
         rec.started = true;
-        const set = new Set(Array.isArray(rec.cleared) ? rec.cleared : []);
+        const prevSet = new Set(Array.isArray(rec.cleared) ? rec.cleared : []);
+        const set = new Set(prevSet);
         set.add(q.stageIdx);
         rec.cleared = [...set].sort((a, b) => a - b);
         state.campaignProgress[q.parentQuestId] = rec;
         state.activeCampaignId = q.parentQuestId;
         const camp = data.campaigns?.[q.parentQuestId];
-        if (camp && rec.cleared.length >= camp.stages.length) {
-          campAllCleared = true;
-          state.clearedQuests[q.parentQuestId] = (state.clearedQuests[q.parentQuestId] || 0) + 1;
+        if (camp) {
+          const mainIdx = camp.stages.map((s, i) => (s.isEpilogue ? -1 : i)).filter((i) => i >= 0);
+          const hasEpi = mainIdx.length < camp.stages.length;
+          const wasMain = mainIdx.every((i) => prevSet.has(i));
+          const nowMain = mainIdx.every((i) => set.has(i));
+          if (nowMain && !wasMain) {
+            state.clearedQuests[q.parentQuestId] = (state.clearedQuests[q.parentQuestId] || 0) + 1;
+            if (hasEpi) { epilogueJustUnlocked = true; epilogueName = camp.epilogueName || "凱旋記"; }
+          }
+          if (rec.cleared.length >= camp.stages.length) campAllCleared = true;
         }
       }
       state.activeQuestId = null;
       state.activeStageIdx = null;
       const newLv = store.getLevelInfo().lv;
       store.saveState();
-      if (newLv > oldLv) {
+      if (epilogueJustUnlocked) {
+        Audio.playLevelUp();
+        router.showToast(t("campaign.toast.epilogueUnlocked", { guild: state.guildName, epilogue: epilogueName, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "crown");
+      } else if (newLv > oldLv) {
         Audio.playLevelUp();
         router.showToast(t("questPeer.toast.levelUp", { guild: state.guildName, lv: newLv, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "crown");
         state.questFilter = `lv${Math.min(3, newLv)}`;

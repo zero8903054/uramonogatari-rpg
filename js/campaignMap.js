@@ -22,16 +22,23 @@ export function getCampaignById(data, questId) {
 }
 
 export function getCampaignProgress(state, campaign) {
-  const total = campaign?.stages?.length || 0;
+  const stages = campaign?.stages || [];
   const rec = (state.campaignProgress && campaign && state.campaignProgress[campaign.questId]) || null;
   const clearedArr = Array.isArray(rec?.cleared) ? rec.cleared : [];
-  const clearedSet = new Set(clearedArr.filter((i) => Number.isInteger(i) && i >= 0 && i < total));
+  const clearedSet = new Set(clearedArr.filter((i) => Number.isInteger(i) && i >= 0 && i < stages.length));
   const started = Boolean(rec?.started || clearedSet.size > 0);
-  let nextIdx = 0;
-  while (nextIdx < total && clearedSet.has(nextIdx)) nextIdx++;
-  const isAllCleared = total > 0 && clearedSet.size >= total;
-  const pct = total ? Math.round((clearedSet.size / total) * 100) : 0;
-  return { started, clearedSet, clearedCount: clearedSet.size, total, nextIdx, isAllCleared, pct };
+  const mainIndices = stages.map((s, i) => (s.isEpilogue ? -1 : i)).filter((i) => i >= 0);
+  const hasEpilogue = mainIndices.length < stages.length;
+  const mainCleared = mainIndices.length > 0 && mainIndices.every((i) => clearedSet.has(i));
+  const epilogueUnlocked = hasEpilogue && mainCleared;
+  const visibleStages = stages.map((st, idx) => ({ st, idx })).filter(({ st }) => !st.isEpilogue || mainCleared);
+  const total = visibleStages.length;
+  const clearedCount = visibleStages.filter(({ idx }) => clearedSet.has(idx)).length;
+  const nextEntry = visibleStages.find(({ idx }) => !clearedSet.has(idx));
+  const nextIdx = nextEntry ? nextEntry.idx : stages.length;
+  const isAllCleared = total > 0 && clearedCount >= total;
+  const pct = total ? Math.round((clearedCount / total) * 100) : 0;
+  return { started, clearedSet, clearedCount, total, nextIdx, isAllCleared, mainCleared, epilogueUnlocked, visibleStages, pct };
 }
 
 export function getStartedCampaignIds(data, state) {
@@ -68,9 +75,9 @@ export function buildStageVirtualQuest(data, questId, stageIdx) {
 export function renderDemonMapHtml(campaign, progress, opts = {}) {
   const compact = Boolean(opts.compact);
   const interactive = opts.interactive !== false;
-  const stages = campaign.stages || [];
-  const nodesHtml = stages
-    .map((st, idx) => {
+  const entries = progress.visibleStages || (campaign.stages || []).map((st, idx) => ({ st, idx }));
+  const nodesHtml = entries
+    .map(({ st, idx }, pos) => {
       const isCleared = progress.clearedSet.has(idx);
       const isCurrent = !progress.isAllCleared && idx === progress.nextIdx;
       const isLocked = !isCleared && !isCurrent;
@@ -94,7 +101,7 @@ export function renderDemonMapHtml(campaign, progress, opts = {}) {
       const attrs = interactive
         ? `type="button" data-camp-id="${esc(campaign.questId)}" data-stage-idx="${idx}"`
         : "";
-      const linkHtml = idx < stages.length - 1
+      const linkHtml = pos < entries.length - 1
         ? `<div class="dmap-link ${isCleared ? "is-lit" : "is-fog"}" aria-hidden="true"><span></span></div>`
         : "";
 
@@ -146,11 +153,13 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
     const camp = getCampaignById(data, campId);
     if (!camp) return router.goToPage("page-quest-hall");
     const prog = getCampaignProgress(state, camp);
-    const totalExp = camp.stages.reduce((acc, s) => acc + s.exp, 0);
-    const earnedExp = camp.stages.reduce((acc, s, i) => acc + (prog.clearedSet.has(i) ? s.exp : 0), 0);
+    const totalExp = prog.visibleStages.reduce((acc, { st }) => acc + st.exp, 0);
+    const earnedExp = prog.visibleStages.reduce((acc, { st, idx }) => acc + (prog.clearedSet.has(idx) ? st.exp : 0), 0);
 
     $("camp-title").textContent = camp.title;
-    $("camp-subtitle").textContent = camp.subtitle;
+    $("camp-subtitle").textContent = prog.epilogueUnlocked && camp.epilogueName
+      ? `${camp.subtitle} · ${t("campaign.epilogueBanner", { epilogue: camp.epilogueName })}`
+      : camp.subtitle;
     $("camp-progress-pill").textContent = prog.isAllCleared
       ? t("campaign.statusAllCleared")
       : t("campaign.progressCount", { cur: prog.clearedCount, total: prog.total });
@@ -158,8 +167,8 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
     $("camp-exp-summary").textContent = t("campaign.expSummary", { earned: earnedExp, total: totalExp });
     $("camp-exp-fill").style.width = `${prog.pct}%`;
 
-    $("camp-stage-list").innerHTML = camp.stages
-      .map((st, idx) => {
+    $("camp-stage-list").innerHTML = prog.visibleStages
+      .map(({ st, idx }) => {
         const isCleared = prog.clearedSet.has(idx);
         const isCurrent = !prog.isAllCleared && idx === prog.nextIdx;
         const isLocked = !isCleared && !isCurrent;
