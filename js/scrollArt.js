@@ -1,19 +1,13 @@
-// 戰役連貫 3 倍長條卷軸地圖（每次展開 1/3 段）＋右下獨立敵人遭遇對戰點陣圖框
+// 戰役上方 20 秒點陣動態場景框（行軍捲軸／10 動作戰鬥／凱旋）＋ 下方 3 段連貫動態粗像素卷軸地圖
 
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 
-const MAP_ASSET_VER = "20261218f";
+const MAP_ASSET_VER = "20261218i";
 
 function getScrollMapSrc() {
   return (typeof window !== "undefined" && window.EMBEDDED_SCROLL_MAP)
     || `assets/campaign_scroll_map.webp?v=${MAP_ASSET_VER}`;
-}
-
-function getBattleSrc(artKey) {
-  const k = artKey || "slime";
-  return (typeof window !== "undefined" && window.EMBEDDED_CAMPAIGN_BATTLES && window.EMBEDDED_CAMPAIGN_BATTLES[k])
-    || `assets/campaign_battles/${k}.webp?v=${MAP_ASSET_VER}`;
 }
 
 export function renderScrollMapHtml(campaign, progress, opts = {}) {
@@ -25,7 +19,7 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
     ? entries[entries.length - 1]
     : entries.find(({ idx }) => idx === progress.nextIdx) || entries[0];
 
-  // 3 段連貫長型地圖：預設顯示當前 1 段；展開已破關任務時向上延伸顯示先前區域（最多 3 段），且底端不劇透未解鎖段
+  // 3 段連貫長型地圖：預設顯示當前 1 段；展開已破關任務時向上延伸顯示先前區域（最多 3 段）
   const mainPos = mainEntries.findIndex(({ idx }) => idx === curEntry?.idx);
   let ratio = 0;
   if (progress.isAllCleared || curEntry?.st?.isEpilogue || curEntry?.st?.isBoss) {
@@ -54,37 +48,43 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
       ? t("campaign.scrollBottomBoss")
       : t("campaign.scrollBottomEnd");
 
-  const spotLabel = curEntry?.st?.spot || curEntry?.st?.name || "";
+  const st = curEntry?.st || {};
+  const spotLabel = st.spot || st.name || "";
   const stageBadge = progress.isAllCleared
     ? `✓ ${t("campaign.statusAllCleared")}`
-    : `▶ ${curEntry?.st?.code || ""}`;
+    : `▶ ${st.code || ""}`;
 
-  // 右上獨立框（卷軸上方）：本關卡區域魔王／遭遇敵人＋英雄對戰點陣圖＋敵人名稱
-  const st = curEntry?.st || {};
-  const enemyArt = st.enemyArt || (st.isEpilogue ? "triumph" : st.isBoss ? "boss" : "slime");
-  const enemyName = st.enemyName || st.spot || st.name || "";
-  const encounterKicker = st.isEpilogue
+  // 右上獨立框（卷軸上方）：依 sceneMode 切換「正側面往右走 20 秒行軍捲軸」或「10 動作 20 秒戰鬥動畫」
+  const mode = st.sceneMode || (st.isEpilogue ? "victory" : st.isBoss ? "battle" : "march");
+  const bgKey = st.bgKey || "camp_meadow";
+  const monKey = st.enemyArt || (st.isBoss ? "boss" : "slime");
+  const kicker = mode === "victory"
     ? t("campaign.battleKickerEpilogue")
-    : st.isBoss
-      ? t("campaign.battleKickerBoss")
-      : t("campaign.battleKicker");
-  const battleCls = [
+    : mode === "march"
+      ? t("campaign.marchKicker")
+      : st.isBoss
+        ? t("campaign.battleKickerBoss")
+        : t("campaign.battleKicker");
+  const caption = mode === "march" ? spotLabel : (st.enemyName || spotLabel);
+  const boxCls = [
     "camp-battle-box",
-    st.isBoss ? "is-boss" : "",
-    st.isEpilogue ? "is-epilogue" : ""
+    mode === "march" ? "is-march" : "",
+    mode === "battle" && st.isBoss ? "is-boss" : "",
+    mode === "victory" ? "is-epilogue" : ""
   ].filter(Boolean).join(" ");
+
   const sceneTag = interactive ? "button" : "div";
   const sceneAttrs = interactive && curEntry
     ? `type="button" data-camp-id="${esc(campaign.questId)}" data-stage-idx="${curEntry.idx}"`
     : "";
 
   return `<div class="camp-right-stack">
-    <div class="${battleCls}">
-      <div class="camp-battle-head">${esc(encounterKicker)}</div>
+    <div class="${boxCls}">
+      <div class="camp-battle-head">${esc(kicker)}</div>
       <div class="camp-battle-frame">
-        <img class="camp-battle-img" src="${getBattleSrc(enemyArt)}" alt="${esc(enemyName)}" width="240" height="180" decoding="async" />
+        <canvas id="camp-stage-canvas" class="camp-stage-canvas" width="160" height="100" data-mode="${esc(mode)}" data-bg="${esc(bgKey)}" data-mon="${esc(monKey)}" data-boss="${st.isBoss ? "1" : "0"}" aria-label="${esc(caption)}"></canvas>
       </div>
-      <div class="camp-battle-enemy-name">${esc(enemyName)}</div>
+      <div class="camp-battle-enemy-name">${esc(caption)}</div>
     </div>
 
     <div class="dscroll-shell" data-shown-segs="${shownSegs}">

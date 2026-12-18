@@ -54,7 +54,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "旅立ちのスライム"
+        "enemyName": "旅立ちのスライム",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv3_01_s1",
@@ -104,7 +106,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "整備草原スライム群"
+        "enemyName": "整備草原スライム群",
+        "sceneMode": "battle",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv3_01_s2",
@@ -154,7 +158,9 @@
           }
         ],
         "enemyArt": "goblin",
-        "enemyName": "霧の森のゴブリン"
+        "enemyName": "霧の森のゴブリン",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv3_01_s3",
@@ -204,7 +210,9 @@
           }
         ],
         "enemyArt": "golem",
-        "enemyName": "加賀温泉ゴーレム"
+        "enemyName": "加賀温泉ゴーレム",
+        "sceneMode": "battle",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv3_01_s4",
@@ -254,7 +262,9 @@
           }
         ],
         "enemyArt": "wyvern",
-        "enemyName": "試練の溶岩炎竜"
+        "enemyName": "試練の溶岩炎竜",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv3_01_s5",
@@ -304,7 +314,9 @@
           }
         ],
         "enemyArt": "knight",
-        "enemyName": "黒曜の暗黒騎士"
+        "enemyName": "黒曜の暗黒騎士",
+        "sceneMode": "battle",
+        "bgKey": "fortress_gate"
       },
       {
         "id": "lv3_01_s6",
@@ -355,7 +367,9 @@
           }
         ],
         "enemyArt": "boss",
-        "enemyName": "最終発表の大魔王"
+        "enemyName": "最終発表の大魔王",
+        "sceneMode": "battle",
+        "bgKey": "fortress_gate"
       },
       {
         "id": "lv3_01_s7",
@@ -406,7 +420,9 @@
           }
         ],
         "enemyArt": "triumph",
-        "enemyName": "栄光継承の鳳凰"
+        "enemyName": "栄光継承の鳳凰",
+        "sceneMode": "victory",
+        "bgKey": "camp_meadow"
       }
     ]
   },
@@ -464,7 +480,9 @@
           }
         ],
         "enemyArt": "book",
-        "enemyName": "秘典の魔導書妖"
+        "enemyName": "秘典の魔導書妖",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_02_s1",
@@ -513,8 +531,10 @@
             "text": "付箋ボードと対話風景を撮影し、ギルド読書リストへ追記"
           }
         ],
-        "enemyArt": "goblin",
-        "enemyName": "思弁の迷霧ゴブリン"
+        "enemyArt": "book",
+        "enemyName": "思弁の迷霧ゴブリン",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_02_s2",
@@ -564,8 +584,10 @@
             "text": "全員で本を掲げた記念写真を撮り、全3冊の名言カード集を作成"
           }
         ],
-        "enemyArt": "boss",
-        "enemyName": "秘典大殿堂の魔王"
+        "enemyArt": "book",
+        "enemyName": "秘典大殿堂の魔王",
+        "sceneMode": "battle",
+        "bgKey": "fortress_gate"
       }
     ]
   },
@@ -623,7 +645,9 @@
           }
         ],
         "enemyArt": "book",
-        "enemyName": "古書のページ魔偶"
+        "enemyName": "古書のページ魔偶",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_03_s1",
@@ -672,8 +696,10 @@
             "text": "中盤マップや白板ノート、みんなの付箋箇所を撮影"
           }
         ],
-        "enemyArt": "goblin",
-        "enemyName": "深部書林のゴブリン"
+        "enemyArt": "book",
+        "enemyName": "深部書林のゴブリン",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_03_s2",
@@ -723,8 +749,10 @@
             "text": "完読記念集合写真を撮影し、3回分の名言まとめカードを作成"
           }
         ],
-        "enemyArt": "boss",
-        "enemyName": "古書聖殿の大魔王"
+        "enemyArt": "book",
+        "enemyName": "古書聖殿の大魔王",
+        "sceneMode": "battle",
+        "bgKey": "fortress_gate"
       }
     ]
   },
@@ -782,7 +810,9 @@
           }
         ],
         "enemyArt": "book",
-        "enemyName": "閃光魔導書モンスター"
+        "enemyName": "閃光魔導書モンスター",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_04_s1",
@@ -831,8 +861,10 @@
             "text": "本の交換シーンと展示テーブルを撮影しギルド蔵書リストを更新"
           }
         ],
-        "enemyArt": "goblin",
-        "enemyName": "異分野書庫ゴブリン"
+        "enemyArt": "book",
+        "enemyName": "異分野書庫ゴブリン",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_04_s2",
@@ -883,7 +915,9 @@
           }
         ],
         "enemyArt": "boss",
-        "enemyName": "万象書塔の大魔王"
+        "enemyName": "万象書塔の大魔王",
+        "sceneMode": "battle",
+        "bgKey": "fortress_gate"
       }
     ]
   },
@@ -941,7 +975,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "開幕ウォームスライム"
+        "enemyName": "開幕ウォームスライム",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_05_s1",
@@ -991,7 +1027,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "筋肉痛スライム"
+        "enemyName": "筋肉痛スライム",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_05_s2",
@@ -1041,7 +1079,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "三日坊主スライム"
+        "enemyName": "三日坊主スライム",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_05_s3",
@@ -1091,7 +1131,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "草原スクワットスライム"
+        "enemyName": "草原スクワットスライム",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_05_s4",
@@ -1141,7 +1183,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "鍛錬スライム兵"
+        "enemyName": "鍛錬スライム兵",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_05_s5",
@@ -1191,7 +1235,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "第1週合同練キングスライム"
+        "enemyName": "第1週合同練キングスライム",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_05_s6",
@@ -1240,8 +1286,10 @@
             "text": "Day 7 の報告ショットを集めて完走動画用にアーカイブ"
           }
         ],
-        "enemyArt": "goblin",
-        "enemyName": "怠惰の森ゴブリン"
+        "enemyArt": "golem",
+        "enemyName": "怠惰の森ゴブリン",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_05_s7",
@@ -1290,8 +1338,10 @@
             "text": "Day 8 の報告ショットを集めて完走動画用にアーカイブ"
           }
         ],
-        "enemyArt": "goblin",
-        "enemyName": "疾風インターバルゴブリン"
+        "enemyArt": "golem",
+        "enemyName": "疾風インターバルゴブリン",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_05_s8",
@@ -1340,8 +1390,10 @@
             "text": "Day 9 の報告ショットを集めて完走動画用にアーカイブ"
           }
         ],
-        "enemyArt": "goblin",
-        "enemyName": "離脱誘惑ゴブリン長"
+        "enemyArt": "golem",
+        "enemyName": "離脱誘惑ゴブリン長",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_05_s9",
@@ -1390,8 +1442,10 @@
             "text": "Day 10 の報告ショットを集めて完走動画用にアーカイブ"
           }
         ],
-        "enemyArt": "golem",
-        "enemyName": "山岳コアゴーレム"
+        "enemyArt": "wyvern",
+        "enemyName": "山岳コアゴーレム",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv2_05_s10",
@@ -1440,8 +1494,10 @@
             "text": "Day 11 の報告ショットを集めて完走動画用にアーカイブ"
           }
         ],
-        "enemyArt": "golem",
-        "enemyName": "持久巡航ゴーレム"
+        "enemyArt": "wyvern",
+        "enemyName": "持久巡航ゴーレム",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv2_05_s11",
@@ -1490,8 +1546,10 @@
             "text": "Day 12 の報告ショットを集めて完走動画用にアーカイブ"
           }
         ],
-        "enemyArt": "golem",
-        "enemyName": "第2週合同練メガゴーレム"
+        "enemyArt": "wyvern",
+        "enemyName": "第2週合同練メガゴーレム",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv2_05_s12",
@@ -1541,7 +1599,9 @@
           }
         ],
         "enemyArt": "wyvern",
-        "enemyName": "サーキット炎竜"
+        "enemyName": "サーキット炎竜",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv2_05_s13",
@@ -1591,7 +1651,9 @@
           }
         ],
         "enemyArt": "wyvern",
-        "enemyName": "瞬発試練の炎竜"
+        "enemyName": "瞬発試練の炎竜",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv2_05_s14",
@@ -1641,7 +1703,9 @@
           }
         ],
         "enemyArt": "wyvern",
-        "enemyName": "皆勤関門の赤炎竜"
+        "enemyName": "皆勤関門の赤炎竜",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv2_05_s15",
@@ -1691,7 +1755,9 @@
           }
         ],
         "enemyArt": "knight",
-        "enemyName": "黒曜持久の暗黒騎士"
+        "enemyName": "黒曜持久の暗黒騎士",
+        "sceneMode": "march",
+        "bgKey": "fortress_gate"
       },
       {
         "id": "lv2_05_s16",
@@ -1741,7 +1807,9 @@
           }
         ],
         "enemyArt": "knight",
-        "enemyName": "決戦前夜の門番騎士"
+        "enemyName": "決戦前夜の門番騎士",
+        "sceneMode": "march",
+        "bgKey": "fortress_gate"
       },
       {
         "id": "lv2_05_s17",
@@ -1792,7 +1860,9 @@
         ],
         "isBoss": true,
         "enemyArt": "boss",
-        "enemyName": "18日完走・最終大魔王"
+        "enemyName": "18日完走・最終大魔王",
+        "sceneMode": "battle",
+        "bgKey": "fortress_gate"
       }
     ]
   }

@@ -54,7 +54,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "啟程史萊姆"
+        "enemyName": "啟程史萊姆",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv3_01_s1",
@@ -104,7 +106,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "整備史萊姆群"
+        "enemyName": "整備史萊姆群",
+        "sceneMode": "battle",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv3_01_s2",
@@ -154,7 +158,9 @@
           }
         ],
         "enemyArt": "goblin",
-        "enemyName": "迷霧林間哥布林"
+        "enemyName": "迷霧林間哥布林",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv3_01_s3",
@@ -204,7 +210,9 @@
           }
         ],
         "enemyArt": "golem",
-        "enemyName": "加賀溫泉石魔像"
+        "enemyName": "加賀溫泉石魔像",
+        "sceneMode": "battle",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv3_01_s4",
@@ -254,7 +262,9 @@
           }
         ],
         "enemyArt": "wyvern",
-        "enemyName": "試煉熔岩炎龍"
+        "enemyName": "試煉熔岩炎龍",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv3_01_s5",
@@ -304,7 +314,9 @@
           }
         ],
         "enemyArt": "knight",
-        "enemyName": "黑曜暗黑騎士"
+        "enemyName": "黑曜暗黑騎士",
+        "sceneMode": "battle",
+        "bgKey": "fortress_gate"
       },
       {
         "id": "lv3_01_s6",
@@ -355,7 +367,9 @@
           }
         ],
         "enemyArt": "boss",
-        "enemyName": "最終發表大魔王"
+        "enemyName": "最終發表大魔王",
+        "sceneMode": "battle",
+        "bgKey": "fortress_gate"
       },
       {
         "id": "lv3_01_s7",
@@ -406,7 +420,9 @@
           }
         ],
         "enemyArt": "triumph",
-        "enemyName": "榮耀傳承鳳凰"
+        "enemyName": "榮耀傳承鳳凰",
+        "sceneMode": "victory",
+        "bgKey": "camp_meadow"
       }
     ]
   },
@@ -464,7 +480,9 @@
           }
         ],
         "enemyArt": "book",
-        "enemyName": "初階秘典書魔"
+        "enemyName": "初階秘典書魔",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_02_s1",
@@ -513,8 +531,10 @@
             "text": "拍便利貼議題牆與換組討論花絮，更新說書會書單庫"
           }
         ],
-        "enemyArt": "goblin",
-        "enemyName": "思辨迷霧哥布林"
+        "enemyArt": "book",
+        "enemyName": "思辨迷霧哥布林",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_02_s2",
@@ -564,8 +584,10 @@
             "text": "拍全員拿書畢業大合照，產出「本季 3 本精選金句圖卡」"
           }
         ],
-        "enemyArt": "boss",
-        "enemyName": "秘典大殿堂魔王"
+        "enemyArt": "book",
+        "enemyName": "秘典大殿堂魔王",
+        "sceneMode": "battle",
+        "bgKey": "fortress_gate"
       }
     ]
   },
@@ -623,7 +645,9 @@
           }
         ],
         "enemyArt": "book",
-        "enemyName": "古籍書頁魔偶"
+        "enemyName": "古籍書頁魔偶",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_03_s1",
@@ -672,8 +696,10 @@
             "text": "紀錄中段關鍵心智圖／白板與成員劃線金句照"
           }
         ],
-        "enemyArt": "goblin",
-        "enemyName": "深水區書林哥布林"
+        "enemyArt": "book",
+        "enemyName": "深水區書林哥布林",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_03_s2",
@@ -723,8 +749,10 @@
             "text": "拍完讀全員合照，彙整三場筆記做成「全書精華金句圖卡」"
           }
         ],
-        "enemyArt": "boss",
-        "enemyName": "古籍聖殿大魔王"
+        "enemyArt": "book",
+        "enemyName": "古籍聖殿大魔王",
+        "sceneMode": "battle",
+        "bgKey": "fortress_gate"
       }
     ]
   },
@@ -782,7 +810,9 @@
           }
         ],
         "enemyArt": "book",
-        "enemyName": "閃電魔導書魔"
+        "enemyName": "閃電魔導書魔",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_04_s1",
@@ -831,8 +861,10 @@
             "text": "拍書牆對比照與交換借書瞬間，擴充公會共創書單"
           }
         ],
-        "enemyArt": "goblin",
-        "enemyName": "反差書庫哥布林"
+        "enemyArt": "book",
+        "enemyName": "反差書庫哥布林",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_04_s2",
@@ -883,7 +915,9 @@
           }
         ],
         "enemyArt": "boss",
-        "enemyName": "萬象書塔大魔王"
+        "enemyName": "萬象書塔大魔王",
+        "sceneMode": "battle",
+        "bgKey": "fortress_gate"
       }
     ]
   },
@@ -941,7 +975,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "熱身小史萊姆"
+        "enemyName": "熱身小史萊姆",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_05_s1",
@@ -991,7 +1027,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "微痠藍史萊姆"
+        "enemyName": "微痠藍史萊姆",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_05_s2",
@@ -1041,7 +1079,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "三日魔咒史萊姆"
+        "enemyName": "三日魔咒史萊姆",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_05_s3",
@@ -1091,7 +1131,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "草原深蹲史萊姆"
+        "enemyName": "草原深蹲史萊姆",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_05_s4",
@@ -1141,7 +1183,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "肌群史萊姆兵"
+        "enemyName": "肌群史萊姆兵",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_05_s5",
@@ -1191,7 +1235,9 @@
           }
         ],
         "enemyArt": "slime",
-        "enemyName": "首週團練史萊姆王"
+        "enemyName": "首週團練史萊姆王",
+        "sceneMode": "march",
+        "bgKey": "camp_meadow"
       },
       {
         "id": "lv2_05_s6",
@@ -1240,8 +1286,10 @@
             "text": "蒐集 Day 7 打卡照與流汗高光入檔回顧庫"
           }
         ],
-        "enemyArt": "goblin",
-        "enemyName": "怠惰森林哥布林"
+        "enemyArt": "golem",
+        "enemyName": "怠惰森林哥布林",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_05_s7",
@@ -1290,8 +1338,10 @@
             "text": "蒐集 Day 8 打卡照與流汗高光入檔回顧庫"
           }
         ],
-        "enemyArt": "goblin",
-        "enemyName": "間歇疾風哥布林"
+        "enemyArt": "golem",
+        "enemyName": "間歇疾風哥布林",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_05_s8",
@@ -1340,8 +1390,10 @@
             "text": "蒐集 Day 9 打卡照與流汗高光入檔回顧庫"
           }
         ],
-        "enemyArt": "goblin",
-        "enemyName": "棄賽誘惑哥布林首領"
+        "enemyArt": "golem",
+        "enemyName": "棄賽誘惑哥布林首領",
+        "sceneMode": "march",
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_05_s9",
@@ -1390,8 +1442,10 @@
             "text": "蒐集 Day 10 打卡照與流汗高光入檔回顧庫"
           }
         ],
-        "enemyArt": "golem",
-        "enemyName": "山道核心石魔像"
+        "enemyArt": "wyvern",
+        "enemyName": "山道核心石魔像",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv2_05_s10",
@@ -1440,8 +1494,10 @@
             "text": "蒐集 Day 11 打卡照與流汗高光入檔回顧庫"
           }
         ],
-        "enemyArt": "golem",
-        "enemyName": "耐力巡航石魔像"
+        "enemyArt": "wyvern",
+        "enemyName": "耐力巡航石魔像",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv2_05_s11",
@@ -1490,8 +1546,10 @@
             "text": "蒐集 Day 12 打卡照與流汗高光入檔回顧庫"
           }
         ],
-        "enemyArt": "golem",
-        "enemyName": "次週團練巨岩魔像"
+        "enemyArt": "wyvern",
+        "enemyName": "次週團練巨岩魔像",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv2_05_s12",
@@ -1541,7 +1599,9 @@
           }
         ],
         "enemyArt": "wyvern",
-        "enemyName": "循環燃脂炎龍"
+        "enemyName": "循環燃脂炎龍",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv2_05_s13",
@@ -1591,7 +1651,9 @@
           }
         ],
         "enemyArt": "wyvern",
-        "enemyName": "爆發力試煉炎龍"
+        "enemyName": "爆發力試煉炎龍",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv2_05_s14",
@@ -1641,7 +1703,9 @@
           }
         ],
         "enemyArt": "wyvern",
-        "enemyName": "全勤門檻赤炎龍"
+        "enemyName": "全勤門檻赤炎龍",
+        "sceneMode": "march",
+        "bgKey": "mountain_lava"
       },
       {
         "id": "lv2_05_s15",
@@ -1691,7 +1755,9 @@
           }
         ],
         "enemyArt": "knight",
-        "enemyName": "黑曜耐力暗騎士"
+        "enemyName": "黑曜耐力暗騎士",
+        "sceneMode": "march",
+        "bgKey": "fortress_gate"
       },
       {
         "id": "lv2_05_s16",
@@ -1741,7 +1807,9 @@
           }
         ],
         "enemyArt": "knight",
-        "enemyName": "決戰前夜門番騎士"
+        "enemyName": "決戰前夜門番騎士",
+        "sceneMode": "march",
+        "bgKey": "fortress_gate"
       },
       {
         "id": "lv2_05_s17",
@@ -1792,7 +1860,9 @@
         ],
         "isBoss": true,
         "enemyArt": "boss",
-        "enemyName": "18天完賽最終大魔王"
+        "enemyName": "18天完賽最終大魔王",
+        "sceneMode": "battle",
+        "bgKey": "fortress_gate"
       }
     ]
   }

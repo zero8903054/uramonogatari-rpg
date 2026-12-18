@@ -420,6 +420,7 @@
   "campaign.scrollSegRem": "第 {seg}/3 段・尚餘 {rem} 段",
   "campaign.scrollBottomBoss": "第 3/3 段・魔王關現身！",
   "campaign.scrollBottomEnd": "第 3/3 段・遠征終點",
+  "campaign.marchKicker": "旅途行進中",
   "campaign.battleKicker": "遭遇敵人",
   "campaign.battleKickerBoss": "BOSS 決戰！",
   "campaign.battleKickerEpilogue": "凱旋見證",

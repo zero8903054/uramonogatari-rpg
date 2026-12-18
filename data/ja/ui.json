@@ -420,6 +420,7 @@
   "campaign.scrollSegRem": "第{seg}/3段・残り{rem}段",
   "campaign.scrollBottomBoss": "第3/3段・魔王戦へ！",
   "campaign.scrollBottomEnd": "第3/3段・遠征終端",
+  "campaign.marchKicker": "遠征行軍中",
   "campaign.battleKicker": "出現モンスター",
   "campaign.battleKickerBoss": "BOSS 決戦！",
   "campaign.battleKickerEpilogue": "凱旋の証",

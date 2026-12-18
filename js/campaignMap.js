@@ -5,7 +5,8 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { renderScrollMapHtml } from "./scrollArt.js?v=20261218g";
+import { renderScrollMapHtml } from "./scrollArt.js?v=20261218i";
+import { mountStageAnimator, stopStageAnimator } from "./stageAnimator.js?v=20261218i";
 
 export const renderDemonMapHtml = renderScrollMapHtml;
 
@@ -181,10 +182,12 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
       interactive: true,
       expandedClearedCount: validExpanded
     });
+    mountStageAnimator($("camp-stage-canvas"));
 
     qsa("camp-stage-list", ".btn-start-stage").forEach((btn) => {
       btn.addEventListener("click", () => {
         const sIdx = Number(btn.dataset.stageIdx);
+        stopStageAnimator();
         Audio.playAwaken();
         onStartStageMission(camp.questId, sIdx);
         router.goToPage("page-quest-setup");
@@ -222,6 +225,7 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
 
   function bindCampaignMapEvents() {
     on("btn-camp-back", () => {
+      stopStageAnimator();
       Audio.playClick();
       router.goToPage("page-quest-hall");
     });
