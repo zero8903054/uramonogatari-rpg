@@ -1,7 +1,7 @@
-/* 多階段戰役地圖與任務大廳右側魔王城縱向進度軌（雙主題適配） */
+/* 多階段戰役長條卷軸地圖、左欄三態收合與任務大廳右側進度軌（雙主題適配） */
 
 .qh-layout{display:block}
-.qh-layout.has-campaign-rail{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;align-items:start}
+.qh-layout.has-campaign-rail{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:start}
 .qh-layout.has-campaign-rail .quest-grid{grid-template-columns:1fr}
 .qh-map-rail{position:sticky;top:58px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .qh-rail-tabs{display:flex;flex-wrap:wrap;gap:4px}
@@ -10,28 +10,46 @@
 body.theme-parchment .qh-rail-tab.active{background:#8b3a1a;color:#fff}
 .qh-rail-open-btn{width:100%;padding:6px 4px;font-size:10.5px}
 
-/* 戰役地圖專頁雙欄：左章節選關 + 右縱向魔王城推進圖 */
+/* 戰役地圖專頁雙欄：左章節選關 + 右長條卷軸 */
 .camp-hero-bar{padding:10px 12px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-panel-inner);margin-bottom:10px}
 .camp-hero-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:12px;color:var(--text-sub);font-weight:700}
-.camp-layout{display:grid;grid-template-columns:minmax(0,1fr) 114px;gap:9px;align-items:start}
-.camp-stage-list{display:flex;flex-direction:column;gap:9px;min-width:0}
+.camp-layout{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:9px;align-items:start}
+.camp-stage-list{display:flex;flex-direction:column;gap:8px;min-width:0}
 .camp-map-col{position:sticky;top:58px;min-width:0}
 
-/* 左側章節卡 */
-.camp-stage-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;gap:6px;transition:box-shadow 0.25s ease,transform 0.2s ease}
+/* ① 左欄已通關：收合成 1 行（打勾＋任務名稱） */
+.camp-stage-row.is-cleared{cursor:pointer;width:100%;display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:9px;border:2px solid var(--green);background:var(--green-dim);color:var(--text-main);font-family:var(--font-body);text-align:left;min-width:0;transition:transform 0.14s ease}
+body.theme-parchment .camp-stage-row.is-cleared{border-color:#2e7d4f;background:rgba(46,125,79,0.14)}
+.camp-stage-row.is-cleared:hover{transform:translateX(2px)}
+.camp-chk-icon{width:18px;height:18px;border-radius:5px;background:var(--green);color:#04101e;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0}
+body.theme-parchment .camp-chk-icon{background:#2e7d4f;color:#fff}
+.camp-row-code{font-family:var(--font-en);font-size:10.5px;font-weight:900;color:var(--gold);white-space:nowrap;flex-shrink:0}
+body.theme-parchment .camp-row-code{color:#7a3812}
+.camp-row-title{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+
+/* ③ 左欄未解鎖：只顯示任務名稱＋鎖圖案（約 2 行高） */
+.camp-stage-row.is-locked{display:flex;flex-direction:column;gap:5px;padding:8px 10px;border-radius:9px;border:2px dashed var(--border-soft);background:rgba(6,14,34,0.48);color:var(--text-muted);min-width:0}
+body.theme-parchment .camp-stage-row.is-locked{background:rgba(120,98,74,0.1);border-color:rgba(79,53,36,0.35);color:#6e5946}
+.camp-stage-row.is-locked.is-boss{border-color:rgba(255,107,107,0.55);background:rgba(62,12,24,0.34)}
+body.theme-parchment .camp-stage-row.is-locked.is-boss{border-color:rgba(155,34,38,0.45);background:rgba(155,34,38,0.08)}
+.camp-locked-title-line{display:flex;align-items:center;gap:6px;min-width:0}
+.camp-locked-title-line .camp-row-title{color:var(--text-sub);opacity:0.85}
+.camp-locked-body-line{display:flex;align-items:center;justify-content:center;padding:3px 0;border-radius:6px;background:rgba(0,0,0,0.22);color:var(--text-muted)}
+body.theme-parchment .camp-locked-body-line{background:rgba(79,53,36,0.09)}
+
+/* ② 左欄當前進行中：完整詳細說明卡 */
+.camp-stage-card{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;gap:6px;transition:box-shadow 0.25s ease}
 .camp-stage-card.is-current{background:var(--bg-option-hover);box-shadow:0 0 0 2px var(--gold-dim)}
 .camp-stage-card.is-cleared{background:var(--green-dim)}
-.camp-stage-card.is-locked{opacity:0.62;filter:saturate(0.45)}
-.camp-stage-card.is-boss:not(.is-locked){background:var(--red-dim)}
-.camp-stage-card.is-epilogue:not(.is-locked){background:var(--gold-dim)}
-.camp-stage-card.is-flash{box-shadow:0 0 0 3px var(--gold);transform:translateY(-1px)}
+.camp-stage-card.is-boss{background:var(--red-dim)}
+.camp-stage-card.is-epilogue{background:var(--gold-dim)}
+.camp-stage-card.is-flash,.camp-stage-row.is-flash{box-shadow:0 0 0 3px var(--gold)}
 .camp-stage-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .camp-stage-head .q-exp-line{margin-left:auto}
+.camp-fold-btn{cursor:pointer;border:1.5px solid var(--border-main);background:var(--bg-option);color:var(--text-main);border-radius:6px;padding:1px 6px;font-size:10px;font-weight:900}
 .camp-stage-name{font-weight:900;font-size:14.5px;line-height:1.3;color:var(--text-main)}
 .camp-stage-timing{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--text-muted);font-weight:700}
 .camp-stage-desc{margin:0;font-size:12px;color:var(--text-sub);line-height:1.5}
-.camp-fog-hint{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-muted);padding:6px 8px;border-radius:8px;border:1.5px dashed var(--border-soft);background:rgba(0,0,0,0.16)}
-body.theme-parchment .camp-fog-hint{background:rgba(79,53,36,0.08)}
 
 .sop-rule-banner{display:flex;align-items:flex-start;gap:6px;padding:7px 9px;border-radius:8px;border:2px solid var(--border-soft);background:var(--gold-dim);font-size:11.5px;line-height:1.45;color:var(--text-main);font-weight:700}
 .sop-rule-banner .ui-ic{flex-shrink:0;margin-top:2px}
@@ -44,82 +62,57 @@ body.theme-parchment .sop-rule-banner{background:rgba(181,120,30,0.14);border-co
 body.theme-parchment .camp-role-chip{background:rgba(79,53,36,0.1)}
 .camp-role-chip svg{width:100%;height:100%}
 
-/* 右側魔王城縱向地圖條（向下推進驅散迷霧） */
-.dmap-shell{border:2.5px solid var(--border-main);border-radius:11px;padding:8px 6px;background:linear-gradient(180deg,#0c214f 0%,#152046 58%,#2d1226 86%,#23180b 100%);display:flex;flex-direction:column;gap:7px;overflow:hidden}
-body.theme-parchment .dmap-shell{background:linear-gradient(180deg,#f5e8cc 0%,#ead5ad 62%,#dfc0a3 88%,#eddcb4 100%)}
-.dmap-head{text-align:center;padding-bottom:6px;border-bottom:1.5px solid rgba(255,255,255,0.2)}
-body.theme-parchment .dmap-head{border-bottom-color:rgba(79,53,36,0.25)}
-.dmap-kicker{font-family:var(--font-en);font-size:9px;font-weight:900;letter-spacing:0.6px;color:var(--cyan);text-transform:uppercase}
-body.theme-parchment .dmap-kicker{color:#7a3e1c}
-.dmap-castle-title{font-size:11px;font-weight:900;color:var(--gold);line-height:1.25;margin-top:2px;word-break:break-word}
-body.theme-parchment .dmap-castle-title{color:#6f2314}
-.dmap-progress-meta{font-family:var(--font-en);font-size:10px;font-weight:800;color:var(--text-main);margin-top:2px}
-.dmap-bar{height:5px;border-radius:99px;background:rgba(0,0,0,0.35);overflow:hidden;margin-top:4px;border:1px solid rgba(255,255,255,0.2)}
-body.theme-parchment .dmap-bar{background:rgba(79,53,36,0.18);border-color:rgba(79,53,36,0.35)}
-.dmap-bar-fill{height:100%;background:#ffd84d;transition:width 0.35s ease}
+/* 右側長條卷軸地圖（上下木質卷軸軸頭＋羊皮紙卷軸面） */
+.dscroll-shell{display:flex;flex-direction:column;align-items:center;width:100%}
+.dscroll-roller{width:100%;height:13px;display:flex;align-items:center;position:relative;z-index:2}
+.dscroll-roller .roller-cap{width:9px;height:13px;border-radius:3px;background:linear-gradient(180deg,#ffd86b 0%,#b87a1c 65%,#6b4109 100%);border:1.5px solid #2b1806;flex-shrink:0}
+.dscroll-roller .roller-bar{flex:1;height:10px;background:linear-gradient(180deg,#a66a32 0%,#6e3f16 55%,#45250a 100%);border-top:1.5px solid #2b1806;border-bottom:1.5px solid #2b1806;box-shadow:inset 0 2px 3px rgba(255,232,175,0.35)}
+.dscroll-paper{width:calc(100% - 10px);background:linear-gradient(180deg,#f2e1b8 0%,#ebd29d 52%,#e2c384 100%);border-left:2.5px solid #6b431c;border-right:2.5px solid #6b431c;padding:7px 5px;display:flex;flex-direction:column;gap:6px;color:#2e1c0e;box-shadow:inset 0 8px 10px -6px rgba(69,37,10,0.55),inset 0 -8px 10px -6px rgba(69,37,10,0.55)}
+.dscroll-head{text-align:center;padding-bottom:5px;border-bottom:1.5px dashed rgba(107,67,28,0.4)}
+.dscroll-kicker{font-family:var(--font-en);font-size:9.5px;font-weight:900;color:#7a3312;letter-spacing:0.4px}
+.dscroll-progress-meta{font-family:var(--font-en);font-size:10px;font-weight:900;color:#2e1c0e;margin-top:1px}
+.dmap-bar{height:5px;border-radius:99px;background:rgba(79,53,36,0.22);overflow:hidden;margin-top:4px;border:1px solid rgba(79,53,36,0.45)}
+.dmap-bar-fill{height:100%;background:#c97b00;transition:width 0.35s ease}
 
-.dmap-track{display:flex;flex-direction:column;align-items:center;gap:0}
-.dmap-node{cursor:pointer;width:100%;border:2px solid rgba(255,255,255,0.28);border-radius:9px;padding:5px 4px;background:rgba(8,20,48,0.68);color:var(--text-main);font-family:var(--font-body);display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;position:relative;transition:transform 0.14s ease,border-color 0.16s ease}
-body.theme-parchment .dmap-node{background:rgba(255,250,238,0.82);border-color:rgba(79,53,36,0.4);color:#2d1d12}
-.dmap-node:hover{transform:scale(1.02)}
-.dmap-pin{position:relative;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:inline-flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);flex-shrink:0}
-body.theme-parchment .dmap-pin{background:rgba(255,255,255,0.75)}
-.dmap-terrain{width:16px;height:16px;display:inline-flex}
-.dmap-terrain svg{width:100%;height:100%}
-.dmap-badge{position:absolute;right:-5px;bottom:-4px;min-width:15px;height:15px;padding:0 3px;border-radius:99px;font-size:9px;font-weight:900;line-height:15px;background:#0a1c47;color:#fff;border:1.5px solid currentColor}
+/* 已破完收起於卷軸頂端的小標籤條 */
+.dscroll-rolled-top{display:flex;flex-direction:column;gap:3px;padding-bottom:5px;border-bottom:1.5px dashed rgba(107,67,28,0.35)}
+.dscroll-rolled-chip{cursor:pointer;width:100%;display:flex;align-items:center;gap:4px;padding:3px 5px;border-radius:5px;border:1.5px solid #2e7d4f;background:rgba(46,125,79,0.16);color:#1d5432;font-family:var(--font-body);font-size:9.5px;font-weight:900;text-align:left}
+.dscroll-chk{font-size:10px;line-height:1;flex-shrink:0}
+.dscroll-chip-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 
-.dmap-node.is-cleared{border-color:var(--green);background:rgba(17,68,54,0.75);color:var(--green)}
-body.theme-parchment .dmap-node.is-cleared{background:rgba(46,125,79,0.16);border-color:#2e7d4f;color:#1e5c37}
-.dmap-node.is-cleared .dmap-badge{background:var(--green);color:#04101e;border-color:#04101e}
-body.theme-parchment .dmap-node.is-cleared .dmap-badge{background:#2e7d4f;color:#fff;border-color:#fff}
+/* 當前拉開展開的地點／怪物場景段 */
+.dscroll-open-scene{cursor:pointer;width:100%;padding:5px;border-radius:7px;border:2px solid #7d4816;background:rgba(255,250,235,0.68);display:flex;flex-direction:column;align-items:center;gap:4px;color:#2e1c0e;font-family:var(--font-body);animation:scrollUnfurl 0.35s ease-out}
+.dscroll-open-scene.is-boss{border-color:#9e1c24;background:rgba(158,28,36,0.14);box-shadow:0 0 10px rgba(196,42,54,0.35)}
+.dscroll-open-scene.is-epilogue,.dscroll-open-scene.is-victory{border-color:#b57c00;background:rgba(255,216,77,0.28)}
+.dscroll-scene-badge{font-size:10px;font-weight:900;color:#fff;background:#7d4816;padding:2px 6px;border-radius:99px;line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dscroll-open-scene.is-boss .dscroll-scene-badge{background:#a61b26}
+.dscroll-open-scene.is-epilogue .dscroll-scene-badge,.dscroll-open-scene.is-victory .dscroll-scene-badge{background:#9c6500}
+.dscroll-scene-art{width:100%;aspect-ratio:120 / 116;border-radius:5px;overflow:hidden;border:2px solid #4a2a0e;background:#13244a;box-shadow:0 2px 5px rgba(0,0,0,0.25)}
+.dscroll-scene-art svg{width:100%;height:100%;display:block}
+.dscroll-scene-spot{font-size:10px;font-weight:900;line-height:1.25;text-align:center;color:#3d220c;word-break:break-word}
+.dscroll-open-scene.is-boss .dscroll-scene-spot{color:#7d111a}
 
-.dmap-node.is-current{border-color:#ffd84d;background:rgba(24,59,140,0.92);color:#ffd84d;box-shadow:0 0 10px rgba(255,216,77,0.45);animation:dmapPulse 1.8s ease-in-out infinite}
-body.theme-parchment .dmap-node.is-current{background:#fff3cf;border-color:#b86b00;color:#8a4300;box-shadow:0 0 8px rgba(184,107,0,0.35)}
-.dmap-node.is-current .dmap-badge{background:#ffd84d;color:#1c1203;border-color:#1c1203}
+/* 卷軸底端尚未展開的封印條 */
+.dscroll-bottom-seal{font-size:9.5px;font-weight:800;text-align:center;padding:4px 3px;border-radius:5px;line-height:1.2}
+.dscroll-bottom-seal.is-sealed{background:rgba(79,53,36,0.16);color:#5e4228;border:1px dashed rgba(79,53,36,0.45)}
+.dscroll-bottom-seal.is-end{background:rgba(166,27,38,0.15);color:#7d111a;border:1px solid rgba(166,27,38,0.45)}
 
-.dmap-node.is-locked{opacity:0.52;border-style:dashed;border-color:rgba(160,185,220,0.32);background:rgba(6,12,28,0.72);color:#8aa0c2}
-body.theme-parchment .dmap-node.is-locked{opacity:0.58;background:rgba(120,98,74,0.14);border-color:rgba(79,53,36,0.3);color:#7b6652}
+.dscroll-shell.is-compact .dscroll-paper{padding:5px 4px;gap:5px}
+.dscroll-shell.is-compact .dscroll-scene-spot{font-size:9px}
 
-.dmap-node.is-boss{border-color:#ff6b6b}
-.dmap-node.is-boss.is-locked{opacity:0.74;color:#ff9b9b;border-color:rgba(255,107,107,0.65);background:rgba(62,12,24,0.78)}
-body.theme-parchment .dmap-node.is-boss.is-locked{background:rgba(155,34,38,0.15);color:#8c2226;border-color:rgba(155,34,38,0.5)}
-.dmap-node.is-boss.is-current{border-color:#ff5b5b;color:#ffd84d;background:rgba(105,18,32,0.92)}
-
-.dmap-node.is-epilogue{border-color:#ffd84d}
-.dmap-node.is-epilogue.is-cleared{color:#ffd84d;background:rgba(102,74,12,0.78)}
-body.theme-parchment .dmap-node.is-epilogue.is-cleared{color:#7c4d00;background:rgba(218,165,32,0.22)}
-
-.dmap-text{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;width:100%}
-.dmap-code{font-size:10px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.dmap-node-name{font-size:9.5px;color:var(--text-sub);line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-body.theme-parchment .dmap-node-name{color:#4f3524}
-.dmap-node.is-locked .dmap-node-name{color:inherit;opacity:0.85}
-
-.dmap-link{width:4px;height:14px;display:flex;justify-content:center;align-items:center}
-.dmap-link span{display:block;width:3px;height:100%;border-radius:2px}
-.dmap-link.is-lit span{background:linear-gradient(180deg,var(--green),#ffd84d);box-shadow:0 0 6px rgba(255,216,77,0.6)}
-.dmap-link.is-fog span{width:2px;background:repeating-linear-gradient(180deg,rgba(160,185,220,0.45) 0 3px,transparent 3px 6px)}
-body.theme-parchment .dmap-link.is-fog span{background:repeating-linear-gradient(180deg,rgba(79,53,36,0.38) 0 3px,transparent 3px 6px)}
-
-.dmap-shell.is-compact .dmap-pin{width:24px;height:24px}
-.dmap-shell.is-compact .dmap-terrain{width:14px;height:14px}
-.dmap-shell.is-compact .dmap-link{height:10px}
-.dmap-shell.is-compact .dmap-node{padding:4px 3px}
-
-/* 任務卡戰役進度標籤 */
 .q-camp-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:800;background:var(--gold-dim);border:1.5px solid var(--border-main);color:var(--gold)}
 body.theme-parchment .q-camp-pill{color:#6f3210;background:rgba(181,120,30,0.16)}
 
-@keyframes dmapPulse{
-  0%,100%{box-shadow:0 0 6px rgba(255,216,77,0.35)}
-  50%{box-shadow:0 0 14px rgba(255,216,77,0.8)}
+@keyframes scrollUnfurl{
+  from{opacity:0.25;transform:scaleY(0.85);transform-origin:top}
+  to{opacity:1;transform:scaleY(1);transform-origin:top}
 }
 
 @media (min-width:640px){
-  .qh-layout.has-campaign-rail{grid-template-columns:minmax(0,1fr) 152px;gap:12px}
+  .qh-layout.has-campaign-rail{grid-template-columns:minmax(0,1fr) 156px;gap:12px}
   .qh-layout.has-campaign-rail .quest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .camp-layout{grid-template-columns:minmax(0,1fr) 172px;gap:14px}
-  .dmap-shell{padding:10px 8px}
-  .dmap-castle-title{font-size:12px}
-  .dmap-code{font-size:11px}
+  .camp-layout{grid-template-columns:minmax(0,1fr) 178px;gap:14px}
+  .dscroll-paper{padding:9px 8px}
+  .dscroll-scene-spot{font-size:11px}
+  .dscroll-rolled-chip{font-size:10.5px;padding:4px 6px}
 }

@@ -1,21 +1,13 @@
-// 多階段戰役／讀書會遠征地圖模組：魔王城縱向迷霧推進圖、分章選關與虛擬關卡建構
+// 多階段戰役／讀書會遠征地圖模組：長條卷軸地圖、分章三態收合（1行已過／展開當前／2行鎖定）與虛擬關卡
 
 import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
+import { renderScrollMapHtml } from "./scrollArt.js?v=20261218c";
 
-const TERRAIN_SVGS = {
-  camp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 4L3 20h18L12 4z"/><path d="M12 12v8"/><path d="M9 20l3-5 3 5"/></svg>',
-  meadow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 19h18"/><path d="M7 19c0-5 2-8 5-10 0 4 1 6 1 10"/><path d="M15 19c0-4 2-6 4-7"/></svg>',
-  forest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l-6 8h4l-5 7h14l-5-7h4L12 3z"/><path d="M12 18v4"/></svg>',
-  mountain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 20l7-13 5 9 3-5 5 9H2z"/><path d="M7 11l2 2 2-2"/></svg>',
-  volcano: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20l5-10h8l5 10H3z"/><path d="M10 10c0-3 2-5 2-7 1 2 3 3 2 7"/></svg>',
-  gate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20V7h16v13"/><path d="M2 7h20"/><path d="M9 20v-7a3 3 0 0 1 6 0v7"/></svg>',
-  castle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21V9h3V5h3v4h6V5h3v4h3v12H3z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/><path d="M12 2v3"/></svg>',
-  epilogue: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 17l2-9 5 4 2-6 2 6 5-4 2 9H3z"/><path d="M4 20h16"/></svg>'
-};
+export const renderDemonMapHtml = renderScrollMapHtml;
 
 export function getCampaignById(data, questId) {
   return (data.campaigns && questId && data.campaigns[questId]) || null;
@@ -72,60 +64,9 @@ export function buildStageVirtualQuest(data, questId, stageIdx) {
   };
 }
 
-export function renderDemonMapHtml(campaign, progress, opts = {}) {
-  const compact = Boolean(opts.compact);
-  const interactive = opts.interactive !== false;
-  const entries = progress.visibleStages || (campaign.stages || []).map((st, idx) => ({ st, idx }));
-  const nodesHtml = entries
-    .map(({ st, idx }, pos) => {
-      const isCleared = progress.clearedSet.has(idx);
-      const isCurrent = !progress.isAllCleared && idx === progress.nextIdx;
-      const isLocked = !isCleared && !isCurrent;
-      const cls = [
-        "dmap-node",
-        isCleared ? "is-cleared" : isCurrent ? "is-current" : "is-locked",
-        st.isBoss ? "is-boss" : "",
-        st.isEpilogue ? "is-epilogue" : "",
-        compact ? "is-compact" : ""
-      ].filter(Boolean).join(" ");
-
-      const svg = TERRAIN_SVGS[st.terrain] || TERRAIN_SVGS.camp;
-      const stateIcon = isCleared ? "✓" : isCurrent ? "▶" : st.isBoss ? "!" : "🔒";
-      const label = isLocked && !st.isBoss && !st.isEpilogue
-        ? t("campaign.mapFogCode", { code: st.code })
-        : st.code;
-      const subLabel = compact
-        ? ""
-        : `<span class="dmap-node-name">${esc(isLocked && !st.isBoss && !st.isEpilogue ? t("campaign.mapFogName") : st.name)}</span>`;
-      const tag = interactive ? "button" : "div";
-      const attrs = interactive
-        ? `type="button" data-camp-id="${esc(campaign.questId)}" data-stage-idx="${idx}"`
-        : "";
-      const linkHtml = pos < entries.length - 1
-        ? `<div class="dmap-link ${isCleared ? "is-lit" : "is-fog"}" aria-hidden="true"><span></span></div>`
-        : "";
-
-      return `<${tag} class="${cls}" ${attrs}><span class="dmap-pin"><span class="dmap-terrain">${svg}</span><span class="dmap-badge">${stateIcon}</span></span><span class="dmap-text"><span class="dmap-code">${esc(label)}</span>${subLabel}</span></${tag}>${linkHtml}`;
-    })
-    .join("");
-
-  const statusText = progress.isAllCleared
-    ? t("campaign.statusAllCleared")
-    : t("campaign.progressCount", { cur: progress.clearedCount, total: progress.total });
-
-  return `<div class="dmap-shell${compact ? " is-compact" : ""}">
-    <div class="dmap-head">
-      <div class="dmap-kicker">${esc(t("campaign.mapHeading"))}</div>
-      <div class="dmap-castle-title">${esc(campaign.castleName)}</div>
-      <div class="dmap-progress-meta">${esc(statusText)}</div>
-      <div class="dmap-bar"><div class="dmap-bar-fill" style="width:${progress.pct}%"></div></div>
-    </div>
-    <div class="dmap-track">${nodesHtml}</div>
-  </div>`;
-}
-
 export function createCampaignMapModule(store, router, onEnsureParty, onStartStageMission) {
   const { data, state } = store;
+  let expandedClearedIdx = null;
 
   function ensureCampaignStarted(questId) {
     if (!state.campaignProgress || typeof state.campaignProgress !== "object") {
@@ -142,8 +83,48 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
   function openCampaign(questId) {
     const camp = getCampaignById(data, questId);
     if (!camp) return router.goToPage("page-quest-hall");
+    expandedClearedIdx = null;
     ensureCampaignStarted(questId);
     router.goToPage("page-campaign-map");
+  }
+
+  function renderExpandedCard(st, idx, isCleared) {
+    const roleDots = st.checklist
+      .map((item) => {
+        const r = data.roles[item.job];
+        return `<span class="camp-role-chip" style="color:${r?.accent || "var(--gold)"}" title="${esc(r?.name || item.job)}">${INSIGNIA_SVGS[item.job]?.basic || ""}</span>`;
+      })
+      .join("");
+    const statusBadge = isCleared
+      ? `<span class="pill-badge green">${uiIcon("check", "ic-sm")} ${t("campaign.stageCleared")}</span>`
+      : `<span class="pill-badge gold">${t("campaign.stageCurrent")}</span>`;
+    const btnCls = isCleared ? "btn btn-secondary btn-sm btn-block" : "btn btn-primary btn-sm btn-block dq-cursor";
+    const btnTxt = isCleared
+      ? t("campaign.btnReplayStage")
+      : st.isBoss
+        ? t("campaign.btnFightBoss")
+        : st.isEpilogue
+          ? t("campaign.btnStartEpilogue")
+          : t("campaign.btnStartStage");
+    const cls = [
+      "camp-stage-card",
+      isCleared ? "is-cleared" : "is-current",
+      st.isBoss ? "is-boss" : "",
+      st.isEpilogue ? "is-epilogue" : ""
+    ].filter(Boolean).join(" ");
+    const foldBtn = isCleared
+      ? `<button type="button" class="camp-fold-btn" data-toggle-idx="${idx}" aria-label="收合">▲</button>`
+      : "";
+
+    return `<article class="${cls}" id="camp-stage-${idx}">
+      <div class="camp-stage-head"><span class="q-code${st.isBoss ? " lv3" : st.isEpilogue ? "" : " lv2"}">${esc(st.code)}</span>${statusBadge}<span class="q-exp-line">+${st.exp} EXP</span>${foldBtn}</div>
+      <div class="camp-stage-name">${esc(st.name)}</div>
+      <div class="camp-stage-timing">${uiIcon("clock", "ic-sm")} ${esc(st.timing)}</div>
+      <p class="camp-stage-desc">${esc(st.summary)}</p>
+      ${st.sopRule ? `<div class="sop-rule-banner">${uiIcon("bulb", "ic-sm ic-gold")}<span>${esc(st.sopRule)}</span></div>` : ""}
+      <div class="camp-role-strip"><span class="camp-role-lbl">${esc(t("campaign.rolesLabel"))}</span><div class="camp-role-icons">${roleDots}</div></div>
+      <button type="button" class="${btnCls} btn-start-stage" data-stage-idx="${idx}">${esc(btnTxt)}</button>
+    </article>`;
   }
 
   function renderCampaignMapPage() {
@@ -171,61 +152,30 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
       .map(({ st, idx }) => {
         const isCleared = prog.clearedSet.has(idx);
         const isCurrent = !prog.isAllCleared && idx === prog.nextIdx;
-        const isLocked = !isCleared && !isCurrent;
-        const cardCls = [
-          "camp-stage-card",
-          isCleared ? "is-cleared" : isCurrent ? "is-current" : "is-locked",
-          st.isBoss ? "is-boss" : "",
-          st.isEpilogue ? "is-epilogue" : ""
-        ].filter(Boolean).join(" ");
 
-        const statusBadge = isCleared
-          ? `<span class="pill-badge green">${uiIcon("check", "ic-sm")} ${t("campaign.stageCleared")}</span>`
-          : isCurrent
-            ? `<span class="pill-badge gold">${t("campaign.stageCurrent")}</span>`
-            : `<span class="pill-badge">${uiIcon("lock", "ic-sm")} ${t("campaign.stageLocked")}</span>`;
-
-        if (isLocked) {
-          const previewTitle = st.isBoss
-            ? `${st.code}｜${st.name}`
-            : st.isEpilogue
-              ? `${st.code}｜${st.name}`
-              : t("campaign.fogStageTitle", { code: st.code });
-          return `<article class="${cardCls}" id="camp-stage-${idx}">
-            <div class="camp-stage-head"><span class="q-code${st.isBoss ? " lv3" : " lv2"}">${esc(st.code)}</span>${statusBadge}<span class="q-exp-line">+${st.exp} EXP</span></div>
-            <div class="camp-stage-name">${esc(previewTitle)}</div>
-            <div class="camp-fog-hint">${uiIcon("lock", "ic-sm")} ${esc(t("campaign.fogUnlockHint"))}</div>
-          </article>`;
+        // ① 已通關：預設收合成 1 行（名稱＋打勾），點擊可展開重溫
+        if (isCleared && expandedClearedIdx !== idx) {
+          return `<button type="button" class="camp-stage-row is-cleared" id="camp-stage-${idx}" data-toggle-idx="${idx}">
+            <span class="camp-chk-icon" aria-hidden="true">✓</span>
+            <span class="camp-row-code">${esc(st.code)}</span>
+            <span class="camp-row-title">${esc(st.name)}</span>
+          </button>`;
         }
 
-        const roleDots = st.checklist
-          .map((item) => {
-            const r = data.roles[item.job];
-            return `<span class="camp-role-chip" style="color:${r?.accent || "var(--gold)"}" title="${esc(r?.name || item.job)}">${INSIGNIA_SVGS[item.job]?.basic || ""}</span>`;
-          })
-          .join("");
-        const btnCls = isCurrent ? "btn btn-primary btn-sm btn-block dq-cursor" : "btn btn-secondary btn-sm btn-block";
-        const btnTxt = isCleared
-          ? t("campaign.btnReplayStage")
-          : st.isBoss
-            ? t("campaign.btnFightBoss")
-            : st.isEpilogue
-              ? t("campaign.btnStartEpilogue")
-              : t("campaign.btnStartStage");
+        // ② 當前進度（或手動展開重溫的已通關章節）：完整詳細說明卡
+        if (isCurrent || isCleared) {
+          return renderExpandedCard(st, idx, isCleared);
+        }
 
-        return `<article class="${cardCls}" id="camp-stage-${idx}">
-          <div class="camp-stage-head"><span class="q-code${st.isBoss ? " lv3" : st.isEpilogue ? "" : " lv2"}">${esc(st.code)}</span>${statusBadge}<span class="q-exp-line">+${st.exp} EXP</span></div>
-          <div class="camp-stage-name">${esc(st.name)}</div>
-          <div class="camp-stage-timing">${uiIcon("clock", "ic-sm")} ${esc(st.timing)}</div>
-          <p class="camp-stage-desc">${esc(st.summary)}</p>
-          ${st.sopRule ? `<div class="sop-rule-banner">${uiIcon("bulb", "ic-sm ic-gold")}<span>${esc(st.sopRule)}</span></div>` : ""}
-          <div class="camp-role-strip"><span class="camp-role-lbl">${esc(t("campaign.rolesLabel"))}</span><div class="camp-role-icons">${roleDots}</div></div>
-          <button type="button" class="${btnCls} btn-start-stage" data-stage-idx="${idx}">${esc(btnTxt)}</button>
+        // ③ 尚未解鎖：只顯示任務名稱＋鎖的圖案（精簡 2 行）
+        return `<article class="camp-stage-row is-locked${st.isBoss ? " is-boss" : ""}" id="camp-stage-${idx}">
+          <div class="camp-locked-title-line"><span class="camp-row-code">${esc(st.code)}</span><span class="camp-row-title">${esc(st.name)}</span></div>
+          <div class="camp-locked-body-line" aria-label="${esc(t("campaign.stageLocked"))}">${uiIcon("lock", "ic-sm")}</div>
         </article>`;
       })
       .join("");
 
-    $("camp-demon-map").innerHTML = renderDemonMapHtml(camp, prog, { compact: false, interactive: true });
+    $("camp-demon-map").innerHTML = renderScrollMapHtml(camp, prog, { compact: false, interactive: true });
 
     qsa("camp-stage-list", ".btn-start-stage").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -236,11 +186,24 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
       });
     });
 
-    qsa("camp-demon-map", ".dmap-node").forEach((node) => {
+    qsa("camp-stage-list", "[data-toggle-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.toggleIdx);
+        expandedClearedIdx = expandedClearedIdx === idx ? null : idx;
+        Audio.playClick();
+        renderCampaignMapPage();
+      });
+    });
+
+    qsa("camp-demon-map", "[data-stage-idx]").forEach((node) => {
       node.addEventListener("click", () => {
         const sIdx = Number(node.dataset.stageIdx);
-        const target = $(`camp-stage-${sIdx}`);
         Audio.playClick();
+        if (prog.clearedSet.has(sIdx)) {
+          expandedClearedIdx = expandedClearedIdx === sIdx ? null : sIdx;
+          renderCampaignMapPage();
+        }
+        const target = $(`camp-stage-${sIdx}`);
         if (target) {
           target.scrollIntoView({ behavior: "smooth", block: "center" });
           target.classList.add("is-flash");
@@ -272,7 +235,7 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
           return `<button type="button" class="qh-rail-tab${id === curId ? " active" : ""}" data-rail-cid="${id}" title="${esc(c?.title || "")}">${esc((c?.title || id).slice(0, 4))}</button>`;
         }).join("")}</div>`
       : "";
-    rail.innerHTML = `${tabsHtml}${renderDemonMapHtml(camp, prog, { compact: true, interactive: true })}<button type="button" class="btn btn-gold btn-sm qh-rail-open-btn" id="btn-rail-open-camp">${esc(t("campaign.btnRailOpenMap"))}</button>`;
+    rail.innerHTML = `${tabsHtml}${renderScrollMapHtml(camp, prog, { compact: true, interactive: true })}<button type="button" class="btn btn-gold btn-sm qh-rail-open-btn" id="btn-rail-open-camp">${esc(t("campaign.btnRailOpenMap"))}</button>`;
     qsa(rail, ".qh-rail-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         state.activeCampaignId = tab.dataset.railCid;
@@ -281,7 +244,7 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
         renderQuestHallRail();
       });
     });
-    qsa(rail, ".dmap-node").forEach((node) => node.addEventListener("click", () => { Audio.playClick(); openCampaign(curId); }));
+    qsa(rail, "[data-stage-idx]").forEach((node) => node.addEventListener("click", () => { Audio.playClick(); openCampaign(curId); }));
     on("btn-rail-open-camp", () => { Audio.playClick(); openCampaign(curId); });
   }
 
