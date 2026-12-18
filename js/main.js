@@ -16,10 +16,10 @@ import { createResultHeroModule } from "./resultHero.js?v=20261217zzzc";
 import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261218h";
 import { createReportCardModule } from "./reportCard.js?v=20261217zzv";
 import { createPartyModule } from "./party.js?v=20261217zzzc";
-import { createCampaignMapModule } from "./campaignMap.js?v=20261219g";
-import { createQuestHallModule } from "./questHall.js?v=20261219g";
+import { createCampaignMapModule } from "./campaignMap.js?v=20261219h";
+import { createQuestHallModule } from "./questHall.js?v=20261219h";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261219f";
-import { createDevGalleryModule } from "./devGallery.js?v=20261219g";
+import { createDevGalleryModule } from "./devGallery.js?v=20261219h";
 
 const DEF_PLAYER_NAMES = new Set(["匿名冒險者", "冒險者", "名無しの冒険者", "冒険者"]);
 const DEF_GUILD_NAMES = new Set(["裏物語工廠東京組", "裏物語ファクトリー東京組"]);
