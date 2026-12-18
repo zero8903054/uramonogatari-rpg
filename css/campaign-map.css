@@ -9,13 +9,13 @@ body.theme-parchment .q-conquering-badge{background:#b82520;color:#fff8ea;border
   50%{opacity:0.32;transform:scale(0.96)}
 }
 
-/* 戰役地圖專頁雙欄：左章節選關 + 右（上：3 段連貫長型卷軸／下：獨立敵人對戰框） */
+/* 戰役地圖專頁雙欄：左章節選關 + 右（上：區域魔王對戰框／下：3 段連貫長型卷軸，底邊對齊最下任務） */
 .camp-hero-bar{padding:10px 12px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-panel-inner);margin-bottom:10px}
 .camp-hero-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:12px;color:var(--text-sub);font-weight:700}
-.camp-layout{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:9px;align-items:start}
+.camp-layout{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:9px;align-items:stretch}
 .camp-stage-list{display:flex;flex-direction:column;gap:8px;min-width:0}
-.camp-map-col{position:sticky;top:56px;min-width:0}
-.camp-right-stack{display:flex;flex-direction:column;gap:9px;width:100%}
+.camp-map-col{display:flex;flex-direction:column;min-width:0}
+.camp-right-stack{flex:1 1 auto;display:flex;flex-direction:column;gap:9px;width:100%}
 
 /* ① 左欄已通關：收合成 1 行（打勾＋任務名稱） */
 .camp-stage-row.is-cleared{cursor:pointer;width:100%;display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:9px;border:2px solid var(--green);background:var(--green-dim);color:var(--text-main);font-family:var(--font-body);text-align:left;min-width:0;transition:transform 0.14s ease}
@@ -62,22 +62,22 @@ body.theme-parchment .sop-rule-banner{background:rgba(181,120,30,0.14);border-co
 body.theme-parchment .camp-role-chip{background:rgba(79,53,36,0.1)}
 .camp-role-chip svg{width:100%;height:100%}
 
-/* 右上：3 段連貫長型卷軸地圖（每次展示 1/3 視窗，總地圖高 300%） */
-.dscroll-shell{display:flex;flex-direction:column;align-items:center;width:100%}
-.dscroll-roller{width:100%;height:14px;display:flex;align-items:center;position:relative;z-index:2}
+/* 右下：3 段連貫長型卷軸地圖（底邊永遠對齊左欄最下方任務，展開已破關任務時向上延伸至多 3 段） */
+.dscroll-shell{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;width:100%}
+.dscroll-roller{width:100%;height:14px;display:flex;align-items:center;position:relative;z-index:2;flex-shrink:0}
 .dscroll-roller .roller-cap{width:10px;height:14px;border-radius:3px;background:linear-gradient(180deg,#ffd86b 0%,#b87a1c 65%,#6b4109 100%);border:1.5px solid #2b1806;flex-shrink:0}
 .dscroll-roller .roller-bar{flex:1;height:10px;background:linear-gradient(180deg,#a66a32 0%,#6e3f16 55%,#45250a 100%);border-top:1.5px solid #2b1806;border-bottom:1.5px solid #2b1806;box-shadow:inset 0 2px 3px rgba(255,232,175,0.35)}
-.dscroll-paper{width:calc(100% - 10px);background:linear-gradient(180deg,#f2e1b8 0%,#ebd29d 52%,#e2c384 100%);border-left:2.5px solid #6b431c;border-right:2.5px solid #6b431c;padding:6px 5px;display:flex;flex-direction:column;gap:5px;color:#2e1c0e;box-shadow:inset 0 8px 10px -6px rgba(69,37,10,0.55),inset 0 -8px 10px -6px rgba(69,37,10,0.55)}
-.dscroll-head{text-align:center;padding-bottom:4px;border-bottom:1.5px dashed rgba(107,67,28,0.4)}
+.dscroll-paper{flex:1 1 auto;width:calc(100% - 10px);background:linear-gradient(180deg,#f2e1b8 0%,#ebd29d 52%,#e2c384 100%);border-left:2.5px solid #6b431c;border-right:2.5px solid #6b431c;padding:6px 5px;display:flex;flex-direction:column;gap:5px;color:#2e1c0e;box-shadow:inset 0 8px 10px -6px rgba(69,37,10,0.55),inset 0 -8px 10px -6px rgba(69,37,10,0.55)}
+.dscroll-head{text-align:center;padding-bottom:4px;border-bottom:1.5px dashed rgba(107,67,28,0.4);flex-shrink:0}
 .dscroll-kicker{font-family:var(--font-en);font-size:9.5px;font-weight:900;color:#7a3312;letter-spacing:0.4px}
 .dscroll-progress-meta{font-family:var(--font-en);font-size:10px;font-weight:900;color:#2e1c0e;margin-top:1px}
 .dmap-bar{height:5px;border-radius:99px;background:rgba(79,53,36,0.22);overflow:hidden;margin-top:3px;border:1px solid rgba(79,53,36,0.45)}
 .dmap-bar-fill{height:100%;background:#c97b00;transition:width 0.35s ease}
 
-/* 連貫卷軸視窗：單段高約對齊左欄展開卡，內部 300% 連貫長圖隨關卡往下捲展 */
-.dscroll-viewport{cursor:pointer;position:relative;width:100%;height:268px;overflow:hidden;border-radius:6px;border:2px solid #593312;background:#13244a;padding:0;display:block;box-shadow:inset 0 10px 14px -8px rgba(0,0,0,0.75),inset 0 -10px 14px -8px rgba(0,0,0,0.75)}
+/* 連貫卷軸視窗：隨左欄展開自動拉長，底邊與最下方任務切齊 */
+.dscroll-viewport{cursor:pointer;position:relative;flex:1 1 auto;width:100%;min-height:220px;overflow:hidden;border-radius:6px;border:2px solid #593312;background:#13244a;padding:0;display:block;box-shadow:inset 0 10px 14px -8px rgba(0,0,0,0.75),inset 0 -10px 14px -8px rgba(0,0,0,0.75)}
 .dscroll-viewport.is-boss{border-color:#9e1c24;box-shadow:0 0 10px rgba(196,42,54,0.45),inset 0 10px 14px -8px rgba(0,0,0,0.75)}
-.dscroll-panorama{position:absolute;top:0;left:0;width:100%;height:300%;transition:transform 0.6s cubic-bezier(0.22,1,0.36,1);will-change:transform}
+.dscroll-panorama{position:absolute;top:0;left:0;width:100%;height:300%;transition:transform 0.55s cubic-bezier(0.22,1,0.36,1),height 0.45s ease;will-change:transform}
 .dscroll-map-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;image-rendering:pixelated;image-rendering:crisp-edges;user-select:none;pointer-events:none}
 .dscroll-stage-pill{position:absolute;top:5px;left:50%;transform:translateX(-50%);z-index:3;font-size:9.5px;font-weight:900;color:#fff;background:rgba(36,18,6,0.86);border:1.5px solid #ffd84d;padding:2px 7px;border-radius:99px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 5px rgba(0,0,0,0.45)}
 .dscroll-viewport.is-boss .dscroll-stage-pill{background:rgba(135,18,28,0.92);border-color:#ffd84d}
@@ -85,12 +85,12 @@ body.theme-parchment .camp-role-chip{background:rgba(79,53,36,0.1)}
 .dscroll-hero-pin span{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px #ffd84d}
 .dscroll-spot-caption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:4px 5px;background:linear-gradient(180deg,rgba(10,12,24,0) 0%,rgba(10,12,24,0.88) 45%);color:#fff7dc;font-size:9.5px;font-weight:900;line-height:1.25;text-align:center;text-shadow:0 1px 2px #000}
 
-.dscroll-bottom-seal{font-size:9.5px;font-weight:800;text-align:center;padding:4px 3px;border-radius:5px;line-height:1.2}
+.dscroll-bottom-seal{font-size:9.5px;font-weight:800;text-align:center;padding:4px 3px;border-radius:5px;line-height:1.2;flex-shrink:0}
 .dscroll-bottom-seal.is-sealed{background:rgba(79,53,36,0.16);color:#5e4228;border:1px dashed rgba(79,53,36,0.45)}
 .dscroll-bottom-seal.is-end{background:rgba(166,27,38,0.15);color:#7d111a;border:1px solid rgba(166,27,38,0.45)}
 
-/* 右下獨立框：遭遇敵人＋英雄對戰敵人點陣圖＋敵人名稱 */
-.camp-battle-box{background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:7px 6px;display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center}
+/* 右上（卷軸上方）：區域魔王／遭遇敵人＋英雄對戰點陣圖＋敵人名稱 */
+.camp-battle-box{flex:0 0 auto;background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:7px 6px;display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center}
 .camp-battle-box.is-boss{background:var(--red-dim);border-color:#ff5b5b;box-shadow:0 0 10px rgba(255,91,91,0.35)}
 body.theme-parchment .camp-battle-box.is-boss{border-color:#9e1c24;background:rgba(158,28,36,0.12)}
 .camp-battle-box.is-epilogue{background:var(--gold-dim);border-color:var(--gold)}
@@ -116,7 +116,7 @@ body.theme-parchment .q-camp-pill{color:#6f3210;background:rgba(181,120,30,0.16)
 
 @media (min-width:640px){
   .camp-layout{grid-template-columns:minmax(0,1fr) 196px;gap:14px}
-  .dscroll-viewport{height:330px}
+  .dscroll-viewport{min-height:280px}
   .dscroll-paper{padding:8px 7px}
   .dscroll-spot-caption{font-size:10.5px}
   .camp-battle-box{padding:9px 8px}

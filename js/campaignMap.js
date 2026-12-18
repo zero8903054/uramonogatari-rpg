@@ -5,7 +5,7 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { renderScrollMapHtml } from "./scrollArt.js?v=20261218f";
+import { renderScrollMapHtml } from "./scrollArt.js?v=20261218g";
 
 export const renderDemonMapHtml = renderScrollMapHtml;
 
@@ -66,7 +66,7 @@ export function buildStageVirtualQuest(data, questId, stageIdx) {
 
 export function createCampaignMapModule(store, router, onEnsureParty, onStartStageMission) {
   const { data, state } = store;
-  let expandedClearedIdx = null;
+  const expandedClearedSet = new Set();
 
   function ensureCampaignStarted(questId) {
     if (!state.campaignProgress || typeof state.campaignProgress !== "object") {
@@ -83,7 +83,7 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
   function openCampaign(questId) {
     const camp = getCampaignById(data, questId);
     if (!camp) return router.goToPage("page-quest-hall");
-    expandedClearedIdx = null;
+    expandedClearedSet.clear();
     ensureCampaignStarted(questId);
     router.goToPage("page-campaign-map");
   }
@@ -153,8 +153,8 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
         const isCleared = prog.clearedSet.has(idx);
         const isCurrent = !prog.isAllCleared && idx === prog.nextIdx;
 
-        // ① 已通關：預設收合成 1 行（名稱＋打勾），點擊可展開重溫
-        if (isCleared && expandedClearedIdx !== idx) {
+        // ① 已通關：預設收合成 1 行（名稱＋打勾），點擊可展開重溫並拉長卷軸
+        if (isCleared && !expandedClearedSet.has(idx)) {
           return `<button type="button" class="camp-stage-row is-cleared" id="camp-stage-${idx}" data-toggle-idx="${idx}">
             <span class="camp-chk-icon" aria-hidden="true">✓</span>
             <span class="camp-row-code">${esc(st.code)}</span>
@@ -175,7 +175,12 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
       })
       .join("");
 
-    $("camp-demon-map").innerHTML = renderScrollMapHtml(camp, prog, { compact: false, interactive: true });
+    const validExpanded = [...expandedClearedSet].filter((i) => prog.clearedSet.has(i)).length;
+    $("camp-demon-map").innerHTML = renderScrollMapHtml(camp, prog, {
+      compact: false,
+      interactive: true,
+      expandedClearedCount: validExpanded
+    });
 
     qsa("camp-stage-list", ".btn-start-stage").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -189,7 +194,8 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
     qsa("camp-stage-list", "[data-toggle-idx]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.toggleIdx);
-        expandedClearedIdx = expandedClearedIdx === idx ? null : idx;
+        if (expandedClearedSet.has(idx)) expandedClearedSet.delete(idx);
+        else expandedClearedSet.add(idx);
         Audio.playClick();
         renderCampaignMapPage();
       });
@@ -200,7 +206,8 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
         const sIdx = Number(node.dataset.stageIdx);
         Audio.playClick();
         if (prog.clearedSet.has(sIdx)) {
-          expandedClearedIdx = expandedClearedIdx === sIdx ? null : sIdx;
+          if (expandedClearedSet.has(sIdx)) expandedClearedSet.delete(sIdx);
+          else expandedClearedSet.add(sIdx);
           renderCampaignMapPage();
         }
         const target = $(`camp-stage-${sIdx}`);

@@ -18,13 +18,14 @@ function getBattleSrc(artKey) {
 
 export function renderScrollMapHtml(campaign, progress, opts = {}) {
   const interactive = opts.interactive !== false;
+  const expandedCount = Math.max(0, Number(opts.expandedClearedCount || 0));
   const entries = progress.visibleStages || (campaign.stages || []).map((st, idx) => ({ st, idx }));
   const mainEntries = entries.filter(({ st }) => !st.isEpilogue);
   const curEntry = progress.isAllCleared
     ? entries[entries.length - 1]
     : entries.find(({ idx }) => idx === progress.nextIdx) || entries[0];
 
-  // 3 段連貫長型地圖：計算目前捲軸位置（0% = 第1段頂部, 33.33% = 第2段, 66.67% = 第3段底端魔王城）
+  // 3 段連貫長型地圖：預設顯示當前 1 段；展開已破關任務時向上延伸顯示先前區域（最多 3 段），且底端不劇透未解鎖段
   const mainPos = mainEntries.findIndex(({ idx }) => idx === curEntry?.idx);
   let ratio = 0;
   if (progress.isAllCleared || curEntry?.st?.isEpilogue || curEntry?.st?.isBoss) {
@@ -32,11 +33,16 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
   } else if (mainPos >= 0 && mainEntries.length > 1) {
     ratio = mainPos / (mainEntries.length - 1);
   }
+  const endFrac = Math.min(1, (1 + ratio * 2) / 3);
+  const wantedSegs = Math.min(3, 1 + expandedCount);
+  const startFrac = Math.max(0, endFrac - wantedSegs / 3);
+  const visibleFrac = Math.max(1 / 3, endFrac - startFrac);
+  const shownSegs = Math.min(3, Math.max(1, Math.round(visibleFrac * 3)));
+  const panoHeightPct = (100 / visibleFrac).toFixed(2);
+  const translatePct = (startFrac * 100).toFixed(2);
   const segNum = Math.min(3, Math.floor(ratio * 2.999) + 1);
   const remSegs = Math.max(0, 3 - segNum);
-  const translatePct = (ratio * 66.6667).toFixed(2);
-  // 英雄光標在視窗內的垂直位置（第1段偏上、第2段居中、第3段指向下方魔王城）
-  const markerTopPct = Math.round(28 + ratio * 46);
+  const markerInViewPct = Math.min(86, Math.max(18, Math.round((((endFrac - 0.14) - startFrac) / visibleFrac) * 100)));
 
   const statusText = progress.isAllCleared
     ? t("campaign.statusAllCleared")
@@ -53,7 +59,7 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
     ? `✓ ${t("campaign.statusAllCleared")}`
     : `▶ ${curEntry?.st?.code || ""}`;
 
-  // 右下獨立框：本關卡敵人遭遇＋英雄對戰敵人點陣圖＋敵人名稱
+  // 右上獨立框（卷軸上方）：本關卡區域魔王／遭遇敵人＋英雄對戰點陣圖＋敵人名稱
   const st = curEntry?.st || {};
   const enemyArt = st.enemyArt || (st.isEpilogue ? "triumph" : st.isBoss ? "boss" : "slime");
   const enemyName = st.enemyName || st.spot || st.name || "";
@@ -73,7 +79,15 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
     : "";
 
   return `<div class="camp-right-stack">
-    <div class="dscroll-shell">
+    <div class="${battleCls}">
+      <div class="camp-battle-head">${esc(encounterKicker)}</div>
+      <div class="camp-battle-frame">
+        <img class="camp-battle-img" src="${getBattleSrc(enemyArt)}" alt="${esc(enemyName)}" width="240" height="180" decoding="async" />
+      </div>
+      <div class="camp-battle-enemy-name">${esc(enemyName)}</div>
+    </div>
+
+    <div class="dscroll-shell" data-shown-segs="${shownSegs}">
       <div class="dscroll-roller top" aria-hidden="true"><span class="roller-cap"></span><span class="roller-bar"></span><span class="roller-cap"></span></div>
       <div class="dscroll-paper">
         <div class="dscroll-head">
@@ -82,24 +96,16 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
           <div class="dmap-bar"><div class="dmap-bar-fill" style="width:${progress.pct}%"></div></div>
         </div>
         <${sceneTag} class="dscroll-viewport${st.isBoss ? " is-boss" : ""}" ${sceneAttrs} aria-label="${esc(spotLabel)}">
-          <div class="dscroll-panorama" style="transform:translateY(-${translatePct}%);">
+          <div class="dscroll-panorama" style="height:${panoHeightPct}%;transform:translateY(-${translatePct}%);">
             <img class="dscroll-map-img" src="${getScrollMapSrc()}" alt="${esc(t("campaign.mapHeading"))}" decoding="async" />
           </div>
           <div class="dscroll-stage-pill">${esc(stageBadge)}</div>
-          <div class="dscroll-hero-pin" style="top:${markerTopPct}%;" aria-hidden="true"><span></span></div>
+          <div class="dscroll-hero-pin" style="top:${markerInViewPct}%;" aria-hidden="true"><span></span></div>
           <div class="dscroll-spot-caption">${esc(spotLabel)}</div>
         </${sceneTag}>
         <div class="dscroll-bottom-seal${remSegs > 0 ? " is-sealed" : " is-end"}">${remSegs > 0 ? "🔒 " : "✦ "}${esc(bottomText)}</div>
       </div>
       <div class="dscroll-roller bottom" aria-hidden="true"><span class="roller-cap"></span><span class="roller-bar"></span><span class="roller-cap"></span></div>
-    </div>
-
-    <div class="${battleCls}">
-      <div class="camp-battle-head">${esc(encounterKicker)}</div>
-      <div class="camp-battle-frame">
-        <img class="camp-battle-img" src="${getBattleSrc(enemyArt)}" alt="${esc(enemyName)}" width="240" height="180" decoding="async" />
-      </div>
-      <div class="camp-battle-enemy-name">${esc(enemyName)}</div>
     </div>
   </div>`;
 }

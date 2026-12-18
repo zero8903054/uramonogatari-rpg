@@ -286,7 +286,7 @@
   "questSetup.coop.title": "同級公會聯辦（+20% EXP）",
   "questSetup.coop.sub": "挑戰與陌生公會結盟",
   "questSetup.estRewardLabel": "任務獎勵",
-  "questSetup.btnBack": "大廳",
+  "questSetup.btnBack": "回到任務大廳",
   "questSetup.btnNext": "確認出擊",
   "questSetup.tag.public": "{mult}× 公開招募",
   "questSetup.tag.coop": "同級聯辦 +{exp}",

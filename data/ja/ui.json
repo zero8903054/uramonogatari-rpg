@@ -286,7 +286,7 @@
   "questSetup.coop.title": "同ランクギルド合同クエスト（+20% EXP）",
   "questSetup.coop.sub": "他ギルドと同盟を組んで共闘する",
   "questSetup.estRewardLabel": "達成報酬",
-  "questSetup.btnBack": "受付へ",
+  "questSetup.btnBack": "クエストホールへ戻る",
   "questSetup.btnNext": "クエスト出発",
   "questSetup.tag.public": "{mult}× オープン募集",
   "questSetup.tag.coop": "合同共闘 +{exp}",

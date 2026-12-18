@@ -4,7 +4,7 @@ import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261218f";
+import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261218g";
 
 export function createQuestHallModule(store, router, onEnsureParty, onStartMission, onOpenCampaign) {
   const { data, state } = store;
@@ -251,7 +251,7 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
     }, "change");
     on("btn-setup-back", () => {
       Audio.playClick();
-      router.goToPage(state.activeStageIdx != null && state.activeCampaignId ? "page-campaign-map" : "page-quest-hall");
+      router.goToPage("page-quest-hall");
     });
     on("btn-setup-next", () => { Audio.playAwaken(); router.goToPage("page-quest-relay"); });
   }
