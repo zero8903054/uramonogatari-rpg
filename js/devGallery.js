@@ -6,18 +6,18 @@ import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
 import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219i";
 
-const DEV_VER = "20261219i";
+const DEV_VER = "20261219j";
 
 const DEV_SCENE_ASSETS = [
   { key: "party_cheer", group: "sprites", label: "小隊歡呼動圖 (party_cheer)" },
-  { key: "hero_walk", group: "sprites", label: "英雄正側面行軍 (hero_walk)" },
-  { key: "hero_battle", group: "sprites", label: "英雄 6 招式戰鬥條 (hero_battle)" },
-  { key: "mon_slime", group: "sprites", label: "史萊姆王 (mon_slime)" },
-  { key: "mon_golem", group: "sprites", label: "岩石魔像 (mon_golem)" },
-  { key: "mon_wyvern", group: "sprites", label: "火炎飛龍 (mon_wyvern)" },
-  { key: "mon_knight", group: "sprites", label: "暗黑騎士 (mon_knight)" },
-  { key: "mon_boss", group: "sprites", label: "魔王城大魔王 (mon_boss)" },
-  { key: "mon_book", group: "sprites", label: "魔導書怪 (mon_book)" },
+  { key: "hero_walk", group: "sprites", label: "英雄正側面行軍 (hero_walk)", stripFrames: 4, fps: 6 },
+  { key: "hero_battle", group: "sprites", label: "英雄 6 招式戰鬥 (hero_battle)", stripFrames: 6, fps: 3 },
+  { key: "mon_slime", group: "sprites", label: "史萊姆王 16 格呼吸 (mon_slime)" },
+  { key: "mon_golem", group: "sprites", label: "岩石魔像 16 格呼吸 (mon_golem)" },
+  { key: "mon_wyvern", group: "sprites", label: "火炎飛龍 16 格呼吸 (mon_wyvern)" },
+  { key: "mon_knight", group: "sprites", label: "暗黑騎士 16 格呼吸 (mon_knight)" },
+  { key: "mon_boss", group: "sprites", label: "魔王城大魔王 16 格呼吸 (mon_boss)" },
+  { key: "mon_book", group: "sprites", label: "魔導書怪 16 格呼吸 (mon_book)" },
   { key: "boss_arena", group: "bgs", label: "魔王城王座廳 (boss_arena)" },
   { key: "camp_meadow", group: "bgs", label: "行軍背景：營地草原" },
   { key: "forest_mist", group: "bgs", label: "行軍背景：迷霧森林" },
@@ -63,6 +63,36 @@ function resolveQuestIconSrc(qid, colored) {
 export function createDevGalleryModule(store) {
   let activeTab = "all";
   let isOpen = false;
+  let stripTimer = 0;
+
+  function stopStripAnim() {
+    if (stripTimer) { clearInterval(stripTimer); stripTimer = 0; }
+  }
+
+  function startStripAnim(root) {
+    stopStripAnim();
+    const cvs = [...root.querySelectorAll("canvas.dev-strip-cv")];
+    if (!cvs.length) return;
+    const items = cvs.map((cv) => {
+      const im = new Image();
+      im.src = cv.dataset.src || "";
+      return { cv, im, frames: Number(cv.dataset.frames || 4), fps: Number(cv.dataset.fps || 5), idx: 0 };
+    });
+    const t0 = performance.now();
+    stripTimer = setInterval(() => {
+      const sec = (performance.now() - t0) / 1000;
+      for (const it of items) {
+        if (!it.im.complete || !it.im.naturalWidth) continue;
+        const ctx = it.cv.getContext("2d");
+        if (!ctx) continue;
+        const fi = Math.floor(sec * it.fps) % it.frames;
+        const fw = it.im.naturalWidth / it.frames;
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, it.cv.width, it.cv.height);
+        ctx.drawImage(it.im, fi * fw, 0, fw, it.im.naturalHeight, 0, 0, it.cv.width, it.cv.height);
+      }
+    }, 120);
+  }
 
   function renderEventsSec() {
     const events = Array.isArray(store.data.randomEvents) ? store.data.randomEvents : [];
@@ -86,10 +116,13 @@ export function createDevGalleryModule(store) {
   }
 
   function renderScenesSec() {
-    const cards = DEV_SCENE_ASSETS.map((item) => `<div class="dev-media-card">
-      <div class="dev-media-box"><img src="${resolveSceneSrc(item)}" alt="${esc(item.label)}" loading="lazy" decoding="async" /></div>
-      <div class="dev-card-lbl">${esc(item.label)}</div>
-    </div>`).join("");
+    const cards = DEV_SCENE_ASSETS.map((item) => {
+      const src = resolveSceneSrc(item);
+      const media = item.stripFrames
+        ? `<canvas class="dev-strip-cv" width="72" height="72" data-src="${esc(src)}" data-frames="${item.stripFrames}" data-fps="${item.fps || 5}" aria-label="${esc(item.label)}"></canvas>`
+        : `<img src="${src}" alt="${esc(item.label)}" loading="lazy" decoding="async" />`;
+      return `<div class="dev-media-card"><div class="dev-media-box">${media}</div><div class="dev-card-lbl">${esc(item.label)}</div></div>`;
+    }).join("");
     return `<section><h4 class="dev-sec-title">${esc(t("devGallery.secScenes"))} (${DEV_SCENE_ASSETS.length})</h4><div class="dev-media-grid">${cards}</div></section>`;
   }
 
@@ -164,6 +197,8 @@ export function createDevGalleryModule(store) {
     if (activeTab === "all" || activeTab === "sprites") {
       hydrateRecolors(body);
     }
+    if (activeTab === "all" || activeTab === "scenes") startStripAnim(body);
+    else stopStripAnim();
   }
 
   function openDevGallery() {
@@ -177,6 +212,7 @@ export function createDevGalleryModule(store) {
   function closeDevGallery() {
     const modal = $("dev-gallery-modal");
     isOpen = false;
+    stopStripAnim();
     if (modal) modal.style.display = "none";
   }
 

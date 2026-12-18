@@ -36,7 +36,7 @@ body.theme-parchment .dev-sec-title{color:#7a2e12}
 .dev-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
 .dev-media-card{background:var(--bg-panel-inner);border:2px solid var(--border-soft);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center}
 .dev-media-box{width:100%;height:84px;border-radius:5px;background:repeating-conic-gradient(#1b2540 0% 25%,#121a30 0% 50%) 50% / 12px 12px;border:1.5px solid var(--border-soft);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3px}
-.dev-media-box img{max-width:100%;max-height:100%;object-fit:contain;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.dev-media-box img,.dev-media-box canvas{max-width:100%;max-height:100%;object-fit:contain;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 
 /* ④ 任務小人灰階 vs 彩色對照 */
 .dev-quests-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}

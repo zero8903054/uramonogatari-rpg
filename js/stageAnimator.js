@@ -1,6 +1,6 @@
 // 20 秒粗像素 Canvas 動畫引擎：正側面小人往右走（20 秒視差捲動）＋ GPT 實繪 6 動作主角 × 6 怪物 10 動作 20 秒循環戰鬥
 
-const SA_VER = "20261219d", SA_W = 200, SA_H = 125;
+const SA_VER = "20261219j", SA_W = 200, SA_H = 125;
 const stageImgCache = new Map();
 let stageRafId = 0, flashCv = null, flashCtx = null;
 
