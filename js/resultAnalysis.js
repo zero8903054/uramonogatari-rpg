@@ -117,9 +117,9 @@ export function createResultAnalysisModule(store, router) {
     $("res-partner-en").textContent = partner.en;
     $("res-partner-reason").textContent = role.partnerReason;
     if ($("deep-reality-box")) {
-      const showReality = !state.isDemoMode;
+      const showReality = !state.isDemoMode && Boolean(state.adventureStarted) && state.realityChecked.size > 0;
       $("deep-reality-box").style.display = showReality ? "block" : "none";
-      if (showReality) renderRealityBlock("deep-reality-grid", "deep-reality-feedback", Boolean(state.adventureStarted));
+      if (showReality) renderRealityBlock("deep-reality-grid", "deep-reality-feedback", true);
     }
     const decided = !state.isDemoMode && Boolean(state.adventureStarted || (state.avatarLocked && state.guildNameLocked));
     if ($("deep-step-footer")) $("deep-step-footer").style.display = decided ? "none" : "";
