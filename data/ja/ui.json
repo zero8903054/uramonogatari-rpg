@@ -296,6 +296,7 @@
   "questSetup.eventTitle": "ハプニング！",
   "questSetup.eventBonusLine": "クエスト経験値が +{pct}%（+{exp}）アップ！",
   "questSetup.eventBonusPctOnly": "クエスト経験値が +{pct}% アップ！",
+  "questSetup.eventBtnGo": "出発する！",
   "questRelay.defaultTitle": "7人バトンリレー",
   "questRelay.toolsDrawer": "テスト機能（一括クリア／遅延イベント）",
   "questRelay.btnAutoRelay": "一括クリア",

@@ -70,6 +70,26 @@ export function renderDqBattleEventHtml(ev, opts = {}) {
   </div>`;
 }
 
+export function showRandomEventModal(ev, expGain, onContinue) {
+  if (!ev || typeof document === "undefined") { onContinue?.(); return; }
+  let mask = document.getElementById("dq-random-event-modal");
+  if (!mask) {
+    mask = document.createElement("div");
+    mask.id = "dq-random-event-modal";
+    mask.className = "warn-modal dq-ev-modal-mask";
+    mask.style.display = "none";
+    document.body.appendChild(mask);
+  }
+  mask.innerHTML = `<div class="dq-ev-modal-box" role="dialog" aria-modal="true">
+    ${renderDqBattleEventHtml(ev, { expGain })}
+    <button type="button" class="btn btn-gold btn-block dq-cursor" id="btn-dq-ev-go">${esc(t("questSetup.eventBtnGo"))}</button>
+  </div>`;
+  mask.style.display = "flex";
+  const done = () => { mask.style.display = "none"; onContinue?.(); };
+  document.getElementById("btn-dq-ev-go")?.addEventListener("click", done);
+  mask.onclick = (e) => { if (e.target === mask) done(); };
+}
+
 export function renderScrollMapHtml(campaign, progress, opts = {}) {
   const interactive = opts.interactive !== false;
   const expandedCount = Math.max(0, Number(opts.expandedClearedCount || 0));

@@ -100,7 +100,10 @@ body.theme-parchment .tr-icon-slot{background:rgba(255,248,232,0.9)}
 .tr-exp-badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:6px;border:1.5px solid #ffd84d;background:rgba(255,216,77,0.16);color:#ffe47a;font-family:var(--font-en);font-size:10.5px;font-weight:900;letter-spacing:0.3px;line-height:1.35}
 body.theme-parchment .tr-exp-badge{border-color:#b45309;background:rgba(245,158,11,0.16);color:#92400e}
 
-.tr-modal-mask{z-index:260}
+.tr-modal-mask,.dq-ev-modal-mask{position:fixed;inset:0;z-index:420;background:rgba(4,10,26,0.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.dq-ev-modal-box{width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px;animation:dqPopIn .22s ease-out}
+.dq-ev-modal-box .dq-battle-box{margin:0;background:#081028;box-shadow:0 0 28px rgba(255,216,77,0.35)}
+@keyframes dqPopIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
 .tr-modal-box{width:100%;max-width:340px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 16px;border-color:#ffd84d!important;box-shadow:0 0 24px rgba(255,216,77,0.35)}
 .tr-modal-kicker{font-size:12px;font-weight:900;color:var(--gold);letter-spacing:0.6px}
 body.theme-parchment .tr-modal-kicker{color:#8b2622}

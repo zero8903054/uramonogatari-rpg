@@ -116,7 +116,7 @@ export function showTreasureDropModal(drop, data, ownedSet) {
   if (!mask) {
     mask = document.createElement("div");
     mask.id = "treasure-drop-modal";
-    mask.className = "warn-modal-mask tr-modal-mask";
+    mask.className = "warn-modal tr-modal-mask";
     mask.style.display = "none";
     document.body.appendChild(mask);
   }

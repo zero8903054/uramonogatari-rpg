@@ -20,13 +20,9 @@ export function createQuestRunnerModule(store, router, partyMod) {
   }
 
   function initQuestMission(qid, stageIdx = null) {
-    const events = Array.isArray(data.randomEvents) ? data.randomEvents : [];
-    const rolledEv = events.length && Math.random() < 0.1
-      ? events[Math.floor(Math.random() * events.length)]
-      : null;
     Object.assign(state, {
       activeQuestId: qid, activeStageIdx: stageIdx, activeQuestMode: "internal", activeQuestCoop: false,
-      activeRandomEventId: rolledEv ? rolledEv.id : null,
+      activeRandomEventId: null, activeRandomEventRolled: false,
       activeBatonIdx: 0, questChecks: {}, questPhotoData: null, questWitnesses: new Set()
     });
     if (stageIdx != null) {

@@ -5,7 +5,7 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261219w";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219w";
+import { showRandomEventModal } from "./scrollArt.js?v=20261219y";
 
 export function createQuestHallModule(store, router, onEnsureParty, onStartMission, onOpenCampaign) {
   const { data, state } = store;
@@ -223,11 +223,7 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
 
     const rew = store.calcQuestReward(q);
     const evEl = $("qs-random-event");
-    const activeEv = (data.randomEvents || []).find((x) => x.id === state.activeRandomEventId) || null;
-    if (evEl) {
-      evEl.style.display = activeEv ? "" : "none";
-      evEl.innerHTML = activeEv ? renderDqBattleEventHtml(activeEv, { expGain: rew.eventBonus }) : "";
-    }
+    if (evEl) { evEl.style.display = "none"; evEl.innerHTML = ""; }
     const tags = [
       state.activeQuestMode === "public" ? t("questSetup.tag.public", { mult: data.config.rewards.publicMultiplier.toFixed(1) }) : "",
       rew.coopBonus > 0 ? t("questSetup.tag.coop", { exp: rew.coopBonus }) : "",
@@ -272,7 +268,26 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
       Audio.playClick();
       router.goToPage("page-quest-hall");
     });
-    on("btn-setup-next", () => { Audio.playAwaken(); router.goToPage("page-quest-relay"); });
+    on("btn-setup-next", () => {
+      const q = store.getActiveQuest();
+      if (q && !state.activeRandomEventRolled) {
+        state.activeRandomEventRolled = true;
+        const events = Array.isArray(data.randomEvents) ? data.randomEvents : [];
+        if (events.length && Math.random() < 0.1) {
+          const ev = events[Math.floor(Math.random() * events.length)];
+          state.activeRandomEventId = ev.id;
+          const rew = store.calcQuestReward(q);
+          Audio.playBossAlert();
+          showRandomEventModal(ev, rew.eventBonus, () => {
+            Audio.playAwaken();
+            router.goToPage("page-quest-relay");
+          });
+          return;
+        }
+      }
+      Audio.playAwaken();
+      router.goToPage("page-quest-relay");
+    });
   }
 
   return { renderGuildHeroBar, renderQuestHallPage, renderQuestShopPage, renderQuestSetupPage, bindQuestHallEvents };

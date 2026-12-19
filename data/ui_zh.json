@@ -296,6 +296,7 @@
   "questSetup.eventTitle": "突發事件！",
   "questSetup.eventBonusLine": "本場任務經驗值 +{pct}%（額外 +{exp}）！",
   "questSetup.eventBonusPctOnly": "本場任務經驗值 +{pct}% 加成！",
+  "questSetup.eventBtnGo": "繼續出擊",
   "questRelay.defaultTitle": "任務接力",
   "questRelay.toolsDrawer": "示範與模擬工具（一鍵完成／逾期）",
   "questRelay.btnAutoRelay": "一鍵完成",
