@@ -66,6 +66,8 @@ button.substep-pill:hover{border-color:var(--border-main);color:var(--gold)}
 .substep-pill.active{border-color:var(--border-main);background:var(--gold);color:#1c1203}
 body.theme-parchment .substep-pill.active{background:var(--cyan);color:#fff8ea;border-color:var(--border-main)}
 .substep-pill.done{border-color:var(--border-main);color:var(--green);background:var(--green-dim)}
+.quest-substep-strip .substep-pill.active::before{content:"▶";display:inline-block;margin-right:3px;font-size:10px;animation:dqSubstepBlink 2.2s ease-in-out infinite}
+@keyframes dqSubstepBlink{0%,100%{opacity:1}50%{opacity:0.18}}
 
 /* 分段頁籤（手遊核心控制） */
 .seg-tabs{display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--bg-panel-inner);border:2.5px solid var(--border-soft);margin-bottom:12px}

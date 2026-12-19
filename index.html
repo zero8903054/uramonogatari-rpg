@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" />
 <link rel="stylesheet" href="css/theme.css?v=20261217zn" />
-<link rel="stylesheet" href="css/layout.css?v=20261218j" />
+<link rel="stylesheet" href="css/layout.css?v=20261219ze" />
 <link rel="stylesheet" href="css/quiz-result.css?v=20261217zzs" />
 <link rel="stylesheet" href="css/party-quest.css?v=20261217zzx" />
 <link rel="stylesheet" href="css/campaign-map.css?v=20261219y" />
@@ -285,7 +285,7 @@
 
   <!-- 12. 副本 1/4：出擊設定 -->
   <section id="page-quest-setup" class="page-view">
-    <div class="substep-strip"><span class="substep-pill active" data-i18n="quest.substep.1">1 設定</span><span class="substep-pill" data-i18n="quest.substep.2">2 接力</span><span class="substep-pill" data-i18n="quest.substep.3">3 見證</span><span class="substep-pill" data-i18n="quest.substep.4">4 結算</span></div>
+    <div class="substep-strip quest-substep-strip"><span class="substep-pill active" data-i18n="quest.substep.1">整裝</span><span class="substep-pill" data-i18n="quest.substep.2">冒險</span><span class="substep-pill" data-i18n="quest.substep.3">凱旋</span><span class="substep-pill" data-i18n="quest.substep.4">報酬</span></div>
     <div class="sys-window">
       <div class="quest-brief-card"><div class="brief-meta"><span id="qs-code" class="q-code">LV.1 #01</span><span id="qs-real-name" class="q-real-name"></span><span id="qs-duration" class="muted-note"></span></div><h2 id="qs-title" class="brief-title"></h2><p id="qs-summary" class="brief-desc"></p><div id="qs-sop-rule" class="sop-rule-banner" style="display:none;margin-top:8px;"></div></div>
       <div id="qs-random-event" class="qs-random-event-slot" style="display:none;"></div>
@@ -302,7 +302,7 @@
 
   <!-- 13. 副本 2/4：接力任務 -->
   <section id="page-quest-relay" class="page-view">
-    <div class="substep-strip"><button class="substep-pill done" data-goto="page-quest-setup" data-i18n="quest.substep.1">1 設定</button><span class="substep-pill active" data-i18n="quest.substep.2">2 接力</span><button class="substep-pill" data-goto="page-quest-proof" data-i18n="quest.substep.3">3 見證</button><span class="substep-pill" data-i18n="quest.substep.4">4 結算</span></div>
+    <div class="substep-strip quest-substep-strip"><button class="substep-pill done" data-goto="page-quest-setup" data-i18n="quest.substep.1">整裝</button><span class="substep-pill active" data-i18n="quest.substep.2">冒險</span><button class="substep-pill" data-goto="page-quest-proof" data-i18n="quest.substep.3">凱旋</button><span class="substep-pill" data-i18n="quest.substep.4">報酬</span></div>
     <div class="sys-window">
       <div class="view-head"><div><h2 class="view-title" id="qr-relay-title" data-i18n="questRelay.defaultTitle">任務接力</h2></div><span class="pill-badge gold" id="qr-relay-progress-pill">0 / 7</span></div>
       <div id="qr-sop-rule" class="sop-rule-banner" style="display:none;margin-bottom:9px;"></div>
@@ -318,7 +318,7 @@
 
   <!-- 14. 副本 3/4：合照見證 -->
   <section id="page-quest-proof" class="page-view">
-    <div class="substep-strip"><button class="substep-pill done" data-goto="page-quest-setup" data-i18n="quest.substep.1">1 設定</button><button class="substep-pill done" data-goto="page-quest-relay" data-i18n="quest.substep.2">2 接力</button><span class="substep-pill active" data-i18n="quest.substep.3">3 見證</span><span class="substep-pill" data-i18n="quest.substep.4">4 結算</span></div>
+    <div class="substep-strip quest-substep-strip"><button class="substep-pill done" data-goto="page-quest-setup" data-i18n="quest.substep.1">整裝</button><button class="substep-pill done" data-goto="page-quest-relay" data-i18n="quest.substep.2">冒險</button><span class="substep-pill active" data-i18n="quest.substep.3">凱旋</span><span class="substep-pill" data-i18n="quest.substep.4">報酬</span></div>
     <div class="sys-window">
       <div class="witness-grid">
         <div class="photo-proof-card"><div class="sec-label" data-i18n="questProof.photoLabel">① 現場大合照</div><div id="qr-photo-preview" class="photo-preview-box" data-i18n="questProof.photoEmptyDefault">尚未上傳合照</div><div class="proof-actions"><label class="btn btn-secondary btn-sm" style="cursor:pointer;"><span class="ui-ic ic-sm" data-icon="upload"></span> <span data-i18n="questProof.btnUpload">上傳</span><input type="file" id="qr-photo-input" accept="image/*" style="display:none;" /></label><button type="button" id="btn-demo-photo" class="btn btn-gold btn-sm"><span class="ui-ic ic-sm" data-icon="camera"></span> <span data-i18n="questProof.btnDemoPhoto">示範合照</span></button></div></div>
@@ -331,7 +331,7 @@
 
   <!-- 15. 副本 4/4：互評結算 -->
   <section id="page-quest-peer" class="page-view">
-    <div class="substep-strip"><span class="substep-pill done" data-i18n="quest.substep.1">1 設定</span><span class="substep-pill done" data-i18n="quest.substep.2">2 接力</span><span class="substep-pill done" data-i18n="quest.substep.3">3 見證</span><span class="substep-pill active" data-i18n="quest.substep.4">4 結算</span></div>
+    <div class="substep-strip quest-substep-strip"><span class="substep-pill done" data-i18n="quest.substep.1">整裝</span><span class="substep-pill done" data-i18n="quest.substep.2">冒險</span><span class="substep-pill done" data-i18n="quest.substep.3">凱旋</span><span class="substep-pill active" data-i18n="quest.substep.4">報酬</span></div>
     <div class="sys-window">
       <div id="peer-reward-banner" class="peer-reward-banner"></div>
       <div class="sec-label" data-i18n="questPeer.ratingLabel">夥伴互評（領取 GP）</div>
@@ -355,6 +355,6 @@
 <div id="guild-confirm-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box guild-confirm-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-gold" data-icon="guild"></span><h3 class="warn-modal-title guild-confirm-title" data-i18n="resultGuild.confirmTitle">確認公會名稱</h3></div><p id="guild-confirm-desc" class="warn-modal-desc"></p><div class="warn-modal-actions"><button type="button" id="btn-guild-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-guild-confirm" class="btn btn-gold" data-i18n="resultGuild.btnSaveGuildName">確定</button></div></div></div>
 <div id="reset-warn-modal" class="warn-modal" role="dialog" aria-modal="true" style="display:none;"><div class="sys-window warn-modal-box"><div class="warn-modal-head"><span class="ui-ic ic-lg ic-red" data-icon="alert"></span><h3 class="warn-modal-title" data-i18n="reset.warnTitle">警告：重置所有進度</h3></div><p class="warn-modal-desc" data-i18n="reset.confirm">確定要清空所有進度（角色名、職業、外觀、公會名稱、經驗值與通關紀錄）並重新開始嗎？此操作無法復原。</p><div class="warn-modal-actions"><button type="button" id="btn-reset-cancel" class="btn btn-secondary" data-i18n="reset.btnCancel">取消</button><button type="button" id="btn-reset-confirm" class="btn btn-danger" data-i18n="reset.btnConfirm">確定重置</button></div></div></div>
 <div id="toast" class="toast"></div>
-<script type="module" src="js/main.js?v=20261219zd"></script>
+<script type="module" src="js/main.js?v=20261219ze"></script>
 </body>
 </html>
