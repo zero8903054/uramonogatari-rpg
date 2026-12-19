@@ -6,7 +6,7 @@ import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
 import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219i";
 
-const DEV_VER = "20261219m";
+const DEV_VER = "20261219n";
 
 const DEV_SCENE_ASSETS = [
   { key: "party_cheer", group: "sprites", label: "小隊歡呼動圖 (party_cheer)" },
@@ -26,10 +26,13 @@ const DEV_SCENE_ASSETS = [
   { key: "mon_boss", group: "sprites", label: "魔王城大魔王 16 格呼吸 (mon_boss)" },
   { key: "mon_book", group: "sprites", label: "魔導書怪 16 格呼吸 (mon_book)" },
   { key: "boss_arena", group: "bgs", label: "魔王城王座廳 (boss_arena)" },
-  { key: "camp_meadow", group: "bgs", label: "行軍背景：營地草原" },
-  { key: "forest_mist", group: "bgs", label: "行軍背景：迷霧森林" },
-  { key: "mountain_lava", group: "bgs", label: "行軍背景：火山熔岩" },
-  { key: "fortress_gate", group: "bgs", label: "行軍背景：魔王城門" },
+  { key: "camp_meadow", group: "bgs", label: "行軍背景：崖頂營地瀑布 (camp_meadow)" },
+  { key: "forest_mist", group: "bgs", label: "行軍背景：翡翠古籍秘境 (forest_mist)" },
+  { key: "mountain_lava", group: "bgs", label: "行軍背景：熔岩龍骨洞窟 (mountain_lava)" },
+  { key: "fortress_gate", group: "bgs", label: "行軍背景：黑曜魔王城廊 (fortress_gate)" },
+  { key: "sage_library", group: "bgs", label: "行軍背景：賢者地下書庫 (sage_library)" },
+  { key: "arcane_crystal", group: "bgs", label: "行軍背景：星夜紫晶魔庫 (arcane_crystal)" },
+  { key: "colosseum_track", group: "bgs", label: "行軍背景：瀑布競技廊道 (colosseum_track)" },
   { key: "landing_cover", group: "cover", label: "首頁 14 人動態封面" }
 ];
 

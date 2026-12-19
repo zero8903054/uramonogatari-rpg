@@ -483,7 +483,7 @@
         "enemyArt": "book",
         "enemyName": "初階秘典書魔",
         "sceneMode": "march",
-        "bgKey": "camp_meadow"
+        "bgKey": "sage_library"
       },
       {
         "id": "lv2_02_s1",
@@ -535,7 +535,7 @@
         "enemyArt": "book",
         "enemyName": "思辨迷霧哥布林",
         "sceneMode": "march",
-        "bgKey": "forest_mist"
+        "bgKey": "sage_library"
       },
       {
         "id": "lv2_02_s2",
@@ -649,7 +649,7 @@
         "enemyArt": "book",
         "enemyName": "古籍書頁魔偶",
         "sceneMode": "march",
-        "bgKey": "camp_meadow"
+        "bgKey": "forest_mist"
       },
       {
         "id": "lv2_03_s1",
@@ -815,7 +815,7 @@
         "enemyArt": "book",
         "enemyName": "閃電魔導書魔",
         "sceneMode": "march",
-        "bgKey": "camp_meadow"
+        "bgKey": "arcane_crystal"
       },
       {
         "id": "lv2_04_s1",
@@ -867,7 +867,7 @@
         "enemyArt": "book",
         "enemyName": "反差書庫哥布林",
         "sceneMode": "march",
-        "bgKey": "forest_mist"
+        "bgKey": "arcane_crystal"
       },
       {
         "id": "lv2_04_s2",
@@ -1293,7 +1293,7 @@
         "enemyArt": "golem",
         "enemyName": "怠惰森林哥布林",
         "sceneMode": "march",
-        "bgKey": "forest_mist"
+        "bgKey": "colosseum_track"
       },
       {
         "id": "lv2_05_s7",
@@ -1345,7 +1345,7 @@
         "enemyArt": "golem",
         "enemyName": "間歇疾風哥布林",
         "sceneMode": "march",
-        "bgKey": "forest_mist"
+        "bgKey": "colosseum_track"
       },
       {
         "id": "lv2_05_s8",
@@ -1397,7 +1397,7 @@
         "enemyArt": "golem",
         "enemyName": "棄賽誘惑哥布林首領",
         "sceneMode": "march",
-        "bgKey": "forest_mist"
+        "bgKey": "colosseum_track"
       },
       {
         "id": "lv2_05_s9",
@@ -1449,7 +1449,7 @@
         "enemyArt": "wyvern",
         "enemyName": "山道核心石魔像",
         "sceneMode": "march",
-        "bgKey": "mountain_lava"
+        "bgKey": "colosseum_track"
       },
       {
         "id": "lv2_05_s10",
@@ -1501,7 +1501,7 @@
         "enemyArt": "wyvern",
         "enemyName": "耐力巡航石魔像",
         "sceneMode": "march",
-        "bgKey": "mountain_lava"
+        "bgKey": "colosseum_track"
       },
       {
         "id": "lv2_05_s11",
@@ -1553,7 +1553,7 @@
         "enemyArt": "wyvern",
         "enemyName": "次週團練巨岩魔像",
         "sceneMode": "march",
-        "bgKey": "mountain_lava"
+        "bgKey": "colosseum_track"
       },
       {
         "id": "lv2_05_s12",
@@ -1605,7 +1605,7 @@
         "enemyArt": "wyvern",
         "enemyName": "循環燃脂炎龍",
         "sceneMode": "march",
-        "bgKey": "mountain_lava"
+        "bgKey": "colosseum_track"
       },
       {
         "id": "lv2_05_s13",
@@ -1657,7 +1657,7 @@
         "enemyArt": "wyvern",
         "enemyName": "爆發力試煉炎龍",
         "sceneMode": "march",
-        "bgKey": "mountain_lava"
+        "bgKey": "colosseum_track"
       },
       {
         "id": "lv2_05_s14",
@@ -1709,7 +1709,7 @@
         "enemyArt": "wyvern",
         "enemyName": "全勤門檻赤炎龍",
         "sceneMode": "march",
-        "bgKey": "mountain_lava"
+        "bgKey": "colosseum_track"
       },
       {
         "id": "lv2_05_s15",
@@ -1761,7 +1761,7 @@
         "enemyArt": "knight",
         "enemyName": "黑曜耐力暗騎士",
         "sceneMode": "march",
-        "bgKey": "fortress_gate"
+        "bgKey": "colosseum_track"
       },
       {
         "id": "lv2_05_s16",
@@ -1813,7 +1813,7 @@
         "enemyArt": "knight",
         "enemyName": "決戰前夜門番騎士",
         "sceneMode": "march",
-        "bgKey": "fortress_gate"
+        "bgKey": "colosseum_track"
       },
       {
         "id": "lv2_05_s17",

@@ -1,6 +1,6 @@
 // 20 秒粗像素 Canvas 動畫引擎：正側面小人往右走（20 秒視差捲動）＋ GPT 實繪 6 動作主角 × 6 怪物 10 動作 20 秒循環戰鬥
 
-const SA_VER = "20261219m", SA_W = 200, SA_H = 125;
+const SA_VER = "20261219n", SA_W = 200, SA_H = 125;
 const FX_DEFS = {
   shield: 12,
   slash: 12,
@@ -54,11 +54,11 @@ function drawScrollingBg(ctx, bgImg, sec, staticMode) {
   }
   const bw = bgImg.naturalWidth, bh = bgImg.naturalHeight;
   if (staticMode) { ctx.drawImage(bgImg, 0, 0, bw, bh, 0, 0, SA_W, SA_H); return; }
-  const splitY = 95, srcSplit = Math.round((splitY / SA_H) * bh);
+  const splitY = 94, srcSplit = Math.round((splitY / SA_H) * bh);
   const loopP = (sec % 20) / 20;
   const farOff = Math.floor(loopP * bw) % bw, gndOff = Math.floor(loopP * bw * 3) % bw;
   const drawBand = (sy, sh, dy, dh, off) => {
-    const fw = bw - off;
+    const fw = Math.min(SA_W, bw - off);
     ctx.drawImage(bgImg, off, sy, fw, sh, 0, dy, fw, dh);
     if (fw < SA_W) ctx.drawImage(bgImg, 0, sy, SA_W - fw, sh, fw, dy, SA_W - fw, dh);
   };
@@ -100,8 +100,9 @@ function renderMarchFrame(ctx, sec, bgImg, walkImg, bgKey) {
     const fw = walkImg.naturalWidth / 4;
     ctx.drawImage(walkImg, stepF * fw, 0, fw, walkImg.naturalHeight, hx, hy, 48, 48);
   }
-  const pCol = bgKey === "forest_mist" ? "#d9ff70" : bgKey === "mountain_lava" ? "#ff9e3b"
-    : bgKey === "fortress_gate" ? "#d8b4fe" : "#fff7c2";
+  const pCol = bgKey === "forest_mist" ? "#7efce0" : bgKey === "mountain_lava" ? "#ff9e3b"
+    : bgKey === "fortress_gate" ? "#d8b4fe" : bgKey === "arcane_crystal" ? "#67e8f9"
+    : bgKey === "sage_library" ? "#fde68a" : bgKey === "colosseum_track" ? "#fef08a" : "#fff7c2";
   ctx.fillStyle = pCol;
   for (let i = 0; i < 6; i++) {
     const px = Math.floor(((SA_W - ((sec * (20 + i * 4) + i * 37) % (SA_W + 18))) + SA_W) % SA_W);
