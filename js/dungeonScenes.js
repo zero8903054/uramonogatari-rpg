@@ -202,7 +202,6 @@ export const DUNGEON_SCENES = {
     ],
     actors: [
       { kind: "stadium_run", cx: 80, yTop: 152, yBot: 278, r: 58, s: 26, ph: 0 },
-      { kind: "stadium_run", cx: 80, yTop: 152, yBot: 278, r: 58, s: 26, ph: 0.5 },
       { kind: "char", spr: "athlete", act: "lift", x: 58, y: 210, s: 28, ph: 0 },
       { kind: "char", spr: "dwarf", act: "heft", x: 102, y: 210, s: 26, ph: 8, flip: true },
       { kind: "flier", prefix: "dragon", x0: 34, x1: 126, y: 444, amp: 4, w: 34, h: 26, ph: 4 },

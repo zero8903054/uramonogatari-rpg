@@ -1,6 +1,6 @@
 // 地下城攻略進度 18 格點陣即時 Canvas 引擎（零左右裁切、底邊自動切齊、慢速悠閒 5 FPS、已破段切換死亡怪物＋已開啟空寶箱）
 
-import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261220a";
+import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261220b";
 import { dmDrawFx } from "./dungeonFx.js?v=20261219zb";
 
 const DM_VER = "20261219zh";

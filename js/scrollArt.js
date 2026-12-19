@@ -2,7 +2,7 @@
 
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261220a";
+import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261220b";
 
 const MAP_ASSET_VER = "20261219zb";
 

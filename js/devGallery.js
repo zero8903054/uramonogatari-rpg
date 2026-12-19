@@ -4,9 +4,9 @@ import { $, qsa, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261220a";
-import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261220a";
-import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261220a";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261220b";
+import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261220b";
+import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261220b";
 import { renderTreasureShelfHtml } from "./treasures.js?v=20261220a";
 
 const DEV_VER = "20261219zb";
