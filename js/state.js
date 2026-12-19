@@ -1,7 +1,7 @@
 // 全域狀態管理、localStorage 持久化、公會等級與獎勵試算
 
 import { normalizeHairColor, normalizeOutfitColor } from "./sprites.js?v=20261217zzu";
-import { buildStageVirtualQuest } from "./campaignMap.js?v=20261219v";
+import { buildStageVirtualQuest } from "./campaignMap.js?v=20261219w";
 import { getTreasureBonusRate } from "./treasures.js?v=20261219v";
 
 export function createStore(initialData) {

@@ -4,8 +4,8 @@ import { $, qsa, on, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261219v";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219v";
+import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261219w";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219w";
 
 export function createQuestHallModule(store, router, onEnsureParty, onStartMission, onOpenCampaign) {
   const { data, state } = store;
@@ -43,7 +43,15 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
     $("quest-cards-grid").innerHTML = data.quests
       .filter((q) => q.lv === tgtLv)
       .map((q) => {
-        const locked = q.lv > curLv;
+        const lvLocked = q.lv > curLv;
+        const reqQ = q.requiresQuestId ? data.quests.find((x) => x.id === q.requiresQuestId) : null;
+        const reqCamp = q.requiresQuestId ? getCampaignById(data, q.requiresQuestId) : null;
+        const preLocked = Boolean(
+          q.requiresQuestId
+          && !(state.clearedQuests[q.requiresQuestId] > 0)
+          && !(reqCamp && getCampaignProgress(state, reqCamp).mainCleared)
+        );
+        const locked = lvLocked || preLocked;
         const cleared = state.clearedQuests[q.id] || 0;
         const isCleared = cleared > 0;
         const pubExp = Math.round(q.baseExp * data.config.rewards.publicMultiplier);
@@ -59,8 +67,10 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
           ? ` · <span class="q-camp-pill">${t("campaign.hallBadge", { cur: campProg.clearedCount, total: campProg.total })}</span>`
           : "";
         let actionBtn;
-        if (locked) {
+        if (lvLocked) {
           actionBtn = `<button class="btn btn-secondary btn-sm btn-block" disabled>${uiIcon("lock", "ic-sm")} ${t("questHall.btnLocked", { exp: reqExp })}</button>`;
+        } else if (preLocked) {
+          actionBtn = `<button class="btn btn-secondary btn-sm btn-block" disabled>${uiIcon("lock", "ic-sm")} ${t("questHall.btnLockedPre", { name: reqQ?.name || q.requiresQuestId })}</button>`;
         } else if (camp) {
           const cLbl = campProg.isAllCleared
             ? t("campaign.btnHallViewMap")

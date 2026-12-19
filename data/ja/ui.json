@@ -251,6 +251,7 @@
   "questHall.tab.lv3": "Lv.3 決戦",
   "questHall.cleared": "達成 {n} 回",
   "questHall.btnLocked": "解放条件：{exp} EXP",
+  "questHall.btnLockedPre": "前提：「{name}」をクリア",
   "questHall.btnAccept": "受注する",
   "questHall.toast.reset": "ギルド進捗を Lv.1（{exp} EXP）へ戻した",
   "questShop.title": "ギルドショップ",

@@ -2,9 +2,9 @@
 
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219v";
+import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219w";
 
-const MAP_ASSET_VER = "20261219v";
+const MAP_ASSET_VER = "20261219w";
 
 export function getCampaignSegCount(campaign) {
   const key = campaign?.mapKey || campaign?.questId || "lv3_01";
@@ -81,7 +81,7 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
 
   const segCount = getCampaignSegCount(campaign);
   const mainPos = mainEntries.findIndex(({ idx }) => idx === curEntry?.idx);
-  const curSeg = (progress.isAllCleared || curEntry?.st?.isEpilogue || curEntry?.st?.isBoss || mainPos < 0)
+  const curSeg = (progress.isAllCleared || curEntry?.st?.isEpilogue || mainPos < 0)
     ? segCount - 1
     : Math.min(segCount - 1, Math.floor((mainPos * segCount) / Math.max(1, mainEntries.length)));
   const endFrac = Math.min(1, (curSeg + 1) / segCount);

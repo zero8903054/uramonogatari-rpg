@@ -4,12 +4,12 @@ import { $, qsa, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219v";
-import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219v";
-import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219v";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219w";
+import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219w";
+import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219w";
 import { renderTreasureShelfHtml } from "./treasures.js?v=20261219v";
 
-const DEV_VER = "20261219v";
+const DEV_VER = "20261219w";
 
 const DEV_SCENE_ASSETS = [
   { key: "party_cheer", group: "sprites", label: "小隊歡呼動圖 (party_cheer)" },
@@ -49,20 +49,6 @@ const DEV_SCENE_ASSETS = [
   { key: "colosseum_track", group: "bgs", label: "行軍背景：瀑布競技廊道 (colosseum_track)" },
   { key: "landing_cover", group: "cover", label: "首頁 14 人動態封面" }
 ];
-
-function resolveMapSrc(mapKey) {
-  if (mapKey === "lv3_01") {
-    return (typeof window !== "undefined" && window.EMBEDDED_SCROLL_MAP)
-      || `assets/campaign_scroll_map.webp?v=${DEV_VER}`;
-  }
-  return (typeof window !== "undefined" && window.EMBEDDED_CAMPAIGN_MAPS?.[mapKey])
-    || `assets/campaign_maps/map_${mapKey}.webp?v=${DEV_VER}`;
-}
-
-function resolveEventSrc(imgKey) {
-  return (typeof window !== "undefined" && window.EMBEDDED_CAMPAIGN_EVENTS?.[imgKey])
-    || `assets/campaign_events/${imgKey}.webp?v=${DEV_VER}`;
-}
 
 function resolveSceneSrc(item) {
   const w = typeof window !== "undefined" ? window : null;
@@ -164,13 +150,16 @@ export function createDevGalleryModule(store) {
 
   function renderQuestsSec() {
     const quests = store.data.quests || [];
-    const cards = quests.map((q) => `<div class="dev-quest-card">
+    const cards = quests.map((q) => {
+      const icId = q.icon || q.id;
+      return `<div class="dev-quest-card">
       <div class="dev-card-lbl">${esc(q.code)} · ${esc(q.name)}</div>
       <div class="dev-quest-pair">
-        <div class="dev-quest-slot"><img src="${resolveQuestIconSrc(q.id, false)}" alt="${esc(q.name)}" loading="lazy" decoding="async" /><span class="dev-quest-tag">${esc(t("devGallery.gray"))}</span></div>
-        <div class="dev-quest-slot"><img src="${resolveQuestIconSrc(q.id, true)}" alt="${esc(q.name)}" loading="lazy" decoding="async" /><span class="dev-quest-tag">${esc(t("devGallery.color"))}</span></div>
+        <div class="dev-quest-slot"><img src="${resolveQuestIconSrc(icId, false)}" alt="${esc(q.name)}" loading="lazy" decoding="async" /><span class="dev-quest-tag">${esc(t("devGallery.gray"))}</span></div>
+        <div class="dev-quest-slot"><img src="${resolveQuestIconSrc(icId, true)}" alt="${esc(q.name)}" loading="lazy" decoding="async" /><span class="dev-quest-tag">${esc(t("devGallery.color"))}</span></div>
       </div>
-    </div>`).join("");
+    </div>`;
+    }).join("");
     return `<section><h4 class="dev-sec-title">${esc(t("devGallery.secQuests"))} (${quests.length} × 2)</h4><div class="dev-quests-grid">${cards}</div></section>`;
   }
 

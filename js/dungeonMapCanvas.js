@@ -1,8 +1,8 @@
 // 地下城攻略進度 18 格點陣即時 Canvas 引擎（零左右裁切、底邊自動切齊、慢速悠閒 5 FPS、已破段切換死亡怪物＋開啟發光寶箱）
 
-import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219v";
+import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219w";
 
-const DM_VER = "20261219v";
+const DM_VER = "20261219w";
 const DM_W = 160, DM_CELL = 36, DM_MON_CELL = 40, DM_FRAMES = 18, DM_FRAME_MS = 200, DM_CHAR_MS = 185, DM_MON_MS = 210;
 const CHAR_ROW = { wizard: 0, bard: 1, ranger: 2, dwarf: 3, scholar: 4, chef: 5, cleric: 6, athlete: 7, alchemist: 8 };
 const MON_ROW = { slime: 0, goblin: 1, skeleton: 2, golem: 3, knight: 4, book: 5, wyvern: 6, boss: 7 };
