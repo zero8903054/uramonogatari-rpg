@@ -196,6 +196,8 @@
   "party.title": "マイギルド",
   "party.historyTitle": "冒険の記録",
   "party.historyCount": "{n} 件",
+  "party.historyShow": "詳細履歴を見る",
+  "party.historyHide": "履歴を閉じる",
   "party.historyEmpty": "冒険の記録はまだない。「クエスト」をクリアすると日付と集合写真が刻まれるぞ。",
   "party.paradeHint": "仲間をタップしてステータスを見る",
   "party.card.level": "ジョブLv",

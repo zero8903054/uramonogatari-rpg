@@ -68,6 +68,8 @@ export function createPartyModule(store, router) {
     return roster;
   }
 
+  let historyExpanded = false;
+
   function renderGuildHistory() {
     const box = $("guild-history-box");
     if (!box) return;
@@ -78,10 +80,18 @@ export function createPartyModule(store, router) {
         return q ? { id: q.id, code: q.code, name: q.name, realName: q.realName || "", date: "—", exp: q.baseExp, gp: data.config.rewards.baseClearGp, photo: null } : null;
       }).filter(Boolean);
     }
-    const cards = list.length
-      ? `<div class="history-list">${list.map((h) => `<div class="history-card"><div class="history-meta"><span class="q-code">${esc(h.code)}</span><span class="history-date">${uiIcon("clock", "ic-sm")} ${esc(h.date)}</span><span class="history-rew">+${h.exp} EXP · +${h.gp} GP</span></div><div class="history-title">${esc(h.name)}${h.realName ? ` <small class="q-real-name">${esc(h.realName)}</small>` : ""}</div>${h.photo ? `<img class="history-photo" src="${h.photo}" alt="${esc(h.name)}" loading="lazy" />` : ""}</div>`).join("")}</div>`
-      : `<div class="history-empty">${t("party.historyEmpty")}</div>`;
-    box.innerHTML = `<div class="history-head"><span class="sec-label" style="margin:0;">${uiIcon("book", "ic-sm ic-gold")} ${t("party.historyTitle")}</span><span class="pill-badge gold">${t("party.historyCount", { n: list.length })}</span></div>${cards}`;
+    const toggleLabel = historyExpanded ? `▲ ${t("party.historyHide")}` : t("party.historyShow");
+    const cards = !historyExpanded
+      ? ""
+      : list.length
+        ? `<div class="history-list">${list.map((h) => `<div class="history-card"><div class="history-meta"><span class="q-code">${esc(h.code)}</span><span class="history-date">${uiIcon("clock", "ic-sm")} ${esc(h.date)}</span><span class="history-rew">+${h.exp} EXP · +${h.gp} GP</span></div><div class="history-title">${esc(h.name)}${h.realName ? ` <small class="q-real-name">${esc(h.realName)}</small>` : ""}</div>${h.photo ? `<img class="history-photo" src="${h.photo}" alt="${esc(h.name)}" loading="lazy" />` : ""}</div>`).join("")}</div><button type="button" class="btn btn-secondary btn-sm btn-block history-collapse-foot" data-history-toggle="1">▲ ${esc(t("party.historyHide"))}</button>`
+        : `<div class="history-empty">${t("party.historyEmpty")}</div>`;
+    box.innerHTML = `<div class="history-head"><div class="history-head-left"><span class="sec-label" style="margin:0;">${uiIcon("book", "ic-sm ic-gold")} ${t("party.historyTitle")}</span><span class="pill-badge gold">${t("party.historyCount", { n: list.length })}</span></div><button type="button" class="btn btn-secondary btn-sm history-toggle-btn" data-history-toggle="1">${esc(toggleLabel)}</button></div>${cards}`;
+    qsa("guild-history-box", "[data-history-toggle]").forEach((btn) => btn.addEventListener("click", () => {
+      historyExpanded = !historyExpanded;
+      Audio.playClick();
+      renderGuildHistory();
+    }));
   }
 
   function renderPartyMainPage() {

@@ -182,8 +182,11 @@ body.theme-parchment .tr-star-badge{border-color:#b45309;background:rgba(245,158
 .shop-rename-form .input-dq{width:100%;padding:7px 10px;font-size:15px}
 .shop-rename-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 .guild-history-box{margin-top:12px;padding:11px;border-radius:10px;border:2.5px solid var(--border-main);background:var(--bg-panel-inner)}
-.history-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.history-list{display:flex;flex-direction:column;gap:9px}
+.history-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.history-head-left{display:flex;align-items:center;gap:8px}
+.history-toggle-btn{padding:4px 10px;font-size:11.5px;min-height:28px}
+.history-list{display:flex;flex-direction:column;gap:9px;margin-top:9px}
+.history-collapse-foot{margin-top:9px}
 .history-card{padding:9px 10px;border-radius:10px;border:2px solid var(--border-soft);background:var(--bg-option);display:flex;flex-direction:column;gap:6px}
 .history-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--text-muted)}
 .history-date{display:inline-flex;align-items:center;gap:3px;font-family:var(--font-en);font-weight:700;color:var(--text-sub)}
@@ -191,7 +194,7 @@ body.theme-parchment .tr-star-badge{border-color:#b45309;background:rgba(245,158
 body.theme-parchment .history-rew{color:var(--cyan)}
 .history-title{font-size:13.5px;font-weight:800;color:var(--text-main)}
 .history-photo{width:100%;max-height:190px;object-fit:cover;border-radius:8px;border:2px solid var(--border-main);background:var(--bg-panel-inner)}
-.history-empty{font-size:12px;color:var(--text-muted);line-height:1.55}
+.history-empty{font-size:12px;color:var(--text-muted);line-height:1.55;margin-top:8px}
 .preset-chip.active{border-color:var(--gold);background:var(--gold-dim);color:var(--gold)}
 body.theme-parchment .preset-chip.active{border-color:var(--cyan);background:var(--cyan-dim);color:var(--cyan)}
 .hero-report-bar{margin-top:10px}
