@@ -1,8 +1,8 @@
 // 地下城攻略進度 18 格點陣即時 Canvas 引擎（零左右裁切、底邊自動切齊、慢速悠閒 5 FPS、已破段切換死亡怪物＋開啟發光寶箱）
 
-import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219w";
+import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219z";
 
-const DM_VER = "20261219w";
+const DM_VER = "20261219z";
 const DM_W = 160, DM_CELL = 36, DM_MON_CELL = 40, DM_FRAMES = 18, DM_FRAME_MS = 200, DM_CHAR_MS = 185, DM_MON_MS = 210;
 const CHAR_ROW = { wizard: 0, bard: 1, ranger: 2, dwarf: 3, scholar: 4, chef: 5, cleric: 6, athlete: 7, alchemist: 8 };
 const MON_ROW = { slime: 0, goblin: 1, skeleton: 2, golem: 3, knight: 4, book: 5, wyvern: 6, boss: 7 };
@@ -212,8 +212,8 @@ export function mountDungeonMap(canvasEl) {
     const rect = hostEl.getBoundingClientRect();
     const vw = rect.width > 10 ? rect.width : (hostEl.clientWidth || 160);
     const vh = rect.height > 10 ? rect.height : (hostEl.clientHeight || 260);
-    // 嚴禁複製／平鋪任何地圖段落：最高等於完整不重複原圖高度 mapH
-    const nextH = Math.max(160, Math.min(mapH, Math.round(DM_W * (vh / vw))));
+    // 嚴格鎖定 1:1 方形像素（canvas 寬高比恆等於視窗寬高比），絕不拉長變形
+    const nextH = Math.max(160, Math.min(2600, Math.round(DM_W * (vh / vw))));
     if (canvasEl.width !== DM_W || Math.abs(canvasEl.height - nextH) >= 1) { canvasEl.width = DM_W; canvasEl.height = nextH; }
     ch = nextH;
   }
@@ -249,15 +249,27 @@ export function mountDungeonMap(canvasEl) {
     ctx.fillStyle = "#160e26";
     ctx.fillRect(0, 0, DM_W, ch);
 
-    const anchorCenter = ((startFrac + endFrac) / 2) * mapH;
-    let viewY = 0;
-    if (!fullView && ch < mapH) {
-      if (startFrac <= 0.01 && endFrac <= (1 / (scene.segs || 3)) + 0.05) viewY = 0;
-      else if (endFrac >= 0.99) viewY = Math.max(0, mapH - ch);
-      else viewY = Math.max(0, Math.min(mapH - ch, Math.round(anchorCenter - ch / 2)));
+    if (!fullView && ch > mapH) {
+      // 極端細長視窗安全鎖：採等比例 cover 縮放（scaleX === scaleY），絕不拉伸變形且角色與地面完全同步
+      const sc = ch / mapH;
+      const offX = Math.round((DM_W - DM_W * sc) / 2);
+      ctx.save();
+      ctx.translate(offX, 0);
+      ctx.scale(sc, sc);
+      if (baseImg?.complete && baseImg.naturalWidth) ctx.drawImage(baseImg, 0, 0, DM_W, mapH);
+      drawSceneLayer(0, f, f16, f8);
+      ctx.restore();
+    } else {
+      const anchorCenter = ((startFrac + endFrac) / 2) * mapH;
+      let viewY = 0;
+      if (!fullView && ch < mapH) {
+        if (startFrac <= 0.01 && endFrac <= (1 / (scene.segs || 3)) + 0.05) viewY = 0;
+        else if (endFrac >= 0.99) viewY = Math.max(0, mapH - ch);
+        else viewY = Math.max(0, Math.min(mapH - ch, Math.round(anchorCenter - ch / 2)));
+      }
+      if (baseImg?.complete && baseImg.naturalWidth) ctx.drawImage(baseImg, 0, -viewY, DM_W, mapH);
+      drawSceneLayer(-viewY, f, f16, f8);
     }
-    if (baseImg?.complete && baseImg.naturalWidth) ctx.drawImage(baseImg, 0, -viewY, DM_W, mapH);
-    drawSceneLayer(-viewY, f, f16, f8);
     raf = requestAnimationFrame(render);
   }
 
