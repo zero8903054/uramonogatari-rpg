@@ -30,7 +30,7 @@ export function renderDqBattleEventHtml(ev, opts = {}) {
   const pct = Math.round(Number(ev.expBonusRate || 0) * 100);
   const expGain = Number(opts.expGain || 0);
   const headLeft = opts.label || t("questSetup.eventTitle");
-  const headRight = pct > 0 ? `+${pct}% EXP` : "";
+  const headRight = pct > 0 ? `+${pct}%` : "";
   const bonusLine = pct > 0
     ? (expGain > 0
       ? `<span class="dq-event-bonus">${esc(t("questSetup.eventBonusLine", { pct, exp: expGain }))}</span>`

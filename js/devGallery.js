@@ -4,7 +4,7 @@ import { $, qsa, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219o";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219p";
 
 const DEV_VER = "20261219o";
 
