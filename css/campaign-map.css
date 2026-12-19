@@ -86,18 +86,19 @@ body.theme-parchment .tr-chip{background:rgba(255,248,232,0.85);color:#3a2414}
 .tr-chip .tr-pct{font-family:var(--font-en);font-size:10px;color:var(--gold);font-weight:900}
 body.theme-parchment .tr-chip .tr-pct{color:#9a4412}
 
-/* 首頁角色資訊欄道具列 ＋ 開寶箱置中 DQ 獲得跳窗 */
-.landing-hero-treasures{margin-top:6px;padding-top:6px;border-top:1.5px dashed var(--border-soft);width:100%}
-.tr-mini-head{font-size:10px;font-weight:800;color:var(--gold);margin-bottom:4px}
-body.theme-parchment .tr-mini-head{color:#7a2e12}
-.tr-mini-row{display:flex;flex-wrap:wrap;gap:4px}
-.tr-mini-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 6px 2px 4px;border-radius:99px;font-size:10.5px;font-weight:800;border:1.5px solid var(--border-soft);background:rgba(10,18,40,0.52);color:var(--text-main)}
-body.theme-parchment .tr-mini-pill{background:rgba(255,248,232,0.88);color:#3a2414}
-.tr-mini-pill.is-rare{border-color:#60a5fa}
-.tr-mini-pill.is-epic{border-color:#c084fc}
-.tr-mini-pill.is-legendary{border-color:#ffd84d}
-.tr-mini-pill .tr-pct{font-family:var(--font-en);font-size:9.5px;color:var(--gold)}
-body.theme-parchment .tr-mini-pill .tr-pct{color:#9a4412}
+/* 首頁與角色資訊欄純圖示道具列 ＋ 應用旁 EXP+x% 框 ＋ 開寶箱置中 DQ 獲得跳窗 */
+.landing-hero-treasures{margin-top:5px;width:100%}
+.tr-icon-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#res-treasures-box .tr-icon-row{justify-content:center}
+.tr-icon-slot{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;border:1.5px solid var(--border-soft);background:rgba(10,18,40,0.62);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12)}
+body.theme-parchment .tr-icon-slot{background:rgba(255,248,232,0.9)}
+.tr-icon-slot.is-rare{border-color:#60a5fa}
+.tr-icon-slot.is-epic{border-color:#c084fc}
+.tr-icon-slot.is-legendary{border-color:#ffd84d;background:rgba(255,216,77,0.18)}
+.reveal-rank-group{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.landing-hero-role{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.tr-exp-badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:6px;border:1.5px solid #ffd84d;background:rgba(255,216,77,0.16);color:#ffe47a;font-family:var(--font-en);font-size:10.5px;font-weight:900;letter-spacing:0.3px;line-height:1.35}
+body.theme-parchment .tr-exp-badge{border-color:#b45309;background:rgba(245,158,11,0.16);color:#92400e}
 
 .tr-modal-mask{z-index:260}
 .tr-modal-box{width:100%;max-width:340px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 16px;border-color:#ffd84d!important;box-shadow:0 0 24px rgba(255,216,77,0.35)}

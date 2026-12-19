@@ -69,12 +69,27 @@ export function rollTreasureDrop(data, state, { hasChest = false, standaloneRate
   return { item, isNew, dupGp: isNew ? 0 : 15 };
 }
 
+export function renderTreasureExpPillHtml(data, ownedSet) {
+  const pct = Math.round(getTreasureBonusRate(data, ownedSet) * 100);
+  return pct > 0 ? `<span class="tr-exp-badge">EXP+${pct}%</span>` : "";
+}
+
+function renderTreasureIconSlots(items, size = 22) {
+  const sorted = [...items].sort((a, b) => (RARITY_ORDER[b.rarity] || 0) - (RARITY_ORDER[a.rarity] || 0));
+  const slots = sorted.map((it) => {
+    const pct = Math.round(Number(it.expBonusRate || 0) * 100);
+    return `<span class="tr-icon-slot is-${it.rarity}" title="${esc(`${it.name} (EXP+${pct}%)：${it.desc}`)}">${renderTreasureIconHtml(it, size)}</span>`;
+  }).join("");
+  return `<div class="tr-icon-row">${slots}</div>`;
+}
+
 export function renderTreasureShelfHtml(data, ownedSet, { showAll = false } = {}) {
   const list = Array.isArray(data.treasures) ? data.treasures : [];
   if (!list.length) return "";
   const owned = ownedSet instanceof Set ? ownedSet : new Set();
   const visible = showAll ? list : list.filter((it) => owned.has(it.id));
   if (!visible.length) return "";
+  if (!showAll) return renderTreasureIconSlots(visible, 24);
   const totalPct = Math.round(getTreasureBonusRate(data, owned) * 100);
   const sorted = [...visible].sort((a, b) => (RARITY_ORDER[b.rarity] || 0) - (RARITY_ORDER[a.rarity] || 0));
   const chips = sorted.map((it) => {
@@ -83,9 +98,7 @@ export function renderTreasureShelfHtml(data, ownedSet, { showAll = false } = {}
     const cls = `tr-chip is-${it.rarity}${unlocked ? " is-owned" : " is-locked"}`;
     return `<span class="${cls}" title="${esc(it.desc)}">${renderTreasureIconHtml(it, 20)}<span class="tr-name">${esc(it.name)}</span><span class="tr-pct">+${pct}%</span></span>`;
   }).join("");
-  const head = showAll
-    ? `${t("treasure.galleryTitle")} (${owned.size}/${list.length} · +${totalPct}%)`
-    : t("treasure.shelfLabel", { cur: owned.size, total: list.length, pct: totalPct });
+  const head = `${t("treasure.galleryTitle")} (${owned.size}/${list.length} · +${totalPct}%)`;
   return `<div class="sub-insignias-label">${esc(head)}</div><div class="tr-chip-grid">${chips}</div>`;
 }
 
@@ -94,12 +107,7 @@ export function renderCompactTreasureRowHtml(data, ownedSet) {
   const owned = ownedSet instanceof Set ? ownedSet : new Set();
   const items = list.filter((it) => owned.has(it.id));
   if (!items.length) return "";
-  const totalPct = Math.round(getTreasureBonusRate(data, owned) * 100);
-  const icons = items.map((it) => {
-    const pct = Math.round(Number(it.expBonusRate || 0) * 100);
-    return `<span class="tr-mini-pill is-${it.rarity}" title="${esc(`${it.name} (+${pct}%)：${it.desc}`)}">${renderTreasureIconHtml(it, 18)}<span>${esc(it.name)}</span><b class="tr-pct">+${pct}%</b></span>`;
-  }).join("");
-  return `<div class="tr-mini-head">${esc(t("treasure.shelfLabel", { cur: items.length, total: list.length, pct: totalPct }))}</div><div class="tr-mini-row">${icons}</div>`;
+  return renderTreasureIconSlots(items, 22);
 }
 
 export function showTreasureDropModal(drop, data, ownedSet) {

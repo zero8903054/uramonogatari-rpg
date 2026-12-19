@@ -8,7 +8,7 @@ import { getHairColors, getOutfitColors, renderSpriteHtml, updateSpriteCanvas } 
 import { t } from "./i18n.js?v=20261216ja";
 import { buildDemoQuizResult } from "./quizScoring.js?v=20261217v2";
 import { mountSignatureBlock } from "./signature.js?v=20261217zzh";
-import { renderTreasureShelfHtml } from "./treasures.js?v=20261219u";
+import { renderTreasureShelfHtml, renderTreasureExpPillHtml } from "./treasures.js?v=20261219x";
 
 export function createResultHeroModule(store, router, onSelectCandidate) {
   const { data, state } = store;
@@ -86,6 +86,7 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
     $("res-notif-lines").innerHTML = role.systemAlert.map((l) => `<div>${l}</div>`).join("");
     $("res-emblem-svg").innerHTML = INSIGNIA_SVGS[role.id][tier];
     $("res-rank-tag").textContent = isDemo ? role.rank : `Lv.${roleLv.lv} ${roleLv.title}`;
+    if ($("res-exp-bonus-slot")) $("res-exp-bonus-slot").innerHTML = isDemo ? "" : renderTreasureExpPillHtml(data, state.ownedTreasures);
     $("res-hero-sprite").innerHTML = renderSpriteHtml({
       roleId: role.id, tier, ...state.avatar, size: 138
     });

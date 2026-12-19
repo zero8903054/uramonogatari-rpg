@@ -5,7 +5,7 @@ import * as Audio from "./audio.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { evaluateQuizV2, buildDemoQuizResult } from "./quizScoring.js?v=20261217v2";
-import { renderCompactTreasureRowHtml } from "./treasures.js?v=20261219u";
+import { renderCompactTreasureRowHtml, renderTreasureExpPillHtml } from "./treasures.js?v=20261219x";
 
 const qzScaleMeta = [
   { key: "quiz.scale.strongA", cls: "is-pole-a is-strong", dots: [1, 1] },
@@ -79,7 +79,7 @@ export function createQuizModule(store, router, onComputeParty, onOpenBbs) {
         }
         if ($("landing-hero-player")) $("landing-hero-player").textContent = state.playerName;
         if ($("landing-hero-role") && r) {
-          $("landing-hero-role").textContent = `${r.name} · Lv.${roleLv.lv} ${roleLv.title}`;
+          $("landing-hero-role").innerHTML = `<span>${esc(`${r.name} · Lv.${roleLv.lv} ${roleLv.title}`)}</span>${renderTreasureExpPillHtml(data, state.ownedTreasures)}`;
         }
         const trEl = $("landing-hero-treasures");
         if (trEl) {
