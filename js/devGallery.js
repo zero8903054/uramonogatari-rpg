@@ -4,10 +4,10 @@ import { $, qsa, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219zb";
-import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219zb";
-import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219zh";
-import { renderTreasureShelfHtml } from "./treasures.js?v=20261219za";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261220a";
+import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261220a";
+import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261220a";
+import { renderTreasureShelfHtml } from "./treasures.js?v=20261220a";
 
 const DEV_VER = "20261219zb";
 const MON24_LABELS = ["吸血蝙蝠", "紅斑毒菇", "寶箱怪", "提燈幽靈", "銀牙魔狼", "殺人蜂", "熔岩巨蟹", "獨眼魔球", "木乃伊", "小惡魔", "苔蘚樹妖", "蜥蜴戰士", "大毒蛛", "鐵錘半獸人", "牛頭人", "石像鬼", "黑貓魔女", "仙人掌怪", "雪山冰毛怪", "黃金毒蠍", "荒原殭屍", "風之女妖", "烈焰火鳥", "深海章魚"];

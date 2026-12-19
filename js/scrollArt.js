@@ -2,7 +2,7 @@
 
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219zb";
+import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261220a";
 
 const MAP_ASSET_VER = "20261219zb";
 
@@ -151,7 +151,11 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
     </div>`;
 
   const mapKey = campaign?.mapKey || campaign?.questId || "lv3_01";
-  const clearedSegs = getClearedSegments(campaign, progress).map((v) => (v ? "1" : "0")).join(",");
+  // 同區可能包含多天任務。領取後立即顯示空箱，怪物仍依整區通關判定。
+  const cleared = getClearedSegments(campaign, progress);
+  const opened = new Set(progress?.openedChests || []);
+  const openedFlags = cleared.map((done, i) => done || opened.has(i) ? "1" : "0").join(",");
+  const clearedSegs = cleared.map((v) => (v ? "1" : "0")).join(",");
   const chestFlags = (Array.isArray(opts.chestFlags) && opts.chestFlags.length === segCount
     ? opts.chestFlags
     : Array(segCount).fill(false)).map((v) => (v ? "1" : "0")).join(",");
@@ -166,7 +170,7 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
     <div class="camp-map-box" data-shown-segs="${shownSegs}">
       <div class="camp-map-head">${esc(t("campaign.mapHeading"))}</div>
       <div class="dscroll-viewport${st.isBoss ? " is-boss" : ""}" ${sceneAttrs} aria-label="${esc(spotLabel)}">
-        <canvas id="camp-map-canvas" class="dscroll-map-canvas" width="160" height="240" data-map-key="${esc(mapKey)}" data-start-frac="${startFrac.toFixed(4)}" data-end-frac="${endFrac.toFixed(4)}" data-cleared-segs="${clearedSegs}" data-chests="${chestFlags}" aria-label="${esc(t("campaign.mapHeading"))}"></canvas>
+        <canvas id="camp-map-canvas" class="dscroll-map-canvas" width="160" height="240" data-map-key="${esc(mapKey)}" data-start-frac="${startFrac.toFixed(4)}" data-end-frac="${endFrac.toFixed(4)}" data-cleared-segs="${clearedSegs}" data-chests="${chestFlags}" data-opened-chests="${openedFlags}" aria-label="${esc(t("campaign.mapHeading"))}"></canvas>
         <div class="dscroll-stage-pill">${esc(stageBadge)}</div>
         <div class="dscroll-spot-caption">${esc(spotLabel)}</div>
       </div>

@@ -5,10 +5,10 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { renderScrollMapHtml, getCampaignSegCount } from "./scrollArt.js?v=20261219zb";
+import { renderScrollMapHtml, getCampaignSegCount } from "./scrollArt.js?v=20261220a";
 import { mountStageAnimator, stopStageAnimator } from "./stageAnimator.js?v=20261219t";
-import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219zh";
-import { getSegmentChestFlags } from "./treasures.js?v=20261219za";
+import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261220a";
+import { getSegmentChestFlags } from "./treasures.js?v=20261220a";
 
 export const renderDemonMapHtml = renderScrollMapHtml;
 
@@ -33,7 +33,8 @@ export function getCampaignProgress(state, campaign) {
   const nextIdx = nextEntry ? nextEntry.idx : stages.length;
   const isAllCleared = total > 0 && clearedCount >= total;
   const pct = total ? Math.round((clearedCount / total) * 100) : 0;
-  return { started, clearedSet, clearedCount, total, nextIdx, isAllCleared, mainCleared, epilogueUnlocked, visibleStages, pct };
+  const openedChests = Array.isArray(rec?.openedChests) ? rec.openedChests : [];
+  return { started, openedChests, clearedSet, clearedCount, total, nextIdx, isAllCleared, mainCleared, epilogueUnlocked, visibleStages, pct };
 }
 
 export function getStartedCampaignIds(data, state) {

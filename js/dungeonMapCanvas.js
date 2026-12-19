@@ -1,6 +1,6 @@
 // 地下城攻略進度 18 格點陣即時 Canvas 引擎（零左右裁切、底邊自動切齊、慢速悠閒 5 FPS、已破段切換死亡怪物＋已開啟空寶箱）
 
-import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219zb";
+import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261220a";
 import { dmDrawFx } from "./dungeonFx.js?v=20261219zb";
 
 const DM_VER = "20261219zh";
@@ -183,6 +183,7 @@ export function mountDungeonMap(canvasEl) {
   const startFrac = Number(canvasEl.dataset.startFrac || 0);
   const endFrac = Number(canvasEl.dataset.endFrac || (1 / (scene.segs || 3)));
   const clearedSegs = (canvasEl.dataset.clearedSegs || "0,0,0").split(",").map((v) => v === "1");
+  const openedChests = canvasEl.dataset.openedChests?.split(",").map(v => v === "1") ?? clearedSegs;
   const chestFlags = (canvasEl.dataset.chests || "0,0,0").split(",").map((v) => v === "1");
   const fullView = canvasEl.dataset.fullView === "1";
 
@@ -227,7 +228,7 @@ export function mountDungeonMap(canvasEl) {
     ctx.translate(0, yOff);
     for (const fx of scene.fx) dmDrawFx(ctx, fx, f);
     for (const chItem of scene.chests) {
-      if (chestFlags[chItem.seg]) dmDrawChest(ctx, atlas, chItem, Boolean(clearedSegs[chItem.seg]), f);
+      if (chestFlags[chItem.seg]) dmDrawChest(ctx, atlas, chItem, Boolean(openedChests[chItem.seg]), f);
     }
     scene.actors.forEach((a, idx) => {
       if (a.kind === "char") dmDrawChar(ctx, atlas, chars16, a, f16);
@@ -266,6 +267,15 @@ export function mountDungeonMap(canvasEl) {
         if (startFrac <= 0.01 && endFrac <= (1 / (scene.segs || 3)) + 0.05) viewY = 0;
         else if (endFrac >= 0.99) viewY = Math.max(0, mapH - ch);
         else viewY = Math.max(0, Math.min(mapH - ch, Math.round(anchorCenter - ch / 2)));
+      }
+      // 寬而矮的視窗也須看得見當前區域的寶箱，保留完整箱體與上下留白。
+      if (!fullView && ch < mapH) {
+        const seg = Math.max(0, Math.round(endFrac * scene.segs) - 1);
+        const chest = chestFlags[seg] && scene.chests.find(c => c.seg === seg);
+        if (chest) {
+          const top = Math.min(viewY, chest.y - 40);
+          viewY = Math.max(0, Math.min(mapH - ch, Math.max(top, chest.y + 16 - ch)));
+        }
       }
       if (baseImg?.complete && baseImg.naturalWidth) ctx.drawImage(baseImg, 0, -viewY, DM_W, mapH);
       drawSceneLayer(-viewY, f, f16, f8, now);

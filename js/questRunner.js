@@ -6,8 +6,8 @@ import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS, renderRoleMiniIcon } from "./insignias.js";
 import { renderSpriteHtml } from "./sprites.js?v=20261217zzu";
 import { t } from "./i18n.js?v=20261216ja";
-import { getStageSegmentIndex, getCampaignSegCount } from "./scrollArt.js?v=20261219w";
-import { getSegmentChestFlags, rollTreasureDrop, showTreasureDropModal } from "./treasures.js?v=20261219za";
+import { getStageSegmentIndex, getCampaignSegCount } from "./scrollArt.js?v=20261220a";
+import { getSegmentChestFlags, rollTreasureDrop, showTreasureDropModal } from "./treasures.js?v=20261220a";
 
 export function createQuestRunnerModule(store, router, partyMod) {
   const { data, state } = store;
@@ -261,7 +261,7 @@ export function createQuestRunnerModule(store, router, partyMod) {
           if (rec.cleared.length >= camp.stages.length) campAllCleared = true;
         }
       } else {
-        chestDrop = rollTreasureDrop(data, state, { hasChest: false, standaloneRate: 0.3 });
+        chestDrop = rollTreasureDrop(data, state, { hasChest: false });
       }
       const mates = state.partyRoster.filter((m) => !m.isPlayer);
       state.memberStars ||= {}; state.memberFeedbacks ||= {};

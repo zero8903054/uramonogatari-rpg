@@ -1,10 +1,10 @@
-// 隨機寶箱生成（30% 機率）、20 種經驗值加成道具掉落、置中開箱跳窗與角色資訊欄展示
+// 隨機寶箱生成（10% 機率）、20 種經驗值加成道具掉落、置中開箱跳窗與角色資訊欄展示
 
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 
 const TR_VER = "20261219u";
-export const CHEST_SPAWN_RATE = 0.3;
+export const CHEST_SPAWN_RATE = 0.1;
 const RARITY_ORDER = { legendary: 4, epic: 3, rare: 2, common: 1 };
 const RARITY_WEIGHT = { common: 50, rare: 32, epic: 14, legendary: 4 };
 
@@ -26,7 +26,7 @@ export function getSegmentChestFlags(campaignId, state, segCount = 3) {
   if (!state.campaignChests || typeof state.campaignChests !== "object") state.campaignChests = {};
   const existing = state.campaignChests[campaignId];
   if (Array.isArray(existing) && existing.length === n) return existing;
-  // 每段獨立以 30% 機率隨機出現發光寶箱（升級段落數時沿用既有紀錄並補足新段）
+  // 每段獨立以 10% 機率隨機出現發光寶箱（升級段落數時沿用既有紀錄並補足新段）
   const base = Array.isArray(existing) ? existing.slice(0, n) : [];
   while (base.length < n) base.push(Math.random() < CHEST_SPAWN_RATE);
   state.campaignChests[campaignId] = base;

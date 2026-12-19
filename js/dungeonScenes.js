@@ -15,7 +15,7 @@ export const DUNGEON_SCENES = {
   // 最終戰役序章：平原營地 → 石板城鎮 → 翡翠森林 (160×1260)
   lv3_01: {
     height: 1260, segs: 3,
-    chests: [{ seg: 0, x: 122, y: 318 }, { seg: 1, x: 118, y: 684 }, { seg: 2, x: 116, y: 1096 }],
+    chests: [{ seg: 0, x: 114, y: 336 }, { seg: 1, x: 80, y: 646 }, { seg: 2, x: 112, y: 1016 }],
     fx: [
       { kind: "waterfall", x: 122, y: 44, w: 12, h: 20 }, { kind: "flame", x: 80, y: 148, ph: 0, big: true },
       { kind: "waterfall", x: 74, y: 518, w: 12, h: 20, c1: "#8cf2ff" },
@@ -39,7 +39,7 @@ export const DUNGEON_SCENES = {
   // 最終戰役二章：山麓驛站 → 加賀溫泉岩山 → 地底熔岩洞窟 (160×1260)
   lv3_01_c2: {
     height: 1260, segs: 3,
-    chests: [{ seg: 0, x: 122, y: 308 }, { seg: 1, x: 120, y: 694 }, { seg: 2, x: 120, y: 1158 }],
+    chests: [{ seg: 0, x: 114, y: 314 }, { seg: 1, x: 80, y: 588 }, { seg: 2, x: 122, y: 1150 }],
     fx: [
       { kind: "steam", x: 108, y: 72, col: "#f2f4ff" }, { kind: "flame", x: 56, y: 144, ph: 1 }, { kind: "flame", x: 100, y: 144, ph: 7 },
       { kind: "steam", x: 124, y: 524, col: "#eef9ff" }, { kind: "steam", x: 136, y: 534, col: "#eef9ff" }, { kind: "flame", x: 48, y: 546, ph: 2 },
@@ -66,7 +66,7 @@ export const DUNGEON_SCENES = {
   // 最終戰役三章：峽谷演武石台 → 古堡排練大廳 → 雷雲黑曜要塞 (160×1260)
   lv3_01_c3: {
     height: 1260, segs: 3,
-    chests: [{ seg: 0, x: 118, y: 312 }, { seg: 1, x: 120, y: 722 }, { seg: 2, x: 122, y: 1196 }],
+    chests: [{ seg: 0, x: 80, y: 254 }, { seg: 1, x: 120, y: 722 }, { seg: 2, x: 122, y: 1196 }],
     fx: [
       { kind: "sparkle", x: 80, y: 68, r: 20, col: "#ffe49c" },
       { kind: "flame", x: 26, y: 808, ph: 0, big: true }, { kind: "flame", x: 134, y: 808, ph: 9, big: true },
@@ -92,7 +92,7 @@ export const DUNGEON_SCENES = {
   // 最終戰役終章：魔王城王座聖堂 → 星夜燈火慶功廣場 → 晨曦傳承聖殿 (160×1260)
   lv3_01_c4: {
     height: 1260, segs: 3,
-    chests: [{ seg: 0, x: 124, y: 234 }, { seg: 1, x: 122, y: 704 }, { seg: 2, x: 80, y: 1112 }],
+    chests: [{ seg: 0, x: 124, y: 234 }, { seg: 1, x: 80, y: 718 }, { seg: 2, x: 80, y: 1112 }],
     fx: [
       { kind: "flame", x: 36, y: 96, ph: 0, big: true }, { kind: "flame", x: 124, y: 96, ph: 5, big: true },
       { kind: "flame", x: 14, y: 154, ph: 10, big: true }, { kind: "flame", x: 146, y: 154, ph: 14, big: true },
@@ -119,7 +119,7 @@ export const DUNGEON_SCENES = {
   // 賢者秘典傳承：書店城鎮 → 黃金大書庫 → 雲端大理石聖殿 (160×1260)
   lv2_02: {
     height: 1260, segs: 3,
-    chests: [{ seg: 0, x: 122, y: 306 }, { seg: 1, x: 110, y: 724 }, { seg: 2, x: 122, y: 1194 }],
+    chests: [{ seg: 0, x: 80, y: 256 }, { seg: 1, x: 110, y: 724 }, { seg: 2, x: 120, y: 1156 }],
     fx: [
       { kind: "flame", x: 16, y: 136, ph: 1 }, { kind: "flame", x: 144, y: 136, ph: 7 },
       { kind: "flame", x: 142, y: 578, ph: 2, big: true }, { kind: "sparkle", x: 80, y: 478, r: 14, col: "#ffe985" },
@@ -143,7 +143,7 @@ export const DUNGEON_SCENES = {
   // 古籍共研遠征：風車草原 → 螢光翡翠洞窟 → 古樹典籍神殿 (160×1260)
   lv2_03: {
     height: 1260, segs: 3,
-    chests: [{ seg: 0, x: 122, y: 302 }, { seg: 1, x: 122, y: 724 }, { seg: 2, x: 122, y: 1190 }],
+    chests: [{ seg: 0, x: 80, y: 248 }, { seg: 1, x: 116, y: 730 }, { seg: 2, x: 116, y: 1188 }],
     fx: [
       { kind: "sparkle", x: 92, y: 38, r: 18, col: "#fffbe0" },
       { kind: "waterfall", x: 22, y: 428, w: 16, h: 46, c1: "#72ffeb" },
@@ -168,7 +168,7 @@ export const DUNGEON_SCENES = {
   // 魔導書庫巡禮：暮色魔導城鎮 → 紫晶洞窟 → 星海觀星聖壇 (160×1260)
   lv2_04: {
     height: 1260, segs: 3,
-    chests: [{ seg: 0, x: 118, y: 302 }, { seg: 1, x: 122, y: 682 }, { seg: 2, x: 126, y: 1194 }],
+    chests: [{ seg: 0, x: 116, y: 300 }, { seg: 1, x: 116, y: 682 }, { seg: 2, x: 124, y: 1130 }],
     fx: [
       { kind: "sparkle", x: 80, y: 44, r: 18, col: "#ffd482" },
       { kind: "waterfall", x: 136, y: 440, w: 14, h: 28, c1: "#8be2ff" }, { kind: "sparkle", x: 80, y: 350, r: 18, col: "#e09cff" },
@@ -191,7 +191,7 @@ export const DUNGEON_SCENES = {
   // 18 天連續集中訓練：晨曦草原跑道 → 紅岩山道場 → 翠瀑溫泉峽谷 → 火炬競技場 (160×1680)
   lv2_05: {
     height: 1680, segs: 4,
-    chests: [{ seg: 0, x: 80, y: 264 }, { seg: 1, x: 122, y: 648 }, { seg: 2, x: 122, y: 1082 }, { seg: 3, x: 122, y: 1588 }],
+    chests: [{ seg: 0, x: 80, y: 244 }, { seg: 1, x: 116, y: 650 }, { seg: 2, x: 80, y: 1042 }, { seg: 3, x: 122, y: 1588 }],
     fx: [
       { kind: "sparkle", x: 80, y: 30, r: 18, col: "#ffe882" }, { kind: "sparkle", x: 80, y: 450, r: 18, col: "#ffdf9e" },
       { kind: "waterfall", x: 16, y: 864, w: 20, h: 46, c1: "#86f4ff" }, { kind: "waterfall", x: 124, y: 864, w: 20, h: 46, c1: "#86f4ff" },
