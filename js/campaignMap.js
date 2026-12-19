@@ -7,7 +7,7 @@ import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderScrollMapHtml, getCampaignSegCount } from "./scrollArt.js?v=20261219zb";
 import { mountStageAnimator, stopStageAnimator } from "./stageAnimator.js?v=20261219t";
-import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219zb";
+import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219zh";
 import { getSegmentChestFlags } from "./treasures.js?v=20261219za";
 
 export const renderDemonMapHtml = renderScrollMapHtml;

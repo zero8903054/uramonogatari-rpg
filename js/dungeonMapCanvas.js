@@ -1,9 +1,9 @@
-// 地下城攻略進度 18 格點陣即時 Canvas 引擎（零左右裁切、底邊自動切齊、慢速悠閒 5 FPS、已破段切換死亡怪物＋開啟發光寶箱）
+// 地下城攻略進度 18 格點陣即時 Canvas 引擎（零左右裁切、底邊自動切齊、慢速悠閒 5 FPS、已破段切換死亡怪物＋已開啟空寶箱）
 
 import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219zb";
 import { dmDrawFx } from "./dungeonFx.js?v=20261219zb";
 
-const DM_VER = "20261219zb";
+const DM_VER = "20261219zh";
 const DM_W = 160, DM_CELL = 36, DM_MON_CELL = 40, DM_FRAMES = 18, DM_FRAME_MS = 200, DM_CHAR_MS = 185, DM_MON_MS = 210, DM_MON24_CNT = 24;
 const CHAR_ROW = { wizard: 0, bard: 1, ranger: 2, dwarf: 3, scholar: 4, chef: 5, cleric: 6, athlete: 7, alchemist: 8 };
 const MON_ROW = { slime: 0, goblin: 1, skeleton: 2, golem: 3, knight: 4, book: 5, wyvern: 6, boss: 7 };
@@ -63,7 +63,6 @@ function dmDrawChest(ctx, atlas, ch, isOpen, f) {
     }
   } else {
     dmDrawAtlas(ctx, atlas, "chest_open", ch.x, ch.y, 24, 24);
-    if (f % 6 < 3) { ctx.fillStyle = "#fff8b8"; ctx.fillRect(ch.x - 2 + (f % 5), ch.y - 14 - (f % 3), 2, 2); }
   }
 }
 
