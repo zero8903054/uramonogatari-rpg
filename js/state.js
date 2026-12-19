@@ -44,7 +44,7 @@ export function createStore(initialData) {
     questChecks: {},
     questPhotoData: null,
     questWitnesses: new Set(),
-    peerRatings: {}
+    peerRatings: {}, peerMessages: {}, receivedStars: 0, memberStars: {}, memberFeedbacks: {}
   };
 
   function saveState() {
@@ -71,6 +71,7 @@ export function createStore(initialData) {
         questHistory: state.questHistory.slice(0, 30),
         bbsPosts: Array.isArray(state.bbsPosts) ? state.bbsPosts.slice(0, 50) : null,
         signatures: state.signatures,
+        receivedStars: state.receivedStars, memberStars: state.memberStars, memberFeedbacks: state.memberFeedbacks,
         realityChecked: [...state.realityChecked],
         ownedShop: [...state.ownedShop]
       };
@@ -114,6 +115,9 @@ export function createStore(initialData) {
       if (saved.campaignChests && typeof saved.campaignChests === "object" && !Array.isArray(saved.campaignChests)) state.campaignChests = saved.campaignChests;
       if (Array.isArray(saved.ownedTreasures)) state.ownedTreasures = new Set(saved.ownedTreasures);
       if (typeof saved.activeCampaignId === "string") state.activeCampaignId = saved.activeCampaignId;
+      if (typeof saved.receivedStars === "number") state.receivedStars = Math.max(0, Math.floor(saved.receivedStars));
+      if (saved.memberStars && typeof saved.memberStars === "object" && !Array.isArray(saved.memberStars)) state.memberStars = { ...saved.memberStars };
+      if (saved.memberFeedbacks && typeof saved.memberFeedbacks === "object" && !Array.isArray(saved.memberFeedbacks)) state.memberFeedbacks = { ...saved.memberFeedbacks };
       if (Array.isArray(saved.realityChecked)) state.realityChecked = new Set(saved.realityChecked);
       if (Array.isArray(saved.ownedShop)) state.ownedShop = new Set(saved.ownedShop);
     } catch (_) {}
@@ -256,7 +260,7 @@ export function createStore(initialData) {
       questChecks: {},
       questPhotoData: null,
       questWitnesses: new Set(),
-      peerRatings: {}
+      peerRatings: {}, peerMessages: {}, receivedStars: 0, memberStars: {}, memberFeedbacks: {}
     });
   }
 

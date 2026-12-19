@@ -171,8 +171,11 @@ export function createPartyModule(store, router) {
     const badgeHtml = badges.length
       ? `<div class="sub-insignias-box owned-badges-box"><div class="sub-insignias-label">${t("resultHero.ownedBadgesLabel")}</div><div class="sub-insignias-row">${badges.map((it) => `<span class="owned-badge-chip">${uiIcon(it.icon, "ic-sm ic-gold")}<span>${it.name}</span></span>`).join("")}</div></div>`
       : "";
+    const mStars = m.isPlayer ? (state.receivedStars || 0) : (state.memberStars?.[m.name] || 0);
+    const fbList = (!m.isPlayer && Array.isArray(state.memberFeedbacks?.[m.name])) ? state.memberFeedbacks[m.name] : [];
+    const fbHtml = fbList.length ? `<div class="mcard-feedbacks">${fbList.slice(0, 3).map((fb) => `<div class="mcard-fb-item"><span>★${fb.stars}</span>「${esc(fb.text)}」<small>— ${esc(fb.from)}</small></div>`).join("")}</div>` : "";
     body.innerHTML = `
-      <div class="mcard-head"><span class="mcard-name">${m.isPlayer ? uiIcon("hero_mark", "ic-sm ic-gold") : ""}${esc(m.name)}</span><span class="pill-badge gold">Lv.${lvInfo.lv} ${esc(lvInfo.title)}</span></div>
+      <div class="mcard-head"><span class="mcard-name">${m.isPlayer ? uiIcon("hero_mark", "ic-sm ic-gold") : ""}${esc(m.name)}</span><span class="reveal-rank-group"><span class="pill-badge gold">Lv.${lvInfo.lv} ${esc(lvInfo.title)}</span><span class="tr-star-badge">★ ${mStars}</span></span></div>
       <div class="mcard-visual"><div class="mcard-emblem" style="color:${pr.accent};">${INSIGNIA_SVGS[m.roles[0]][m.tier]}</div><div>${renderSpriteHtml(memberSpriteOpts(m, 126))}</div></div>
       <div class="mcard-role-block"><div class="result-en">${esc(pr.en)} · ${esc(pr.sopRole)}</div><div class="mcard-role-title">${esc(m.fullTitle)}</div><div class="reveal-summary" style="margin-bottom:0;">${esc(pr.summary)}</div></div>
       <div class="mcard-stats">
@@ -180,7 +183,7 @@ export function createPartyModule(store, router) {
         <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.skills")}</span><div class="mcard-stat-v">${skillsHtml}</div></div>
         <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.quests")}</span><div class="mcard-stat-v">${questsHtml}</div></div>
         <div class="mcard-stat"><span class="mcard-stat-k">${t("party.card.posts")}</span><div class="mcard-stat-v">${postsHtml}</div></div>
-      </div>${subHtml}${badgeHtml}<div id="mcard-sig-slot" class="sig-slot"></div>
+      </div>${subHtml}${badgeHtml}${fbHtml}<div id="mcard-sig-slot" class="sig-slot"></div>
     `;
     mountSignatureBlock($("mcard-sig-slot"), {
       store, router, sigKey: getMemberSigKey(m), defaultText: pr.quote, editable: Boolean(m.isPlayer)

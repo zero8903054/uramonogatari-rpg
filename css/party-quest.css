@@ -166,7 +166,15 @@ body.theme-parchment .brief-title{color:var(--cyan)}
 .log-entry.verified{background:var(--green-dim)}
 .log-entry-head{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--text-muted);margin-bottom:3px;flex-wrap:wrap}
 .peer-reward-banner{padding:11px 13px;border-radius:10px;background:var(--gold-dim);border:2.5px solid var(--border-main);margin-bottom:12px;font-size:13px;line-height:1.6}
-.peer-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:var(--bg-panel-inner);border:2.5px solid var(--border-main);margin-bottom:7px}
+.peer-row{display:flex;flex-direction:column;gap:7px;padding:9px 10px;border-radius:10px;background:var(--bg-panel-inner);border:2.5px solid var(--border-main);margin-bottom:8px}
+.peer-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.peer-msg-input{width:100%;padding:6px 9px;border-radius:8px;border:1.5px solid var(--border-soft);background:var(--bg-option);color:var(--text-main);font-family:var(--font-body);font-size:13px;outline:none}
+.peer-msg-input:focus{border-color:var(--gold)}
+.tr-star-badge{display:inline-flex;align-items:center;gap:2px;padding:1px 8px;border-radius:99px;border:1.5px solid #ffd84d;background:rgba(255,216,77,0.16);color:#ffe47a;font-family:var(--font-en);font-size:11px;font-weight:900;white-space:nowrap;flex-shrink:0}
+body.theme-parchment .tr-star-badge{border-color:#b45309;background:rgba(245,158,11,0.16);color:#92400e}
+.mcard-feedbacks{margin-top:8px;padding:8px 10px;border-radius:9px;border:1.5px solid var(--border-soft);background:var(--bg-panel-inner);display:flex;flex-direction:column;gap:5px;font-size:12px}
+.mcard-fb-item span{color:var(--gold);font-weight:900;margin-right:4px}
+.mcard-fb-item small{color:var(--text-muted);margin-left:4px}
 .star-group{display:inline-flex;align-items:center;gap:2px}
 .star-group button{cursor:pointer;background:none;border:none;padding:3px;color:var(--gold);display:inline-flex;align-items:center;justify-content:center}
 .star-group button .ui-ic{width:20px;height:20px}

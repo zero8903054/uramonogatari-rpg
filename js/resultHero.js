@@ -86,6 +86,7 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
     $("res-notif-lines").innerHTML = role.systemAlert.map((l) => `<div>${l}</div>`).join("");
     $("res-emblem-svg").innerHTML = INSIGNIA_SVGS[role.id][tier];
     $("res-rank-tag").textContent = isDemo ? role.rank : `Lv.${roleLv.lv} ${roleLv.title}`;
+    if ($("res-stars-slot")) $("res-stars-slot").innerHTML = isDemo ? "" : `<span class="tr-star-badge" title="${esc(t("resultHero.starsTitle"))}">★ ${state.receivedStars || 0}</span>`;
     if ($("res-exp-bonus-slot")) $("res-exp-bonus-slot").innerHTML = isDemo ? "" : renderTreasureExpPillHtml(data, state.ownedTreasures);
     $("res-hero-sprite").innerHTML = renderSpriteHtml({
       roleId: role.id, tier, ...state.avatar, size: 138
