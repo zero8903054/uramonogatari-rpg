@@ -4,9 +4,11 @@ import { $, qsa, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219p";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219q";
+import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219q";
+import { renderTreasureShelfHtml } from "./treasures.js?v=20261219q";
 
-const DEV_VER = "20261219o";
+const DEV_VER = "20261219q";
 
 const DEV_SCENE_ASSETS = [
   { key: "party_cheer", group: "sprites", label: "小隊歡呼動圖 (party_cheer)" },
@@ -74,6 +76,7 @@ export function createDevGalleryModule(store) {
   let activeTab = "all";
   let isOpen = false;
   let stripTimer = 0;
+  let previewCleared = false;
 
   function stopStripAnim() {
     if (stripTimer) { clearInterval(stripTimer); stripTimer = 0; }
@@ -116,15 +119,22 @@ export function createDevGalleryModule(store) {
 
   function renderMapsSec() {
     const camps = Object.values(store.data.campaigns || {});
+    const segStr = previewCleared ? "1,1,1" : "0,0,0";
     const cards = camps.map((c) => {
       const mKey = c.mapKey || c.questId;
       return `<div class="dev-map-card">
         <div class="dev-card-lbl">${esc(c.title)}</div>
         <div class="dev-card-sub">${esc(mKey)} · 160×720 · 18f</div>
-        <img class="dev-map-img" src="${resolveMapSrc(mKey)}" alt="${esc(c.title)}" loading="lazy" decoding="async" />
+        <canvas class="dev-map-img dev-map-cv" width="160" height="720" data-map-key="${esc(mKey)}" data-full-view="1" data-cleared-segs="${segStr}" data-chests="1,1,1" aria-label="${esc(c.title)}"></canvas>
       </div>`;
     }).join("");
-    return `<section><h4 class="dev-sec-title">${esc(t("devGallery.secMaps"))} (${camps.length})</h4><div class="dev-maps-grid">${cards}</div></section>`;
+    const toggleBtn = `<button type="button" class="dev-tab${previewCleared ? " active" : ""}" id="btn-dev-toggle-dead" style="margin-left:auto;">${esc(t("devGallery.btnToggleDead"))}</button>`;
+    return `<section><h4 class="dev-sec-title">${esc(t("devGallery.secMaps"))} (${camps.length})${toggleBtn}</h4><div class="dev-maps-grid">${cards}</div></section>`;
+  }
+
+  function renderTreasuresSec() {
+    const html = renderTreasureShelfHtml(store.data, store.state.ownedTreasures, { showAll: true });
+    return `<section><h4 class="dev-sec-title">${esc(t("devGallery.secTreasures"))}</h4><div class="dev-treasure-panel">${html}</div></section>`;
   }
 
   function renderScenesSec() {
@@ -181,6 +191,7 @@ export function createDevGalleryModule(store) {
     const tabs = [
       ["all", t("devGallery.tabAll")],
       ["events", t("devGallery.tabEvents")],
+      ["treasures", t("devGallery.tabTreasures")],
       ["maps", t("devGallery.tabMaps")],
       ["scenes", t("devGallery.tabScenes")],
       ["quests", t("devGallery.tabQuests")],
@@ -200,17 +211,28 @@ export function createDevGalleryModule(store) {
 
     const parts = [];
     if (activeTab === "all" || activeTab === "events") parts.push(renderEventsSec());
+    if (activeTab === "all" || activeTab === "treasures") parts.push(renderTreasuresSec());
     if (activeTab === "all" || activeTab === "maps") parts.push(renderMapsSec());
     if (activeTab === "all" || activeTab === "scenes") parts.push(renderScenesSec());
     if (activeTab === "all" || activeTab === "quests") parts.push(renderQuestsSec());
     if (activeTab === "all" || activeTab === "sprites") parts.push(renderSpritesSec());
     body.innerHTML = parts.join("");
     body.scrollTop = 0;
-    if (activeTab === "all" || activeTab === "sprites") {
-      hydrateRecolors(body);
+    const toggleDead = $("btn-dev-toggle-dead");
+    if (toggleDead) {
+      toggleDead.addEventListener("click", () => {
+        previewCleared = !previewCleared;
+        Audio.playClick();
+        renderDevGallery();
+      });
     }
+    if (activeTab === "all" || activeTab === "sprites") hydrateRecolors(body);
     if (activeTab === "all" || activeTab === "scenes") startStripAnim(body);
     else stopStripAnim();
+    stopDungeonMaps();
+    if (activeTab === "all" || activeTab === "maps") {
+      body.querySelectorAll("canvas.dev-map-cv").forEach((cv) => mountDungeonMap(cv));
+    }
   }
 
   function openDevGallery() {
@@ -225,6 +247,7 @@ export function createDevGalleryModule(store) {
     const modal = $("dev-gallery-modal");
     isOpen = false;
     stopStripAnim();
+    stopDungeonMaps();
     if (modal) modal.style.display = "none";
   }
 

@@ -1,0 +1,22 @@
+[
+  { "id": "tr_01", "name": "勇者の魔法付箋", "rarity": "common", "icon": "📝", "expBonusRate": 0.02, "desc": "温かいフィードバックが詰まった魔法の付箋。" },
+  { "id": "tr_02", "name": "氷解のティーポット", "rarity": "common", "icon": "🫖", "expBonusRate": 0.02, "desc": "一杯注ぐだけで場の空気が一気に和む不思議な急須。" },
+  { "id": "tr_03", "name": "定刻の砂時計片", "rarity": "common", "icon": "⏳", "expBonusRate": 0.02, "desc": "進行をぴたりと整える淡く光る時の結晶。" },
+  { "id": "tr_04", "name": "常闇払いの薪", "rarity": "common", "icon": "🔥", "expBonusRate": 0.02, "desc": "灯せば決して冷めぬ温かな焚き火の薪。" },
+  { "id": "tr_05", "name": "語り部のしおり", "rarity": "common", "icon": "🔖", "expBonusRate": 0.02, "desc": "挟むだけで名言が浮かび上がる絹のしおり。" },
+  { "id": "tr_06", "name": "算術士の光珠", "rarity": "common", "icon": "🧮", "expBonusRate": 0.02, "desc": "一弾きで収支がぴたりと合う白檀のそろばん玉。" },
+  { "id": "tr_07", "name": "下見の万能巻尺", "rarity": "common", "icon": "📏", "expBonusRate": 0.02, "desc": "電源も動線も一目で測れる冒険者の巻尺。" },
+  { "id": "tr_08", "name": "二次会乾杯ジョッキ", "rarity": "common", "icon": "🍺", "expBonusRate": 0.02, "desc": "合わせるたびに笑い声が響く酒場の木製ジョッキ。" },
+  { "id": "tr_09", "name": "記憶のシャッター", "rarity": "common", "icon": "📷", "expBonusRate": 0.02, "desc": "仲間の一番いい笑顔だけを捉える古びたシャッター。" },
+  { "id": "tr_10", "name": "朝練の勇者タオル", "rarity": "common", "icon": "🧣", "expBonusRate": 0.02, "desc": "18日連続鍛錬を支えるギルド紋章入りタオル。" },
+  { "id": "tr_11", "name": "吟遊詩人の金ピック", "rarity": "rare", "icon": "🎸", "expBonusRate": 0.03, "desc": "爪弾けば募集の報せが街中へ響く黄金のピック。" },
+  { "id": "tr_12", "name": "導き手の星盤", "rarity": "rare", "icon": "🧭", "expBonusRate": 0.03, "desc": "迷える冒険者に北極星を示す真鍮の羅針盤。" },
+  { "id": "tr_13", "name": "秘典の銀インク瓶", "rarity": "rare", "icon": "🖋️", "expBonusRate": 0.03, "desc": "書き留めた学びが永遠に輝く魔法の銀インク。" },
+  { "id": "tr_14", "name": "加賀温泉の護石", "rarity": "rare", "icon": "♨️", "expBonusRate": 0.03, "desc": "合宿の語らいの温もりを宿す温泉の護り石。" },
+  { "id": "tr_15", "name": "魔導書庫の古鍵", "rarity": "rare", "icon": "🗝️", "expBonusRate": 0.03, "desc": "地下書庫の隠し扉を開く紫金の古鍵。" },
+  { "id": "tr_16", "name": "闘技場の月桂冠", "rarity": "rare", "icon": "🌿", "expBonusRate": 0.03, "desc": "継続の鍛錬を称える地下闘技場の栄誉冠。" },
+  { "id": "tr_17", "name": "賢者古籍の断片", "rarity": "epic", "icon": "📜", "expBonusRate": 0.05, "desc": "歴代の場づくり秘訣が記された翡翠の羊皮紙。" },
+  { "id": "tr_18", "name": "時空魔導の懐中時計", "rarity": "epic", "icon": "⏱️", "expBonusRate": 0.05, "desc": "決戦の日に心の余裕をもたらす伝説の懐中時計。" },
+  { "id": "tr_19", "name": "紫晶の天球儀", "rarity": "epic", "icon": "🔮", "expBonusRate": 0.05, "desc": "地下星穹で静かに回り続ける魔導結晶の天球儀。" },
+  { "id": "tr_20", "name": "魔王城の凱旋王冠", "rarity": "legendary", "icon": "👑", "expBonusRate": 0.10, "desc": "魔王城踏破の証。全クエストの獲得経験値を大きく高める秘宝！" }
+]

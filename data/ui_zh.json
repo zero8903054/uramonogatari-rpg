@@ -291,6 +291,7 @@
   "questSetup.tag.public": "{mult}× 公開招募",
   "questSetup.tag.coop": "同級聯辦 +{exp}",
   "questSetup.tag.event": "突發事件 +{pct}%（+{exp}）",
+  "questSetup.tag.treasure": "寶箱秘寶 +{pct}%（+{exp}）",
   "questSetup.eventTitle": "突發事件！",
   "questSetup.eventBonusLine": "本場任務經驗值 +{pct}%（額外 +{exp}）！",
   "questSetup.eventBonusPctOnly": "本場任務經驗值 +{pct}% 加成！",
@@ -354,6 +355,7 @@
   "questPeer.banner.roleExp": "個人經驗結算：",
   "questPeer.banner.coop": "（含同級公會合作 +{pct}%）",
   "questPeer.banner.event": "（含突發事件 +{pct}%／+{exp}）",
+  "questPeer.banner.treasure": "（含寶箱秘寶 +{pct}%／+{exp}）",
   "questPeer.starAria": "{n} 星",
   "questPeer.toast.levelUp": "LEVEL UP！【{guild}】晉升為 Lv.{lv}！公會 +{exp} EXP／個人 +{roleExp} EXP／+{gp} GP",
   "questPeer.toast.cleared": "【{guild}】任務結算完成！公會 +{exp} EXP／個人 +{roleExp} EXP／+{gp} GP",
@@ -399,7 +401,7 @@
   "bbs.toast.needPush": "請輸入留言內容",
   "bbs.toast.pushed": "留言已送出！（個人 +{exp} EXP）",
   "campaign.btnBackHall": "返回大廳",
-  "campaign.mapHeading": "魔王城遠征圖",
+  "campaign.mapHeading": "攻略進度",
   "campaign.mapFogCode": "{code}",
   "campaign.mapFogName": "迷霧未開",
   "campaign.statusAllCleared": "全階段制霸",
@@ -452,5 +454,12 @@
   "devGallery.secQuests": "全部任務小人圖示（灰階 vs 彩色）",
   "devGallery.secSprites": "全角色 7 職業 × 2 性別 × 3 位階精靈",
   "devGallery.gray": "未通關・灰階",
-  "devGallery.color": "已通關・彩色"
+  "devGallery.color": "已通關・彩色",
+  "devGallery.secTreasures": "隨機寶箱秘寶（20 種經驗值加成道具）",
+  "devGallery.tabTreasures": "寶箱道具",
+  "devGallery.btnToggleDead": "預覽已通關（擊敗怪物＋開寶箱）",
+  "treasure.shelfLabel": "寶箱秘寶（{cur}/{total} · 經驗 +{pct}%）",
+  "treasure.galleryTitle": "20 種寶箱秘寶",
+  "treasure.toast.new": "開啟發光寶箱！獲得【{name}】（任務經驗 +{pct}%）",
+  "treasure.toast.dup": "開啟發光寶箱！獲得【{name}】（重複轉贈 +{gp} GP）"
 }

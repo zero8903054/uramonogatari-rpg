@@ -6,6 +6,8 @@ import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS, renderRoleMiniIcon } from "./insignias.js";
 import { renderSpriteHtml } from "./sprites.js?v=20261217zzu";
 import { t } from "./i18n.js?v=20261216ja";
+import { getStageSegmentIndex } from "./scrollArt.js?v=20261219q";
+import { getSegmentChestFlags, rollTreasureDrop } from "./treasures.js?v=20261219q";
 
 export function createQuestRunnerModule(store, router, partyMod) {
   const { data, state } = store;
@@ -161,7 +163,7 @@ export function createQuestRunnerModule(store, router, partyMod) {
     if (!q) return router.goToPage("page-quest-hall");
     const rew = store.calcQuestReward(q);
     const defRate = data.config.defaults.defaultPeerRating;
-    $("peer-reward-banner").innerHTML = `<div><b>${t("questPeer.banner.quest")}</b>${esc(q.name)}</div><div><b>${t("questPeer.banner.exp")}</b><span style="color:var(--gold);font-weight:800;">+${rew.total} EXP</span>${state.activeQuestCoop ? t("questPeer.banner.coop", { pct: Math.round(data.config.rewards.coopBonusRate * 100) }) : ""}${rew.eventBonus > 0 ? t("questPeer.banner.event", { pct: Math.round(rew.eventBonusRate * 100), exp: rew.eventBonus }) : ""}</div><div><b>${t("questPeer.banner.roleExp")}</b><span style="color:var(--cyan);font-weight:800;">+${rew.roleExp} EXP</span></div>`;
+    $("peer-reward-banner").innerHTML = `<div><b>${t("questPeer.banner.quest")}</b>${esc(q.name)}</div><div><b>${t("questPeer.banner.exp")}</b><span style="color:var(--gold);font-weight:800;">+${rew.total} EXP</span>${state.activeQuestCoop ? t("questPeer.banner.coop", { pct: Math.round(data.config.rewards.coopBonusRate * 100) }) : ""}${rew.eventBonus > 0 ? t("questPeer.banner.event", { pct: Math.round(rew.eventBonusRate * 100), exp: rew.eventBonus }) : ""}${rew.treasureBonus > 0 ? t("questPeer.banner.treasure", { pct: Math.round(rew.treasureBonusRate * 100), exp: rew.treasureBonus }) : ""}</div><div><b>${t("questPeer.banner.roleExp")}</b><span style="color:var(--cyan);font-weight:800;">+${rew.roleExp} EXP</span></div>`;
     $("peer-list").innerHTML = state.partyRoster
       .filter((m) => !m.isPlayer)
       .map((m) => {
@@ -228,18 +230,25 @@ export function createQuestRunnerModule(store, router, partyMod) {
       });
       if (state.questHistory.length > 30) state.questHistory.length = 30;
       const isStage = Boolean(q.parentQuestId && q.stageIdx != null);
-      let campAllCleared = false, epilogueJustUnlocked = false, epilogueName = "";
+      let campAllCleared = false, epilogueJustUnlocked = false, epilogueName = "", chestDrop = null;
       if (isStage) {
         if (!state.campaignProgress || typeof state.campaignProgress !== "object") state.campaignProgress = {};
         const rec = state.campaignProgress[q.parentQuestId] || { started: true, cleared: [] };
         rec.started = true;
+        if (!Array.isArray(rec.openedChests)) rec.openedChests = [];
         const prevSet = new Set(Array.isArray(rec.cleared) ? rec.cleared : []);
         const set = new Set(prevSet);
         set.add(q.stageIdx);
         rec.cleared = [...set].sort((a, b) => a - b);
+        const camp = data.campaigns?.[q.parentQuestId];
+        const segIdx = getStageSegmentIndex(camp, q.stageIdx);
+        const chestFlags = getSegmentChestFlags(q.parentQuestId, state);
+        if (chestFlags[segIdx] && !rec.openedChests.includes(segIdx)) {
+          rec.openedChests.push(segIdx);
+          chestDrop = rollTreasureDrop(data, state, { hasChest: true });
+        }
         state.campaignProgress[q.parentQuestId] = rec;
         state.activeCampaignId = q.parentQuestId;
-        const camp = data.campaigns?.[q.parentQuestId];
         if (camp) {
           const mainIdx = camp.stages.map((s, i) => (s.isEpilogue ? -1 : i)).filter((i) => i >= 0);
           const hasEpi = mainIdx.length < camp.stages.length;
@@ -251,27 +260,34 @@ export function createQuestRunnerModule(store, router, partyMod) {
           }
           if (rec.cleared.length >= camp.stages.length) campAllCleared = true;
         }
+      } else {
+        chestDrop = rollTreasureDrop(data, state, { hasChest: false, standaloneRate: 0.5 });
       }
       state.activeQuestId = null;
       state.activeStageIdx = null;
       const newLv = store.getLevelInfo().lv;
       store.saveState();
+      const chestSuffix = chestDrop
+        ? ` ｜ ${chestDrop.isNew
+          ? t("treasure.toast.new", { name: chestDrop.item.name, pct: Math.round(chestDrop.item.expBonusRate * 100) })
+          : t("treasure.toast.dup", { name: chestDrop.item.name, gp: chestDrop.dupGp })}`
+        : "";
       if (epilogueJustUnlocked) {
         Audio.playLevelUp();
-        router.showToast(t("campaign.toast.epilogueUnlocked", { guild: state.guildName, epilogue: epilogueName, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "crown");
+        router.showToast(t("campaign.toast.epilogueUnlocked", { guild: state.guildName, epilogue: epilogueName, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }) + chestSuffix, "crown");
       } else if (newLv > oldLv) {
         Audio.playLevelUp();
-        router.showToast(t("questPeer.toast.levelUp", { guild: state.guildName, lv: newLv, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "crown");
+        router.showToast(t("questPeer.toast.levelUp", { guild: state.guildName, lv: newLv, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }) + chestSuffix, "crown");
         state.questFilter = `lv${Math.min(3, newLv)}`;
       } else if (campAllCleared) {
         Audio.playLevelUp();
-        router.showToast(t("campaign.toast.allCleared", { guild: state.guildName, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "crown");
+        router.showToast(t("campaign.toast.allCleared", { guild: state.guildName, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }) + chestSuffix, "crown");
       } else if (isStage) {
         Audio.playAwaken();
-        router.showToast(t("campaign.toast.stageCleared", { stage: q.tag, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "trophy");
+        router.showToast(t("campaign.toast.stageCleared", { stage: q.tag, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }) + chestSuffix, "trophy");
       } else {
         Audio.playAwaken();
-        router.showToast(t("questPeer.toast.cleared", { guild: state.guildName, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }), "trophy");
+        router.showToast(t("questPeer.toast.cleared", { guild: state.guildName, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }) + chestSuffix, "trophy");
       }
       router.goToPage(isStage ? "page-campaign-map" : "page-quest-hall");
     });

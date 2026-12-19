@@ -291,6 +291,7 @@
   "questSetup.tag.public": "{mult}× オープン募集",
   "questSetup.tag.coop": "合同共闘 +{exp}",
   "questSetup.tag.event": "ハプニング +{pct}%（+{exp}）",
+  "questSetup.tag.treasure": "宝箱秘宝 +{pct}%（+{exp}）",
   "questSetup.eventTitle": "ハプニング！",
   "questSetup.eventBonusLine": "クエスト経験値が +{pct}%（+{exp}）アップ！",
   "questSetup.eventBonusPctOnly": "クエスト経験値が +{pct}% アップ！",
@@ -354,6 +355,7 @@
   "questPeer.banner.roleExp": "獲得個人EXP：",
   "questPeer.banner.coop": "（合同共闘ボーナス +{pct}% 込）",
   "questPeer.banner.event": "（ハプニング +{pct}%／+{exp} 込）",
+  "questPeer.banner.treasure": "（宝箱秘宝 +{pct}%／+{exp} 込）",
   "questPeer.starAria": "星 {n}",
   "questPeer.toast.levelUp": "LEVEL UP！【{guild}】が Lv.{lv} に昇格！ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP",
   "questPeer.toast.cleared": "QUEST CLEAR！【{guild}】ギルド +{exp}／個人 +{roleExp} EXP／+{gp} GP 獲得！",
@@ -399,7 +401,7 @@
   "bbs.toast.needPush": "コメントを入力しよう",
   "bbs.toast.pushed": "コメントを書き込んだ！（個人 +{exp} EXP）",
   "campaign.btnBackHall": "ホールへ戻る",
-  "campaign.mapHeading": "魔王城ルート",
+  "campaign.mapHeading": "攻略進捗",
   "campaign.mapFogCode": "{code}",
   "campaign.mapFogName": "霧の彼方",
   "campaign.statusAllCleared": "全ステージ制覇",
@@ -452,5 +454,12 @@
   "devGallery.secQuests": "全クエストアイコン（未達成グレー vs 達成カラー）",
   "devGallery.secSprites": "全キャラ 7職 × 男女 × 3ランク スプライト",
   "devGallery.gray": "未達成・グレー",
-  "devGallery.color": "達成・カラー"
+  "devGallery.color": "達成・カラー",
+  "devGallery.secTreasures": "ランダム宝箱アイテム（全 20 種・経験値アップ）",
+  "devGallery.tabTreasures": "宝箱アイテム",
+  "devGallery.btnToggleDead": "踏破済プレビュー（撃破モンスター＋開封宝箱）",
+  "treasure.shelfLabel": "宝箱秘宝（{cur}/{total}・経験値 +{pct}%）",
+  "treasure.galleryTitle": "全 20 種 宝箱秘宝",
+  "treasure.toast.new": "光る宝箱を開封！【{name}】を獲得（経験値 +{pct}%）",
+  "treasure.toast.dup": "光る宝箱を開封！【{name}】（重複変換 +{gp} GP）"
 }

@@ -1,0 +1,22 @@
+[
+  { "id": "tr_01", "name": "勇者便利貼", "rarity": "common", "icon": "📝", "expBonusRate": 0.02, "desc": "寫滿鼓勵回饋的魔法便利貼，讓每次復盤收穫更多。" },
+  { "id": "tr_02", "name": "破冰紅茶壺", "rarity": "common", "icon": "🫖", "expBonusRate": 0.02, "desc": "倒出一杯就讓全場瞬間熱絡的神秘茶壺。" },
+  { "id": "tr_03", "name": "準時沙漏碎片", "rarity": "common", "icon": "⏳", "expBonusRate": 0.02, "desc": "散發微光的時間結晶，讓流程精準零拖延。" },
+  { "id": "tr_04", "name": "溫暖營火柴", "rarity": "common", "icon": "🔥", "expBonusRate": 0.02, "desc": "點燃後絕不冷場的恆溫營火薪柴。" },
+  { "id": "tr_05", "name": "說書人書籤", "rarity": "common", "icon": "🔖", "expBonusRate": 0.02, "desc": "夾進書裡就能秒抓重點金句的絲帶書籤。" },
+  { "id": "tr_06", "name": "算數士算盤珠", "rarity": "common", "icon": "🧮", "expBonusRate": 0.02, "desc": "撥動一次就能自動平帳的發光檀木珠。" },
+  { "id": "tr_07", "name": "場勘萬用捲尺", "rarity": "common", "icon": "📏", "expBonusRate": 0.02, "desc": "連插座距離與動線都量得一清二楚的探險捲尺。" },
+  { "id": "tr_08", "name": "續攤乾杯木杯", "rarity": "common", "icon": "🍺", "expBonusRate": 0.02, "desc": "碰杯時會發出爽朗笑聲的公會酒館木杯。" },
+  { "id": "tr_09", "name": "記憶快門鈕", "rarity": "common", "icon": "📷", "expBonusRate": 0.02, "desc": "專門捕捉全員最自然笑容的復古快門。" },
+  { "id": "tr_10", "name": "晨跑勇者毛巾", "rarity": "common", "icon": "🧣", "expBonusRate": 0.02, "desc": "印著公會紋章的吸汗毛巾，連跑 18 天也不累。" },
+  { "id": "tr_11", "name": "吟遊詩人金撥片", "rarity": "rare", "icon": "🎸", "expBonusRate": 0.03, "desc": "輕彈就能讓活動招募文傳遍整座城市的黃金撥片。" },
+  { "id": "tr_12", "name": "導引者星象盤", "rarity": "rare", "icon": "🧭", "expBonusRate": 0.03, "desc": "替卡關冒險者指引人生北極星的黃銅羅盤。" },
+  { "id": "tr_13", "name": "秘典銀墨水瓶", "rarity": "rare", "icon": "🖋️", "expBonusRate": 0.03, "desc": "寫下的共筆筆記會永遠閃閃發亮的魔法墨水。" },
+  { "id": "tr_14", "name": "加賀溫泉護石", "rarity": "rare", "icon": "♨️", "expBonusRate": 0.03, "desc": "蘊含合宿圍爐暖意的地熱護身符石。" },
+  { "id": "tr_15", "name": "魔導書庫鑰匙", "rarity": "rare", "icon": "🗝️", "expBonusRate": 0.03, "desc": "能打開地下藏書密門的古老紫金鑰匙。" },
+  { "id": "tr_16", "name": "競技場月桂冠", "rarity": "rare", "icon": "🌿", "expBonusRate": 0.03, "desc": "賜予持之以恆訓練者的地下競技場榮耀花冠。" },
+  { "id": "tr_17", "name": "賢者古籍殘頁", "rarity": "epic", "icon": "📜", "expBonusRate": 0.05, "desc": "記載歷屆社群經營心法的翡翠羊皮紙真跡。" },
+  { "id": "tr_18", "name": "時空法師懷錶", "rarity": "epic", "icon": "⏱️", "expBonusRate": 0.05, "desc": "能在緊湊發表日為團隊多爭取從容餘裕的秘寶。" },
+  { "id": "tr_19", "name": "紫晶星光觀星儀", "rarity": "epic", "icon": "🔮", "expBonusRate": 0.05, "desc": "在地下星穹緩緩旋轉的魔導結晶渾天儀。" },
+  { "id": "tr_20", "name": "魔王城凱旋王冠", "rarity": "legendary", "icon": "👑", "expBonusRate": 0.10, "desc": "擊破最終魔王城後遺落的傳說王冠，大幅提升全隊經驗收穫！" }
+]

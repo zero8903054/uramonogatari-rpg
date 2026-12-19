@@ -5,7 +5,7 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261219i";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219p";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219q";
 
 export function createQuestHallModule(store, router, onEnsureParty, onStartMission, onOpenCampaign) {
   const { data, state } = store;
@@ -221,7 +221,8 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
     const tags = [
       state.activeQuestMode === "public" ? t("questSetup.tag.public", { mult: data.config.rewards.publicMultiplier.toFixed(1) }) : "",
       rew.coopBonus > 0 ? t("questSetup.tag.coop", { exp: rew.coopBonus }) : "",
-      rew.eventBonus > 0 ? t("questSetup.tag.event", { pct: Math.round(rew.eventBonusRate * 100), exp: rew.eventBonus }) : ""
+      rew.eventBonus > 0 ? t("questSetup.tag.event", { pct: Math.round(rew.eventBonusRate * 100), exp: rew.eventBonus }) : "",
+      rew.treasureBonus > 0 ? t("questSetup.tag.treasure", { pct: Math.round(rew.treasureBonusRate * 100), exp: rew.treasureBonus }) : ""
     ].filter(Boolean);
     $("qs-total-exp").textContent = `+${rew.total} EXP${tags.length ? `（${tags.join("・")}）` : ""}`;
   }

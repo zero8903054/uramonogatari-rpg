@@ -1,19 +1,9 @@
-// 戰役上方 20 秒點陣動態場景框（行軍捲軸／10 動作戰鬥／凱旋）＋ 下方 3 段連貫動態粗像素卷軸地圖
+// 戰役上方 20 秒點陣動態場景框 ＋ 下方白框「攻略進度」18 格即時地下城 Canvas（零左右裁切、底邊切齊、擊敗怪物＋發光／開寶箱）
 
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 
-const MAP_ASSET_VER = "20261219o";
-
-function getScrollMapSrc(campaign) {
-  const key = campaign?.mapKey || campaign?.questId || "lv3_01";
-  if (key !== "lv3_01") {
-    const emb = typeof window !== "undefined" && window.EMBEDDED_CAMPAIGN_MAPS?.[key];
-    return emb || `assets/campaign_maps/map_${key}.webp?v=${MAP_ASSET_VER}`;
-  }
-  return (typeof window !== "undefined" && window.EMBEDDED_SCROLL_MAP)
-    || `assets/campaign_scroll_map.webp?v=${MAP_ASSET_VER}`;
-}
+const MAP_ASSET_VER = "20261219q";
 
 function getCheerSrc() {
   return (typeof window !== "undefined" && window.EMBEDDED_CAMPAIGN_SPRITES?.party_cheer)
@@ -23,6 +13,26 @@ function getCheerSrc() {
 export function getRandomEventSrc(imgKey) {
   return (typeof window !== "undefined" && window.EMBEDDED_CAMPAIGN_EVENTS?.[imgKey])
     || `assets/campaign_events/${imgKey}.webp?v=${MAP_ASSET_VER}`;
+}
+
+export function getStageSegmentIndex(campaign, stageIdx) {
+  const main = (campaign?.stages || []).map((st, idx) => ({ st, idx })).filter(({ st }) => !st.isEpilogue);
+  const pos = main.findIndex(({ idx }) => idx === stageIdx);
+  if (pos < 0 || !main.length) return 2;
+  const n = main.length;
+  const c1 = Math.ceil(n / 3), c2 = Math.ceil((2 * n) / 3);
+  return pos < c1 ? 0 : pos < c2 ? 1 : 2;
+}
+
+export function getClearedSegments(campaign, progress) {
+  const main = (campaign?.stages || []).map((st, idx) => ({ st, idx })).filter(({ st }) => !st.isEpilogue);
+  if (!main.length) return [false, false, false];
+  if (progress?.isAllCleared) return [true, true, true];
+  const cleared = progress?.clearedSet || new Set();
+  const n = main.length;
+  const c1 = Math.ceil(n / 3), c2 = Math.ceil((2 * n) / 3);
+  const slices = [main.slice(0, c1), main.slice(c1, c2), main.slice(c2)];
+  return slices.map((sl) => sl.length > 0 && sl.every(({ idx }) => cleared.has(idx)));
 }
 
 export function renderDqBattleEventHtml(ev, opts = {}) {
@@ -61,7 +71,6 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
     ? entries[entries.length - 1]
     : entries.find(({ idx }) => idx === progress.nextIdx) || entries[0];
 
-  // 3 段連貫長型地圖：預設顯示當前 1 段；展開已破關任務時向上延伸顯示先前區域（最多 3 段）
   const mainPos = mainEntries.findIndex(({ idx }) => idx === curEntry?.idx);
   let ratio = 0;
   if (progress.isAllCleared || curEntry?.st?.isEpilogue || curEntry?.st?.isBoss) {
@@ -74,22 +83,6 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
   const startFrac = Math.max(0, endFrac - wantedSegs / 3);
   const visibleFrac = Math.max(1 / 3, endFrac - startFrac);
   const shownSegs = Math.min(3, Math.max(1, Math.round(visibleFrac * 3)));
-  const panoHeightPct = (100 / visibleFrac).toFixed(2);
-  const translatePct = (startFrac * 100).toFixed(2);
-  const vpRatioH = Math.max(120, Math.round(720 * visibleFrac));
-  const segNum = Math.min(3, Math.floor(ratio * 2.999) + 1);
-  const remSegs = Math.max(0, 3 - segNum);
-  const markerInViewPct = Math.min(86, Math.max(18, Math.round((((endFrac - 0.14) - startFrac) / visibleFrac) * 100)));
-
-  const statusText = progress.isAllCleared
-    ? t("campaign.statusAllCleared")
-    : t("campaign.progressCount", { cur: progress.clearedCount, total: progress.total });
-
-  const bottomText = remSegs > 0
-    ? t("campaign.scrollSegRem", { seg: segNum, rem: remSegs })
-    : curEntry?.st?.isBoss && !progress.isAllCleared
-      ? t("campaign.scrollBottomBoss")
-      : t("campaign.scrollBottomEnd");
 
   const st = curEntry?.st || {};
   const spotLabel = st.spot || st.name || "";
@@ -97,7 +90,7 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
     ? `✓ ${t("campaign.statusAllCleared")}`
     : `▶ ${st.code || ""}`;
 
-  // 右上獨立框（卷軸上方）：全破播歡呼；進行中依 sceneMode 播 20 秒行軍或 10 動作戰鬥
+  // 右上獨立框：全破播歡呼；進行中依 sceneMode 播 20 秒行軍或 10 動作戰鬥
   const baseMode = st.sceneMode || (st.isEpilogue ? "victory" : st.isBoss ? "battle" : "march");
   const mode = progress.isAllCleared ? "cheer" : baseMode === "victory" ? "cheer" : baseMode;
   const bgKey = st.bgKey || "camp_meadow";
@@ -131,6 +124,12 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
       <div class="camp-battle-enemy-name">${esc(caption)}</div>
     </div>`;
 
+  const mapKey = campaign?.mapKey || campaign?.questId || "lv3_01";
+  const clearedSegs = getClearedSegments(campaign, progress).map((v) => (v ? "1" : "0")).join(",");
+  const chestFlags = (Array.isArray(opts.chestFlags) && opts.chestFlags.length === 3
+    ? opts.chestFlags
+    : [false, true, true]).map((v) => (v ? "1" : "0")).join(",");
+
   const sceneTag = interactive ? "button" : "div";
   const sceneAttrs = interactive && curEntry
     ? `type="button" data-camp-id="${esc(campaign.questId)}" data-stage-idx="${curEntry.idx}"`
@@ -139,25 +138,13 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
   return `<div class="camp-right-stack">
     ${sceneBoxHtml}
 
-    <div class="dscroll-shell" data-shown-segs="${shownSegs}">
-      <div class="dscroll-roller top" aria-hidden="true"><span class="roller-cap"></span><span class="roller-bar"></span><span class="roller-cap"></span></div>
-      <div class="dscroll-paper">
-        <div class="dscroll-head">
-          <div class="dscroll-kicker">${esc(t("campaign.mapHeading"))}</div>
-          <div class="dscroll-progress-meta">${esc(statusText)}</div>
-          <div class="dmap-bar"><div class="dmap-bar-fill" style="width:${progress.pct}%"></div></div>
-        </div>
-        <${sceneTag} class="dscroll-viewport${st.isBoss ? " is-boss" : ""}" style="aspect-ratio:160/${vpRatioH};" ${sceneAttrs} aria-label="${esc(spotLabel)}">
-          <div class="dscroll-panorama" style="height:${panoHeightPct}%;transform:translateY(-${translatePct}%);">
-            <img class="dscroll-map-img" src="${getScrollMapSrc(campaign)}" alt="${esc(t("campaign.mapHeading"))}" decoding="async" />
-          </div>
-          <div class="dscroll-stage-pill">${esc(stageBadge)}</div>
-          <div class="dscroll-hero-pin" style="top:${markerInViewPct}%;" aria-hidden="true"><span></span></div>
-          <div class="dscroll-spot-caption">${esc(spotLabel)}</div>
-        </${sceneTag}>
-        <div class="dscroll-bottom-seal${remSegs > 0 ? " is-sealed" : " is-end"}">${remSegs > 0 ? "🔒 " : "✦ "}${esc(bottomText)}</div>
-      </div>
-      <div class="dscroll-roller bottom" aria-hidden="true"><span class="roller-cap"></span><span class="roller-bar"></span><span class="roller-cap"></span></div>
+    <div class="camp-map-box" data-shown-segs="${shownSegs}">
+      <div class="camp-map-head">${esc(t("campaign.mapHeading"))}</div>
+      <${sceneTag} class="dscroll-viewport${st.isBoss ? " is-boss" : ""}" ${sceneAttrs} aria-label="${esc(spotLabel)}">
+        <canvas id="camp-map-canvas" class="dscroll-map-canvas" width="160" height="240" data-map-key="${esc(mapKey)}" data-start-frac="${startFrac.toFixed(4)}" data-end-frac="${endFrac.toFixed(4)}" data-cleared-segs="${clearedSegs}" data-chests="${chestFlags}" aria-label="${esc(t("campaign.mapHeading"))}"></canvas>
+        <div class="dscroll-stage-pill">${esc(stageBadge)}</div>
+        <div class="dscroll-spot-caption">${esc(spotLabel)}</div>
+      </${sceneTag}>
     </div>
   </div>`;
 }

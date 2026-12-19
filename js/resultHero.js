@@ -8,6 +8,7 @@ import { getHairColors, getOutfitColors, renderSpriteHtml, updateSpriteCanvas } 
 import { t } from "./i18n.js?v=20261216ja";
 import { buildDemoQuizResult } from "./quizScoring.js?v=20261217v2";
 import { mountSignatureBlock } from "./signature.js?v=20261217zzh";
+import { renderTreasureShelfHtml } from "./treasures.js?v=20261219q";
 
 export function createResultHeroModule(store, router, onSelectCandidate) {
   const { data, state } = store;
@@ -133,6 +134,13 @@ export function createResultHeroModule(store, router, onSelectCandidate) {
         badgeBox.style.display = "block";
         badgeBox.innerHTML = `<div class="sub-insignias-label">${t("resultHero.ownedBadgesLabel")}</div><div class="sub-insignias-row">${ownedBadges.map((it) => `<span class="owned-badge-chip">${uiIcon(it.icon, "ic-sm ic-gold")}<span>${it.name}</span></span>`).join("")}</div>`;
       }
+    }
+
+    const trBox = $("res-treasures-box");
+    if (trBox) {
+      const trHtml = isDemo ? "" : renderTreasureShelfHtml(data, state.ownedTreasures);
+      trBox.style.display = trHtml ? "block" : "none";
+      trBox.innerHTML = trHtml;
     }
 
     const subRole = !isDemo && res.subRoleId ? data.roles[res.subRoleId] : null;

@@ -5,8 +5,10 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { renderScrollMapHtml } from "./scrollArt.js?v=20261219p";
+import { renderScrollMapHtml } from "./scrollArt.js?v=20261219q";
 import { mountStageAnimator, stopStageAnimator } from "./stageAnimator.js?v=20261219n";
+import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219q";
+import { getSegmentChestFlags } from "./treasures.js?v=20261219q";
 
 export const renderDemonMapHtml = renderScrollMapHtml;
 
@@ -177,18 +179,24 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
       .join("");
 
     const validExpanded = [...expandedClearedSet].filter((i) => prog.clearedSet.has(i)).length;
+    const chestFlags = getSegmentChestFlags(camp.questId, state);
+    store.saveState();
     $("camp-demon-map").innerHTML = renderScrollMapHtml(camp, prog, {
       compact: false,
       interactive: true,
-      expandedClearedCount: validExpanded
+      expandedClearedCount: validExpanded,
+      chestFlags
     });
     if ($("camp-stage-canvas")) mountStageAnimator($("camp-stage-canvas"));
     else stopStageAnimator();
+    stopDungeonMaps();
+    if ($("camp-map-canvas")) mountDungeonMap($("camp-map-canvas"));
 
     qsa("camp-stage-list", ".btn-start-stage").forEach((btn) => {
       btn.addEventListener("click", () => {
         const sIdx = Number(btn.dataset.stageIdx);
         stopStageAnimator();
+        stopDungeonMaps();
         Audio.playAwaken();
         onStartStageMission(camp.questId, sIdx);
         router.goToPage("page-quest-setup");
@@ -227,6 +235,7 @@ export function createCampaignMapModule(store, router, onEnsureParty, onStartSta
   function bindCampaignMapEvents() {
     on("btn-camp-back", () => {
       stopStageAnimator();
+      stopDungeonMaps();
       Audio.playClick();
       router.goToPage("page-quest-hall");
     });

@@ -1,7 +1,8 @@
 // 全域狀態管理、localStorage 持久化、公會等級與獎勵試算
 
 import { normalizeHairColor, normalizeOutfitColor } from "./sprites.js?v=20261217zzu";
-import { buildStageVirtualQuest } from "./campaignMap.js?v=20261218m";
+import { buildStageVirtualQuest } from "./campaignMap.js?v=20261219q";
+import { getTreasureBonusRate } from "./treasures.js?v=20261219q";
 
 export function createStore(initialData) {
   const data = { ...initialData };
@@ -29,7 +30,7 @@ export function createStore(initialData) {
     guildExp: d.initialExp,
     roleExp: d.initialExp,
     guildGp: d.initialGp,
-    clearedQuests: {}, campaignProgress: {}, activeCampaignId: null, activeStageIdx: null,
+    clearedQuests: {}, campaignProgress: {}, campaignChests: {}, ownedTreasures: new Set(), activeCampaignId: null, activeStageIdx: null,
     questHistory: [],
     bbsPosts: null,
     signatures: {},
@@ -66,7 +67,7 @@ export function createStore(initialData) {
         guildExp: state.guildExp,
         roleExp: state.roleExp,
         guildGp: state.guildGp,
-        clearedQuests: state.clearedQuests, campaignProgress: state.campaignProgress, activeCampaignId: state.activeCampaignId,
+        clearedQuests: state.clearedQuests, campaignProgress: state.campaignProgress, campaignChests: state.campaignChests, ownedTreasures: [...state.ownedTreasures], activeCampaignId: state.activeCampaignId,
         questHistory: state.questHistory.slice(0, 30),
         bbsPosts: Array.isArray(state.bbsPosts) ? state.bbsPosts.slice(0, 50) : null,
         signatures: state.signatures,
@@ -110,6 +111,8 @@ export function createStore(initialData) {
       if (Array.isArray(saved.bbsPosts)) state.bbsPosts = saved.bbsPosts;
       if (saved.signatures && typeof saved.signatures === "object" && !Array.isArray(saved.signatures)) state.signatures = { ...saved.signatures };
       if (saved.campaignProgress && typeof saved.campaignProgress === "object" && !Array.isArray(saved.campaignProgress)) state.campaignProgress = saved.campaignProgress;
+      if (saved.campaignChests && typeof saved.campaignChests === "object" && !Array.isArray(saved.campaignChests)) state.campaignChests = saved.campaignChests;
+      if (Array.isArray(saved.ownedTreasures)) state.ownedTreasures = new Set(saved.ownedTreasures);
       if (typeof saved.activeCampaignId === "string") state.activeCampaignId = saved.activeCampaignId;
       if (Array.isArray(saved.realityChecked)) state.realityChecked = new Set(saved.realityChecked);
       if (Array.isArray(saved.ownedShop)) state.ownedShop = new Set(saved.ownedShop);
@@ -192,13 +195,15 @@ export function createStore(initialData) {
     const activeEv = (data.randomEvents || []).find((x) => x.id === state.activeRandomEventId);
     const eventBonusRate = Number(activeEv?.expBonusRate || 0);
     const eventBonus = eventBonusRate > 0 ? Math.round(base * eventBonusRate) : 0;
-    const total = base + coopBonus + rescueBonus + eventBonus;
+    const treasureBonusRate = getTreasureBonusRate(data, state.ownedTreasures);
+    const treasureBonus = treasureBonusRate > 0 ? Math.round(base * treasureBonusRate) : 0;
+    const total = base + coopBonus + rescueBonus + eventBonus + treasureBonus;
     const roleExp = Math.round(total * (r.roleExpQuestRate ?? 0.5));
     const earnedGp =
       r.baseClearGp +
       rescueCount * r.rescueBonusGp +
       (state.activeQuestCoop ? r.coopBonusGp : 0);
-    return { base, coopBonus, rescueBonus, eventBonusRate, eventBonus, total, roleExp, earnedGp };
+    return { base, coopBonus, rescueBonus, eventBonusRate, eventBonus, treasureBonusRate, treasureBonus, total, roleExp, earnedGp };
   }
 
   function addRoleExp(amount) {
@@ -237,7 +242,7 @@ export function createStore(initialData) {
       guildExp: def.initialExp,
       roleExp: def.initialExp,
       guildGp: def.initialGp,
-      clearedQuests: {}, campaignProgress: {}, activeCampaignId: null, activeStageIdx: null,
+      clearedQuests: {}, campaignProgress: {}, campaignChests: {}, ownedTreasures: new Set(), activeCampaignId: null, activeStageIdx: null,
       questHistory: [],
       bbsPosts: null,
       signatures: {},
@@ -277,20 +282,8 @@ export function createStore(initialData) {
   }
 
   return {
-    data,
-    state,
-    setData,
-    saveState,
-    loadState,
-    resetAllState,
-    getLevelInfo,
-    getRoleLevelInfo,
-    getActiveQuest,
-    getOwnerLabel,
-    calcQuestReward,
-    addRoleExp,
-    getCustomSignature,
-    getSignature,
-    setSignature
+    data, state, setData, saveState, loadState, resetAllState,
+    getLevelInfo, getRoleLevelInfo, getActiveQuest, getOwnerLabel,
+    calcQuestReward, addRoleExp, getCustomSignature, getSignature, setSignature
   };
 }
