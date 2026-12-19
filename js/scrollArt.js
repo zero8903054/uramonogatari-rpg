@@ -3,7 +3,7 @@
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 
-const MAP_ASSET_VER = "20261219i";
+const MAP_ASSET_VER = "20261219o";
 
 function getScrollMapSrc(campaign) {
   const key = campaign?.mapKey || campaign?.questId || "lv3_01";
@@ -76,6 +76,7 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
   const shownSegs = Math.min(3, Math.max(1, Math.round(visibleFrac * 3)));
   const panoHeightPct = (100 / visibleFrac).toFixed(2);
   const translatePct = (startFrac * 100).toFixed(2);
+  const vpRatioH = Math.max(120, Math.round(720 * visibleFrac));
   const segNum = Math.min(3, Math.floor(ratio * 2.999) + 1);
   const remSegs = Math.max(0, 3 - segNum);
   const markerInViewPct = Math.min(86, Math.max(18, Math.round((((endFrac - 0.14) - startFrac) / visibleFrac) * 100)));
@@ -146,7 +147,7 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
           <div class="dscroll-progress-meta">${esc(statusText)}</div>
           <div class="dmap-bar"><div class="dmap-bar-fill" style="width:${progress.pct}%"></div></div>
         </div>
-        <${sceneTag} class="dscroll-viewport${st.isBoss ? " is-boss" : ""}" ${sceneAttrs} aria-label="${esc(spotLabel)}">
+        <${sceneTag} class="dscroll-viewport${st.isBoss ? " is-boss" : ""}" style="aspect-ratio:160/${vpRatioH};" ${sceneAttrs} aria-label="${esc(spotLabel)}">
           <div class="dscroll-panorama" style="height:${panoHeightPct}%;transform:translateY(-${translatePct}%);">
             <img class="dscroll-map-img" src="${getScrollMapSrc(campaign)}" alt="${esc(t("campaign.mapHeading"))}" decoding="async" />
           </div>

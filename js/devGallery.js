@@ -4,9 +4,9 @@ import { $, qsa, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219i";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219o";
 
-const DEV_VER = "20261219n";
+const DEV_VER = "20261219o";
 
 const DEV_SCENE_ASSETS = [
   { key: "party_cheer", group: "sprites", label: "小隊歡呼動圖 (party_cheer)" },
@@ -120,7 +120,7 @@ export function createDevGalleryModule(store) {
       const mKey = c.mapKey || c.questId;
       return `<div class="dev-map-card">
         <div class="dev-card-lbl">${esc(c.title)}</div>
-        <div class="dev-card-sub">${esc(mKey)} · 128×640</div>
+        <div class="dev-card-sub">${esc(mKey)} · 160×720 · 18f</div>
         <img class="dev-map-img" src="${resolveMapSrc(mKey)}" alt="${esc(c.title)}" loading="lazy" decoding="async" />
       </div>`;
     }).join("");
