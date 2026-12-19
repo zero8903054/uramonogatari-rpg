@@ -20,15 +20,17 @@ export function renderTreasureIconHtml(item, size = 20) {
   return `<span class="tr-px-ic" style="width:${size}px;height:${size}px;background-image:url('${url}');background-size:${size * 20}px ${size}px;background-position:-${idx * size}px 0;" aria-hidden="true"></span>`;
 }
 
-export function getSegmentChestFlags(campaignId, state) {
-  if (!campaignId) return [false, false, false];
+export function getSegmentChestFlags(campaignId, state, segCount = 3) {
+  const n = Math.max(1, Number(segCount) || 3);
+  if (!campaignId) return Array(n).fill(false);
   if (!state.campaignChests || typeof state.campaignChests !== "object") state.campaignChests = {};
   const existing = state.campaignChests[campaignId];
-  if (Array.isArray(existing) && existing.length === 3) return existing;
-  // 每段獨立以 30% 機率隨機出現發光寶箱
-  const flags = [Math.random() < CHEST_SPAWN_RATE, Math.random() < CHEST_SPAWN_RATE, Math.random() < CHEST_SPAWN_RATE];
-  state.campaignChests[campaignId] = flags;
-  return flags;
+  if (Array.isArray(existing) && existing.length === n) return existing;
+  // 每段獨立以 30% 機率隨機出現發光寶箱（升級段落數時沿用既有紀錄並補足新段）
+  const base = Array.isArray(existing) ? existing.slice(0, n) : [];
+  while (base.length < n) base.push(Math.random() < CHEST_SPAWN_RATE);
+  state.campaignChests[campaignId] = base;
+  return base;
 }
 
 export function getTreasureBonusRate(data, ownedSet) {

@@ -6,8 +6,8 @@ import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS, renderRoleMiniIcon } from "./insignias.js";
 import { renderSpriteHtml } from "./sprites.js?v=20261217zzu";
 import { t } from "./i18n.js?v=20261216ja";
-import { getStageSegmentIndex } from "./scrollArt.js?v=20261219q";
-import { getSegmentChestFlags, rollTreasureDrop, showTreasureDropModal } from "./treasures.js?v=20261219u";
+import { getStageSegmentIndex, getCampaignSegCount } from "./scrollArt.js?v=20261219v";
+import { getSegmentChestFlags, rollTreasureDrop, showTreasureDropModal } from "./treasures.js?v=20261219v";
 
 export function createQuestRunnerModule(store, router, partyMod) {
   const { data, state } = store;
@@ -242,7 +242,7 @@ export function createQuestRunnerModule(store, router, partyMod) {
         rec.cleared = [...set].sort((a, b) => a - b);
         const camp = data.campaigns?.[q.parentQuestId];
         const segIdx = getStageSegmentIndex(camp, q.stageIdx);
-        const chestFlags = getSegmentChestFlags(q.parentQuestId, state);
+        const chestFlags = getSegmentChestFlags(q.parentQuestId, state, getCampaignSegCount(camp));
         if (chestFlags[segIdx] && !rec.openedChests.includes(segIdx)) {
           rec.openedChests.push(segIdx);
           chestDrop = rollTreasureDrop(data, state, { hasChest: true });

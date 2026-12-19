@@ -1,4 +1,4 @@
-// 5 座地下城 18 格點陣動態場景編排（獨立角色不重複、以原地互動為主、擊敗切換死亡、發光／開啟寶箱）
+// 5 座地下城 20 個獨立區域動態場景編排（零重複地貌、全角色／怪物／寶箱精準落於平地、擊敗切換死亡＋開啟發光寶箱）
 
 export const ATLAS_IDX = {
   // Row 0: 9 名完全不同造型角色
@@ -15,141 +15,174 @@ export const ATLAS_IDX = {
 };
 
 export const DUNGEON_SCENES = {
+  // 工作坊終極戰役：7 個獨立區域（平原營地→石板城鎮→翡翠森林→加賀溫泉岩山→熔岩洞窟→黑曜要塞→魔王王座聖堂）160×1820
   lv3_01: {
-    chests: [{ seg: 0, x: 128, y: 218 }, { seg: 1, x: 126, y: 274 }, { seg: 2, x: 128, y: 696 }],
+    height: 1820, segs: 7,
+    chests: [
+      { seg: 0, x: 126, y: 236 }, { seg: 1, x: 124, y: 492 }, { seg: 2, x: 114, y: 738 },
+      { seg: 3, x: 122, y: 1004 }, { seg: 4, x: 128, y: 1268 }, { seg: 5, x: 124, y: 1538 },
+      { seg: 6, x: 134, y: 1756 }
+    ],
     fx: [
-      { kind: "waterfall", x: 118, y: 22, w: 16, h: 74 },
-      { kind: "flame", x: 60, y: 35, ph: 0 },
-      { kind: "flame", x: 34, y: 184, ph: 3 },
-      { kind: "flame", x: 126, y: 184, ph: 9 },
-      { kind: "flame", x: 78, y: 268, ph: 4, big: true },
-      { kind: "lava", x: 72, y: 356, w: 10, h: 38 },
-      { kind: "lava", x: 124, y: 368, w: 7, h: 24 },
-      { kind: "flame", x: 30, y: 408, ph: 1, big: true },
-      { kind: "flame", x: 130, y: 408, ph: 7, big: true },
-      { kind: "flame", x: 34, y: 656, ph: 0, big: true },
-      { kind: "flame", x: 52, y: 646, ph: 5, big: true },
-      { kind: "flame", x: 108, y: 646, ph: 10, big: true },
-      { kind: "flame", x: 126, y: 656, ph: 14, big: true }
+      { kind: "waterfall", x: 132, y: 38, w: 12, h: 18 },
+      { kind: "flame", x: 88, y: 90, ph: 0, big: true },
+      { kind: "waterfall", x: 76, y: 318, w: 10, h: 22, c1: "#8cf2ff" },
+      { kind: "flame", x: 48, y: 354, ph: 2 }, { kind: "flame", x: 110, y: 354, ph: 8 },
+      { kind: "waterfall", x: 40, y: 596, w: 20, h: 14, c1: "#82f6ff" },
+      { kind: "sparkle", x: 144, y: 624, r: 8, col: "#66ffe8" },
+      { kind: "waterfall", x: 96, y: 854, w: 10, h: 22, c1: "#9af4ff" },
+      { kind: "steam", x: 86, y: 882, col: "#eef9ff" }, { kind: "steam", x: 116, y: 880, col: "#eef9ff" },
+      { kind: "flame", x: 20, y: 866, ph: 1 }, { kind: "flame", x: 52, y: 866, ph: 7 },
+      { kind: "lava", x: 44, y: 1092, w: 14, h: 36 }, { kind: "lava", x: 116, y: 1074, w: 10, h: 36 },
+      { kind: "flame", x: 12, y: 1094, ph: 3, big: true }, { kind: "flame", x: 148, y: 1106, ph: 11, big: true },
+      { kind: "flame", x: 40, y: 1414, ph: 0, big: true }, { kind: "flame", x: 120, y: 1414, ph: 9, big: true },
+      { kind: "sparkle", x: 80, y: 1326, r: 28, col: "#d9a8ff" },
+      { kind: "flame", x: 14, y: 1652, ph: 0, big: true }, { kind: "flame", x: 34, y: 1652, ph: 5, big: true },
+      { kind: "flame", x: 126, y: 1652, ph: 10, big: true }, { kind: "flame", x: 146, y: 1652, ph: 14, big: true }
     ],
     actors: [
-      { kind: "char", spr: "ranger", act: "lookout", x: 42, y: 46, s: 26, ph: 0 },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 0, act: "hop", x: 52, y: 218, s: 26, ph: 2 },
-      { kind: "mon", spr: "goblin", dead: "dead_goblin", seg: 0, act: "guard", x: 96, y: 218, s: 26, ph: 6 },
-      { kind: "char", spr: "chef", act: "cook", x: 50, y: 274, s: 26, ph: 1 },
-      { kind: "char", spr: "bard", act: "music", x: 102, y: 274, s: 26, ph: 7, flip: true },
-      { kind: "flier", prefix: "dragon", x0: 36, x1: 124, y: 368, amp: 5, w: 36, h: 28, ph: 0 },
-      { kind: "walk", x0: 44, x1: 116, y: 414, s: 24, ph: 3 },
-      { kind: "mon", spr: "golem", dead: "dead_golem", seg: 1, act: "breathe", x: 52, y: 526, s: 32, ph: 2 },
-      { kind: "mon", spr: "skeleton", dead: "dead_skeleton", seg: 2, act: "guard", x: 104, y: 526, s: 26, ph: 8, flip: true },
-      { kind: "mon", spr: "knight", dead: "dead_knight", seg: 2, act: "breathe", x: 82, y: 588, s: 30, ph: 4 },
-      { kind: "mon", spr: "boss", dead: "dead_boss", seg: 2, act: "boss", x: 80, y: 670, s: 46, ph: 0 },
-      { kind: "char", spr: "dwarf", act: "heft", x: 44, y: 710, s: 26, ph: 0 },
-      { kind: "char", spr: "wizard", act: "cast", x: 80, y: 714, s: 26, ph: 6 },
-      { kind: "char", spr: "cleric", act: "lantern", x: 106, y: 710, s: 26, ph: 12, flip: true }
+      // Z0 平原營地草地
+      { kind: "char", spr: "ranger", act: "lookout", x: 44, y: 132, s: 26, ph: 0 },
+      { kind: "char", spr: "chef", act: "cook", x: 114, y: 134, s: 26, ph: 5, flip: true },
+      { kind: "walk", x0: 36, x1: 124, y: 194, s: 24, ph: 2 },
+      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 0, act: "hop", x: 56, y: 236, s: 26, ph: 2 },
+      // Z1 中世紀石板城鎮廣場
+      { kind: "char", spr: "bard", act: "music", x: 50, y: 428, s: 26, ph: 1 },
+      { kind: "char", spr: "scholar", act: "read", x: 108, y: 432, s: 26, ph: 6, flip: true },
+      { kind: "mon", spr: "goblin", dead: "dead_goblin", seg: 1, act: "guard", x: 68, y: 488, s: 26, ph: 4 },
+      // Z2 翡翠秘境森林草地
+      { kind: "owl", x0: 32, x1: 128, y: 552, amp: 4, w: 26, h: 22, ph: 3 },
+      { kind: "char", spr: "cleric", act: "lantern", x: 48, y: 674, s: 26, ph: 2 },
+      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 2, act: "hop", x: 104, y: 682, s: 26, ph: 7 },
+      { kind: "mon", spr: "goblin", dead: "dead_goblin", seg: 2, act: "guard", x: 74, y: 742, s: 26, ph: 1 },
+      // Z3 險峻岩山・加賀溫泉石板廣場
+      { kind: "flier", prefix: "griffin", x0: 38, x1: 128, y: 804, amp: 4, w: 34, h: 26, ph: 1 },
+      { kind: "char", spr: "dwarf", act: "heft", x: 48, y: 948, s: 26, ph: 0 },
+      { kind: "char", spr: "alchemist", act: "cast", x: 110, y: 950, s: 26, ph: 8, flip: true },
+      { kind: "mon", spr: "golem", dead: "dead_golem", seg: 3, act: "breathe", x: 74, y: 1010, s: 32, ph: 2 },
+      // Z4 地底熔岩洞窟石橋平面
+      { kind: "flier", prefix: "dragon", x0: 34, x1: 126, y: 1086, amp: 4, w: 34, h: 26, ph: 0 },
+      { kind: "walk", x0: 36, x1: 124, y: 1208, s: 24, ph: 6 },
+      { kind: "mon", spr: "golem", dead: "dead_golem", seg: 4, act: "breathe", x: 54, y: 1268, s: 32, ph: 4 },
+      { kind: "mon", spr: "skeleton", dead: "dead_skeleton", seg: 4, act: "guard", x: 104, y: 1270, s: 26, ph: 9, flip: true },
+      // Z5 雷雲黑曜要塞城門石坪
+      { kind: "flier", prefix: "dragon", x0: 34, x1: 126, y: 1332, amp: 4, w: 34, h: 26, ph: 7 },
+      { kind: "char", spr: "wizard", act: "cast", x: 46, y: 1486, s: 26, ph: 3 },
+      { kind: "mon", spr: "knight", dead: "dead_knight", seg: 5, act: "breathe", x: 92, y: 1492, s: 32, ph: 1 },
+      { kind: "mon", spr: "skeleton", dead: "dead_skeleton", seg: 5, act: "guard", x: 64, y: 1538, s: 26, ph: 5 },
+      // Z6 魔王城王座聖堂紅毯大理石地面
+      { kind: "mon", spr: "boss", dead: "dead_boss", seg: 6, act: "boss", x: 80, y: 1726, s: 46, ph: 0 },
+      { kind: "char", spr: "dwarf", act: "heft", x: 42, y: 1792, s: 26, ph: 0 },
+      { kind: "char", spr: "wizard", act: "cast", x: 80, y: 1798, s: 26, ph: 6 },
+      { kind: "char", spr: "cleric", act: "lantern", x: 114, y: 1792, s: 26, ph: 12, flip: true }
     ]
   },
+  // 賢者秘典傳承：3 區域（書店城鎮→黃金大書庫→雲端大理石聖殿）160×780
   lv2_02: {
-    chests: [{ seg: 0, x: 128, y: 222 }, { seg: 1, x: 126, y: 404 }, { seg: 2, x: 126, y: 694 }],
+    height: 780, segs: 3,
+    chests: [{ seg: 0, x: 128, y: 236 }, { seg: 1, x: 124, y: 494 }, { seg: 2, x: 128, y: 760 }],
     fx: [
-      { kind: "steam", x: 60, y: 14, col: "#ebe1d7" },
-      { kind: "waterfall", x: 134, y: 32, w: 14, h: 58 },
-      { kind: "flame", x: 40, y: 184, ph: 2 },
-      { kind: "flame", x: 122, y: 184, ph: 8 },
-      { kind: "flame", x: 84, y: 370, ph: 1, big: true },
-      { kind: "flame", x: 36, y: 428, ph: 4 },
-      { kind: "flame", x: 124, y: 428, ph: 11 },
-      { kind: "waterfall", x: 75, y: 506, w: 10, h: 26 },
-      { kind: "sparkle", x: 80, y: 646, r: 22, col: "#ffec82" }
+      { kind: "flame", x: 10, y: 96, ph: 1 }, { kind: "flame", x: 144, y: 96, ph: 7 },
+      { kind: "flame", x: 80, y: 384, ph: 2, big: true },
+      { kind: "sparkle", x: 80, y: 336, r: 16, col: "#ffe985" },
+      { kind: "waterfall", x: 74, y: 582, w: 12, h: 22, c1: "#78e8ff" },
+      { kind: "sparkle", x: 80, y: 548, r: 20, col: "#fff294" }
     ],
     actors: [
-      { kind: "flier", prefix: "griffin", x0: 36, x1: 120, y: 46, amp: 5, w: 36, h: 28, ph: 2 },
-      { kind: "char", spr: "scholar", act: "read", x: 52, y: 222, s: 26, ph: 0 },
-      { kind: "mon", spr: "book", dead: "dead_book", seg: 0, act: "float", x: 96, y: 214, s: 26, ph: 4 },
-      { kind: "char", spr: "wizard", act: "cast", x: 52, y: 288, s: 26, ph: 2 },
-      { kind: "char", spr: "cleric", act: "lantern", x: 108, y: 288, s: 26, ph: 9, flip: true },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 1, act: "hop", x: 54, y: 404, s: 26, ph: 3 },
-      { kind: "char", spr: "chef", act: "cook", x: 94, y: 404, s: 26, ph: 7, flip: true },
-      { kind: "walk", x0: 44, x1: 116, y: 558, s: 24, ph: 5 },
-      { kind: "mon", spr: "book", dead: "dead_book", seg: 2, act: "float", x: 80, y: 668, s: 38, ph: 0 },
-      { kind: "char", spr: "bard", act: "music", x: 44, y: 694, s: 26, ph: 3 }
+      { kind: "flier", prefix: "griffin", x0: 30, x1: 120, y: 26, amp: 3, w: 32, h: 24, ph: 2 },
+      { kind: "char", spr: "scholar", act: "read", x: 50, y: 178, s: 26, ph: 0 },
+      { kind: "char", spr: "bard", act: "music", x: 110, y: 180, s: 26, ph: 5, flip: true },
+      { kind: "mon", spr: "book", dead: "dead_book", seg: 0, act: "float", x: 78, y: 230, s: 26, ph: 4 },
+      { kind: "char", spr: "wizard", act: "cast", x: 48, y: 438, s: 26, ph: 2 },
+      { kind: "char", spr: "cleric", act: "lantern", x: 112, y: 440, s: 26, ph: 9, flip: true },
+      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 1, act: "hop", x: 76, y: 492, s: 26, ph: 3 },
+      { kind: "walk", x0: 36, x1: 124, y: 686, s: 24, ph: 5 },
+      { kind: "mon", spr: "book", dead: "dead_book", seg: 2, act: "float", x: 80, y: 736, s: 38, ph: 0 },
+      { kind: "char", spr: "scholar", act: "read", x: 40, y: 762, s: 26, ph: 3 }
     ]
   },
+  // 古籍共研遠征：3 區域（風車草原→螢光翡翠洞窟→古樹典籍神殿）160×780
   lv2_03: {
-    chests: [{ seg: 0, x: 126, y: 224 }, { seg: 1, x: 124, y: 456 }, { seg: 2, x: 126, y: 626 }],
+    height: 780, segs: 3,
+    chests: [{ seg: 0, x: 124, y: 224 }, { seg: 1, x: 126, y: 492 }, { seg: 2, x: 128, y: 756 }],
     fx: [
-      { kind: "flame", x: 68, y: 36, ph: 0 },
-      { kind: "waterfall", x: 96, y: 36, w: 14, h: 66, c1: "#78f8e1" },
-      { kind: "waterfall", x: 116, y: 36, w: 12, h: 66, c1: "#78f8e1" },
-      { kind: "sparkle", x: 44, y: 264, r: 13, col: "#5affdc" },
-      { kind: "waterfall", x: 72, y: 342, w: 16, h: 46, c1: "#64ffd7" },
-      { kind: "waterfall", x: 36, y: 526, w: 12, h: 58, c1: "#69ffdc" },
-      { kind: "waterfall", x: 112, y: 526, w: 12, h: 58, c1: "#69ffdc" },
-      { kind: "sparkle", x: 80, y: 582, r: 24, col: "#7dffc3" }
+      { kind: "sparkle", x: 98, y: 50, r: 18, col: "#fffbe0" },
+      { kind: "waterfall", x: 70, y: 296, w: 20, h: 56, c1: "#72ffeb" },
+      { kind: "sparkle", x: 26, y: 354, r: 10, col: "#66ffe8" },
+      { kind: "sparkle", x: 136, y: 362, r: 10, col: "#66ffe8" },
+      { kind: "sparkle", x: 80, y: 588, r: 18, col: "#ffe978" }
     ],
     actors: [
-      { kind: "char", spr: "ranger", act: "lookout", x: 42, y: 46, s: 26, ph: 1 },
-      { kind: "owl", x0: 36, x1: 126, y: 44, amp: 5, w: 26, h: 22, ph: 5 },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 0, act: "hop", x: 72, y: 224, s: 26, ph: 0 },
-      { kind: "mon", spr: "goblin", dead: "dead_goblin", seg: 1, act: "guard", x: 80, y: 288, s: 26, ph: 3 },
-      { kind: "walk", x0: 44, x1: 116, y: 372, s: 24, ph: 2 },
-      { kind: "mon", spr: "book", dead: "dead_book", seg: 1, act: "float", x: 80, y: 434, s: 26, ph: 6 },
-      { kind: "char", spr: "scholar", act: "read", x: 52, y: 456, s: 26, ph: 8 },
-      { kind: "mon", spr: "book", dead: "dead_book", seg: 2, act: "float", x: 80, y: 608, s: 40, ph: 0 },
-      { kind: "char", spr: "cleric", act: "lantern", x: 44, y: 626, s: 26, ph: 2 }
+      { kind: "owl", x0: 28, x1: 130, y: 28, amp: 4, w: 26, h: 22, ph: 5 },
+      { kind: "char", spr: "ranger", act: "lookout", x: 48, y: 166, s: 26, ph: 1 },
+      { kind: "char", spr: "chef", act: "cook", x: 110, y: 168, s: 26, ph: 7, flip: true },
+      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 0, act: "hop", x: 78, y: 224, s: 26, ph: 0 },
+      { kind: "walk", x0: 36, x1: 124, y: 424, s: 24, ph: 2 },
+      { kind: "mon", spr: "goblin", dead: "dead_goblin", seg: 1, act: "guard", x: 58, y: 486, s: 26, ph: 3 },
+      { kind: "mon", spr: "book", dead: "dead_book", seg: 1, act: "float", x: 102, y: 482, s: 26, ph: 6 },
+      { kind: "char", spr: "scholar", act: "read", x: 44, y: 686, s: 26, ph: 8 },
+      { kind: "char", spr: "cleric", act: "lantern", x: 116, y: 688, s: 26, ph: 2, flip: true },
+      { kind: "mon", spr: "book", dead: "dead_book", seg: 2, act: "float", x: 80, y: 744, s: 40, ph: 0 }
     ]
   },
+  // 魔導書庫巡禮：3 區域（暮色魔導城鎮→紫晶洞窟→星海觀星聖壇）160×780
   lv2_04: {
-    chests: [{ seg: 0, x: 126, y: 234 }, { seg: 1, x: 126, y: 446 }, { seg: 2, x: 128, y: 604 }],
+    height: 780, segs: 3,
+    chests: [{ seg: 0, x: 124, y: 236 }, { seg: 1, x: 122, y: 498 }, { seg: 2, x: 130, y: 756 }],
     fx: [
-      { kind: "sparkle", x: 80, y: 36, r: 14, col: "#d79bff" },
-      { kind: "waterfall", x: 98, y: 282, w: 12, h: 62, c1: "#87dcff" },
-      { kind: "waterfall", x: 116, y: 286, w: 10, h: 56, c1: "#87dcff" },
-      { kind: "sparkle", x: 80, y: 512, r: 24, col: "#fff2af" },
-      { kind: "sparkle", x: 80, y: 574, r: 24, col: "#91ebff" }
+      { kind: "flame", x: 56, y: 104, ph: 1 }, { kind: "flame", x: 104, y: 104, ph: 7 },
+      { kind: "sparkle", x: 20, y: 102, r: 8, col: "#84e8ff" },
+      { kind: "waterfall", x: 68, y: 314, w: 22, h: 28, c1: "#8be2ff" },
+      { kind: "sparkle", x: 80, y: 294, r: 18, col: "#e09cff" },
+      { kind: "sparkle", x: 80, y: 552, r: 20, col: "#fff29e" },
+      { kind: "sparkle", x: 106, y: 584, r: 16, col: "#9be8ff" }
     ],
     actors: [
-      { kind: "flier", prefix: "griffin", x0: 34, x1: 126, y: 38, amp: 5, w: 36, h: 28, ph: 0 },
-      { kind: "char", spr: "alchemist", act: "cast", x: 56, y: 78, s: 26, ph: 4 },
-      { kind: "mon", spr: "book", dead: "dead_book", seg: 0, act: "float", x: 54, y: 206, s: 24, ph: 0 },
-      { kind: "char", spr: "scholar", act: "read", x: 84, y: 234, s: 26, ph: 2 },
-      { kind: "owl", x0: 36, x1: 124, y: 336, amp: 5, w: 26, h: 22, ph: 3 },
-      { kind: "mon", spr: "knight", dead: "dead_knight", seg: 1, act: "breathe", x: 80, y: 364, s: 30, ph: 6 },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 1, act: "hop", x: 56, y: 444, s: 26, ph: 4 },
-      { kind: "char", spr: "wizard", act: "cast", x: 94, y: 446, s: 26, ph: 1, flip: true },
-      { kind: "mon", spr: "wyvern", dead: "dead_boss", seg: 2, act: "boss", x: 80, y: 594, s: 44, ph: 0 },
-      { kind: "char", spr: "bard", act: "music", x: 42, y: 604, s: 26, ph: 2 },
-      { kind: "mon", spr: "skeleton", dead: "dead_skeleton", seg: 2, act: "guard", x: 80, y: 702, s: 26, ph: 5 }
+      { kind: "flier", prefix: "griffin", x0: 30, x1: 130, y: 28, amp: 4, w: 34, h: 26, ph: 0 },
+      { kind: "char", spr: "alchemist", act: "cast", x: 48, y: 176, s: 26, ph: 4 },
+      { kind: "char", spr: "scholar", act: "read", x: 110, y: 178, s: 26, ph: 2, flip: true },
+      { kind: "mon", spr: "book", dead: "dead_book", seg: 0, act: "float", x: 78, y: 232, s: 26, ph: 0 },
+      { kind: "owl", x0: 34, x1: 126, y: 294, amp: 4, w: 26, h: 22, ph: 3 },
+      { kind: "char", spr: "wizard", act: "cast", x: 48, y: 430, s: 26, ph: 1 },
+      { kind: "mon", spr: "knight", dead: "dead_knight", seg: 1, act: "breathe", x: 98, y: 440, s: 30, ph: 6 },
+      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 1, act: "hop", x: 66, y: 496, s: 26, ph: 4 },
+      { kind: "mon", spr: "wyvern", dead: "dead_boss", seg: 2, act: "boss", x: 80, y: 714, s: 44, ph: 0 },
+      { kind: "char", spr: "bard", act: "music", x: 42, y: 756, s: 26, ph: 2 },
+      { kind: "mon", spr: "skeleton", dead: "dead_skeleton", seg: 2, act: "guard", x: 104, y: 758, s: 26, ph: 5, flip: true }
     ]
   },
+  // 18 天連續集中訓練：4 區域（晨曦草原跑道→紅岩山道場→翠瀑溫泉峽谷→火炬競技場）160×1040
   lv2_05: {
-    chests: [{ seg: 0, x: 128, y: 226 }, { seg: 1, x: 124, y: 290 }, { seg: 2, x: 124, y: 710 }],
+    height: 1040, segs: 4,
+    chests: [
+      { seg: 0, x: 80, y: 184 }, { seg: 1, x: 126, y: 474 },
+      { seg: 2, x: 126, y: 758 }, { seg: 3, x: 126, y: 1014 }
+    ],
     fx: [
-      { kind: "waterfall", x: 128, y: 52, w: 12, h: 54 },
-      { kind: "flame", x: 34, y: 194, ph: 2 },
-      { kind: "flame", x: 126, y: 194, ph: 8 },
-      { kind: "flame", x: 30, y: 268, ph: 3, big: true },
-      { kind: "flame", x: 130, y: 268, ph: 10, big: true },
-      { kind: "waterfall", x: 30, y: 314, w: 18, h: 86 },
-      { kind: "steam", x: 94, y: 410, col: "#e1f8ff" },
-      { kind: "steam", x: 112, y: 408, col: "#e1f8ff" },
-      { kind: "flame", x: 36, y: 556, ph: 0, big: true },
-      { kind: "flame", x: 124, y: 556, ph: 5, big: true },
-      { kind: "flame", x: 38, y: 624, ph: 10, big: true },
-      { kind: "flame", x: 122, y: 624, ph: 14, big: true },
-      { kind: "sparkle", x: 80, y: 672, r: 14, col: "#fff287" }
+      { kind: "sparkle", x: 80, y: 30, r: 18, col: "#ffe882" },
+      { kind: "sparkle", x: 80, y: 306, r: 24, col: "#ffdf9e" },
+      { kind: "waterfall", x: 70, y: 526, w: 20, h: 64, c1: "#86f4ff" },
+      { kind: "steam", x: 42, y: 604, col: "#e6fbff" }, { kind: "steam", x: 116, y: 602, col: "#e6fbff" },
+      { kind: "flame", x: 16, y: 612, ph: 2 }, { kind: "flame", x: 144, y: 612, ph: 8 },
+      { kind: "flame", x: 14, y: 886, ph: 0, big: true }, { kind: "flame", x: 50, y: 886, ph: 5, big: true },
+      { kind: "flame", x: 110, y: 886, ph: 10, big: true }, { kind: "flame", x: 146, y: 886, ph: 14, big: true },
+      { kind: "sparkle", x: 80, y: 832, r: 12, col: "#fff287" }
     ],
     actors: [
-      { kind: "oval_run", cx: 80, cy: 52, rx: 32, ry: 9, s: 22, ph: 0 },
-      { kind: "flier", prefix: "dragon", x0: 46, x1: 128, y: 28, amp: 4, w: 34, h: 26, ph: 4 },
-      { kind: "char", spr: "athlete", act: "lift", x: 60, y: 226, s: 28, ph: 0 },
-      { kind: "char", spr: "dwarf", act: "heft", x: 96, y: 226, s: 26, ph: 8, flip: true },
-      { kind: "char", spr: "ranger", act: "lookout", x: 64, y: 290, s: 26, ph: 2 },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 1, act: "hop", x: 104, y: 434, s: 24, ph: 4 },
-      { kind: "mon", spr: "golem", dead: "dead_golem", seg: 2, act: "breathe", x: 54, y: 610, s: 32, ph: 0 },
-      { kind: "mon", spr: "knight", dead: "dead_knight", seg: 2, act: "breathe", x: 106, y: 610, s: 30, ph: 9, flip: true },
-      { kind: "char", spr: "athlete", act: "lift", x: 80, y: 626, s: 26, ph: 4 },
-      { kind: "char", spr: "bard", act: "music", x: 56, y: 710, s: 26, ph: 0 }
+      { kind: "oval_run", cx: 80, cy: 157, rx: 67, ry: 52, s: 22, ph: 0 },
+      { kind: "char", spr: "athlete", act: "lift", x: 56, y: 158, s: 28, ph: 0 },
+      { kind: "char", spr: "dwarf", act: "heft", x: 104, y: 158, s: 26, ph: 8, flip: true },
+      { kind: "flier", prefix: "dragon", x0: 32, x1: 128, y: 296, amp: 4, w: 34, h: 26, ph: 4 },
+      { kind: "char", spr: "ranger", act: "lookout", x: 48, y: 412, s: 26, ph: 2 },
+      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 1, act: "hop", x: 104, y: 416, s: 26, ph: 4 },
+      { kind: "mon", spr: "goblin", dead: "dead_goblin", seg: 1, act: "guard", x: 76, y: 472, s: 26, ph: 7 },
+      { kind: "char", spr: "chef", act: "cook", x: 48, y: 698, s: 26, ph: 1 },
+      { kind: "char", spr: "cleric", act: "lantern", x: 112, y: 700, s: 26, ph: 6, flip: true },
+      { kind: "mon", spr: "golem", dead: "dead_golem", seg: 2, act: "breathe", x: 76, y: 756, s: 32, ph: 0 },
+      { kind: "mon", spr: "golem", dead: "dead_golem", seg: 3, act: "breathe", x: 54, y: 958, s: 32, ph: 3 },
+      { kind: "mon", spr: "knight", dead: "dead_knight", seg: 3, act: "breathe", x: 104, y: 958, s: 32, ph: 9, flip: true },
+      { kind: "char", spr: "athlete", act: "lift", x: 80, y: 1014, s: 28, ph: 4 },
+      { kind: "char", spr: "bard", act: "music", x: 40, y: 1016, s: 26, ph: 0 }
     ]
   }
 };

@@ -2,8 +2,14 @@
 
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
+import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219v";
 
-const MAP_ASSET_VER = "20261219s";
+const MAP_ASSET_VER = "20261219v";
+
+export function getCampaignSegCount(campaign) {
+  const key = campaign?.mapKey || campaign?.questId || "lv3_01";
+  return DUNGEON_SCENES[key]?.segs || 3;
+}
 
 function getCheerSrc() {
   return (typeof window !== "undefined" && window.EMBEDDED_CAMPAIGN_SPRITES?.party_cheer)
@@ -16,23 +22,25 @@ export function getRandomEventSrc(imgKey) {
 }
 
 export function getStageSegmentIndex(campaign, stageIdx) {
+  const segCount = getCampaignSegCount(campaign);
   const main = (campaign?.stages || []).map((st, idx) => ({ st, idx })).filter(({ st }) => !st.isEpilogue);
   const pos = main.findIndex(({ idx }) => idx === stageIdx);
-  if (pos < 0 || !main.length) return 2;
-  const n = main.length;
-  const c1 = Math.ceil(n / 3), c2 = Math.ceil((2 * n) / 3);
-  return pos < c1 ? 0 : pos < c2 ? 1 : 2;
+  if (pos < 0 || !main.length) return segCount - 1;
+  return Math.min(segCount - 1, Math.floor((pos * segCount) / main.length));
 }
 
 export function getClearedSegments(campaign, progress) {
+  const segCount = getCampaignSegCount(campaign);
   const main = (campaign?.stages || []).map((st, idx) => ({ st, idx })).filter(({ st }) => !st.isEpilogue);
-  if (!main.length) return [false, false, false];
-  if (progress?.isAllCleared) return [true, true, true];
+  if (!main.length) return Array(segCount).fill(false);
+  if (progress?.isAllCleared) return Array(segCount).fill(true);
   const cleared = progress?.clearedSet || new Set();
-  const n = main.length;
-  const c1 = Math.ceil(n / 3), c2 = Math.ceil((2 * n) / 3);
-  const slices = [main.slice(0, c1), main.slice(c1, c2), main.slice(c2)];
-  return slices.map((sl) => sl.length > 0 && sl.every(({ idx }) => cleared.has(idx)));
+  const buckets = Array.from({ length: segCount }, () => []);
+  main.forEach((entry, pos) => {
+    const s = Math.min(segCount - 1, Math.floor((pos * segCount) / main.length));
+    buckets[s].push(entry);
+  });
+  return buckets.map((sl) => sl.length > 0 && sl.every(({ idx }) => cleared.has(idx)));
 }
 
 export function renderDqBattleEventHtml(ev, opts = {}) {
@@ -71,18 +79,16 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
     ? entries[entries.length - 1]
     : entries.find(({ idx }) => idx === progress.nextIdx) || entries[0];
 
+  const segCount = getCampaignSegCount(campaign);
   const mainPos = mainEntries.findIndex(({ idx }) => idx === curEntry?.idx);
-  let ratio = 0;
-  if (progress.isAllCleared || curEntry?.st?.isEpilogue || curEntry?.st?.isBoss) {
-    ratio = 1;
-  } else if (mainPos >= 0 && mainEntries.length > 1) {
-    ratio = mainPos / (mainEntries.length - 1);
-  }
-  const endFrac = Math.min(1, (1 + ratio * 2) / 3);
-  const wantedSegs = Math.min(3, 1 + expandedCount);
-  const startFrac = Math.max(0, endFrac - wantedSegs / 3);
-  const visibleFrac = Math.max(1 / 3, endFrac - startFrac);
-  const shownSegs = Math.min(3, Math.max(1, Math.round(visibleFrac * 3)));
+  const curSeg = (progress.isAllCleared || curEntry?.st?.isEpilogue || curEntry?.st?.isBoss || mainPos < 0)
+    ? segCount - 1
+    : Math.min(segCount - 1, Math.floor((mainPos * segCount) / Math.max(1, mainEntries.length)));
+  const endFrac = Math.min(1, (curSeg + 1) / segCount);
+  const wantedSegs = Math.min(segCount, 1 + expandedCount);
+  const startFrac = Math.max(0, endFrac - wantedSegs / segCount);
+  const visibleFrac = Math.max(1 / segCount, endFrac - startFrac);
+  const shownSegs = Math.min(segCount, Math.max(1, Math.round(visibleFrac * segCount)));
 
   const st = curEntry?.st || {};
   const spotLabel = st.spot || st.name || "";
@@ -126,9 +132,9 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
 
   const mapKey = campaign?.mapKey || campaign?.questId || "lv3_01";
   const clearedSegs = getClearedSegments(campaign, progress).map((v) => (v ? "1" : "0")).join(",");
-  const chestFlags = (Array.isArray(opts.chestFlags) && opts.chestFlags.length === 3
+  const chestFlags = (Array.isArray(opts.chestFlags) && opts.chestFlags.length === segCount
     ? opts.chestFlags
-    : [false, true, true]).map((v) => (v ? "1" : "0")).join(",");
+    : Array(segCount).fill(false)).map((v) => (v ? "1" : "0")).join(",");
 
   const sceneAttrs = interactive && curEntry
     ? `role="button" tabindex="0" data-camp-id="${esc(campaign.questId)}" data-stage-idx="${curEntry.idx}"`

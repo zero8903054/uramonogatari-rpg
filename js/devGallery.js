@@ -4,11 +4,12 @@ import { $, qsa, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219s";
-import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219t";
-import { renderTreasureShelfHtml } from "./treasures.js?v=20261219u";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219v";
+import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219v";
+import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219v";
+import { renderTreasureShelfHtml } from "./treasures.js?v=20261219v";
 
-const DEV_VER = "20261219t";
+const DEV_VER = "20261219v";
 
 const DEV_SCENE_ASSETS = [
   { key: "party_cheer", group: "sprites", label: "小隊歡呼動圖 (party_cheer)" },
@@ -130,13 +131,15 @@ export function createDevGalleryModule(store) {
 
   function renderMapsSec() {
     const camps = Object.values(store.data.campaigns || {});
-    const segStr = previewCleared ? "1,1,1" : "0,0,0";
     const cards = camps.map((c) => {
       const mKey = c.mapKey || c.questId;
+      const sc = DUNGEON_SCENES[mKey] || { height: 780, segs: 3 };
+      const segStr = Array(sc.segs).fill(previewCleared ? "1" : "0").join(",");
+      const chestStr = Array(sc.segs).fill("1").join(",");
       return `<div class="dev-map-card">
         <div class="dev-card-lbl">${esc(c.title)}</div>
-        <div class="dev-card-sub">${esc(mKey)} · 160×720 · 18f</div>
-        <canvas class="dev-map-img dev-map-cv" width="160" height="720" data-map-key="${esc(mKey)}" data-full-view="1" data-cleared-segs="${segStr}" data-chests="1,1,1" aria-label="${esc(c.title)}"></canvas>
+        <div class="dev-card-sub">${esc(mKey)} · 160×${sc.height} · ${sc.segs} 區</div>
+        <canvas class="dev-map-img dev-map-cv" width="160" height="${sc.height}" data-map-key="${esc(mKey)}" data-full-view="1" data-cleared-segs="${segStr}" data-chests="${chestStr}" aria-label="${esc(c.title)}"></canvas>
       </div>`;
     }).join("");
     const toggleBtn = `<button type="button" class="dev-tab${previewCleared ? " active" : ""}" id="btn-dev-toggle-dead" style="margin-left:auto;">${esc(t("devGallery.btnToggleDead"))}</button>`;

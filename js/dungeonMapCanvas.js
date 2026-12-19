@@ -1,9 +1,9 @@
 // 地下城攻略進度 18 格點陣即時 Canvas 引擎（零左右裁切、底邊自動切齊、慢速悠閒 5 FPS、已破段切換死亡怪物＋開啟發光寶箱）
 
-import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219q";
+import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219v";
 
-const DM_VER = "20261219t";
-const DM_W = 160, DM_H = 720, DM_CELL = 36, DM_MON_CELL = 40, DM_FRAMES = 18, DM_FRAME_MS = 200, DM_CHAR_MS = 185, DM_MON_MS = 210;
+const DM_VER = "20261219v";
+const DM_W = 160, DM_CELL = 36, DM_MON_CELL = 40, DM_FRAMES = 18, DM_FRAME_MS = 200, DM_CHAR_MS = 185, DM_MON_MS = 210;
 const CHAR_ROW = { wizard: 0, bard: 1, ranger: 2, dwarf: 3, scholar: 4, chef: 5, cleric: 6, athlete: 7, alchemist: 8 };
 const MON_ROW = { slime: 0, goblin: 1, skeleton: 2, golem: 3, knight: 4, book: 5, wyvern: 6, boss: 7 };
 const dmImgCache = new Map();
@@ -189,10 +189,11 @@ export function mountDungeonMap(canvasEl) {
   if (!ctx) return;
   const mapKey = canvasEl.dataset.mapKey || "lv3_01";
   const scene = DUNGEON_SCENES[mapKey] || DUNGEON_SCENES.lv3_01;
+  const mapH = scene.height || 780;
   const startFrac = Number(canvasEl.dataset.startFrac || 0);
-  const endFrac = Number(canvasEl.dataset.endFrac || 1 / 3);
+  const endFrac = Number(canvasEl.dataset.endFrac || (1 / (scene.segs || 3)));
   const clearedSegs = (canvasEl.dataset.clearedSegs || "0,0,0").split(",").map((v) => v === "1");
-  const chestFlags = (canvasEl.dataset.chests || "0,1,1").split(",").map((v) => v === "1");
+  const chestFlags = (canvasEl.dataset.chests || "0,0,0").split(",").map((v) => v === "1");
   const fullView = canvasEl.dataset.fullView === "1";
 
   const baseImg = dmLoadImg(dmMapUrl(mapKey));
@@ -202,16 +203,17 @@ export function mountDungeonMap(canvasEl) {
   const walkImg = dmLoadImg(dmSprUrl("hero_walk"));
 
   const hostEl = fullView ? canvasEl : (canvasEl.parentElement || canvasEl);
-  let ch = fullView ? DM_H : 240;
+  let ch = fullView ? mapH : 260;
   function syncSize() {
     if (fullView) {
-      if (canvasEl.width !== DM_W || canvasEl.height !== DM_H) { canvasEl.width = DM_W; canvasEl.height = DM_H; }
-      ch = DM_H; return;
+      if (canvasEl.width !== DM_W || canvasEl.height !== mapH) { canvasEl.width = DM_W; canvasEl.height = mapH; }
+      ch = mapH; return;
     }
     const rect = hostEl.getBoundingClientRect();
     const vw = rect.width > 10 ? rect.width : (hostEl.clientWidth || 160);
-    const vh = rect.height > 10 ? rect.height : (hostEl.clientHeight || 240);
-    const nextH = Math.max(160, Math.min(2400, Math.round(DM_W * (vh / vw))));
+    const vh = rect.height > 10 ? rect.height : (hostEl.clientHeight || 260);
+    // 嚴禁複製／平鋪任何地圖段落：最高等於完整不重複原圖高度 mapH
+    const nextH = Math.max(160, Math.min(mapH, Math.round(DM_W * (vh / vw))));
     if (canvasEl.width !== DM_W || Math.abs(canvasEl.height - nextH) >= 1) { canvasEl.width = DM_W; canvasEl.height = nextH; }
     ch = nextH;
   }
@@ -247,35 +249,15 @@ export function mountDungeonMap(canvasEl) {
     ctx.fillStyle = "#160e26";
     ctx.fillRect(0, 0, DM_W, ch);
 
-    if (!fullView && ch > DM_H) {
-      // 超長戰役（如 18 天訓練）：頂段固定頂端、底段固定底端、中段無縫銜接填滿整框零留黑
-      const midTarget = ch - 480;
-      if (baseImg?.complete && baseImg.naturalWidth) {
-        ctx.drawImage(baseImg, 0, 0, DM_W, 240, 0, 0, DM_W, 240);
-        for (let y = 240; y < 240 + midTarget; y += 240) {
-          const sliceH = Math.min(240, 240 + midTarget - y);
-          ctx.drawImage(baseImg, 0, 240, DM_W, sliceH, 0, y, DM_W, sliceH);
-        }
-        ctx.drawImage(baseImg, 0, 480, DM_W, 240, 0, ch - 240, DM_W, 240);
-      }
-      // 前兩段角色與特效置於上部，第三段魔王廳固定於底端
-      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, DM_W, 480); ctx.clip();
-      drawSceneLayer(0, f, f16, f8);
-      ctx.restore();
-      ctx.save(); ctx.beginPath(); ctx.rect(0, ch - 240, DM_W, 240); ctx.clip();
-      drawSceneLayer(ch - DM_H, f, f16, f8);
-      ctx.restore();
-    } else {
-      const anchorCenter = ((startFrac + endFrac) / 2) * DM_H;
-      let viewY = 0;
-      if (!fullView) {
-        if (startFrac <= 0.01 && endFrac <= 0.4) viewY = 0;
-        else if (endFrac >= 0.99) viewY = Math.max(0, DM_H - ch);
-        else viewY = Math.max(0, Math.min(DM_H - ch, Math.round(anchorCenter - ch / 2)));
-      }
-      if (baseImg?.complete && baseImg.naturalWidth) ctx.drawImage(baseImg, 0, -viewY, DM_W, DM_H);
-      drawSceneLayer(-viewY, f, f16, f8);
+    const anchorCenter = ((startFrac + endFrac) / 2) * mapH;
+    let viewY = 0;
+    if (!fullView && ch < mapH) {
+      if (startFrac <= 0.01 && endFrac <= (1 / (scene.segs || 3)) + 0.05) viewY = 0;
+      else if (endFrac >= 0.99) viewY = Math.max(0, mapH - ch);
+      else viewY = Math.max(0, Math.min(mapH - ch, Math.round(anchorCenter - ch / 2)));
     }
+    if (baseImg?.complete && baseImg.naturalWidth) ctx.drawImage(baseImg, 0, -viewY, DM_W, mapH);
+    drawSceneLayer(-viewY, f, f16, f8);
     raf = requestAnimationFrame(render);
   }
 
