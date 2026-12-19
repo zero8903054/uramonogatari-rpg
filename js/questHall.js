@@ -5,12 +5,38 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { getCampaignById, getCampaignProgress } from "./campaignMap.js?v=20261220b";
-import { showRandomEventModal } from "./scrollArt.js?v=20261220b";
+import { showRandomEventModal } from "./scrollArt.js?v=20261220motion1";
+
+// Record on encounter, independently of quest completion, language and guild resets.
+export function drawStoryEvent(events, key, storage, rng = Math.random) {
+  if (!events?.length || rng() >= 1 / 20) return null;
+  const seen = new Set(JSON.parse(storage.getItem(key) || "[]"));
+  const pool = events.filter(ev => !seen.has(ev.id));
+  if (!pool.length) return null;
+  const ev = pool[Math.floor(rng() * pool.length)];
+  seen.add(ev.id);
+  storage.setItem(key, JSON.stringify([...seen]));
+  return ev;
+}
+
+async function claimEvent(data) {
+  const key = data.config.storageKey + ":seenEvents";
+  const draw = () => drawStoryEvent(data.randomEvents, key, localStorage);
+  try {
+    // Serialize claims from tabs sharing the same save.
+    return globalThis.navigator?.locks
+      ? await navigator.locks.request(key, draw) : draw();
+  } catch (error) {
+    console.warn("Cannot persist event history", error);
+    return null;
+  }
+}
 
 export function createQuestHallModule(store, router, onEnsureParty, onStartMission, onOpenCampaign) {
   const { data, state } = store;
   let activeShopCat = "badge";
   let renameFormOpen = false;
+  let claimPending = false;
 
   function renderGuildHeroBar() {
     const info = store.getLevelInfo();
@@ -268,13 +294,15 @@ export function createQuestHallModule(store, router, onEnsureParty, onStartMissi
       Audio.playClick();
       router.goToPage("page-quest-hall");
     });
-    on("btn-setup-next", () => {
+    on("btn-setup-next", async () => {
+      if (claimPending) return;
       const q = store.getActiveQuest();
       if (q && !state.activeRandomEventRolled) {
         state.activeRandomEventRolled = true;
-        const events = Array.isArray(data.randomEvents) ? data.randomEvents : [];
-        if (events.length && Math.random() < 0.1) {
-          const ev = events[Math.floor(Math.random() * events.length)];
+        claimPending = true;
+        const ev = await claimEvent(data);
+        claimPending = false;
+        if (ev) {
           state.activeRandomEventId = ev.id;
           const rew = store.calcQuestReward(q);
           Audio.playBossAlert();

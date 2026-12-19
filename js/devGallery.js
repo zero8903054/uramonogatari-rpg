@@ -4,7 +4,7 @@ import { $, qsa, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261220b";
+import { renderDqBattleEventHtml, showRandomEventModal } from "./scrollArt.js?v=20261220motion1";
 import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261220b";
 import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261220b";
 import { renderTreasureShelfHtml } from "./treasures.js?v=20261220a";
@@ -114,7 +114,8 @@ export function createDevGalleryModule(store) {
 
   function renderEventsSec() {
     const events = Array.isArray(store.data.randomEvents) ? store.data.randomEvents : [];
-    const cards = events.map((ev, idx) =>
+    const cards = events.map((ev, idx) => ev.next
+      ? `<button type="button" data-story="${idx}" class="dev-story">${renderDqBattleEventHtml(ev)}</button>` :
       renderDqBattleEventHtml(ev, { label: `#${String(idx + 1).padStart(2, "0")} · ${ev.id}` })
     ).join("");
     return `<section><h4 class="dev-sec-title">${esc(t("devGallery.secEvents"))} (${events.length})</h4><div class="dev-events-grid">${cards}</div></section>`;
@@ -226,6 +227,10 @@ export function createDevGalleryModule(store) {
     if (activeTab === "all" || activeTab === "sprites") parts.push(renderSpritesSec());
     body.innerHTML = parts.join("");
     body.scrollTop = 0;
+    body.querySelectorAll("[data-story]").forEach(button => {
+      button.addEventListener("click", () =>
+        showRandomEventModal(store.data.randomEvents[Number(button.dataset.story)], 0, null, true));
+    });
     const toggleDead = $("btn-dev-toggle-dead");
     if (toggleDead) {
       toggleDead.addEventListener("click", () => {

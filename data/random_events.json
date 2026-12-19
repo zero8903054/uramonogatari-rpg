@@ -58,5 +58,315 @@
     "img": "ev_10",
     "expBonusRate": 0.5,
     "text": "兩隻石像鬼在路邊激動猜拳決定誰倒垃圾。"
+  },
+  {
+    "id": "satire_01",
+    "title": "第五屆民選國王",
+    "img": "satire_01_1",
+    "text": "國王承諾當選後消滅魔王。",
+    "next": {
+      "img": "satire_01_2",
+      "text": "魔王：這個執政目標跟前幾任都一樣吧？"
+    }
+  },
+  {
+    "id": "satire_38",
+    "title": "財富自由的第一步",
+    "img": "satire_38_1",
+    "text": "我決定讓錢為我工作。",
+    "next": {
+      "img": "satire_38_2",
+      "text": "錢決定為別人工作。"
+    }
+  },
+  {
+    "id": "satire_57",
+    "title": "勇者集結",
+    "img": "satire_57_1",
+    "text": "七名勇者宣誓共同討伐魔王。",
+    "next": {
+      "img": "satire_57_2",
+      "text": "目前六人已讀。"
+    }
+  },
+  {
+    "id": "satire_71",
+    "title": "王國銀行",
+    "img": "satire_71_1",
+    "text": "行員：存款嗎？請問要喝什麼飲料？",
+    "next": {
+      "img": "satire_71_2",
+      "text": "行員：提款嗎？請問要做什麼用途？"
+    }
+  },
+  {
+    "id": "satire_72",
+    "title": "購買聖劍",
+    "img": "satire_72_1",
+    "text": "冒險者：我想領錢購買武器",
+    "next": {
+      "img": "satire_72_2",
+      "text": "行員：請提供討伐對象個人資料"
+    }
+  },
+  {
+    "id": "satire_79",
+    "title": "金流來源",
+    "img": "satire_79_1",
+    "text": "冒險者：我想存錢\n行員：請問你的資金來源是？\n冒險者：寶箱開到的",
+    "next": {
+      "img": "satire_79_2",
+      "text": "行員：那請提供相關來源的證明書\n\n存款失敗。"
+    }
+  },
+  {
+    "id": "satire_80",
+    "title": "財富自由",
+    "img": "satire_80_1",
+    "text": "恭喜你完成王國銀行系列任務！",
+    "next": {
+      "img": "satire_80_2",
+      "text": "任務獎勵：你可以自由提領銀行裡的存款了！"
+    }
+  },
+  {
+    "id": "satire_91",
+    "title": "王國主權危機",
+    "img": "satire_91_1",
+    "text": "魔王大軍即將攻城。",
+    "next": {
+      "img": "satire_91_2",
+      "text": "國王表示震怒，將予以最強烈的譴責。"
+    }
+  },
+  {
+    "id": "satire_41",
+    "title": "被動收入養成計畫",
+    "img": "satire_41_1",
+    "text": "解鎖等級 3 被動收入",
+    "next": {
+      "img": "satire_41_2",
+      "text": "被動支出已達等級上限",
+      "rank": "Lv. MAX"
+    }
+  },
+  {
+    "id": "satire_55",
+    "title": "王國議會例行會議",
+    "img": "satire_55_1",
+    "text": "會議中，所有人都沒意見。",
+    "next": {
+      "img": "satire_55_2",
+      "text": "散會後，所有人都有意見。"
+    }
+  },
+  {
+    "id": "satire_62",
+    "title": "魔王審判之日",
+    "img": "satire_62_1",
+    "text": "法官給了魔王重生的機會。",
+    "next": {
+      "img": "satire_62_2",
+      "text": "沒有人給勇者重生的機會。"
+    }
+  },
+  {
+    "id": "satire_63",
+    "title": "魔王的更生計畫",
+    "img": "satire_63_1",
+    "text": "魔王仍有教化的可能。",
+    "next": {
+      "img": "satire_63_2",
+      "text": "村民已無復活的可能。"
+    }
+  },
+  {
+    "id": "satire_64",
+    "title": "王國法律",
+    "img": "satire_64_1",
+    "text": "司法面前人人平等。",
+    "next": {
+      "img": "satire_64_2",
+      "text": "部分重課金玩家享有 VIP 權限。"
+    }
+  },
+  {
+    "id": "satire_67",
+    "title": "正當防衛",
+    "img": "satire_67_1",
+    "text": "哥布林對你造成了 10 點傷害。",
+    "next": {
+      "img": "satire_67_2",
+      "text": "反擊造成了11點傷害。\n\n被判防衛過當，強制結束戰鬥。",
+      "damage": "−11",
+      "stamp": "×"
+    },
+    "damage": "−10"
+  },
+  {
+    "id": "satire_74",
+    "title": "不明金流",
+    "img": "satire_74_1",
+    "text": "你獲得了陌生人的贈禮。",
+    "next": {
+      "img": "satire_74_2",
+      "text": "全資產冰凍效果，持續時間不明。"
+    }
+  },
+  {
+    "id": "satire_81",
+    "title": "魔王對策會議",
+    "img": "satire_81_1",
+    "text": "為了阻止魔王入侵。",
+    "next": {
+      "img": "satire_81_2",
+      "text": "王國決定舉辦反魔王海報設計比賽。"
+    }
+  },
+  {
+    "id": "satire_02",
+    "title": "王國重大建設",
+    "img": "satire_02_1",
+    "text": "國王宣布，耗資百億金幣的傳送門正式啟用，從市中心到住宅區只要1分鐘。",
+    "next": {
+      "img": "satire_02_2",
+      "text": "村民：「走路只要30分鐘，登記傳送就要40分鐘。」"
+    }
+  },
+  {
+    "id": "satire_03",
+    "title": "皇家調查委員會",
+    "img": "satire_03_1",
+    "text": "為了查明魔王入侵的真相，王國成立了獨立調查委員會。",
+    "next": {
+      "img": "satire_03_2",
+      "text": "國王：「調查報告涉及王國安全，依法封存30年。」"
+    }
+  },
+  {
+    "id": "satire_09",
+    "title": "神秘的物價",
+    "img": "satire_09_1",
+    "text": "順應原物料上漲，便當漲價。",
+    "next": {
+      "img": "satire_09_2",
+      "text": "原物料下跌，便當沒有降價。"
+    }
+  },
+  {
+    "id": "satire_18",
+    "title": "禁忌的召喚術",
+    "img": "satire_18_1",
+    "text": "魔法學院的老師宣布：「今天可以自由分組。」",
+    "next": {
+      "img": "satire_18_2",
+      "text": "老師：「沒人跟你一組，那老師跟你一組好了。」"
+    }
+  },
+  {
+    "id": "satire_23",
+    "title": "王都蛋黃區",
+    "img": "satire_23_1",
+    "text": "房仲：「這個物件交通便利，離世不離塵。」",
+    "next": {
+      "img": "satire_23_2",
+      "text": "「離傳送門直線距離只要20分鐘。」"
+    }
+  },
+  {
+    "id": "satire_24",
+    "title": "空間擴張術",
+    "img": "satire_24_1",
+    "text": "房仲：「這個物件登記權狀50坪」",
+    "next": {
+      "img": "satire_24_2",
+      "text": "房仲：「前面那個河也是公設喔。」"
+    }
+  },
+  {
+    "id": "satire_28",
+    "title": "冒險的起點",
+    "img": "satire_28_1",
+    "text": "我開始冒險，準備離開新手村。",
+    "next": {
+      "img": "satire_28_2",
+      "text": "我開始冒險，準備繼承新手村。"
+    }
+  },
+  {
+    "id": "satire_34",
+    "title": "皇家招募令",
+    "img": "satire_34_1",
+    "text": "皇家公會招募初階冒險者，歡迎應屆畢業生。",
+    "next": {
+      "img": "satire_34_2",
+      "text": "需具備五年討伐經驗，有語言證照佳。"
+    }
+  },
+  {
+    "id": "satire_08",
+    "title": "消失的壓歲錢",
+    "img": "satire_08_1",
+    "text": "壓歲錢先幫你存起來。"
+  },
+  {
+    "id": "satire_37_01",
+    "title": "投資入門",
+    "img": "satire_37_01_1",
+    "text": "攤平攤平。",
+    "next": {
+      "img": "satire_37_01_2",
+      "text": "越攤越平。"
+    }
+  },
+  {
+    "id": "satire_37_03",
+    "title": "股神的箴言",
+    "img": "satire_37_03_1",
+    "text": "別人恐懼我貪婪。",
+    "next": {
+      "img": "satire_37_03_2",
+      "text": "別人小虧我破產。"
+    }
+  },
+  {
+    "id": "satire_37_06",
+    "title": "投資理財",
+    "img": "satire_37_06_1",
+    "text": "以前虧錢靠運氣。",
+    "next": {
+      "img": "satire_37_06_2",
+      "text": "現在虧錢靠實力。"
+    }
+  },
+  {
+    "id": "satire_45",
+    "title": "古代遺跡",
+    "img": "satire_45_1",
+    "text": "發現古代超文明遺產。",
+    "next": {
+      "img": "satire_45_2",
+      "text": "是BB CALL"
+    }
+  },
+  {
+    "id": "satire_84",
+    "title": "少子化危機",
+    "img": "satire_84_1",
+    "text": "獸人勞動者因高工時，高房價導致生育率下降。",
+    "next": {
+      "img": "satire_84_2",
+      "text": "國王宣布成立少子化辦公室。"
+    }
+  },
+  {
+    "id": "satire_93",
+    "title": "討伐補助計畫",
+    "img": "satire_93_1",
+    "text": "勇者因經費不足而放棄討伐。",
+    "next": {
+      "img": "satire_93_2",
+      "text": "輔導單位成功完成年度計畫。"
+    }
   }
 ]

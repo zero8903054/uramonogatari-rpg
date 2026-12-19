@@ -4,7 +4,7 @@ import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261220b";
 
-const MAP_ASSET_VER = "20261219zb";
+const MAP_ASSET_VER = "20261220motion1";
 
 export function getCampaignSegCount(campaign) {
   const key = campaign?.mapKey || campaign?.questId || "lv3_01";
@@ -45,24 +45,33 @@ export function getClearedSegments(campaign, progress) {
 
 export function renderDqBattleEventHtml(ev, opts = {}) {
   if (!ev) return "";
-  const pct = Math.round(Number(ev.expBonusRate || 0) * 100);
+  const second = Boolean(ev.next && opts.second);
+  const scene = second ? ev.next : ev;
+  const pct = ev.next && !second ? 0 : Math.round(Number(ev.expBonusRate || 0) * 100);
   const expGain = Number(opts.expGain || 0);
-  const headLeft = opts.label || t("questSetup.eventTitle");
-  const headRight = pct > 0 ? `+${pct}%` : "";
+  const heading = t("questSetup.eventTitle");
+  const headLeft = ev.title ? heading.replace(/！$/, "") + "：" + ev.title : opts.label || heading;
+  const headRight = ev.next ? (second ? "2 / 2" : "1 / 2") : pct > 0 ? `+${pct}%` : "";
   const bonusLine = pct > 0
     ? (expGain > 0
       ? `<span class="dq-event-bonus">${esc(t("questSetup.eventBonusLine", { pct, exp: expGain }))}</span>`
       : `<span class="dq-event-bonus">${esc(t("questSetup.eventBonusPctOnly", { pct }))}</span>`)
     : "";
+  const overlay = scene.damage || scene.rank
+    ? `<div class="story-layer">${scene.damage ? `<b class="damage${second ? " counter" : ""}">${esc(scene.damage)}</b>` : ""}
+        ${scene.stamp ? `<b class="ruling">${esc(scene.stamp)}</b>` : ""}
+        ${scene.rank ? `<b class="limit">${esc(scene.rank)}</b>` : ""}</div>` : "";
   return `<div class="dq-battle-box" role="region" aria-label="${esc(headLeft)}">
     <div class="dq-battle-bar"><span>${esc(headLeft)}</span>${headRight ? `<span class="dq-battle-exp-pill">${esc(headRight)}</span>` : ""}</div>
     <div class="dq-battle-stage">
-      <img class="dq-battle-sprite" src="${getRandomEventSrc(ev.img)}" alt="${esc(ev.text)}" width="56" height="56" decoding="async" />
+      ${overlay ? '<div class="story-frame">' : ""}
+      <img class="dq-battle-sprite${(ev.next || ev.id?.startsWith("satire_")) ? " dq-story-art" : ""}" src="${esc(getRandomEventSrc(scene.img))}" alt="${esc(scene.text)}" width="56" height="56" decoding="async" />
+      ${overlay ? overlay + "</div>" : ""}
     </div>
     <div class="dq-event-dialog">
       <span class="dq-event-arrow" aria-hidden="true">▶</span>
       <div class="dq-event-lines">
-        <span class="dq-event-text">${esc(ev.text)}</span>
+        <span class="dq-event-text">${esc(scene.text)}</span>
         ${bonusLine}
       </div>
       <span class="dq-event-caret" aria-hidden="true">▼</span>
@@ -70,7 +79,7 @@ export function renderDqBattleEventHtml(ev, opts = {}) {
   </div>`;
 }
 
-export function showRandomEventModal(ev, expGain, onContinue) {
+export function showRandomEventModal(ev, expGain, onContinue, preview = false) {
   if (!ev || typeof document === "undefined") { onContinue?.(); return; }
   let mask = document.getElementById("dq-random-event-modal");
   if (!mask) {
@@ -80,14 +89,32 @@ export function showRandomEventModal(ev, expGain, onContinue) {
     mask.style.display = "none";
     document.body.appendChild(mask);
   }
-  mask.innerHTML = `<div class="dq-ev-modal-box" role="dialog" aria-modal="true">
-    ${renderDqBattleEventHtml(ev, { expGain })}
-    <button type="button" class="btn btn-gold btn-block dq-cursor" id="btn-dq-ev-go">${esc(t("questSetup.eventBtnGo"))}</button>
-  </div>`;
+  const previous = document.activeElement;
+  let second = false;
+  const render = () => {
+    const labelKey = ev.next ? "treasure.modal.btnOk" : preview ? "party.card.close" : "questSetup.eventBtnGo";
+    mask.innerHTML = `<div class="dq-ev-modal-box" role="dialog" aria-modal="true" aria-label="${esc(t("questSetup.eventTitle"))}">
+      ${renderDqBattleEventHtml(ev, { expGain, second })}
+      <button type="button" class="btn btn-gold btn-block dq-cursor" id="btn-dq-ev-go" aria-describedby="dq-current-line">${esc(t(labelKey))}</button>
+    </div>`;
+    mask.querySelector(".dq-event-text").id = "dq-current-line";
+    mask.querySelector("button").focus({ preventScroll: true });
+  };
   mask.style.display = "flex";
-  const done = () => { mask.style.display = "none"; onContinue?.(); };
-  document.getElementById("btn-dq-ev-go")?.addEventListener("click", done);
-  mask.onclick = (e) => { if (e.target === mask) done(); };
+  if (ev.next) new Image().src = getRandomEventSrc(ev.next.img);
+  mask.onclick = (e) => {
+    if (ev.next && !second) {
+      second = true;
+      render();
+      return;
+    }
+    if (e.target !== mask && !e.target.closest("button") && !ev.next && !ev.id?.startsWith("satire_")) return;
+    mask.onclick = null;
+    mask.style.display = "none";
+    previous?.focus?.({ preventScroll: true });
+    onContinue?.();
+  };
+  render();
 }
 
 export function renderScrollMapHtml(campaign, progress, opts = {}) {

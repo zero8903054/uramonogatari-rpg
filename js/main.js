@@ -3,7 +3,7 @@
 import { $, on } from "./dom.js";
 import { initCjkTypography } from "./typography.js?v=20261217zw";
 import * as Audio from "./audio.js";
-import { loadGameData } from "./dataLoader.js?v=20261219zl";
+import { loadGameData } from "./dataLoader.js?v=20261220motion1";
 import { detectInitialLang, getLang, initI18n, applyStaticI18n } from "./i18n.js?v=20261216ja";
 import { hydrateStaticIcons } from "./icons.js";
 import { initSprites } from "./sprites.js?v=20261217zzu";
@@ -17,9 +17,9 @@ import { createResultAnalysisModule } from "./resultAnalysis.js?v=20261218h";
 import { createReportCardModule } from "./reportCard.js?v=20261217zzv";
 import { createPartyModule } from "./party.js?v=20261220a";
 import { createCampaignMapModule } from "./campaignMap.js?v=20261220b";
-import { createQuestHallModule } from "./questHall.js?v=20261220b";
+import { createQuestHallModule } from "./questHall.js?v=20261220motion1";
 import { createQuestRunnerModule } from "./questRunner.js?v=20261220b";
-import { createDevGalleryModule } from "./devGallery.js?v=20261220b";
+import { createDevGalleryModule } from "./devGallery.js?v=20261220motion1";
 
 const DEF_PLAYER_NAMES = new Set(["匿名冒險者", "冒險者", "名無しの冒険者", "冒険者"]);
 const DEF_GUILD_NAMES = new Set(["裏物語工廠東京組", "裏物語ファクトリー東京組"]);
