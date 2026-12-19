@@ -105,7 +105,7 @@ body.theme-parchment .sec-label{color:var(--cyan)}
 .text-input{width:100%;padding:11px 13px;background:var(--bg-panel-inner);border:3px solid var(--border-soft);border-radius:10px;color:var(--text-main);font-family:var(--font-body);font-size:16px;outline:none}
 .text-input::placeholder{color:var(--text-muted)}
 .text-input:focus{border-color:var(--border-main);box-shadow:0 0 0 2px var(--gold-dim)}
-.btn{cursor:pointer;border-radius:10px;padding:10px 15px;font-family:var(--font-body);font-size:13.5px;font-weight:800;border:2.5px solid var(--border-main);display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all 0.14s ease}
+.btn{cursor:pointer;border-radius:10px;padding:10px 15px;font-family:var(--font-body);font-size:13.5px;font-weight:800;border:2.5px solid var(--border-main);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;flex-shrink:0;transition:all 0.14s ease}
 .btn-block{width:100%}
 .btn-lg{padding:13px 18px;font-size:15px}
 .btn-sm{padding:7px 11px;font-size:12px;border-radius:8px}
@@ -124,10 +124,9 @@ body.theme-parchment .btn-danger{background:var(--red-dim);color:var(--red);bord
 .text-link:hover{color:var(--gold)}
 .step-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:2px solid var(--border-soft)}
 .step-footer.compact{margin-top:12px;padding-top:10px}
-.footer-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-
-/* 徽章、載入、Toast 與精靈圖 */
-.pill-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;border:2px solid var(--border-main);background:var(--bg-option);color:var(--text-main)}
+.footer-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:1;min-width:0}
+.footer-right .muted-note{text-align:right;line-height:1.35}
+.pill-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;border:2px solid var(--border-main);background:var(--bg-option);color:var(--text-main);white-space:nowrap;flex-shrink:0}
 .pill-badge.gold{border-color:var(--border-main);color:var(--gold);background:var(--gold-dim)}
 .pill-badge.red{border-color:var(--border-main);color:#ffadad;background:var(--red-dim)}
 .pill-badge.green{border-color:var(--border-main);color:var(--green);background:var(--green-dim)}
