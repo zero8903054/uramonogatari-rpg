@@ -7,7 +7,7 @@ import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
 import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219z";
 import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219z";
 import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219z";
-import { renderTreasureShelfHtml } from "./treasures.js?v=20261219v";
+import { renderTreasureShelfHtml } from "./treasures.js?v=20261219za";
 
 const DEV_VER = "20261219z";
 

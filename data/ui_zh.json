@@ -460,7 +460,7 @@
   "devGallery.secTreasures": "隨機寶箱秘寶（20 種經驗值加成道具）",
   "devGallery.tabTreasures": "寶箱道具",
   "devGallery.btnToggleDead": "預覽已通關（擊敗怪物＋開寶箱）",
-  "treasure.shelfLabel": "寶箱秘寶（{cur}/{total} · 經驗 +{pct}%）",
+  "treasure.shelfLabel": "寶箱秘寶",
   "treasure.galleryTitle": "20 種寶箱秘寶",
   "treasure.toast.new": "開啟發光寶箱！獲得【{name}】（任務經驗 +{pct}%）",
   "treasure.toast.dup": "開啟發光寶箱！獲得【{name}】（重複轉贈 +{gp} GP）",

@@ -5,7 +5,7 @@ import * as Audio from "./audio.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { evaluateQuizV2, buildDemoQuizResult } from "./quizScoring.js?v=20261217v2";
-import { renderCompactTreasureRowHtml, renderTreasureExpPillHtml } from "./treasures.js?v=20261219x";
+import { renderCompactTreasureRowHtml, renderTreasureExpPillHtml } from "./treasures.js?v=20261219za";
 
 const qzScaleMeta = [
   { key: "quiz.scale.strongA", cls: "is-pole-a is-strong", dots: [1, 1] },

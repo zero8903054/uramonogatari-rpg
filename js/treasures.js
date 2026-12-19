@@ -98,7 +98,7 @@ export function renderTreasureShelfHtml(data, ownedSet, { showAll = false } = {}
     const cls = `tr-chip is-${it.rarity}${unlocked ? " is-owned" : " is-locked"}`;
     return `<span class="${cls}" title="${esc(it.desc)}">${renderTreasureIconHtml(it, 20)}<span class="tr-name">${esc(it.name)}</span><span class="tr-pct">+${pct}%</span></span>`;
   }).join("");
-  const head = `${t("treasure.galleryTitle")} (${owned.size}/${list.length} · +${totalPct}%)`;
+  const head = `${t("treasure.galleryTitle")} (EXP+${totalPct}%)`;
   return `<div class="sub-insignias-label">${esc(head)}</div><div class="tr-chip-grid">${chips}</div>`;
 }
 

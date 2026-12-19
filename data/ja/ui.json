@@ -460,7 +460,7 @@
   "devGallery.secTreasures": "ランダム宝箱アイテム（全 20 種・経験値アップ）",
   "devGallery.tabTreasures": "宝箱アイテム",
   "devGallery.btnToggleDead": "踏破済プレビュー（撃破モンスター＋開封宝箱）",
-  "treasure.shelfLabel": "宝箱秘宝（{cur}/{total}・経験値 +{pct}%）",
+  "treasure.shelfLabel": "宝箱秘宝",
   "treasure.galleryTitle": "全 20 種 宝箱秘宝",
   "treasure.toast.new": "光る宝箱を開封！【{name}】を獲得（経験値 +{pct}%）",
   "treasure.toast.dup": "光る宝箱を開封！【{name}】（重複変換 +{gp} GP）",

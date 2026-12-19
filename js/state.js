@@ -2,7 +2,7 @@
 
 import { normalizeHairColor, normalizeOutfitColor } from "./sprites.js?v=20261217zzu";
 import { buildStageVirtualQuest } from "./campaignMap.js?v=20261219w";
-import { getTreasureBonusRate } from "./treasures.js?v=20261219v";
+import { getTreasureBonusRate } from "./treasures.js?v=20261219za";
 
 export function createStore(initialData) {
   const data = { ...initialData };
