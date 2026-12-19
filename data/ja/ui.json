@@ -468,7 +468,7 @@
   "treasure.modal.bonus": "クエスト経験値 永久アップ +{pct}%！",
   "treasure.modal.dup": "所持済みアイテムのため +{gp} GP に変換！",
   "treasure.modal.total": "現在の秘宝ボーナス合計：+{pct}%（キャラ情報欄に収納）",
-  "treasure.modal.btnOk": "キャラ情報欄にしまう",
+  "treasure.modal.btnOk": "決定",
   "treasure.rarity.common": "コモン秘宝",
   "treasure.rarity.rare": "レア秘宝",
   "treasure.rarity.epic": "エピック秘宝",

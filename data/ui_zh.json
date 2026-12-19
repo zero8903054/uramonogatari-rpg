@@ -468,7 +468,7 @@
   "treasure.modal.bonus": "任務經驗值永久加成 +{pct}%！",
   "treasure.modal.dup": "已收藏重複道具，轉贈 +{gp} GP！",
   "treasure.modal.total": "目前角色累計道具加成：+{pct}%（已收進角色資訊欄）",
-  "treasure.modal.btnOk": "收進角色資訊欄",
+  "treasure.modal.btnOk": "確定",
   "treasure.rarity.common": "普通秘寶",
   "treasure.rarity.rare": "稀有秘寶",
   "treasure.rarity.epic": "史詩秘寶",
