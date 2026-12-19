@@ -25,14 +25,15 @@ export const DUNGEON_SCENES = {
       { kind: "char", spr: "ranger", act: "lookout", x: 44, y: 200, s: 26, ph: 0 },
       { kind: "char", spr: "chef", act: "cook", x: 114, y: 202, s: 26, ph: 5, flip: true },
       { kind: "walk", x0: 36, x1: 124, y: 262, s: 24, ph: 2 },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 0, act: "hop", x: 58, y: 318, s: 26, ph: 2 },
+      { kind: "rand_mon", seg: 0, x: 58, y: 318, s: 28, ph: 2 },
       { kind: "char", spr: "bard", act: "music", x: 52, y: 612, s: 26, ph: 1 },
       { kind: "char", spr: "scholar", act: "read", x: 108, y: 614, s: 26, ph: 6, flip: true },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 1, act: "hop", x: 66, y: 684, s: 26, ph: 4 },
+      { kind: "rand_mon", seg: 1, x: 56, y: 684, s: 28, ph: 4 },
+      { kind: "rand_mon", seg: 1, x: 88, y: 688, s: 28, ph: 7, flip: true },
       { kind: "owl", x0: 32, x1: 128, y: 874, amp: 4, w: 26, h: 22, ph: 3 },
       { kind: "char", spr: "cleric", act: "lantern", x: 48, y: 1018, s: 26, ph: 2 },
       { kind: "mon", spr: "goblin", dead: "dead_goblin", seg: 2, act: "guard", x: 86, y: 1054, s: 32, ph: 1 },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 2, act: "hop", x: 52, y: 1098, s: 26, ph: 7 }
+      { kind: "rand_mon", seg: 2, x: 52, y: 1098, s: 28, ph: 7 }
     ]
   },
   // 最終戰役二章：山麓驛站 → 加賀溫泉岩山 → 地底熔岩洞窟 (160×1260)
@@ -49,14 +50,16 @@ export const DUNGEON_SCENES = {
       { kind: "char", spr: "chef", act: "cook", x: 48, y: 222, s: 26, ph: 0 },
       { kind: "char", spr: "ranger", act: "lookout", x: 112, y: 224, s: 26, ph: 5, flip: true },
       { kind: "walk", x0: 36, x1: 124, y: 268, s: 24, ph: 2 },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 0, act: "hop", x: 58, y: 308, s: 26, ph: 4 },
+      { kind: "rand_mon", seg: 0, x: 58, y: 308, s: 28, ph: 4 },
       { kind: "flier", prefix: "griffin", x0: 36, x1: 124, y: 444, amp: 4, w: 34, h: 26, ph: 1 },
       { kind: "char", spr: "dwarf", act: "heft", x: 50, y: 624, s: 26, ph: 0 },
       { kind: "char", spr: "alchemist", act: "cast", x: 110, y: 626, s: 26, ph: 8, flip: true },
-      { kind: "mon", spr: "golem", dead: "dead_golem", seg: 1, act: "breathe", x: 74, y: 694, s: 32, ph: 2 },
+      { kind: "rand_mon", seg: 1, x: 58, y: 694, s: 28, ph: 2 },
+      { kind: "rand_mon", seg: 1, x: 90, y: 696, s: 28, ph: 6, flip: true },
       { kind: "flier", prefix: "dragon", x0: 34, x1: 126, y: 882, amp: 4, w: 34, h: 26, ph: 0 },
       { kind: "walk", x0: 36, x1: 124, y: 1024, s: 24, ph: 6 },
       { kind: "mon", spr: "wyvern", dead: "dead_boss", seg: 2, act: "boss", x: 80, y: 1112, s: 42, ph: 0 },
+      { kind: "rand_mon", seg: 2, x: 84, y: 1164, s: 28, ph: 5 },
       { kind: "char", spr: "dwarf", act: "heft", x: 46, y: 1158, s: 26, ph: 3 }
     ]
   },
@@ -74,15 +77,16 @@ export const DUNGEON_SCENES = {
       { kind: "flier", prefix: "griffin", x0: 34, x1: 126, y: 42, amp: 4, w: 34, h: 26, ph: 2 },
       { kind: "char", spr: "athlete", act: "lift", x: 54, y: 200, s: 28, ph: 0 },
       { kind: "char", spr: "dwarf", act: "heft", x: 106, y: 202, s: 26, ph: 6, flip: true },
-      { kind: "mon", spr: "golem", dead: "dead_golem", seg: 0, act: "breathe", x: 76, y: 306, s: 32, ph: 3 },
+      { kind: "rand_mon", seg: 0, x: 58, y: 306, s: 28, ph: 3 },
+      { kind: "rand_mon", seg: 0, x: 88, y: 308, s: 28, ph: 6, flip: true },
       { kind: "char", spr: "scholar", act: "read", x: 48, y: 580, s: 26, ph: 1 },
       { kind: "char", spr: "bard", act: "music", x: 112, y: 582, s: 26, ph: 7, flip: true },
       { kind: "walk", x0: 36, x1: 124, y: 648, s: 24, ph: 4 },
-      { kind: "mon", spr: "skeleton", dead: "dead_skeleton", seg: 1, act: "guard", x: 68, y: 720, s: 26, ph: 2 },
+      { kind: "rand_mon", seg: 1, x: 64, y: 720, s: 28, ph: 2 },
       { kind: "flier", prefix: "dragon", x0: 34, x1: 126, y: 880, amp: 4, w: 34, h: 26, ph: 7 },
       { kind: "char", spr: "wizard", act: "cast", x: 48, y: 1040, s: 26, ph: 3 },
       { kind: "mon", spr: "knight", dead: "dead_knight", seg: 2, act: "breathe", x: 88, y: 1098, s: 36, ph: 1 },
-      { kind: "mon", spr: "skeleton", dead: "dead_skeleton", seg: 2, act: "guard", x: 54, y: 1194, s: 26, ph: 5 }
+      { kind: "rand_mon", seg: 2, x: 54, y: 1194, s: 28, ph: 5 }
     ]
   },
   // 最終戰役終章：魔王城王座聖堂 → 星夜燈火慶功廣場 → 晨曦傳承聖殿 (160×1260)
@@ -97,6 +101,7 @@ export const DUNGEON_SCENES = {
     ],
     actors: [
       { kind: "mon", spr: "boss", dead: "dead_boss", seg: 0, act: "boss", x: 80, y: 192, s: 46, ph: 0 },
+      { kind: "rand_mon", seg: 0, x: 44, y: 234, s: 26, ph: 2 },
       { kind: "char", spr: "dwarf", act: "heft", x: 46, y: 282, s: 26, ph: 0 },
       { kind: "char", spr: "wizard", act: "cast", x: 80, y: 288, s: 26, ph: 6 },
       { kind: "char", spr: "cleric", act: "lantern", x: 114, y: 282, s: 26, ph: 12, flip: true },
@@ -124,12 +129,14 @@ export const DUNGEON_SCENES = {
       { kind: "flier", prefix: "griffin", x0: 32, x1: 126, y: 30, amp: 3, w: 32, h: 24, ph: 2 },
       { kind: "char", spr: "scholar", act: "read", x: 50, y: 214, s: 26, ph: 0 },
       { kind: "char", spr: "bard", act: "music", x: 110, y: 216, s: 26, ph: 5, flip: true },
-      { kind: "mon", spr: "book", dead: "dead_book", seg: 0, act: "float", x: 78, y: 298, s: 26, ph: 4 },
+      { kind: "rand_mon", seg: 0, x: 62, y: 298, s: 28, ph: 4 },
+      { kind: "rand_mon", seg: 0, x: 94, y: 300, s: 28, ph: 1, flip: true },
       { kind: "char", spr: "wizard", act: "cast", x: 56, y: 574, s: 26, ph: 2 },
       { kind: "char", spr: "cleric", act: "lantern", x: 104, y: 576, s: 26, ph: 9, flip: true },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 1, act: "hop", x: 74, y: 696, s: 26, ph: 3 },
+      { kind: "rand_mon", seg: 1, x: 68, y: 696, s: 28, ph: 3 },
       { kind: "walk", x0: 36, x1: 124, y: 1030, s: 24, ph: 5 },
       { kind: "mon", spr: "book", dead: "dead_book", seg: 2, act: "float", x: 80, y: 1130, s: 38, ph: 0 },
+      { kind: "rand_mon", seg: 2, x: 84, y: 1196, s: 28, ph: 6 },
       { kind: "char", spr: "scholar", act: "read", x: 46, y: 1194, s: 26, ph: 3 }
     ]
   },
@@ -147,13 +154,15 @@ export const DUNGEON_SCENES = {
       { kind: "owl", x0: 28, x1: 130, y: 36, amp: 4, w: 26, h: 22, ph: 5 },
       { kind: "char", spr: "ranger", act: "lookout", x: 48, y: 200, s: 26, ph: 1 },
       { kind: "char", spr: "chef", act: "cook", x: 112, y: 202, s: 26, ph: 7, flip: true },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 0, act: "hop", x: 78, y: 298, s: 26, ph: 0 },
+      { kind: "rand_mon", seg: 0, x: 62, y: 298, s: 28, ph: 0 },
+      { kind: "rand_mon", seg: 0, x: 94, y: 300, s: 28, ph: 5, flip: true },
       { kind: "walk", x0: 36, x1: 124, y: 584, s: 24, ph: 2 },
-      { kind: "mon", spr: "goblin", dead: "dead_goblin", seg: 1, act: "guard", x: 58, y: 694, s: 26, ph: 3 },
-      { kind: "mon", spr: "book", dead: "dead_book", seg: 1, act: "float", x: 102, y: 688, s: 26, ph: 6 },
+      { kind: "rand_mon", seg: 1, x: 56, y: 694, s: 28, ph: 3 },
+      { kind: "rand_mon", seg: 1, x: 92, y: 692, s: 28, ph: 6, flip: true },
       { kind: "char", spr: "scholar", act: "read", x: 46, y: 1022, s: 26, ph: 8 },
       { kind: "char", spr: "cleric", act: "lantern", x: 114, y: 1024, s: 26, ph: 2, flip: true },
-      { kind: "mon", spr: "book", dead: "dead_book", seg: 2, act: "float", x: 80, y: 1124, s: 40, ph: 0 }
+      { kind: "mon", spr: "book", dead: "dead_book", seg: 2, act: "float", x: 80, y: 1124, s: 40, ph: 0 },
+      { kind: "rand_mon", seg: 2, x: 56, y: 1190, s: 28, ph: 4 }
     ]
   },
   // 魔導書庫巡禮：暮色魔導城鎮 → 紫晶洞窟 → 星海觀星聖壇 (160×1260)
@@ -169,14 +178,14 @@ export const DUNGEON_SCENES = {
       { kind: "flier", prefix: "griffin", x0: 32, x1: 128, y: 36, amp: 4, w: 34, h: 26, ph: 0 },
       { kind: "char", spr: "alchemist", act: "cast", x: 54, y: 196, s: 26, ph: 4 },
       { kind: "char", spr: "scholar", act: "read", x: 106, y: 198, s: 26, ph: 2, flip: true },
-      { kind: "mon", spr: "book", dead: "dead_book", seg: 0, act: "float", x: 78, y: 294, s: 26, ph: 0 },
+      { kind: "rand_mon", seg: 0, x: 78, y: 294, s: 28, ph: 0 },
       { kind: "owl", x0: 34, x1: 126, y: 456, amp: 4, w: 26, h: 22, ph: 3 },
       { kind: "char", spr: "wizard", act: "cast", x: 48, y: 572, s: 26, ph: 1 },
-      { kind: "mon", spr: "knight", dead: "dead_knight", seg: 1, act: "breathe", x: 100, y: 584, s: 30, ph: 6 },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 1, act: "hop", x: 64, y: 678, s: 26, ph: 4 },
+      { kind: "rand_mon", seg: 1, x: 100, y: 584, s: 28, ph: 6, flip: true },
+      { kind: "rand_mon", seg: 1, x: 64, y: 678, s: 28, ph: 4 },
       { kind: "mon", spr: "wyvern", dead: "dead_boss", seg: 2, act: "boss", x: 80, y: 1084, s: 44, ph: 0 },
       { kind: "char", spr: "bard", act: "music", x: 46, y: 1184, s: 26, ph: 2 },
-      { kind: "mon", spr: "skeleton", dead: "dead_skeleton", seg: 2, act: "guard", x: 104, y: 1186, s: 26, ph: 5, flip: true }
+      { kind: "rand_mon", seg: 2, x: 96, y: 1188, s: 28, ph: 5, flip: true }
     ]
   },
   // 18 天連續集中訓練：晨曦草原跑道 → 紅岩山道場 → 翠瀑溫泉峽谷 → 火炬競技場 (160×1680)
@@ -192,17 +201,19 @@ export const DUNGEON_SCENES = {
       { kind: "sparkle", x: 28, y: 1318, r: 10, col: "#fff287" }
     ],
     actors: [
-      { kind: "oval_run", cx: 80, cy: 215, rx: 62, ry: 116, s: 22, ph: 0 },
+      { kind: "stadium_run", cx: 80, yTop: 152, yBot: 278, r: 58, s: 26, ph: 0 },
+      { kind: "stadium_run", cx: 80, yTop: 152, yBot: 278, r: 58, s: 26, ph: 0.5 },
       { kind: "char", spr: "athlete", act: "lift", x: 58, y: 210, s: 28, ph: 0 },
       { kind: "char", spr: "dwarf", act: "heft", x: 102, y: 210, s: 26, ph: 8, flip: true },
       { kind: "flier", prefix: "dragon", x0: 34, x1: 126, y: 444, amp: 4, w: 34, h: 26, ph: 4 },
       { kind: "char", spr: "ranger", act: "lookout", x: 48, y: 596, s: 26, ph: 2 },
-      { kind: "mon", spr: "slime", dead: "dead_slime", seg: 1, act: "hop", x: 104, y: 600, s: 26, ph: 4 },
-      { kind: "mon", spr: "goblin", dead: "dead_goblin", seg: 1, act: "guard", x: 76, y: 646, s: 26, ph: 7 },
+      { kind: "rand_mon", seg: 1, x: 104, y: 600, s: 28, ph: 4, flip: true },
+      { kind: "rand_mon", seg: 1, x: 74, y: 648, s: 28, ph: 7 },
       { kind: "char", spr: "chef", act: "cook", x: 48, y: 1004, s: 26, ph: 1 },
       { kind: "char", spr: "cleric", act: "lantern", x: 112, y: 1006, s: 26, ph: 6, flip: true },
-      { kind: "mon", spr: "golem", dead: "dead_golem", seg: 2, act: "breathe", x: 76, y: 1080, s: 32, ph: 0 },
-      { kind: "mon", spr: "golem", dead: "dead_golem", seg: 3, act: "breathe", x: 54, y: 1510, s: 32, ph: 3 },
+      { kind: "rand_mon", seg: 2, x: 64, y: 1080, s: 28, ph: 0 },
+      { kind: "rand_mon", seg: 2, x: 96, y: 1082, s: 28, ph: 3, flip: true },
+      { kind: "rand_mon", seg: 3, x: 54, y: 1510, s: 30, ph: 3 },
       { kind: "mon", spr: "knight", dead: "dead_knight", seg: 3, act: "breathe", x: 104, y: 1510, s: 32, ph: 9, flip: true },
       { kind: "char", spr: "athlete", act: "lift", x: 80, y: 1586, s: 28, ph: 4 },
       { kind: "char", spr: "bard", act: "music", x: 44, y: 1590, s: 26, ph: 0 }

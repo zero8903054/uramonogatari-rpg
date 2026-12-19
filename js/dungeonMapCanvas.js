@@ -1,9 +1,10 @@
 // 地下城攻略進度 18 格點陣即時 Canvas 引擎（零左右裁切、底邊自動切齊、慢速悠閒 5 FPS、已破段切換死亡怪物＋開啟發光寶箱）
 
-import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219z";
+import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219zb";
+import { dmDrawFx } from "./dungeonFx.js?v=20261219zb";
 
-const DM_VER = "20261219z";
-const DM_W = 160, DM_CELL = 36, DM_MON_CELL = 40, DM_FRAMES = 18, DM_FRAME_MS = 200, DM_CHAR_MS = 185, DM_MON_MS = 210;
+const DM_VER = "20261219zb";
+const DM_W = 160, DM_CELL = 36, DM_MON_CELL = 40, DM_FRAMES = 18, DM_FRAME_MS = 200, DM_CHAR_MS = 185, DM_MON_MS = 210, DM_MON24_CNT = 24;
 const CHAR_ROW = { wizard: 0, bard: 1, ranger: 2, dwarf: 3, scholar: 4, chef: 5, cleric: 6, athlete: 7, alchemist: 8 };
 const MON_ROW = { slime: 0, goblin: 1, skeleton: 2, golem: 3, knight: 4, book: 5, wyvern: 6, boss: 7 };
 const dmImgCache = new Map();
@@ -47,51 +48,6 @@ const dmShadow = (ctx, cx, y, rw) => {
   ctx.fillStyle = "rgba(8,6,18,0.44)";
   ctx.fillRect(Math.round(cx - rw), Math.round(y - 2), Math.round(rw * 2), 3);
 };
-
-function dmDrawFx(ctx, fx, f) {
-  const ph = (2 * Math.PI * ((f + (fx.ph || 0)) % DM_FRAMES)) / DM_FRAMES;
-  if (fx.kind === "waterfall" || fx.kind === "lava") {
-    const c1 = fx.kind === "lava" ? "#ff7d1c" : (fx.c1 || "#91f4ff");
-    const c2 = fx.kind === "lava" ? "#fff282" : "#ffffff";
-    const shift = (f * 2) % 9;
-    for (let dy = 0; dy < fx.h; dy += 2) {
-      for (let dx = 0; dx < fx.w; dx += 2) {
-        const v = (dy - shift + ((dx * 3) % 7) + 18) % 9;
-        if (v <= 3) { ctx.fillStyle = v <= 1 ? c2 : c1; ctx.fillRect(fx.x + dx, fx.y + dy, 2, 2); }
-      }
-    }
-    ctx.fillStyle = c2;
-    for (let i = 0; i < 3; i++) {
-      ctx.fillRect(fx.x + ((i * 5 + f) % Math.max(2, fx.w)), fx.y + fx.h - 2 - Math.round(Math.abs(Math.sin(ph + i)) * 3), 2, 2);
-    }
-  } else if (fx.kind === "flame") {
-    const h = fx.big ? 8 : 5, w = fx.big ? 3 : 2;
-    ctx.fillStyle = `rgba(255,180,55,${(0.2 + 0.1 * Math.sin(ph * 2)).toFixed(2)})`;
-    ctx.fillRect(fx.x - w - 2, fx.y - h - 1, (w + 2) * 2 + 1, h + 3);
-    for (let dy = 0; dy < h; dy++) {
-      const sway = Math.round(Math.sin(ph * 2 + dy * 0.7) * (0.4 + dy * 0.14));
-      const rw = Math.max(0, w - Math.floor((dy * w) / Math.max(1, h - 1)));
-      ctx.fillStyle = dy <= 1 ? "#fffdc3" : (dy < h - 2 ? "#ffae30" : "#ee3e18");
-      ctx.fillRect(fx.x + sway - rw, fx.y - dy, rw * 2 + 1, 1);
-    }
-    ctx.fillStyle = "#ffe16e";
-    ctx.fillRect(Math.round(fx.x + Math.sin(ph * 2) * 2), fx.y - h - ((f + (fx.ph || 0) * 2) % 9), 1, 1);
-  } else if (fx.kind === "steam") {
-    ctx.fillStyle = fx.col || "#e1f8ff";
-    for (let k = 0; k < 3; k++) {
-      const age = (f + k * 6) % DM_FRAMES;
-      ctx.globalAlpha = Math.max(0.1, 0.65 * (1 - age / DM_FRAMES));
-      ctx.fillRect(Math.round(fx.x + Math.sin(age * 0.5 + k) * 3), Math.round(fx.y - age), 2, 1);
-    }
-    ctx.globalAlpha = 1;
-  } else if (fx.kind === "sparkle") {
-    ctx.fillStyle = fx.col || "#fff8a5";
-    for (let i = 0; i < 4; i++) {
-      const ang = 2 * Math.PI * (f / DM_FRAMES + i / 4);
-      ctx.fillRect(Math.round(fx.x + Math.cos(ang) * fx.r), Math.round(fx.y + Math.sin(ang) * fx.r * 0.5), 2, 2);
-    }
-  }
-}
 
 function dmDrawChest(ctx, atlas, ch, isOpen, f) {
   const ph = (2 * Math.PI * ((f + ch.seg * 5) % DM_FRAMES)) / DM_FRAMES;
@@ -152,6 +108,41 @@ function dmDrawMon(ctx, atlas, mons8, a, f, f8, isCleared) {
   dmDrawAtlas(ctx, atlas, a.spr, a.x, a.y + dy, a.s, a.s, Boolean(a.flip));
 }
 
+function dmDrawRandMon(ctx, m24, m24d, a, mIdx, f, f8, isCleared) {
+  const t = (f + (a.ph || 0)) % DM_FRAMES, ph = (2 * Math.PI * t) / DM_FRAMES;
+  dmShadow(ctx, a.x, a.y, Math.round(a.s * 0.35));
+  const dx = Math.round(a.x - a.s / 2), py = Math.round(a.y - a.s);
+  if (isCleared) {
+    if (m24d?.complete && m24d.naturalWidth) {
+      ctx.drawImage(m24d, (mIdx % 6) * DM_MON_CELL, Math.floor(mIdx / 6) * DM_MON_CELL, DM_MON_CELL, DM_MON_CELL, dx, py, a.s, a.s);
+    }
+    ctx.fillStyle = "rgba(220,240,255,0.78)";
+    ctx.fillRect(a.x + Math.round(Math.sin(ph * 2) * 3), a.y - Math.round(a.s * 0.55) - (t % 9), 2, 2);
+    return;
+  }
+  if (!m24?.complete || !m24.naturalWidth) return;
+  const fi = (f8 + (a.ph || 0)) % 8;
+  if (!a.flip) { ctx.drawImage(m24, fi * DM_MON_CELL, mIdx * DM_MON_CELL, DM_MON_CELL, DM_MON_CELL, dx, py, a.s, a.s); return; }
+  ctx.save(); ctx.translate(Math.round(a.x), 0); ctx.scale(-1, 1);
+  ctx.drawImage(m24, fi * DM_MON_CELL, mIdx * DM_MON_CELL, DM_MON_CELL, DM_MON_CELL, -Math.round(a.s / 2), py, a.s, a.s);
+  ctx.restore();
+}
+
+function dmDrawStadiumRun(ctx, runner8, a, now) {
+  if (!runner8?.complete || !runner8.naturalWidth) return;
+  const L = a.yBot - a.yTop, A = Math.PI * a.r, P = 2 * L + 2 * A;
+  const s = ((((now / 14000) + (a.ph || 0)) % 1) + 1) % 1 * P;
+  let x, y, vx, vy;
+  if (s < L) { x = a.cx + a.r; y = a.yBot - s; vx = 0; vy = -1; }
+  else if (s < L + A) { const th = -(s - L) / a.r; x = a.cx + Math.cos(th) * a.r; y = a.yTop + Math.sin(th) * a.r; vx = Math.sin(th); vy = -Math.cos(th); }
+  else if (s < 2 * L + A) { x = a.cx - a.r; y = a.yTop + (s - L - A); vx = 0; vy = 1; }
+  else { const th = Math.PI - (s - 2 * L - A) / a.r; x = a.cx + Math.cos(th) * a.r; y = a.yBot + Math.sin(th) * a.r; vx = Math.sin(th); vy = -Math.cos(th); }
+  const dir = ((Math.round(Math.atan2(vy, vx) / (Math.PI / 4)) % 8) + 8) % 8;
+  const fi = Math.floor(now / 130 + (a.ph || 0) * 8) % 4;
+  dmShadow(ctx, x, y, 7);
+  ctx.drawImage(runner8, fi * DM_CELL, dir * DM_CELL, DM_CELL, DM_CELL, Math.round(x - a.s / 2), Math.round(y - a.s), a.s, a.s);
+}
+
 function dmDrawMover(ctx, atlas, walkImg, a, f) {
   const t = (f + (a.ph || 0)) % DM_FRAMES, half = DM_FRAMES / 2;
   if (a.kind === "flier" || a.kind === "owl") {
@@ -200,7 +191,15 @@ export function mountDungeonMap(canvasEl) {
   const atlas = dmLoadImg(dmSprUrl("map_actors_atlas"));
   const chars16 = dmLoadImg(dmSprUrl("map_chars_16f"));
   const mons8 = dmLoadImg(dmSprUrl("map_mons_8f"));
+  const mons24 = dmLoadImg(dmSprUrl("map_mons24_8f"));
+  const mons24Dead = dmLoadImg(dmSprUrl("map_mons24_dead"));
   const walkImg = dmLoadImg(dmSprUrl("hero_walk"));
+  const runner8 = dmLoadImg(dmSprUrl("runner_8dir"));
+  // 每次進入地圖從 24 種新怪物隨機洗牌分配（同圖不重複）
+  const pool = Array.from({ length: DM_MON24_CNT }, (_, i) => i);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  let rCursor = 0;
+  const randAssign = scene.actors.map((a) => (a.kind === "rand_mon" ? pool[(rCursor++) % pool.length] : -1));
 
   const hostEl = fullView ? canvasEl : (canvasEl.parentElement || canvasEl);
   let ch = fullView ? mapH : 260;
@@ -224,18 +223,20 @@ export function mountDungeonMap(canvasEl) {
 
   const t0 = performance.now();
   let raf = 0;
-  function drawSceneLayer(yOff, f, f16, f8) {
+  function drawSceneLayer(yOff, f, f16, f8, now) {
     ctx.save();
     ctx.translate(0, yOff);
     for (const fx of scene.fx) dmDrawFx(ctx, fx, f);
     for (const chItem of scene.chests) {
       if (chestFlags[chItem.seg]) dmDrawChest(ctx, atlas, chItem, Boolean(clearedSegs[chItem.seg]), f);
     }
-    for (const a of scene.actors) {
+    scene.actors.forEach((a, idx) => {
       if (a.kind === "char") dmDrawChar(ctx, atlas, chars16, a, f16);
       else if (a.kind === "mon") dmDrawMon(ctx, atlas, mons8, a, f, f8, Boolean(clearedSegs[a.seg]));
+      else if (a.kind === "rand_mon") dmDrawRandMon(ctx, mons24, mons24Dead, a, randAssign[idx], f, f8, Boolean(clearedSegs[a.seg]));
+      else if (a.kind === "stadium_run") dmDrawStadiumRun(ctx, runner8, a, now);
       else dmDrawMover(ctx, atlas, walkImg, a, f);
-    }
+    });
     ctx.restore();
   }
 
@@ -257,7 +258,7 @@ export function mountDungeonMap(canvasEl) {
       ctx.translate(offX, 0);
       ctx.scale(sc, sc);
       if (baseImg?.complete && baseImg.naturalWidth) ctx.drawImage(baseImg, 0, 0, DM_W, mapH);
-      drawSceneLayer(0, f, f16, f8);
+      drawSceneLayer(0, f, f16, f8, now);
       ctx.restore();
     } else {
       const anchorCenter = ((startFrac + endFrac) / 2) * mapH;
@@ -268,7 +269,7 @@ export function mountDungeonMap(canvasEl) {
         else viewY = Math.max(0, Math.min(mapH - ch, Math.round(anchorCenter - ch / 2)));
       }
       if (baseImg?.complete && baseImg.naturalWidth) ctx.drawImage(baseImg, 0, -viewY, DM_W, mapH);
-      drawSceneLayer(-viewY, f, f16, f8);
+      drawSceneLayer(-viewY, f, f16, f8, now);
     }
     raf = requestAnimationFrame(render);
   }

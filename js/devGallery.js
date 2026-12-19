@@ -4,12 +4,14 @@ import { $, qsa, esc } from "./dom.js";
 import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
-import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219z";
-import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219z";
-import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219z";
+import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219zb";
+import { DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219zb";
+import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219zb";
 import { renderTreasureShelfHtml } from "./treasures.js?v=20261219za";
 
-const DEV_VER = "20261219z";
+const DEV_VER = "20261219zb";
+const MON24_LABELS = ["吸血蝙蝠", "紅斑毒菇", "寶箱怪", "提燈幽靈", "銀牙魔狼", "殺人蜂", "熔岩巨蟹", "獨眼魔球", "木乃伊", "小惡魔", "苔蘚樹妖", "蜥蜴戰士", "大毒蛛", "鐵錘半獸人", "牛頭人", "石像鬼", "黑貓魔女", "仙人掌怪", "雪山冰毛怪", "黃金毒蠍", "荒原殭屍", "風之女妖", "烈焰火鳥", "深海章魚"];
+const RUN8_DIRS = ["東 E", "東南 SE", "南 S", "西南 SW", "西 W", "西北 NW", "北 N", "東北 NE"];
 
 const DEV_SCENE_ASSETS = [
   { key: "party_cheer", group: "sprites", label: "小隊歡呼動圖 (party_cheer)" },
@@ -47,7 +49,10 @@ const DEV_SCENE_ASSETS = [
   { key: "sage_library", group: "bgs", label: "行軍背景：賢者地下書庫 (sage_library)" },
   { key: "arcane_crystal", group: "bgs", label: "行軍背景：星夜紫晶魔庫 (arcane_crystal)" },
   { key: "colosseum_track", group: "bgs", label: "行軍背景：瀑布競技廊道 (colosseum_track)" },
-  { key: "landing_cover", group: "cover", label: "首頁 14 人動態封面" }
+  { key: "landing_cover", group: "cover", label: "首頁 14 人動態封面" },
+  ...RUN8_DIRS.map((d, r) => ({ key: "runner_8dir", group: "sprites", label: `8 方向跑者：${d}`, stripFrames: 4, fps: 7, row: r, rows: 8 })),
+  ...MON24_LABELS.map((nm, r) => ({ key: "map_mons24_8f", group: "sprites", label: `隨機怪 #${String(r + 1).padStart(2, "0")}：${nm}`, stripFrames: 8, fps: 5, row: r, rows: 24 })),
+  { key: "map_mons24_dead", group: "sprites", label: "24 種隨機怪被打倒圖鑑 (map_mons24_dead)" }
 ];
 
 function resolveSceneSrc(item) {
