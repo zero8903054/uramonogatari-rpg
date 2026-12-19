@@ -5,10 +5,10 @@ import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
 import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219s";
-import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219s";
-import { renderTreasureShelfHtml } from "./treasures.js?v=20261219q";
+import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219t";
+import { renderTreasureShelfHtml } from "./treasures.js?v=20261219t";
 
-const DEV_VER = "20261219s";
+const DEV_VER = "20261219t";
 
 const DEV_SCENE_ASSETS = [
   { key: "party_cheer", group: "sprites", label: "小隊歡呼動圖 (party_cheer)" },
@@ -30,6 +30,8 @@ const DEV_SCENE_ASSETS = [
   { key: "fx_beam", group: "sprites", label: "點陣特效：黃金絕招光束 (fx_beam)", stripFrames: 12, fps: 12 },
   { key: "fx_crit", group: "sprites", label: "點陣特效：重創爆擊星爆 (fx_crit)", stripFrames: 12, fps: 12 },
   { key: "fx_spark", group: "sprites", label: "點陣特效：打擊火花 (fx_spark)", stripFrames: 10, fps: 12 },
+  { key: "map_mons_8f", group: "sprites", label: "怪物 8 格：哥布林戰士", stripFrames: 8, fps: 5, row: 1, rows: 8 },
+  { key: "map_mons_8f", group: "sprites", label: "怪物 8 格：骷髏槍兵", stripFrames: 8, fps: 5, row: 2, rows: 8 },
   { key: "mon_slime", group: "sprites", label: "史萊姆王 16 格呼吸 (mon_slime)" },
   { key: "mon_golem", group: "sprites", label: "岩石魔像 16 格呼吸 (mon_golem)" },
   { key: "mon_wyvern", group: "sprites", label: "火炎飛龍 16 格呼吸 (mon_wyvern)" },

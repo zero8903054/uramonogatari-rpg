@@ -76,7 +76,8 @@ body.theme-parchment .dscroll-viewport.is-boss{border-color:#9e1c24}
 
 /* 寶箱道具晶片（角色頁／開發者模式共用） */
 .tr-chip-grid{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-.tr-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:99px;font-size:11px;font-weight:800;border:1.5px solid var(--border-soft);background:rgba(10,18,40,0.55);color:var(--text-main)}
+.tr-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 5px;border-radius:99px;font-size:11px;font-weight:800;border:1.5px solid var(--border-soft);background:rgba(10,18,40,0.55);color:var(--text-main)}
+.tr-px-ic{display:inline-block;flex:0 0 auto;background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges}
 body.theme-parchment .tr-chip{background:rgba(255,248,232,0.85);color:#3a2414}
 .tr-chip.is-rare{border-color:#60a5fa}
 .tr-chip.is-epic{border-color:#c084fc}

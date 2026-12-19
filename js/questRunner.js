@@ -7,7 +7,7 @@ import { INSIGNIA_SVGS, renderRoleMiniIcon } from "./insignias.js";
 import { renderSpriteHtml } from "./sprites.js?v=20261217zzu";
 import { t } from "./i18n.js?v=20261216ja";
 import { getStageSegmentIndex } from "./scrollArt.js?v=20261219q";
-import { getSegmentChestFlags, rollTreasureDrop } from "./treasures.js?v=20261219q";
+import { getSegmentChestFlags, rollTreasureDrop } from "./treasures.js?v=20261219t";
 
 export function createQuestRunnerModule(store, router, partyMod) {
   const { data, state } = store;

@@ -8,7 +8,7 @@ import { getHairColors, getOutfitColors, renderSpriteHtml, updateSpriteCanvas } 
 import { t } from "./i18n.js?v=20261216ja";
 import { buildDemoQuizResult } from "./quizScoring.js?v=20261217v2";
 import { mountSignatureBlock } from "./signature.js?v=20261217zzh";
-import { renderTreasureShelfHtml } from "./treasures.js?v=20261219q";
+import { renderTreasureShelfHtml } from "./treasures.js?v=20261219t";
 
 export function createResultHeroModule(store, router, onSelectCandidate) {
   const { data, state } = store;

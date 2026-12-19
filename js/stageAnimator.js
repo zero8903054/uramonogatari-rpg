@@ -1,6 +1,7 @@
 // 20 秒粗像素 Canvas 動畫引擎：正側面小人往右走（20 秒視差捲動）＋ GPT 實繪 6 動作主角 × 6 怪物 10 動作 20 秒循環戰鬥
 
-const SA_VER = "20261219n", SA_W = 200, SA_H = 125;
+const SA_VER = "20261219t", SA_W = 200, SA_H = 125;
+const SA_MON_ROW = { slime: 0, goblin: 1, skeleton: 2, golem: 3, knight: 4, book: 5, wyvern: 6, boss: 7 };
 const FX_DEFS = {
   shield: 12,
   slash: 12,
@@ -111,7 +112,7 @@ function renderMarchFrame(ctx, sec, bgImg, walkImg, bgKey) {
   }
 }
 
-function renderBattleFrame(ctx, sec, bgImg, battleImg, monImg, fxMap, isBoss) {
+function renderBattleFrame(ctx, sec, bgImg, battleImg, monImg, monRow, fxMap, isBoss) {
   const loopT = sec % 20, beat = Math.floor(loopT / 2), p = (loopT % 2) / 2, sinP = Math.sin(p * Math.PI);
   const hSize = 68, mSize = isBoss ? 72 : 62;
   let hx = 22, hy = 112 - hSize, pose = 0;
@@ -183,10 +184,15 @@ function renderBattleFrame(ctx, sec, bgImg, battleImg, monImg, fxMap, isBoss) {
     const fw = battleImg.naturalWidth / 6;
     ctx.drawImage(battleImg, pose * fw, 0, fw, battleImg.naturalHeight, Math.round(hx), Math.round(hy), hSize, hSize);
   }
-  // 怪物實繪精靈（含精準輪廓受擊白紅閃）
+  // 怪物 8 格逐格點陣精靈（含精準輪廓受擊白紅閃）
   if (monImg && monImg.complete && monImg.naturalWidth) {
     const bob = Math.round(Math.sin(sec * 5) * 2);
-    drawTintedSprite(ctx, monImg, 0, 0, monImg.naturalWidth, monImg.naturalHeight, mx, my + bob, mSize, mSize, 1, monTint);
+    if (monRow >= 0) {
+      const fi = Math.floor(sec * 5.2) % 8, fw = monImg.naturalWidth / 8, fh = monImg.naturalHeight / 8;
+      drawTintedSprite(ctx, monImg, fi * fw, monRow * fh, fw, fh, mx, my + bob, mSize, mSize, 1, monTint);
+    } else {
+      drawTintedSprite(ctx, monImg, 0, 0, monImg.naturalWidth, monImg.naturalHeight, mx, my + bob, mSize, mSize, 1, monTint);
+    }
   }
 
   // 全部我方戰鬥特效皆為真實點陣精靈圖（零向量弧線／零平滑方塊）
@@ -244,7 +250,8 @@ export function mountStageAnimator(canvasEl) {
   const bgImg = loadStageImg(saBgUrl(isBoss && mode === "battle" ? "boss_arena" : bgKey));
   const walkImg = mode === "march" ? loadStageImg(saSpriteUrl("hero_walk")) : null;
   const battleImg = mode === "battle" ? loadStageImg(saSpriteUrl("hero_battle")) : null;
-  const monImg = mode === "battle" ? loadStageImg(saSpriteUrl(`mon_${monKey}`)) : null;
+  const monRow = SA_MON_ROW[monKey] ?? -1;
+  const monImg = mode === "battle" ? loadStageImg(saSpriteUrl(monRow >= 0 ? "map_mons_8f" : `mon_${monKey}`)) : null;
   const fxMap = mode === "battle"
     ? Object.fromEntries(Object.keys(FX_DEFS).map((k) => [k, loadStageImg(saSpriteUrl(`fx_${k}`))]))
     : null;
@@ -254,7 +261,7 @@ export function mountStageAnimator(canvasEl) {
     if (!canvasEl.isConnected) { stageRafId = 0; return; }
     const sec = (now - t0) / 1000;
     ctx.imageSmoothingEnabled = false;
-    if (mode === "battle") renderBattleFrame(ctx, sec, bgImg, battleImg, monImg, fxMap, isBoss);
+    if (mode === "battle") renderBattleFrame(ctx, sec, bgImg, battleImg, monImg, monRow, fxMap, isBoss);
     else renderMarchFrame(ctx, sec, bgImg, walkImg, bgKey);
     stageRafId = requestAnimationFrame(tick);
   }

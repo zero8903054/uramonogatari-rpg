@@ -3,8 +3,21 @@
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 
+const TR_VER = "20261219t";
 const RARITY_ORDER = { legendary: 4, epic: 3, rare: 2, common: 1 };
 const RARITY_WEIGHT = { common: 50, rare: 32, epic: 14, legendary: 4 };
+
+export function getTreasureSheetUrl() {
+  return (typeof window !== "undefined" && window.EMBEDDED_CAMPAIGN_SPRITES?.treasure_icons)
+    || `assets/campaign_sprites/treasure_icons.webp?v=${TR_VER}`;
+}
+
+export function renderTreasureIconHtml(item, size = 20) {
+  const m = String(item?.id || "").match(/(\d+)/);
+  const idx = m ? Math.max(0, Math.min(19, Number(m[1]) - 1)) : 0;
+  const url = getTreasureSheetUrl();
+  return `<span class="tr-px-ic" style="width:${size}px;height:${size}px;background-image:url('${url}');background-size:${size * 20}px ${size}px;background-position:-${idx * size}px 0;" aria-hidden="true"></span>`;
+}
 
 export function getSegmentChestFlags(campaignId, state) {
   if (!campaignId) return [false, true, true];
@@ -66,7 +79,7 @@ export function renderTreasureShelfHtml(data, ownedSet, { showAll = false } = {}
     const pct = Math.round(Number(it.expBonusRate || 0) * 100);
     const unlocked = owned.has(it.id);
     const cls = `tr-chip is-${it.rarity}${unlocked ? " is-owned" : " is-locked"}`;
-    return `<span class="${cls}" title="${esc(it.desc)}"><span class="tr-ic">${esc(it.icon)}</span><span class="tr-name">${esc(it.name)}</span><span class="tr-pct">+${pct}%</span></span>`;
+    return `<span class="${cls}" title="${esc(it.desc)}">${renderTreasureIconHtml(it, 20)}<span class="tr-name">${esc(it.name)}</span><span class="tr-pct">+${pct}%</span></span>`;
   }).join("");
   const head = showAll
     ? `${t("treasure.galleryTitle")} (${owned.size}/${list.length} · +${totalPct}%)`
