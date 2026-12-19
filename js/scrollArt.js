@@ -3,7 +3,7 @@
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 
-const MAP_ASSET_VER = "20261219q";
+const MAP_ASSET_VER = "20261219s";
 
 function getCheerSrc() {
   return (typeof window !== "undefined" && window.EMBEDDED_CAMPAIGN_SPRITES?.party_cheer)
@@ -130,9 +130,8 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
     ? opts.chestFlags
     : [false, true, true]).map((v) => (v ? "1" : "0")).join(",");
 
-  const sceneTag = interactive ? "button" : "div";
   const sceneAttrs = interactive && curEntry
-    ? `type="button" data-camp-id="${esc(campaign.questId)}" data-stage-idx="${curEntry.idx}"`
+    ? `role="button" tabindex="0" data-camp-id="${esc(campaign.questId)}" data-stage-idx="${curEntry.idx}"`
     : "";
 
   return `<div class="camp-right-stack">
@@ -140,11 +139,11 @@ export function renderScrollMapHtml(campaign, progress, opts = {}) {
 
     <div class="camp-map-box" data-shown-segs="${shownSegs}">
       <div class="camp-map-head">${esc(t("campaign.mapHeading"))}</div>
-      <${sceneTag} class="dscroll-viewport${st.isBoss ? " is-boss" : ""}" ${sceneAttrs} aria-label="${esc(spotLabel)}">
+      <div class="dscroll-viewport${st.isBoss ? " is-boss" : ""}" ${sceneAttrs} aria-label="${esc(spotLabel)}">
         <canvas id="camp-map-canvas" class="dscroll-map-canvas" width="160" height="240" data-map-key="${esc(mapKey)}" data-start-frac="${startFrac.toFixed(4)}" data-end-frac="${endFrac.toFixed(4)}" data-cleared-segs="${clearedSegs}" data-chests="${chestFlags}" aria-label="${esc(t("campaign.mapHeading"))}"></canvas>
         <div class="dscroll-stage-pill">${esc(stageBadge)}</div>
         <div class="dscroll-spot-caption">${esc(spotLabel)}</div>
-      </${sceneTag}>
+      </div>
     </div>
   </div>`;
 }

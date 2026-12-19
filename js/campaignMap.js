@@ -5,9 +5,9 @@ import * as Audio from "./audio.js";
 import { uiIcon } from "./icons.js";
 import { INSIGNIA_SVGS } from "./insignias.js";
 import { t } from "./i18n.js?v=20261216ja";
-import { renderScrollMapHtml } from "./scrollArt.js?v=20261219q";
+import { renderScrollMapHtml } from "./scrollArt.js?v=20261219s";
 import { mountStageAnimator, stopStageAnimator } from "./stageAnimator.js?v=20261219n";
-import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219r";
+import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219s";
 import { getSegmentChestFlags } from "./treasures.js?v=20261219q";
 
 export const renderDemonMapHtml = renderScrollMapHtml;

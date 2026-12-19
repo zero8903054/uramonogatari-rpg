@@ -2,7 +2,7 @@
 
 import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219q";
 
-const DM_VER = "20261219r";
+const DM_VER = "20261219s";
 const DM_W = 160, DM_H = 720, DM_CELL = 36, DM_FRAMES = 18, DM_FRAME_MS = 200, DM_CHAR_MS = 185;
 const CHAR_ROW = { wizard: 0, bard: 1, ranger: 2, dwarf: 3, scholar: 4, chef: 5, cleric: 6, athlete: 7, alchemist: 8 };
 const dmImgCache = new Map();
@@ -12,6 +12,7 @@ function dmLoadImg(url) {
   if (!url) return null;
   if (dmImgCache.has(url)) return dmImgCache.get(url);
   const im = new Image();
+  im.onerror = () => { if (!im._retried && url.includes("?")) { im._retried = true; im.src = url.split("?")[0]; } };
   im.src = url;
   dmImgCache.set(url, im);
   return im;
@@ -115,15 +116,10 @@ function dmDrawChar(ctx, atlas, chars16, a, f16) {
   dmShadow(ctx, a.x, a.y, Math.round(a.s * 0.34));
   if (row !== undefined && chars16?.complete && chars16.naturalWidth) {
     const dx = Math.round(a.x - a.s / 2), dy = Math.round(a.y - a.s);
-    if (!a.flip) {
-      ctx.drawImage(chars16, fi * DM_CELL, row * DM_CELL, DM_CELL, DM_CELL, dx, dy, a.s, a.s);
-    } else {
-      ctx.save();
-      ctx.translate(Math.round(a.x), 0);
-      ctx.scale(-1, 1);
-      ctx.drawImage(chars16, fi * DM_CELL, row * DM_CELL, DM_CELL, DM_CELL, -Math.round(a.s / 2), dy, a.s, a.s);
-      ctx.restore();
-    }
+    if (!a.flip) { ctx.drawImage(chars16, fi * DM_CELL, row * DM_CELL, DM_CELL, DM_CELL, dx, dy, a.s, a.s); return; }
+    ctx.save(); ctx.translate(Math.round(a.x), 0); ctx.scale(-1, 1);
+    ctx.drawImage(chars16, fi * DM_CELL, row * DM_CELL, DM_CELL, DM_CELL, -Math.round(a.s / 2), dy, a.s, a.s);
+    ctx.restore();
     return;
   }
   dmDrawAtlas(ctx, atlas, a.spr, a.x, a.y, a.s, a.s, Boolean(a.flip));
@@ -208,43 +204,30 @@ export function mountDungeonMap(canvasEl) {
     ["slime", "golem", "wyvern", "knight", "boss", "book"].map((k) => [k, dmLoadImg(dmSprUrl(`mon_${k}`))])
   );
 
+  const hostEl = fullView ? canvasEl : (canvasEl.parentElement || canvasEl);
   let ch = fullView ? DM_H : 240;
   function syncSize() {
     if (fullView) {
       if (canvasEl.width !== DM_W || canvasEl.height !== DM_H) { canvasEl.width = DM_W; canvasEl.height = DM_H; }
       ch = DM_H; return;
     }
-    const vw = canvasEl.clientWidth || 160, vh = canvasEl.clientHeight || 240;
-    const nextH = Math.max(180, Math.round(DM_W * (vh / vw)));
-    if (canvasEl.width !== DM_W || canvasEl.height !== nextH) { canvasEl.width = DM_W; canvasEl.height = nextH; }
+    const rect = hostEl.getBoundingClientRect();
+    const vw = rect.width > 10 ? rect.width : (hostEl.clientWidth || 160);
+    const vh = rect.height > 10 ? rect.height : (hostEl.clientHeight || 240);
+    const nextH = Math.max(160, Math.min(2400, Math.round(DM_W * (vh / vw))));
+    if (canvasEl.width !== DM_W || Math.abs(canvasEl.height - nextH) >= 1) { canvasEl.width = DM_W; canvasEl.height = nextH; }
     ch = nextH;
   }
 
   let ro = null;
-  if (!fullView && typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(syncSize); ro.observe(canvasEl); }
+  if (!fullView && typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(syncSize); ro.observe(hostEl); }
   syncSize();
 
   const t0 = performance.now();
   let raf = 0;
-  function render(now) {
-    if (!canvasEl.isConnected) { cleanup(); return; }
-    syncSize();
-    const f = Math.floor((now - t0) / DM_FRAME_MS) % DM_FRAMES;
-    const f16 = Math.floor((now - t0) / DM_CHAR_MS) % 16;
-    const anchorCenter = ((startFrac + endFrac) / 2) * DM_H;
-    let viewY = 0;
-    if (!fullView) {
-      if (ch >= DM_H) viewY = -Math.floor((ch - DM_H) / 2);
-      else if (startFrac <= 0.01 && endFrac <= 0.4) viewY = 0;
-      else if (endFrac >= 0.99) viewY = Math.max(0, DM_H - ch);
-      else viewY = Math.max(0, Math.min(DM_H - ch, Math.round(anchorCenter - ch / 2)));
-    }
-    ctx.imageSmoothingEnabled = false;
-    ctx.fillStyle = "#160e26";
-    ctx.fillRect(0, 0, DM_W, ch);
+  function drawSceneLayer(yOff, f, f16) {
     ctx.save();
-    ctx.translate(0, -viewY);
-    if (baseImg?.complete && baseImg.naturalWidth) ctx.drawImage(baseImg, 0, 0, DM_W, DM_H);
+    ctx.translate(0, yOff);
     for (const fx of scene.fx) dmDrawFx(ctx, fx, f);
     for (const chItem of scene.chests) {
       if (chestFlags[chItem.seg]) dmDrawChest(ctx, atlas, chItem, Boolean(clearedSegs[chItem.seg]), f);
@@ -255,6 +238,46 @@ export function mountDungeonMap(canvasEl) {
       else dmDrawMover(ctx, atlas, walkImg, a, f);
     }
     ctx.restore();
+  }
+
+  function render(now) {
+    if (!canvasEl.isConnected) { cleanup(); return; }
+    syncSize();
+    const f = Math.floor((now - t0) / DM_FRAME_MS) % DM_FRAMES;
+    const f16 = Math.floor((now - t0) / DM_CHAR_MS) % 16;
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = "#160e26";
+    ctx.fillRect(0, 0, DM_W, ch);
+
+    if (!fullView && ch > DM_H) {
+      // 超長戰役（如 18 天訓練）：頂段固定頂端、底段固定底端、中段無縫銜接填滿整框零留黑
+      const midTarget = ch - 480;
+      if (baseImg?.complete && baseImg.naturalWidth) {
+        ctx.drawImage(baseImg, 0, 0, DM_W, 240, 0, 0, DM_W, 240);
+        for (let y = 240; y < 240 + midTarget; y += 240) {
+          const sliceH = Math.min(240, 240 + midTarget - y);
+          ctx.drawImage(baseImg, 0, 240, DM_W, sliceH, 0, y, DM_W, sliceH);
+        }
+        ctx.drawImage(baseImg, 0, 480, DM_W, 240, 0, ch - 240, DM_W, 240);
+      }
+      // 前兩段角色與特效置於上部，第三段魔王廳固定於底端
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, DM_W, 480); ctx.clip();
+      drawSceneLayer(0, f, f16);
+      ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.rect(0, ch - 240, DM_W, 240); ctx.clip();
+      drawSceneLayer(ch - DM_H, f, f16);
+      ctx.restore();
+    } else {
+      const anchorCenter = ((startFrac + endFrac) / 2) * DM_H;
+      let viewY = 0;
+      if (!fullView) {
+        if (startFrac <= 0.01 && endFrac <= 0.4) viewY = 0;
+        else if (endFrac >= 0.99) viewY = Math.max(0, DM_H - ch);
+        else viewY = Math.max(0, Math.min(DM_H - ch, Math.round(anchorCenter - ch / 2)));
+      }
+      if (baseImg?.complete && baseImg.naturalWidth) ctx.drawImage(baseImg, 0, -viewY, DM_W, DM_H);
+      drawSceneLayer(-viewY, f, f16);
+    }
     raf = requestAnimationFrame(render);
   }
 
