@@ -2,8 +2,9 @@
 
 import { ATLAS_IDX, DUNGEON_SCENES } from "./dungeonScenes.js?v=20261219q";
 
-const DM_VER = "20261219q";
-const DM_W = 160, DM_H = 720, DM_CELL = 36, DM_FRAMES = 18, DM_FRAME_MS = 200;
+const DM_VER = "20261219r";
+const DM_W = 160, DM_H = 720, DM_CELL = 36, DM_FRAMES = 18, DM_FRAME_MS = 200, DM_CHAR_MS = 185;
+const CHAR_ROW = { wizard: 0, bard: 1, ranger: 2, dwarf: 3, scholar: 4, chef: 5, cleric: 6, athlete: 7, alchemist: 8 };
 const dmImgCache = new Map();
 const dmActiveLoops = new Set();
 
@@ -108,26 +109,24 @@ function dmDrawChest(ctx, atlas, ch, isOpen, f) {
   }
 }
 
-function dmDrawChar(ctx, atlas, a, f) {
-  const t = (f + (a.ph || 0)) % DM_FRAMES, ph = (2 * Math.PI * t) / DM_FRAMES;
-  const bob = a.act === "lift" ? (t % 9 < 3 ? 1 : (t % 9 < 6 ? -2 : 0)) : (t % 9 === 4 || t % 9 === 5 ? -1 : 0);
+function dmDrawChar(ctx, atlas, chars16, a, f16) {
+  const fi = (f16 + (a.ph || 0)) % 16;
+  const row = CHAR_ROW[a.spr];
   dmShadow(ctx, a.x, a.y, Math.round(a.s * 0.34));
-  dmDrawAtlas(ctx, atlas, a.spr, a.x, a.y + bob, a.s, a.s, Boolean(a.flip));
-  if (a.act === "music") {
-    const age = t % 9;
-    ctx.fillStyle = age % 2 === 0 ? "#7efce0" : "#ffe875";
-    const nx = a.x + (a.flip ? -8 : 8) + Math.round(Math.sin(ph * 2) * 2), ny = a.y - a.s - Math.round(age * 0.9);
-    ctx.fillRect(nx, ny, 2, 2); ctx.fillRect(nx + 1, ny - 2, 1, 2); ctx.fillRect(nx + 2, ny - 2, 2, 1);
-  } else if (a.act === "cast" || a.act === "read") {
-    ctx.fillStyle = a.spr === "alchemist" ? "#67e8f9" : "#ffe97a";
-    ctx.fillRect(Math.round(a.x + Math.cos(ph * 2) * 9), Math.round(a.y - a.s * 0.65 + Math.sin(ph * 2) * 4), 2, 2);
-  } else if (a.act === "cook") {
-    ctx.fillStyle = "rgba(255,255,255,0.75)";
-    ctx.fillRect(a.x + (a.flip ? -6 : 6), a.y - a.s + 2 - (t % 9), 2, 1);
-  } else if (a.act === "lantern") {
-    ctx.fillStyle = `rgba(255,220,90,${(0.22 + 0.12 * Math.sin(ph * 2)).toFixed(2)})`;
-    ctx.fillRect(a.x + (a.flip ? -12 : 4), a.y - 14, 9, 9);
+  if (row !== undefined && chars16?.complete && chars16.naturalWidth) {
+    const dx = Math.round(a.x - a.s / 2), dy = Math.round(a.y - a.s);
+    if (!a.flip) {
+      ctx.drawImage(chars16, fi * DM_CELL, row * DM_CELL, DM_CELL, DM_CELL, dx, dy, a.s, a.s);
+    } else {
+      ctx.save();
+      ctx.translate(Math.round(a.x), 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(chars16, fi * DM_CELL, row * DM_CELL, DM_CELL, DM_CELL, -Math.round(a.s / 2), dy, a.s, a.s);
+      ctx.restore();
+    }
+    return;
   }
+  dmDrawAtlas(ctx, atlas, a.spr, a.x, a.y, a.s, a.s, Boolean(a.flip));
 }
 
 function dmDrawMon(ctx, atlas, mons, a, f, isCleared) {
@@ -203,6 +202,7 @@ export function mountDungeonMap(canvasEl) {
 
   const baseImg = dmLoadImg(dmMapUrl(mapKey));
   const atlas = dmLoadImg(dmSprUrl("map_actors_atlas"));
+  const chars16 = dmLoadImg(dmSprUrl("map_chars_16f"));
   const walkImg = dmLoadImg(dmSprUrl("hero_walk"));
   const mons = Object.fromEntries(
     ["slime", "golem", "wyvern", "knight", "boss", "book"].map((k) => [k, dmLoadImg(dmSprUrl(`mon_${k}`))])
@@ -230,6 +230,7 @@ export function mountDungeonMap(canvasEl) {
     if (!canvasEl.isConnected) { cleanup(); return; }
     syncSize();
     const f = Math.floor((now - t0) / DM_FRAME_MS) % DM_FRAMES;
+    const f16 = Math.floor((now - t0) / DM_CHAR_MS) % 16;
     const anchorCenter = ((startFrac + endFrac) / 2) * DM_H;
     let viewY = 0;
     if (!fullView) {
@@ -249,7 +250,7 @@ export function mountDungeonMap(canvasEl) {
       if (chestFlags[chItem.seg]) dmDrawChest(ctx, atlas, chItem, Boolean(clearedSegs[chItem.seg]), f);
     }
     for (const a of scene.actors) {
-      if (a.kind === "char") dmDrawChar(ctx, atlas, a, f);
+      if (a.kind === "char") dmDrawChar(ctx, atlas, chars16, a, f16);
       else if (a.kind === "mon") dmDrawMon(ctx, atlas, mons, a, f, Boolean(clearedSegs[a.seg]));
       else dmDrawMover(ctx, atlas, walkImg, a, f);
     }

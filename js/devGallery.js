@@ -5,15 +5,24 @@ import * as Audio from "./audio.js";
 import { t } from "./i18n.js?v=20261216ja";
 import { renderSpriteHtml, hydrateRecolors } from "./sprites.js?v=20261217zzu";
 import { renderDqBattleEventHtml } from "./scrollArt.js?v=20261219q";
-import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219q";
+import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219r";
 import { renderTreasureShelfHtml } from "./treasures.js?v=20261219q";
 
-const DEV_VER = "20261219q";
+const DEV_VER = "20261219r";
 
 const DEV_SCENE_ASSETS = [
   { key: "party_cheer", group: "sprites", label: "小隊歡呼動圖 (party_cheer)" },
   { key: "hero_walk", group: "sprites", label: "英雄正側面行軍 (hero_walk)", stripFrames: 4, fps: 6 },
   { key: "hero_battle", group: "sprites", label: "英雄 6 招式戰鬥 (hero_battle)", stripFrames: 6, fps: 3 },
+  { key: "map_chars_16f", group: "sprites", label: "地圖角色 16 格：星帽法師", stripFrames: 16, fps: 5, row: 0, rows: 9 },
+  { key: "map_chars_16f", group: "sprites", label: "地圖角色 16 格：粉髮詩人", stripFrames: 16, fps: 5, row: 1, rows: 9 },
+  { key: "map_chars_16f", group: "sprites", label: "地圖角色 16 格：精靈弓手", stripFrames: 16, fps: 5, row: 2, rows: 9 },
+  { key: "map_chars_16f", group: "sprites", label: "地圖角色 16 格：矮人斧戰", stripFrames: 16, fps: 5, row: 3, rows: 9 },
+  { key: "map_chars_16f", group: "sprites", label: "地圖角色 16 格：眼鏡學者", stripFrames: 16, fps: 5, row: 4, rows: 9 },
+  { key: "map_chars_16f", group: "sprites", label: "地圖角色 16 格：營火廚師", stripFrames: 16, fps: 5, row: 5, rows: 9 },
+  { key: "map_chars_16f", group: "sprites", label: "地圖角色 16 格：提燈牧師", stripFrames: 16, fps: 5, row: 6, rows: 9 },
+  { key: "map_chars_16f", group: "sprites", label: "地圖角色 16 格：舉重武鬥家", stripFrames: 16, fps: 5, row: 7, rows: 9 },
+  { key: "map_chars_16f", group: "sprites", label: "地圖角色 16 格：沙漏鍊金師", stripFrames: 16, fps: 5, row: 8, rows: 9 },
   { key: "fx_shield", group: "sprites", label: "點陣特效：盾防護罩 (fx_shield)", stripFrames: 12, fps: 10 },
   { key: "fx_slash", group: "sprites", label: "點陣特效：斬擊弧光 (fx_slash)", stripFrames: 12, fps: 12 },
   { key: "fx_double_slash", group: "sprites", label: "點陣特效：二連十字斬 (fx_double_slash)", stripFrames: 12, fps: 12 },
@@ -89,7 +98,7 @@ export function createDevGalleryModule(store) {
     const items = cvs.map((cv) => {
       const im = new Image();
       im.src = cv.dataset.src || "";
-      return { cv, im, frames: Number(cv.dataset.frames || 4), fps: Number(cv.dataset.fps || 5), idx: 0 };
+      return { cv, im, frames: Number(cv.dataset.frames || 4), fps: Number(cv.dataset.fps || 5), row: Number(cv.dataset.row || 0), rows: Number(cv.dataset.rows || 1) };
     });
     const t0 = performance.now();
     stripTimer = setInterval(() => {
@@ -99,12 +108,12 @@ export function createDevGalleryModule(store) {
         const ctx = it.cv.getContext("2d");
         if (!ctx) continue;
         const fi = Math.floor(sec * it.fps) % it.frames;
-        const fw = it.im.naturalWidth / it.frames, fh = it.im.naturalHeight;
+        const fw = it.im.naturalWidth / it.frames, fh = it.im.naturalHeight / it.rows;
         const sc = Math.min(it.cv.width / fw, it.cv.height / fh);
         const dw = Math.round(fw * sc), dh = Math.round(fh * sc);
         ctx.imageSmoothingEnabled = false;
         ctx.clearRect(0, 0, it.cv.width, it.cv.height);
-        ctx.drawImage(it.im, fi * fw, 0, fw, fh, Math.round((it.cv.width - dw) / 2), Math.round((it.cv.height - dh) / 2), dw, dh);
+        ctx.drawImage(it.im, fi * fw, it.row * fh, fw, fh, Math.round((it.cv.width - dw) / 2), Math.round((it.cv.height - dh) / 2), dw, dh);
       }
     }, 120);
   }
@@ -141,7 +150,7 @@ export function createDevGalleryModule(store) {
     const cards = DEV_SCENE_ASSETS.map((item) => {
       const src = resolveSceneSrc(item);
       const media = item.stripFrames
-        ? `<canvas class="dev-strip-cv" width="72" height="72" data-src="${esc(src)}" data-frames="${item.stripFrames}" data-fps="${item.fps || 5}" aria-label="${esc(item.label)}"></canvas>`
+        ? `<canvas class="dev-strip-cv" width="72" height="72" data-src="${esc(src)}" data-frames="${item.stripFrames}" data-fps="${item.fps || 5}" data-row="${item.row || 0}" data-rows="${item.rows || 1}" aria-label="${esc(item.label)}"></canvas>`
         : `<img src="${src}" alt="${esc(item.label)}" loading="lazy" decoding="async" />`;
       return `<div class="dev-media-card"><div class="dev-media-box">${media}</div><div class="dev-card-lbl">${esc(item.label)}</div></div>`;
     }).join("");
