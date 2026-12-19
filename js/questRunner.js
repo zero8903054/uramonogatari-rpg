@@ -7,7 +7,7 @@ import { INSIGNIA_SVGS, renderRoleMiniIcon } from "./insignias.js";
 import { renderSpriteHtml } from "./sprites.js?v=20261217zzu";
 import { t } from "./i18n.js?v=20261216ja";
 import { getStageSegmentIndex } from "./scrollArt.js?v=20261219q";
-import { getSegmentChestFlags, rollTreasureDrop } from "./treasures.js?v=20261219t";
+import { getSegmentChestFlags, rollTreasureDrop, showTreasureDropModal } from "./treasures.js?v=20261219u";
 
 export function createQuestRunnerModule(store, router, partyMod) {
   const { data, state } = store;
@@ -261,7 +261,7 @@ export function createQuestRunnerModule(store, router, partyMod) {
           if (rec.cleared.length >= camp.stages.length) campAllCleared = true;
         }
       } else {
-        chestDrop = rollTreasureDrop(data, state, { hasChest: false, standaloneRate: 0.5 });
+        chestDrop = rollTreasureDrop(data, state, { hasChest: false, standaloneRate: 0.3 });
       }
       state.activeQuestId = null;
       state.activeStageIdx = null;
@@ -290,6 +290,7 @@ export function createQuestRunnerModule(store, router, partyMod) {
         router.showToast(t("questPeer.toast.cleared", { guild: state.guildName, exp: rew.total, roleExp: rew.roleExp, gp: rew.earnedGp }) + chestSuffix, "trophy");
       }
       router.goToPage(isStage ? "page-campaign-map" : "page-quest-hall");
+      if (chestDrop) showTreasureDropModal(chestDrop, data, state.ownedTreasures);
     });
   }
 

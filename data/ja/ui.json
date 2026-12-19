@@ -461,5 +461,14 @@
   "treasure.shelfLabel": "宝箱秘宝（{cur}/{total}・経験値 +{pct}%）",
   "treasure.galleryTitle": "全 20 種 宝箱秘宝",
   "treasure.toast.new": "光る宝箱を開封！【{name}】を獲得（経験値 +{pct}%）",
-  "treasure.toast.dup": "光る宝箱を開封！【{name}】（重複変換 +{gp} GP）"
+  "treasure.toast.dup": "光る宝箱を開封！【{name}】（重複変換 +{gp} GP）",
+  "treasure.modal.title": "光る宝箱を開けた！アイテム獲得！",
+  "treasure.modal.bonus": "クエスト経験値 永久アップ +{pct}%！",
+  "treasure.modal.dup": "所持済みアイテムのため +{gp} GP に変換！",
+  "treasure.modal.total": "現在の秘宝ボーナス合計：+{pct}%（キャラ情報欄に収納）",
+  "treasure.modal.btnOk": "キャラ情報欄にしまう",
+  "treasure.rarity.common": "コモン秘宝",
+  "treasure.rarity.rare": "レア秘宝",
+  "treasure.rarity.epic": "エピック秘宝",
+  "treasure.rarity.legendary": "レジェンド秘宝"
 }

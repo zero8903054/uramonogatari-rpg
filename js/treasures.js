@@ -1,9 +1,10 @@
-// 隨機寶箱生成、20 種經驗值加成道具掉落、總加成試算與展示模組
+// 隨機寶箱生成（30% 機率）、20 種經驗值加成道具掉落、置中開箱跳窗與角色資訊欄展示
 
 import { esc } from "./dom.js";
 import { t } from "./i18n.js?v=20261216ja";
 
-const TR_VER = "20261219t";
+const TR_VER = "20261219u";
+export const CHEST_SPAWN_RATE = 0.3;
 const RARITY_ORDER = { legendary: 4, epic: 3, rare: 2, common: 1 };
 const RARITY_WEIGHT = { common: 50, rare: 32, epic: 14, legendary: 4 };
 
@@ -20,13 +21,12 @@ export function renderTreasureIconHtml(item, size = 20) {
 }
 
 export function getSegmentChestFlags(campaignId, state) {
-  if (!campaignId) return [false, true, true];
+  if (!campaignId) return [false, false, false];
   if (!state.campaignChests || typeof state.campaignChests !== "object") state.campaignChests = {};
   const existing = state.campaignChests[campaignId];
   if (Array.isArray(existing) && existing.length === 3) return existing;
-  // 每段隨機決定是否刷出寶箱（約 60% 機率，確保每條戰役至少有 1 個寶箱且第 3 段魔王關必有）
-  const flags = [Math.random() < 0.6, Math.random() < 0.65, true];
-  if (!flags[0] && !flags[1]) flags[Math.random() < 0.5 ? 0 : 1] = true;
+  // 每段獨立以 30% 機率隨機出現發光寶箱
+  const flags = [Math.random() < CHEST_SPAWN_RATE, Math.random() < CHEST_SPAWN_RATE, Math.random() < CHEST_SPAWN_RATE];
   state.campaignChests[campaignId] = flags;
   return flags;
 }
@@ -53,7 +53,7 @@ export function pickWeightedTreasure(list, ownedSet) {
   return pool[pool.length - 1];
 }
 
-export function rollTreasureDrop(data, state, { hasChest = false, standaloneRate = 0.5 } = {}) {
+export function rollTreasureDrop(data, state, { hasChest = false, standaloneRate = CHEST_SPAWN_RATE } = {}) {
   const list = Array.isArray(data.treasures) ? data.treasures : [];
   if (!list.length) return null;
   const triggered = hasChest ? true : Math.random() < standaloneRate;
@@ -85,4 +85,50 @@ export function renderTreasureShelfHtml(data, ownedSet, { showAll = false } = {}
     ? `${t("treasure.galleryTitle")} (${owned.size}/${list.length} · +${totalPct}%)`
     : t("treasure.shelfLabel", { cur: owned.size, total: list.length, pct: totalPct });
   return `<div class="sub-insignias-label">${esc(head)}</div><div class="tr-chip-grid">${chips}</div>`;
+}
+
+export function renderCompactTreasureRowHtml(data, ownedSet) {
+  const list = Array.isArray(data.treasures) ? data.treasures : [];
+  const owned = ownedSet instanceof Set ? ownedSet : new Set();
+  const items = list.filter((it) => owned.has(it.id));
+  if (!items.length) return "";
+  const totalPct = Math.round(getTreasureBonusRate(data, owned) * 100);
+  const icons = items.map((it) => {
+    const pct = Math.round(Number(it.expBonusRate || 0) * 100);
+    return `<span class="tr-mini-pill is-${it.rarity}" title="${esc(`${it.name} (+${pct}%)：${it.desc}`)}">${renderTreasureIconHtml(it, 18)}<span>${esc(it.name)}</span><b class="tr-pct">+${pct}%</b></span>`;
+  }).join("");
+  return `<div class="tr-mini-head">${esc(t("treasure.shelfLabel", { cur: items.length, total: list.length, pct: totalPct }))}</div><div class="tr-mini-row">${icons}</div>`;
+}
+
+export function showTreasureDropModal(drop, data, ownedSet) {
+  if (!drop?.item || typeof document === "undefined") return;
+  let mask = document.getElementById("treasure-drop-modal");
+  if (!mask) {
+    mask = document.createElement("div");
+    mask.id = "treasure-drop-modal";
+    mask.className = "warn-modal-mask tr-modal-mask";
+    mask.style.display = "none";
+    document.body.appendChild(mask);
+  }
+  const it = drop.item;
+  const pct = Math.round(Number(it.expBonusRate || 0) * 100);
+  const totalPct = Math.round(getTreasureBonusRate(data, ownedSet) * 100);
+  const rarityLbl = t(`treasure.rarity.${it.rarity || "common"}`);
+  const bonusHtml = drop.isNew
+    ? `<div class="tr-modal-bonus-pill">${esc(t("treasure.modal.bonus", { pct }))}</div><div class="tr-modal-total">${esc(t("treasure.modal.total", { pct: totalPct }))}</div>`
+    : `<div class="tr-modal-bonus-pill">${esc(t("treasure.modal.dup", { gp: drop.dupGp }))}</div>`;
+
+  mask.innerHTML = `<div class="sys-window tr-modal-box" role="dialog" aria-modal="true">
+    <div class="tr-modal-kicker">${esc(t("treasure.modal.title"))}</div>
+    <div class="tr-modal-icon-stage is-${esc(it.rarity || "common")}">${renderTreasureIconHtml(it, 48)}</div>
+    <div class="tr-modal-rarity is-${esc(it.rarity || "common")}">${esc(rarityLbl)}</div>
+    <h3 class="tr-modal-name">${esc(it.name)}</h3>
+    <p class="tr-modal-desc">${esc(it.desc)}</p>
+    ${bonusHtml}
+    <button type="button" class="btn btn-primary btn-block dq-cursor" id="btn-tr-modal-ok">${esc(t("treasure.modal.btnOk"))}</button>
+  </div>`;
+  mask.style.display = "flex";
+  const close = () => { mask.style.display = "none"; };
+  document.getElementById("btn-tr-modal-ok")?.addEventListener("click", close);
+  mask.onclick = (e) => { if (e.target === mask) close(); };
 }

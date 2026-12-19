@@ -86,6 +86,34 @@ body.theme-parchment .tr-chip{background:rgba(255,248,232,0.85);color:#3a2414}
 .tr-chip .tr-pct{font-family:var(--font-en);font-size:10px;color:var(--gold);font-weight:900}
 body.theme-parchment .tr-chip .tr-pct{color:#9a4412}
 
+/* 首頁角色資訊欄道具列 ＋ 開寶箱置中 DQ 獲得跳窗 */
+.landing-hero-treasures{margin-top:6px;padding-top:6px;border-top:1.5px dashed var(--border-soft);width:100%}
+.tr-mini-head{font-size:10px;font-weight:800;color:var(--gold);margin-bottom:4px}
+body.theme-parchment .tr-mini-head{color:#7a2e12}
+.tr-mini-row{display:flex;flex-wrap:wrap;gap:4px}
+.tr-mini-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 6px 2px 4px;border-radius:99px;font-size:10.5px;font-weight:800;border:1.5px solid var(--border-soft);background:rgba(10,18,40,0.52);color:var(--text-main)}
+body.theme-parchment .tr-mini-pill{background:rgba(255,248,232,0.88);color:#3a2414}
+.tr-mini-pill.is-rare{border-color:#60a5fa}
+.tr-mini-pill.is-epic{border-color:#c084fc}
+.tr-mini-pill.is-legendary{border-color:#ffd84d}
+.tr-mini-pill .tr-pct{font-family:var(--font-en);font-size:9.5px;color:var(--gold)}
+body.theme-parchment .tr-mini-pill .tr-pct{color:#9a4412}
+
+.tr-modal-mask{z-index:260}
+.tr-modal-box{width:100%;max-width:340px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 16px;border-color:#ffd84d!important;box-shadow:0 0 24px rgba(255,216,77,0.35)}
+.tr-modal-kicker{font-size:12px;font-weight:900;color:var(--gold);letter-spacing:0.6px}
+body.theme-parchment .tr-modal-kicker{color:#8b2622}
+.tr-modal-icon-stage{width:76px;height:76px;border-radius:12px;border:2.5px solid #ffd84d;background:radial-gradient(circle,rgba(255,232,120,0.32) 0%,rgba(14,22,48,0.85) 72%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(255,216,77,0.4)}
+.tr-modal-rarity{font-size:10.5px;font-weight:900;padding:2px 9px;border-radius:99px;border:1.5px solid var(--border-soft);color:var(--text-sub)}
+.tr-modal-rarity.is-rare{border-color:#60a5fa;color:#93c5fd}
+.tr-modal-rarity.is-epic{border-color:#c084fc;color:#e9d5ff}
+.tr-modal-rarity.is-legendary{border-color:#ffd84d;color:#ffe47a;background:rgba(255,216,77,0.16)}
+.tr-modal-name{margin:0;font-size:18px;font-weight:900;color:var(--text-main)}
+.tr-modal-desc{margin:0;font-size:12.5px;color:var(--text-sub);line-height:1.5}
+.tr-modal-bonus-pill{font-size:13.5px;font-weight:900;color:#1c1203;background:linear-gradient(180deg,#ffe87a,#f5b82e);border:2px solid #fff;border-radius:99px;padding:4px 14px;box-shadow:0 2px 8px rgba(255,216,77,0.4)}
+.tr-modal-total{font-size:11.5px;font-weight:800;color:var(--cyan)}
+body.theme-parchment .tr-modal-total{color:#1f5e42}
+
 /* 右上（卷軸上方）：區域魔王／遭遇敵人／勇者鬥惡龍風格突發事件框 */
 .camp-battle-box{flex:0 0 auto;width:100%;background:var(--bg-panel-inner);border:2.5px solid var(--border-main);border-radius:10px;padding:7px 6px;display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;font-family:var(--font-body);color:var(--text-main)}
 .camp-battle-box.is-clickable{cursor:pointer;transition:transform 0.14s ease,box-shadow 0.14s ease}

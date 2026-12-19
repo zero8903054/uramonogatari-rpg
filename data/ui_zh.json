@@ -461,5 +461,14 @@
   "treasure.shelfLabel": "寶箱秘寶（{cur}/{total} · 經驗 +{pct}%）",
   "treasure.galleryTitle": "20 種寶箱秘寶",
   "treasure.toast.new": "開啟發光寶箱！獲得【{name}】（任務經驗 +{pct}%）",
-  "treasure.toast.dup": "開啟發光寶箱！獲得【{name}】（重複轉贈 +{gp} GP）"
+  "treasure.toast.dup": "開啟發光寶箱！獲得【{name}】（重複轉贈 +{gp} GP）",
+  "treasure.modal.title": "開啟發光寶箱！獲得道具！",
+  "treasure.modal.bonus": "任務經驗值永久加成 +{pct}%！",
+  "treasure.modal.dup": "已收藏重複道具，轉贈 +{gp} GP！",
+  "treasure.modal.total": "目前角色累計道具加成：+{pct}%（已收進角色資訊欄）",
+  "treasure.modal.btnOk": "收進角色資訊欄",
+  "treasure.rarity.common": "普通秘寶",
+  "treasure.rarity.rare": "稀有秘寶",
+  "treasure.rarity.epic": "史詩秘寶",
+  "treasure.rarity.legendary": "傳說秘寶"
 }

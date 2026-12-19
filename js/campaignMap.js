@@ -8,7 +8,7 @@ import { t } from "./i18n.js?v=20261216ja";
 import { renderScrollMapHtml } from "./scrollArt.js?v=20261219s";
 import { mountStageAnimator, stopStageAnimator } from "./stageAnimator.js?v=20261219t";
 import { mountDungeonMap, stopDungeonMaps } from "./dungeonMapCanvas.js?v=20261219t";
-import { getSegmentChestFlags } from "./treasures.js?v=20261219t";
+import { getSegmentChestFlags } from "./treasures.js?v=20261219u";
 
 export const renderDemonMapHtml = renderScrollMapHtml;
 
